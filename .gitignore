@@ -1,0 +1,6 @@
+bin/
+doc/
+README.md
+!.classpath
+!.project
+!.settings
