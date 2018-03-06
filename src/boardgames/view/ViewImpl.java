@@ -1,6 +1,7 @@
 package boardgames.view;
 
 import java.awt.BorderLayout;
+import java.awt.ComponentOrientation;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GraphicsEnvironment;
@@ -39,20 +40,19 @@ public class ViewImpl implements View{
         this.frame.setSize((int) (screenSize.getWidth() *0.3), (int) (screenSize.getHeight() * 0.3));
 
         final GridBagConstraints cnst = new GridBagConstraints(); 
-//        cnst.insets = new Insets(3, 3, 3, 3);
+        cnst.insets = new Insets(3, 3, 3, 3);
 
         cnst.gridy = 0;
         panel.add(label, cnst);
-       
         cnst.gridy++; // riga 1
         panel.add(checkBox, cnst);
         cnst.gridy++;
-        
+        cnst.anchor=GridBagConstraints.WEST;
         panel.add(chess, cnst);
-        cnst.gridx=1;
-        panel.add(checkers, cnst);
+        cnst.gridx=0;
+        cnst.anchor=GridBagConstraints.EAST;
+        panel.add(checkers,cnst);
         cnst.fill = GridBagConstraints.HORIZONTAL;
-
         cnst.gridx=0;
         cnst.gridy++;
         panel.add(stats, cnst);        
