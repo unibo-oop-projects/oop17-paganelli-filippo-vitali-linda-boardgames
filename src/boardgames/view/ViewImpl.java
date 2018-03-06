@@ -1,5 +1,6 @@
 package boardgames.view;
 
+import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GraphicsEnvironment;
@@ -28,24 +29,31 @@ public class ViewImpl implements View{
         final JLabel label = new JLabel();
         final JCheckBox checkBox =new JCheckBox("Play with time");
         label.setText("Board Games");
-        label.setFont(new Font("Base", Font.HANGING_BASELINE, 30));
+        label.setFont(new Font("Base", Font.HANGING_BASELINE, 40));
         final JButton chess = new JButton("Chess");
         final JButton checkers = new JButton("Checkers");
         final JButton stats = new JButton("Statistics");
         final JButton exit = new JButton("Exit");
         panel.setLayout(new GridBagLayout());
+       
         this.frame.setSize((int) (screenSize.getWidth() *0.3), (int) (screenSize.getHeight() * 0.3));
 
         final GridBagConstraints cnst = new GridBagConstraints(); 
-        cnst.gridy = 0; // riga 1
-        panel.add(label);
+//        cnst.insets = new Insets(3, 3, 3, 3);
+
+        cnst.gridy = 0;
+        panel.add(label, cnst);
+       
+        cnst.gridy++; // riga 1
+        panel.add(checkBox, cnst);
         cnst.gridy++;
-        cnst.insets = new Insets(3, 3, 3, 3);
-        cnst.fill = GridBagConstraints.HORIZONTAL; 
-        panel.add(chess, cnst); 
-        panel.add(checkBox, cnst); 
         
+        panel.add(chess, cnst);
+        cnst.gridx=1;
         panel.add(checkers, cnst);
+        cnst.fill = GridBagConstraints.HORIZONTAL;
+
+        cnst.gridx=0;
         cnst.gridy++;
         panel.add(stats, cnst);        
         cnst.gridy++;
