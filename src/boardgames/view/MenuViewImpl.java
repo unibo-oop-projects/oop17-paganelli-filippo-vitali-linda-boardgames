@@ -64,7 +64,13 @@ public class MenuViewImpl implements MenuView {
         });
 
         panel.setLayout(new GridBagLayout());
-        label.setFont(new Font("Base", Font.HANGING_BASELINE, DIM_FONT));
+        
+        try {
+            label.setFont(this.getFontFromCp());
+        } catch (FontFormatException | IOException e1) {
+           System.out.println("File not found");
+        }
+//                new Font("Times new roman", Font.HANGING_BASELINE, DIM_FONT));
 
         final GridBagConstraints cnst = new GridBagConstraints(); 
         cnst.insets = new Insets(3, 3, 3, 3);
@@ -127,23 +133,16 @@ public class MenuViewImpl implements MenuView {
 
     /**
      * @return new font from class path
+     * @throws IOException 
+     * @throws FontFormatException 
      */
-    private Font getFontFromCp() {
+    private Font getFontFromCp() throws FontFormatException, IOException {
 
-        final InputStream in = MenuViewImpl.class.getResourceAsStream("/font/Graffiti.ttf");
-        System.out.println("clco");
-        try {
+        final InputStream in = MenuViewImpl.class.getResourceAsStream("/font/WildBasic_free.ttf");
             final Font font = Font.createFont(Font.TRUETYPE_FONT, in);
             final Font sizedFont = font.deriveFont(Font.PLAIN, DIM_FONT);
-
             label.setFont(sizedFont);
             return sizedFont;
-        } catch (FontFormatException e1) {
-            e1.printStackTrace();
-        } catch (IOException e1) {
-            e1.printStackTrace();
-        }
-        return null;
-    }
+         }
 
 }
