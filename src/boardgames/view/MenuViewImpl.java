@@ -46,14 +46,15 @@ public class MenuViewImpl implements MenuView{
         
         this.frame.setSize((int) (screenSize.getWidth() *PERC_RESIZE_MENU), (int) (screenSize.getHeight() * PERC_RESIZE_MENU));
         this.frame.setDefaultCloseOperation ( WindowConstants.DO_NOTHING_ON_CLOSE );
-        this.frame.addWindowListener ( new WindowAdapter (){
-        public void windowClosing ( WindowEvent e) {
-        int n = JOptionPane.showConfirmDialog (frame,"Do you really want to quit ?","Quitting ..",JOptionPane.YES_NO_OPTION);
-         if (n == JOptionPane.YES_OPTION){
-        System.exit(0);
-        }
-        }
-         });
+        this.frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                int n = JOptionPane.showConfirmDialog(frame, "Do you really want to quit ?", "Quitting ..",
+                        JOptionPane.YES_NO_OPTION);
+                if (n == JOptionPane.YES_OPTION) {
+                    System.exit(0);
+                }
+            }
+        });
         
         panel.setLayout(new GridBagLayout());
         label.setFont(new Font("Base", Font.HANGING_BASELINE, 40));
