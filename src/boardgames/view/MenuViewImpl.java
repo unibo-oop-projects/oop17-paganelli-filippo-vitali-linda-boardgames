@@ -7,6 +7,8 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.Toolkit;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.IOException;
 import java.io.InputStream;
 
@@ -14,7 +16,9 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.WindowConstants;
 
 
 public class MenuViewImpl implements MenuView{
@@ -41,9 +45,19 @@ public class MenuViewImpl implements MenuView{
         final JCheckBox checkBox = new JCheckBox(CHECKBOX_MESSAGE);
         
         this.frame.setSize((int) (screenSize.getWidth() *PERC_RESIZE_MENU), (int) (screenSize.getHeight() * PERC_RESIZE_MENU));
-        panel.setLayout(new GridBagLayout());
+        this.frame.setDefaultCloseOperation ( WindowConstants.DO_NOTHING_ON_CLOSE );
+        this.frame.addWindowListener ( new WindowAdapter (){
+        public void windowClosing ( WindowEvent e) {
+        int n = JOptionPane.showConfirmDialog (frame,"Do you really want to quit ?","Quitting ..",JOptionPane.YES_NO_OPTION);
+         if (n == JOptionPane.YES_OPTION){
+        System.exit(0);
+        }
+        }
+         });
         
+        panel.setLayout(new GridBagLayout());
         label.setFont(new Font("Base", Font.HANGING_BASELINE, 40));
+        
         final GridBagConstraints cnst = new GridBagConstraints(); 
         cnst.insets = new Insets(3, 3, 3, 3);
 
@@ -63,6 +77,22 @@ public class MenuViewImpl implements MenuView{
         panel.add(stats, cnst);        
         cnst.gridy++;
         panel.add(exit, cnst);
+        
+        chess.addActionListener(e -> {
+            this.frame.setVisible(false);
+        });
+        
+        checkers.addActionListener(e ->{
+            this.frame.setVisible(false);
+        });
+        
+        stats.addActionListener(e ->{
+            this.frame.setVisible(false);
+        });
+        
+        exit.addActionListener(e ->{
+            System.exit(0);
+        });
         
         
         this.frame.setResizable(false);
