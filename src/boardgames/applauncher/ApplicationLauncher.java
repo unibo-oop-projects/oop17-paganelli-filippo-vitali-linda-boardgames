@@ -1,12 +1,12 @@
 package boardgames.applauncher;
 
-import boardgames.view.View;
-import boardgames.view.ViewImpl;
+import boardgames.view.MenuView;
+import boardgames.view.MenuViewImpl;
 
 public class ApplicationLauncher {
 
-    public static void main(String[] args) {
-       View v =  new ViewImpl();
+    public static void main(final String[] args) {
+       final MenuView v =  new MenuViewImpl();
        v.showMenu();
     }
 

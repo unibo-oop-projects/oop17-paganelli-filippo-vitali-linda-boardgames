@@ -1,6 +1,6 @@
 package boardgames.view;
 
-public interface View {
+public interface MenuView {
     
     void showMenu();
 }
