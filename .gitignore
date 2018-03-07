@@ -1,6 +1,7 @@
 bin/
 doc/
 README.md
+.xml
 !.classpath
 !.project
 !.settings
