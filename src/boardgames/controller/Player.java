@@ -10,7 +10,7 @@ public interface Player {
 	 * 
 	 */
 	public List<Piece> getAllPieces();
-	  
+	
 	/*	rimuove il pezzo indicato dai pezzi del giocatore
 	 * 
 	 */

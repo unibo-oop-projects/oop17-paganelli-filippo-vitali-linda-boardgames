@@ -25,6 +25,21 @@ public interface Game {
 	 */
 	public Player getPlayer(Colour p);
 	
+	/*
+	 * 
+	 */
+	public void setPlayer(Player p);
+	
+	/*
+	 * 
+	 */
+	public Board getBoard();
+	
+	/*
+	 * 
+	 */
+	public void setBoard(Board b);
+	
 	/*	esegue la promozione del pezzo passato, che dovrà essere un pedone,
 	 * 	schacchi : tramite view viene indicato il nuovo pezzo che prenderà il suo posto
 	 * 			   fra regina, torre, alfiere, cavallo
