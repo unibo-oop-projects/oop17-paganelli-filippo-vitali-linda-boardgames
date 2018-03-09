@@ -1,28 +1,50 @@
 package boardgames.model;
 
-import boardgames.utility.*;
+import boardgames.utility.Pair;
 
-public interface Box {
+public class Box extends Pair<Integer,Integer>{
 
-	/*	ritorna true se il box è occupato da un pezzo
+	private Piece current = null;
+	
+	
+	public Box(Integer x, Integer y, Piece p) {
+		super(x, y);
+		this.current = p;
+	}
+
+	/*	ritorna true se il box è vuoto da un pezzo
 	 * 	altrimenti false
 	 */
-	public boolean isEmpty();
-	 
+	public boolean isEmpty() {
+		if(this.current == null) {
+			return true;
+		} else {
+			return false;
+		}
+	}
+	
 	/*	imposta il pezzo passato nel box
 	 * 
 	 */
-	public void setPiece(Piece p);
+	public void setPiece(Piece p) {
+		this.current = p;
+	}
 	
 	/*	ritorna il pezzo che occupa il box
 	 * 
 	 */
-	public Piece getPiece();
-	
+	public Piece getPiece() {
+		return this.current;
+	}
 
-	/*	Ritorna le coordinate del Box
-	 * 
-	 */
-	public Pair<Integer,String> getPosition();
+	@Override
+	public String toString() {
+		if(this.isEmpty()) {
+			return "Box : x="+this.getX()+", y="+this.getY();
+		} else {
+			return "Box : x="+this.getX()+", y="+this.getY()+" "+this.getPiece().getName();
+		}
+	}
+	
 	
 }
