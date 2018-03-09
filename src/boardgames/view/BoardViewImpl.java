@@ -1,5 +1,7 @@
 package boardgames.view;
 
+import java.awt.GridLayout;
+
 import javax.swing.GroupLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -10,6 +12,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextPane;
 import javax.swing.ScrollPaneConstants;
+import javax.swing.border.TitledBorder;
 
 /**
  * This class creates a simple GUI to settle the BoardGames environment. Common
@@ -21,6 +24,8 @@ public class BoardViewImpl extends JFrame {
     private static final long serialVersionUID = -2483043223144694384L;
     private static final int CONSOLE_WIDTH = 6;
     private static final int CONSOLE_HEIGHT = 10;
+    private static final int CHESSBOARD_DIMENSION = 500; 
+    private static final int CHESSBOARD_SIDE = 8;
 
     private final JLabel chessboardPicture;
     private final JPanel centralPanel;
@@ -69,6 +74,23 @@ public class BoardViewImpl extends JFrame {
         //Creare classe stopwatch usando funzione di sistema System.nanoTime() con thread
 
 
+
+        /*A GridLayout is used to create 64 JButton for the chessboard with two nested if-cycle*/
+        this.gridPanel = new JPanel(new GridLayout(CHESSBOARD_SIDE, CHESSBOARD_SIDE));
+        this.gridPanel.setSize(CHESSBOARD_DIMENSION, CHESSBOARD_DIMENSION); /*It has fixed dimension to fit the chessboard picture*/
+        this.gridPanel.setOpaque(false); /*It has to be transparent, so that buttons could be transparent too*/
+
+        for (int i = 0; i < CHESSBOARD_SIDE; i++) {
+            for (int j = 0; j < CHESSBOARD_SIDE; j++) {
+                final JButton jb = new JButton("");
+                jb.setContentAreaFilled(false); /*To make transparent the buttons...*/
+                jb.setOpaque(false);
+                jb.setBorder(new TitledBorder("")); /*...with just a border-line to find them*/
+              //  jb.setEnabled(true);
+                this.gridPanel.add(jb);
+                }
+            }
+
         /*Central panel for the chessboard and the graveyards*/
         this.centralPanel = new JPanel();
         this.centralPanelLayout = new GroupLayout(this.centralPanel);
@@ -106,12 +128,9 @@ public class BoardViewImpl extends JFrame {
                                         .addComponent(this.consoleContainer)
                                         .addComponent(this.exitButton))))
         );
-        
-        
-        
-        
-        
-        
+
+
+
         /*The main frame*/
         this.setTitle("Board Games");
         this.getContentPane().add(this.centralPanel);
