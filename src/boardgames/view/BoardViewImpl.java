@@ -1,9 +1,11 @@
 package boardgames.view;
 
+import javax.swing.GroupLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextPane;
@@ -21,7 +23,9 @@ public class BoardViewImpl extends JFrame {
     private static final int CONSOLE_HEIGHT = 10;
 
     private final JLabel chessboardPicture;
-
+    private final JPanel centralPanel;
+    private final JPanel gridPanel;
+    private final GroupLayout centralPanelLayout;
     private final JLabel stopwatchLabel;
     private final JButton exitButton;
     private final JScrollPane consoleContainer; /*The layout for the console with a vertical scrollbar*/
@@ -59,12 +63,49 @@ public class BoardViewImpl extends JFrame {
         /*A down-right edge EXIT button, to exit the current game
          * and a down-right edge CANCEL button, to erase the last move*/
         this.exitButton = new JButton("Exit");
-        
+
         /*A JLabel used for the game stopwatch (=cronometro)*/
         this.stopwatchLabel = new JLabel("Match Time:");
         //Creare classe stopwatch usando funzione di sistema System.nanoTime() con thread
 
-        
+
+        /*Central panel for the chessboard and the graveyards*/
+        this.centralPanel = new JPanel();
+        this.centralPanelLayout = new GroupLayout(this.centralPanel);
+        this.centralPanel.setLayout(this.centralPanelLayout);
+        this.centralPanelLayout.setAutoCreateGaps(true); /*Gaps are created between the different pieces*/
+        this.centralPanelLayout.setAutoCreateContainerGaps(true);
+
+        /*Generating a GroupLayout to align the chessboard and the two graveyards 
+         * above the console and the EXIT button*/
+        this.centralPanelLayout.setHorizontalGroup(this.centralPanelLayout.createSequentialGroup()
+                .addGroup(this.centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
+                .addComponent(this.graveyardPlayer1)
+                .addComponent(this.stopwatchLabel))
+                .addGroup(this.centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
+                        .addComponent(this.chessboardPicture)
+                       // .addComponent(this.gridPanel)
+                        .addGroup(this.centralPanelLayout.createSequentialGroup())
+                        .addGroup(this.centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
+                                .addComponent(this.consoleContainer)))
+                .addGroup(this.centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
+                        .addComponent(this.graveyardPlayer2)
+                        .addComponent(this.exitButton))
+        );
+
+        this.centralPanelLayout.setVerticalGroup(this.centralPanelLayout.createSequentialGroup()
+                .addGroup(this.centralPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+                        .addComponent(this.graveyardPlayer1)
+                        .addComponent(this.chessboardPicture)
+                      //  .addComponent(this.gridPanel)
+                        .addComponent(this.graveyardPlayer2))
+                .addGroup(this.centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
+                        .addGroup(this.centralPanelLayout.createSequentialGroup()
+                                .addGroup(this.centralPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+                                        .addComponent(this.stopwatchLabel)
+                                        .addComponent(this.consoleContainer)
+                                        .addComponent(this.exitButton))))
+        );
         
         
         
