@@ -2,6 +2,7 @@ package boardgames.view;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
@@ -13,7 +14,7 @@ import javax.swing.ScrollPaneConstants;
  * features are used for both a Chess and a Checkers match.
  * 
  */
-public class BoardViewImpl {
+public class BoardViewImpl extends JFrame {
 
     private static final long serialVersionUID = -2483043223144694384L;
     private static final int CONSOLE_WIDTH = 6;
@@ -21,6 +22,7 @@ public class BoardViewImpl {
 
     private final JLabel chessboardPicture;
 
+    private final JLabel stopwatchLabel;
     private final JButton exitButton;
     private final JScrollPane consoleContainer; /*The layout for the console with a vertical scrollbar*/
     private final JTextArea console; /*The inside of the console: has to be improved!!*/
@@ -57,7 +59,26 @@ public class BoardViewImpl {
         /*A down-right edge EXIT button, to exit the current game
          * and a down-right edge CANCEL button, to erase the last move*/
         this.exitButton = new JButton("Exit");
+        
+        /*A JLabel used for the game stopwatch (=cronometro)*/
+        this.stopwatchLabel = new JLabel("Match Time:");
+        //Creare classe stopwatch usando funzione di sistema System.nanoTime() con thread
 
+        
+        
+        
+        
+        
+        
+        
+        /*The main frame*/
+        this.setTitle("Board Games");
+        this.getContentPane().add(this.centralPanel);
+
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.setVisible(true);
+        this.pack();
+        this.setResizable(false); /*It's not possible to resize the window of the game*/
     }
 
 
