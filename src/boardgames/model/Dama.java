@@ -4,10 +4,12 @@ import java.util.List;
 
 public class Dama extends PieceImpl {
 
-	@Override
-	protected List<Box> possibleMoves() {
-		// TODO Auto-generated method stub
-		return null;
-	}
+    @Override
+    public List<Box> possibleMoves() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+	
 
 }

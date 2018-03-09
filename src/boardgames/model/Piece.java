@@ -5,39 +5,41 @@ import boardgames.utility.*;
 
 public interface Piece {
 
-	/*	ritorna il box su cui si trova il pezzo,
-	 * 	se null significa che è morto
-	 */
-	public Box getBox();
-	
-	/*	imposta il box su cui si trova il pezzo
-	 * 
-	 */
-	public void setBox(Box current);
-	
-	/*	ritorna il colore del pezzo
-	 * 	e quindi se è del giocatore 1 o del giocatore 2
-	 */
-	public Colour getColour();
-	
-	/*
-	 * 
-	 */
-	public void setColour(Colour c);
-	
-	/*
-	 * 
-	 */
-	public void setName(String name);
-	
-	/*	ritorna il nome del pezzo
-	 * 
-	 */
-	public String getName();
+    /*
+     * ritorna il box su cui si trova il pezzo, se null significa che è morto
+     */
+    public Box getBox();
 
-	/*
-	 * 
-	 */
-	public List<Box> checkMoves(List<Box> moves);
+    /*
+     * imposta il box su cui si trova il pezzo
+     * 
+     */
+    public void setBox(Box current);
+
+    /*
+     * ritorna il colore del pezzo e quindi se è del giocatore 1 o del giocatore 2
+     */
+    public Colour getColour();
+
+    /*
+     * 
+     */
+    public void setColour(Colour c);
+
+    /*
+     * 
+     */
+    public void setName(String name);
+
+    /*
+     * ritorna il nome del pezzo
+     * 
+     */
+    public String getName();
+
+    /*
+     * 
+     */
+    public List<Box> checkMoves(List<Box> moves);
 
 }

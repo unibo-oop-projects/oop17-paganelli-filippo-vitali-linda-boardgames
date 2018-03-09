@@ -2,5 +2,5 @@ package boardgames.utility;
 
 public enum AllChessPieces {
 
-	King, Queen, Rook, Bishop, Knight, Pawn;
+    King, Queen, Rook, Bishop, Knight, Pawn;
 }
