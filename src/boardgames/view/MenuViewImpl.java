@@ -63,7 +63,6 @@ public class MenuViewImpl implements MenuView {
             }
         });
 
-        panel.setLayout(new GridBagLayout());
         
         try {
             label.setFont(this.getFontFromCp());
@@ -72,6 +71,8 @@ public class MenuViewImpl implements MenuView {
         }
 //                new Font("Times new roman", Font.HANGING_BASELINE, DIM_FONT));
 
+        panel.setLayout(new GridBagLayout());
+        
         final GridBagConstraints cnst = new GridBagConstraints(); 
         cnst.insets = new Insets(3, 3, 3, 3);
 
