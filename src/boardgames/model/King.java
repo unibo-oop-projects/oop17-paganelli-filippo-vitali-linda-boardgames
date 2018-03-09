@@ -1,18 +1,33 @@
 package boardgames.model;
 
+import java.util.LinkedList;
 import java.util.List;
+import boardgames.utility.*;
 
 public class King extends PieceImpl {
 
-	@Override
-	public List<Box> getMoves() {
-		// TODO Auto-generated method stub
-		return null;
+	public King(Box current, Colour c) {
+		this.setBox(current);
+		this.setColour(c);
+		this.setName("King");
 	}
+	
 
-	@Override
-	protected void calcMoves() {
-		// TODO Auto-generated method stub
+	public List<Box> possibleMoves() {
+		int x = this.getBox().getX();
+		int y = this.getBox().getY();
+		List<Box> moves = new LinkedList<>();
+		
+		moves.add(new Box(x+1,y,null));
+		moves.add(new Box(x,y+1,null));
+		moves.add(new Box(x-1,y,null));
+		moves.add(new Box(x,y-1,null));
+		moves.add(new Box(x+1,y+1,null));
+		moves.add(new Box(x-1,y-1,null));
+		moves.add(new Box(x+1,y-1,null));
+		moves.add(new Box(x-1,y+1,null));
+		
+		return checkMoves(moves);
 		
 	}
 

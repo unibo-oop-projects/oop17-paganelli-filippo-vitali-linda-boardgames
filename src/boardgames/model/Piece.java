@@ -20,13 +20,24 @@ public interface Piece {
 	 */
 	public Colour getColour();
 	
-	/*	ritorna la lista delle possibili mosse che il pezzo può fare
+	/*
 	 * 
 	 */
-	public List<Box> getMoves();
-
+	public void setColour(Colour c);
+	
+	/*
+	 * 
+	 */
+	public void setName(String name);
+	
 	/*	ritorna il nome del pezzo
 	 * 
 	 */
-	public String toString();
+	public String getName();
+
+	/*
+	 * 
+	 */
+	public List<Box> checkMoves(List<Box> moves);
+
 }

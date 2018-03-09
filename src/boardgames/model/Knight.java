@@ -5,15 +5,9 @@ import java.util.List;
 public class Knight extends PieceImpl{
 
 	@Override
-	public List<Box> getMoves() {
+	protected List<Box> possibleMoves() {
 		// TODO Auto-generated method stub
 		return null;
-	}
-
-	@Override
-	protected void calcMoves() {
-		// TODO Auto-generated method stub
-		
 	}
 
 }
