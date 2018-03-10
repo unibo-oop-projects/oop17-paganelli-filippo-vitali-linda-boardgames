@@ -21,15 +21,17 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 
 import boardgames.controller.Game;
+import boardgames.controller.MyFont;
+import boardgames.controller.MyFontImpl;
 
 /**
  * Class that launch the boot menu.
  *
  **/
-public class MenuViewImpl implements MenuView {
+public final class MenuViewImpl implements MenuView {
 
     private static final double PERC_RESIZE_MENU = 0.3;
-    private static final int DIM_FONT = 40;
+ 
     private static final String GAME_NAME = "Board Games";
     private static final String CHECKBOX_MESSAGE = "Play with time";
     private static final String CHESS = "Chess";
@@ -43,7 +45,9 @@ public class MenuViewImpl implements MenuView {
     private final JLabel label = new JLabel(GAME_NAME);
     private final JCheckBox checkBox = new JCheckBox(CHECKBOX_MESSAGE);
     
-    
+    private final MyFont font = new MyFontImpl();
+    private final Game game = null;
+
     /**
      * Constructor of the class.
      */
@@ -65,15 +69,13 @@ public class MenuViewImpl implements MenuView {
                 }
             }
         });
-
         
         try {
-            label.setFont(this.getFontFromCp());
+            label.setFont(this.font.getFont());
         } catch (FontFormatException | IOException e1) {
            System.out.println("File not found");
         }
-//                new Font("Times new roman", Font.HANGING_BASELINE, DIM_FONT));
-
+        
         panel.setLayout(new GridBagLayout());
         
         final GridBagConstraints cnst = new GridBagConstraints(); 
@@ -125,7 +127,9 @@ public class MenuViewImpl implements MenuView {
         this.frame.setLocationRelativeTo(null);
     }
 
-
+    /* (non-Javadoc)
+     * @see boardgames.view.MenuView#showMenu()
+     */
     public void showMenu() {
         this.frame.setVisible(true);
     }
@@ -137,17 +141,5 @@ public class MenuViewImpl implements MenuView {
         return this.checkBox.isSelected();
     }
 
-    /**
-     * @return new font from class path
-     * @throws IOException 
-     * @throws FontFormatException 
-     */
-    private Font getFontFromCp() throws FontFormatException, IOException {
-
-        final InputStream in = MenuViewImpl.class.getResourceAsStream("/font/WildBasic_free.ttf");
-            final Font font = Font.createFont(Font.TRUETYPE_FONT, in);
-            final Font sizedFont = font.deriveFont(Font.PLAIN, DIM_FONT);
-            return sizedFont;
-         }
-
+  
 }
