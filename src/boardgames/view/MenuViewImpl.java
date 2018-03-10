@@ -20,6 +20,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 
+import boardgames.controller.Game;
+
 /**
  * Class that launch the boot menu.
  *
@@ -34,13 +36,14 @@ public class MenuViewImpl implements MenuView {
     private static final String CHECKERS = "Checkers";
     private static final String STATISTICS = "Statistics";
     private static final String EXIT = "Exit";
-
+    
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private final JFrame frame = new JFrame(GAME_NAME);
     private final JPanel panel = new JPanel();
     private final JLabel label = new JLabel(GAME_NAME);
     private final JCheckBox checkBox = new JCheckBox(CHECKBOX_MESSAGE);
-
+    
+    
     /**
      * Constructor of the class.
      */
@@ -50,7 +53,7 @@ public class MenuViewImpl implements MenuView {
         final JButton stats = new JButton(STATISTICS);
         final JButton exit = new JButton(EXIT);
 
-        this.frame.setSize((int) (screenSize.getWidth() * PERC_RESIZE_MENU), (int) (screenSize.getHeight() * PERC_RESIZE_MENU));
+        this.frame.setSize((int) (this.screenSize.getWidth() * PERC_RESIZE_MENU), (int) (this.screenSize.getHeight() * PERC_RESIZE_MENU));
         this.frame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 
         this.frame.addWindowListener(new WindowAdapter() {
@@ -95,6 +98,7 @@ public class MenuViewImpl implements MenuView {
 
         chess.addActionListener(e -> {
             this.frame.setVisible(false);
+            new BoardViewImpl();
             if (this.playWithTime()) {
 
             }
@@ -102,6 +106,7 @@ public class MenuViewImpl implements MenuView {
 
         checkers.addActionListener(e -> {
             this.frame.setVisible(false);
+            new BoardViewImpl();
             if (this.playWithTime()) {
 
             }
@@ -142,7 +147,6 @@ public class MenuViewImpl implements MenuView {
         final InputStream in = MenuViewImpl.class.getResourceAsStream("/font/WildBasic_free.ttf");
             final Font font = Font.createFont(Font.TRUETYPE_FONT, in);
             final Font sizedFont = font.deriveFont(Font.PLAIN, DIM_FONT);
-            label.setFont(sizedFont);
             return sizedFont;
          }
 
