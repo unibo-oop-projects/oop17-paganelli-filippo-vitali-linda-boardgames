@@ -4,6 +4,7 @@ import boardgames.utility.Pair;
 
 public class Box extends Pair<Integer, Integer> {
 
+    private final static int BOARD_SIZE = 7;
     private Piece current = null;
 
     public Box(Integer x, Integer y, Piece p) {
@@ -41,9 +42,9 @@ public class Box extends Pair<Integer, Integer> {
     @Override
     public String toString() {
         if (this.isEmpty()) {
-            return "Box : x=" + this.getX() + ", y=" + this.getY();
+            return "Box: x=" + this.getX() + ", y=" + this.getY();
         } else {
-            return "Box : x=" + this.getX() + ", y=" + this.getY() + " " + this.getPiece().getName();
+            return "Box: x=" + this.getX() + ", y=" + this.getY() + " " + this.getPiece().getName();
         }
     }
 

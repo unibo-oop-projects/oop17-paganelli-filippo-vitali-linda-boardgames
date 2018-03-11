@@ -20,14 +20,20 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 
+import boardgames.controller.Checkers;
+import boardgames.controller.Chess;
+import boardgames.controller.Game;
+import boardgames.controller.MyFont;
+import boardgames.controller.MyFontImpl;
+
 /**
  * Class that launch the boot menu.
  *
  **/
-public class MenuViewImpl implements MenuView {
+public final class MenuViewImpl implements MenuView {
 
     private static final double PERC_RESIZE_MENU = 0.3;
-    private static final int DIM_FONT = 40;
+
     private static final String GAME_NAME = "Board Games";
     private static final String CHECKBOX_MESSAGE = "Play with time";
     private static final String CHESS = "Chess";
@@ -41,6 +47,9 @@ public class MenuViewImpl implements MenuView {
     private final JLabel label = new JLabel(GAME_NAME);
     private final JCheckBox checkBox = new JCheckBox(CHECKBOX_MESSAGE);
 
+    private final MyFont font = new MyFontImpl();
+    private Game game;
+
     /**
      * Constructor of the class.
      */
@@ -50,12 +59,13 @@ public class MenuViewImpl implements MenuView {
         final JButton stats = new JButton(STATISTICS);
         final JButton exit = new JButton(EXIT);
 
-        this.frame.setSize((int) (screenSize.getWidth() * PERC_RESIZE_MENU), (int) (screenSize.getHeight() * PERC_RESIZE_MENU));
+        this.frame.setSize((int) (this.screenSize.getWidth() * PERC_RESIZE_MENU),
+                (int) (this.screenSize.getHeight() * PERC_RESIZE_MENU));
         this.frame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 
         this.frame.addWindowListener(new WindowAdapter() {
             public void windowClosing(final WindowEvent e) {
-               final int n = JOptionPane.showConfirmDialog(frame, "Do you really want to quit ?", "Quitting ..",
+                final int n = JOptionPane.showConfirmDialog(frame, "Do you really want to quit ?", "Quitting ..",
                         JOptionPane.YES_NO_OPTION);
                 if (n == JOptionPane.YES_OPTION) {
                     System.exit(0);
@@ -63,17 +73,15 @@ public class MenuViewImpl implements MenuView {
             }
         });
 
-        
         try {
-            label.setFont(this.getFontFromCp());
+            label.setFont(this.font.getFont());
         } catch (FontFormatException | IOException e1) {
-           System.out.println("File not found");
+            System.out.println("File not found");
         }
-//                new Font("Times new roman", Font.HANGING_BASELINE, DIM_FONT));
 
         panel.setLayout(new GridBagLayout());
-        
-        final GridBagConstraints cnst = new GridBagConstraints(); 
+
+        final GridBagConstraints cnst = new GridBagConstraints();
         cnst.insets = new Insets(3, 3, 3, 3);
 
         cnst.gridy = 0;
@@ -95,15 +103,17 @@ public class MenuViewImpl implements MenuView {
 
         chess.addActionListener(e -> {
             this.frame.setVisible(false);
+            new BoardViewImpl();
+            this.setGame(chess);
             if (this.playWithTime()) {
-
             }
         });
 
         checkers.addActionListener(e -> {
             this.frame.setVisible(false);
+            new BoardViewImpl();
+            this.setGame(checkers);
             if (this.playWithTime()) {
-
             }
         });
 
@@ -120,9 +130,17 @@ public class MenuViewImpl implements MenuView {
         this.frame.setLocationRelativeTo(null);
     }
 
-
+    @Override
     public void showMenu() {
         this.frame.setVisible(true);
+    }
+
+    private void setGame(final JButton jb) {
+        if (jb.getText().equals("Chess")) {
+            this.game = new Chess();
+        } else {
+            this.game = new Checkers();
+        }
     }
 
     /**
@@ -131,19 +149,5 @@ public class MenuViewImpl implements MenuView {
     private boolean playWithTime() {
         return this.checkBox.isSelected();
     }
-
-    /**
-     * @return new font from class path
-     * @throws IOException 
-     * @throws FontFormatException 
-     */
-    private Font getFontFromCp() throws FontFormatException, IOException {
-
-        final InputStream in = MenuViewImpl.class.getResourceAsStream("/font/WildBasic_free.ttf");
-            final Font font = Font.createFont(Font.TRUETYPE_FONT, in);
-            final Font sizedFont = font.deriveFont(Font.PLAIN, DIM_FONT);
-            label.setFont(sizedFont);
-            return sizedFont;
-         }
 
 }
