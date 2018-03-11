@@ -1,7 +1,5 @@
 package boardgames.view;
 
-import java.awt.Color;
-import java.awt.GridLayout;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
@@ -16,20 +14,16 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextPane;
 import javax.swing.ScrollPaneConstants;
-import javax.swing.border.TitledBorder;
 
 
 /**
  * This class creates a simple GUI to settle the BoardGames environment. Common
  * features are used for both a Chess and a Checkers match.
- * 
  */
 public class BoardViewImpl {
 
     private static final int CONSOLE_WIDTH = 6;
     private static final int CONSOLE_HEIGHT = 10;
-    private static final int CHESSBOARD_DIMENSION = 500; 
-    private static final int CHESSBOARD_SIDE = 8;
 
     private static final String TITLE = "Board Games";
     private static final String EXIT_BUTTON = "Exit";
@@ -39,16 +33,15 @@ public class BoardViewImpl {
     private static final String CHESSBOARD_PICTURE = "/Chessboard 1.png";
 
     private final JFrame myFrame;
-    private final JLabel chessboardPicture;
     private final JPanel centralPanel;
-    private final JPanel gridPanel;
     private final GroupLayout centralPanelLayout;
+    private final JLabel chessboardPicture;
     private final JLabel stopwatchLabel;
     private final JButton exitButton;
     private final JScrollPane consoleContainer; /*The layout for the console with a vertical scrollbar*/
-    private final JTextArea console; /*The inside of the console: has to be improved!!*/
+    private final JTextArea console; /*The inside of the console: HAS TO BE IMPROVED!!*/
     private final JTextPane graveyardPlayer1;
-    private final JTextPane graveyardPlayer2; /*The graveyards of the players: have to be improved!!*/
+    private final JTextPane graveyardPlayer2; /*The graveyards of the players: HAVE TO BE IMPROVED!!*/
 
 
     /**
@@ -86,22 +79,6 @@ public class BoardViewImpl {
         //Avvio una nuova istanza dello stopwatch che prende come costruttore un tempo iniziale=0
 
 
-
-        /*A GridLayout is used to create 64 JButton for the chessboard with two nested if-cycle*/
-        this.gridPanel = new JPanel(new GridLayout(CHESSBOARD_SIDE, CHESSBOARD_SIDE));
-        this.gridPanel.setSize(CHESSBOARD_DIMENSION, CHESSBOARD_DIMENSION); /*It has fixed dimension to fit the chessboard picture*/
-        this.gridPanel.setOpaque(false); /*It has to be transparent, so that buttons could be transparent too*/
-
-        for (int i = 0; i < CHESSBOARD_SIDE; i++) {
-            for (int j = 0; j < CHESSBOARD_SIDE; j++) {
-                final JButton jb = new JButton("");
-                jb.setContentAreaFilled(false); /*To make transparent the buttons...*/
-                jb.setOpaque(false);
-                jb.setBorder(new TitledBorder("")); /*...with just a border-line to find them*/
-                this.gridPanel.add(jb);
-                }
-            }
-
         /*Central panel for the chessboard and the graveyards*/
         this.centralPanel = new JPanel();
         this.centralPanelLayout = new GroupLayout(this.centralPanel);
@@ -117,7 +94,6 @@ public class BoardViewImpl {
                 .addComponent(this.stopwatchLabel))
                 .addGroup(this.centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addComponent(this.chessboardPicture)
-                        .addComponent(this.gridPanel)
                         .addGroup(this.centralPanelLayout.createSequentialGroup())
                         .addGroup(this.centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                                 .addComponent(this.consoleContainer)))
@@ -130,7 +106,6 @@ public class BoardViewImpl {
                 .addGroup(this.centralPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
                         .addComponent(this.graveyardPlayer1)
                         .addComponent(this.chessboardPicture)
-                        .addComponent(this.gridPanel)
                         .addComponent(this.graveyardPlayer2))
                 .addGroup(this.centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
                         .addGroup(this.centralPanelLayout.createSequentialGroup()
