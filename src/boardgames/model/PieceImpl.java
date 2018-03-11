@@ -5,6 +5,7 @@ import boardgames.utility.*;
 
 public abstract class PieceImpl implements Piece {
 
+    private final static int BOARD_SIZE = 7;
     private Box position = null;
     private String name = null;
     private Colour colour = null;
@@ -54,14 +55,11 @@ public abstract class PieceImpl implements Piece {
 
     public List<Box> checkMoves(List<Box> moves) {
         for (int i = 0; i < moves.size(); i++) {
-            /*
-             * if((moves.get(i).getX() >= 8) || (moves.get(i).getY() >= 8) ||
-             * (moves.get(i).getX() < 0) || (moves.get(i).getY() < 0)) { moves.remove(i); }
-             */
-            if ((moves.get(i).getX() >= 8) || (moves.get(i).getX() < 0)) {
+          
+            if ((moves.get(i).getX() > BOARD_SIZE) || (moves.get(i).getX() < 0)) {
                 moves.remove(i);
             }
-            if ((moves.get(i).getY() >= 8) || (moves.get(i).getY() < 0)) {
+            if ((moves.get(i).getY() >= BOARD_SIZE) || (moves.get(i).getY() < 0)) {
                 moves.remove(i);
             }
 
