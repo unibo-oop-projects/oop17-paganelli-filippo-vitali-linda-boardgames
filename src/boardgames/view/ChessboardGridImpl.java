@@ -29,20 +29,16 @@ public class ChessboardGridImpl extends JFrame {
         /*A GridLayout is used to create 64 JButton for the chessboard with two nested if-cycle*/
         this.gridPanel = new JPanel(new GridLayout(CHESSBOARD_SIDE, CHESSBOARD_SIDE));
         this.gridPanel.setSize(CHESSBOARD_DIMENSION, CHESSBOARD_DIMENSION); /*It has fixed dimension to fit the chessboard picture*/
-      //  this.gridPanel.setOpaque(false);
 
         for (int i = 0; i < CHESSBOARD_SIDE; i++) {
             for (int j = 0; j < CHESSBOARD_SIDE; j++) {
-                final JButton jb = new JButton("");
-                
-                if ((j % 2) == 0) {
-                    jb.setBackground(Color.RED);
+                JButton jb = new JButton();
+
+                if (((j % 2 == 1) && (i % 2 == 0)) || ((j % 2 == 0) && (i % 2 == 1))) {
+                    jb.setBackground(Color.getHSBColor(40, 23, 80));
+                } else {
+                    jb.setBackground(Color.getHSBColor(49, 25, 4));
                 }
-                
-                
-                
-                jb.setContentAreaFilled(true);
-          //     jb.setOpaque(false);
                 this.gridPanel.add(jb);
                 }
             } 
