@@ -2,6 +2,7 @@ package boardgames.model.piece;
 
 import java.util.List;
 
+import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.utility.*;
 
@@ -42,6 +43,11 @@ public interface Piece {
     /*
      * 
      */
-    public List<Box> checkMoves(List<Box> moves);
+    public void checkRangeMoves(List<Box> moves);
+    
+    /*
+     * 
+     */
+    public void checkBoxMoves(List<Box> moves, Board b);
 
 }
