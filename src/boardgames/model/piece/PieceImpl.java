@@ -1,6 +1,8 @@
-package boardgames.model;
+package boardgames.model.piece;
 
 import java.util.*;
+
+import boardgames.model.board.Box;
 import boardgames.utility.*;
 
 public abstract class PieceImpl implements Piece {

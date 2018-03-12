@@ -1,23 +1,11 @@
-package boardgames.controller;
+package boardgames.model;
 
 import java.util.List;
 
-import boardgames.model.Box;
-import boardgames.model.Piece;
+import boardgames.model.board.Box;
+import boardgames.model.piece.Piece;
 
-public class ChessPlayer implements Player {
-
-    private static int pawns = 8;
-    private static int knights = 2;
-    private static int bishops = 2;
-    private static int rooks = 2;
-    private static int queen = 1;
-    private static int king = 1;
-    private List<Piece> playerPieces;
-
-    public ChessPlayer() {
-
-    }
+public class PlayerImpl implements Player {
 
     @Override
     public List<Piece> getAllPieces() {

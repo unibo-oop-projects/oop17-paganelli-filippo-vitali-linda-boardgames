@@ -1,5 +1,6 @@
-package boardgames.model;
+package boardgames.model.piece;
 
+import boardgames.model.board.Box;
 import boardgames.utility.Colour;
 
 public class TestPiecesMoves {

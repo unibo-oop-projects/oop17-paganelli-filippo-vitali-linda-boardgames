@@ -20,11 +20,11 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 
-import boardgames.controller.Checkers;
-import boardgames.controller.Chess;
-import boardgames.controller.Game;
+import boardgames.controller.GameController;
 import boardgames.controller.MyFont;
 import boardgames.controller.MyFontImpl;
+import boardgames.model.CheckersGame;
+import boardgames.model.ChessGame;
 
 /**
  * Class that launch the boot menu.
@@ -48,7 +48,7 @@ public final class MenuViewImpl implements MenuView {
     private final JCheckBox checkBox = new JCheckBox(CHECKBOX_MESSAGE);
 
     private final MyFont font = new MyFontImpl();
-    private Game game;
+    private GameController game;
 
     /**
      * Constructor of the class.
@@ -137,9 +137,9 @@ public final class MenuViewImpl implements MenuView {
 
     private void setGame(final JButton jb) {
         if (jb.getText().equals("Chess")) {
-            this.game = new Chess();
+            this.game = new ChessGame();
         } else {
-            this.game = new Checkers();
+            this.game = new CheckersGame();
         }
     }
 

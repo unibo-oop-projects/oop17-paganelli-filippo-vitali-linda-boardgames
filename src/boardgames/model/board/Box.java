@@ -1,5 +1,6 @@
-package boardgames.model;
+package boardgames.model.board;
 
+import boardgames.model.piece.Piece;
 import boardgames.utility.Pair;
 
 public class Box extends Pair<Integer, Integer> {

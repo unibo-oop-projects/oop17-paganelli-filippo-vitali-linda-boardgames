@@ -1,7 +1,9 @@
-package boardgames.controller;
+package boardgames.model;
 
 import java.util.List;
 import boardgames.model.*;
+import boardgames.model.board.Box;
+import boardgames.model.piece.Piece;
 
 public interface Player {
 

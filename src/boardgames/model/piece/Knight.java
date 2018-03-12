@@ -1,8 +1,9 @@
-package boardgames.model;
+package boardgames.model.piece;
 
 import java.util.LinkedList;
 import java.util.List;
 
+import boardgames.model.board.Box;
 import boardgames.utility.Colour;
 
 public class Knight extends PieceImpl{

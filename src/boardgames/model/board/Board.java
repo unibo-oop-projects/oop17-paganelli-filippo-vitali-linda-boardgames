@@ -1,7 +1,11 @@
-package boardgames.model;
+package boardgames.model.board;
 
 import java.util.List;
 
+/**
+ * inizializza il gioco in base a quello che gli viene detto da gamecontroller.
+ *
+ */
 public interface Board {
 
     /*
@@ -21,10 +25,4 @@ public interface Board {
      * 
      */
     public List<List<Box>> getAllBoxes();
-
-    /*
-     * ritorna le possibile mosse che il pezzo può compiere sulla schacchiera
-     */
-    public List<Box> getPossibleMoves(Piece p);
-
 }

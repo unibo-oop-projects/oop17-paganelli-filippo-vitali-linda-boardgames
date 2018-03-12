@@ -1,15 +1,18 @@
 package boardgames.controller;
 
-import boardgames.utility.*;
-import boardgames.model.*;
+import boardgames.model.Player;
+import boardgames.model.board.Board;
+import boardgames.model.piece.Piece;
+import boardgames.utility.Colour;
 
-public interface Game {
+/**
+ * controlla la board e comunica con la BoardViewImpl. gli viene
+ * passato dal gamecontroller che tipo di gioco sta giocando. dopo che 
+ * la board ha inizializzato il gioco, lo controlla (sapendo che gioco è).
+ *
+ */
+public interface BoardController {
 
-    /*
-     * imposta il tipo di gioco -> getText dal pulsante della schermata principale +
-     * stato del checkbox che indica se si gioca a tempo
-     */
-    public boolean setGame(boolean timeGame);
 
     /*
      * ritorna il colore del giocatore a cui tocca giocare white sempre giocatore 1,
@@ -47,8 +50,8 @@ public interface Game {
     /*
      * esegue la promozione del pezzo passato, che dovrà essere un pedone, schacchi
      * : tramite view viene indicato il nuovo pezzo che prenderà il suo posto fra
-     * regina, torre, alfiere, cavallo dama: il pedone diventa automaticamente una
-     * dama
+     * regina, torre, alfiere, cavallo >> viene visualizzato menù nella view con le opzioni (checkbox)
+     * dama: il pedone diventa automaticamente un damone
      */
     public void promotion(Piece p);
 

@@ -1,8 +1,10 @@
-package boardgames.model;
+package boardgames.model.piece;
 
 import java.util.List;
 
-public class Damina extends PieceImpl{
+import boardgames.model.board.Box;
+
+public class Queen extends PieceImpl{
 
     @Override
     public List<Box> possibleMoves() {
@@ -10,5 +12,5 @@ public class Damina extends PieceImpl{
         return null;
     }
 
-	
+
 }
