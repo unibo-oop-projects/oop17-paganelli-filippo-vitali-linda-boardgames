@@ -6,6 +6,7 @@ import java.awt.GridLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.border.LineBorder;
 
 /**
  * This class defines the GridLayout for the chessboard.
@@ -29,15 +30,18 @@ public class ChessboardGridImpl extends JFrame {
         /*A GridLayout is used to create 64 JButton for the chessboard with two nested if-cycle*/
         this.gridPanel = new JPanel(new GridLayout(CHESSBOARD_SIDE, CHESSBOARD_SIDE));
         this.gridPanel.setSize(CHESSBOARD_DIMENSION, CHESSBOARD_DIMENSION); /*It has fixed dimension to fit the chessboard picture*/
+        this.gridPanel.setBorder(new LineBorder(Color.BLACK));
 
         for (int i = 0; i < CHESSBOARD_SIDE; i++) {
             for (int j = 0; j < CHESSBOARD_SIDE; j++) {
                 JButton jb = new JButton();
+                jb.setOpaque(true);
+                jb.setBorderPainted(false);
 
                 if (((j % 2 == 1) && (i % 2 == 0)) || ((j % 2 == 0) && (i % 2 == 1))) {
-                    jb.setBackground(Color.getHSBColor(40, 23, 80));
+                    jb.setBackground(new Color(205, 189, 157));
                 } else {
-                    jb.setBackground(Color.getHSBColor(49, 25, 4));
+                    jb.setBackground(new Color(45, 29, 4));
                 }
                 this.gridPanel.add(jb);
                 }

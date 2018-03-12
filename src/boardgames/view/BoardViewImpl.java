@@ -33,11 +33,8 @@ public class BoardViewImpl {
     private static final String CHESSBOARD_PICTURE = "/Chessboard 1.png";
 
     private final JFrame myFrame;
-    private final JPanel centralPanel;
-    private final GroupLayout centralPanelLayout;
-    private final JLabel chessboardPicture;
-    private final JLabel stopwatchLabel;
-    private final JButton exitButton;
+    private final JLabel chessboardPicture; //DA RIMUOVERE
+    
     private final JScrollPane consoleContainer; /*The layout for the console with a vertical scrollbar*/
     private final JTextArea console; /*The inside of the console: HAS TO BE IMPROVED!!*/
     private final JTextPane graveyardPlayer1;
@@ -71,55 +68,55 @@ public class BoardViewImpl {
 
         /*A down-right edge EXIT button, to exit the current game
          * and a down-right edge CANCEL button, to erase the last move*/
-        this.exitButton = new JButton(EXIT_BUTTON);
+        final JButton exitButton = new JButton(EXIT_BUTTON);
 
         /*A JLabel used for the game stopwatch (=cronometro)*/
-        this.stopwatchLabel = new JLabel(MATCH_TIME);
+        final JLabel stopwatchLabel = new JLabel(MATCH_TIME);
         //Creare classe stopwatch usando funzione di sistema System.nanoTime() con thread
         //Avvio una nuova istanza dello stopwatch che prende come costruttore un tempo iniziale=0
 
 
         /*Central panel for the chessboard and the graveyards*/
-        this.centralPanel = new JPanel();
-        this.centralPanelLayout = new GroupLayout(this.centralPanel);
-        this.centralPanel.setLayout(this.centralPanelLayout);
-        this.centralPanelLayout.setAutoCreateGaps(true); /*Gaps are created between the different pieces*/
-        this.centralPanelLayout.setAutoCreateContainerGaps(true);
+        final JPanel centralPanel = new JPanel();
+        final GroupLayout centralPanelLayout = new GroupLayout(centralPanel);
+        centralPanel.setLayout(centralPanelLayout);
+        centralPanelLayout.setAutoCreateGaps(true); /*Gaps are created between the different pieces*/
+        centralPanelLayout.setAutoCreateContainerGaps(true);
 
         /*Generating a GroupLayout to align the chessboard and the two graveyards 
          * above the console and the EXIT button*/
-        this.centralPanelLayout.setHorizontalGroup(this.centralPanelLayout.createSequentialGroup()
-                .addGroup(this.centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
+        centralPanelLayout.setHorizontalGroup(centralPanelLayout.createSequentialGroup()
+                .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                 .addComponent(this.graveyardPlayer1)
-                .addComponent(this.stopwatchLabel))
-                .addGroup(this.centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
+                .addComponent(stopwatchLabel))
+                .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addComponent(this.chessboardPicture)
-                        .addGroup(this.centralPanelLayout.createSequentialGroup())
-                        .addGroup(this.centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
+                        .addGroup(centralPanelLayout.createSequentialGroup())
+                        .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                                 .addComponent(this.consoleContainer)))
-                .addGroup(this.centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
+                .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addComponent(this.graveyardPlayer2)
-                        .addComponent(this.exitButton))
+                        .addComponent(exitButton))
         );
 
-        this.centralPanelLayout.setVerticalGroup(this.centralPanelLayout.createSequentialGroup()
-                .addGroup(this.centralPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+        centralPanelLayout.setVerticalGroup(centralPanelLayout.createSequentialGroup()
+                .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
                         .addComponent(this.graveyardPlayer1)
                         .addComponent(this.chessboardPicture)
                         .addComponent(this.graveyardPlayer2))
-                .addGroup(this.centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
-                        .addGroup(this.centralPanelLayout.createSequentialGroup()
-                                .addGroup(this.centralPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
-                                        .addComponent(this.stopwatchLabel)
+                .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
+                        .addGroup(centralPanelLayout.createSequentialGroup()
+                                .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
+                                        .addComponent(stopwatchLabel)
                                         .addComponent(this.consoleContainer)
-                                        .addComponent(this.exitButton))))
+                                        .addComponent(exitButton))))
         );
 
 
 
         /*The main frame*/
         this.myFrame = new JFrame(TITLE);
-        this.myFrame.getContentPane().add(this.centralPanel);
+        this.myFrame.getContentPane().add(centralPanel);
 
         this.myFrame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         this.myFrame.setVisible(true);
@@ -127,15 +124,15 @@ public class BoardViewImpl {
         this.myFrame.setLocationRelativeTo(null); /*Sets the frame at the center of my desktop*/
         this.myFrame.setResizable(false); /*It's not possible to resize the window of the game*/
 
-        /*A WindowAdapter to set the JDialog you get, trying to exit the match*/
+        /*A WindowAdapter to set the JDialog you get trying to exit the match*/
         this.myFrame.addWindowListener(new WindowAdapter() {
             public void windowClosing(final WindowEvent e) { /*Method invoked while a window is closing*/
-                final int isQuitting = JOptionPane.showConfirmDialog(myFrame, "Do you really want to quit this match?", 
+                final int isQuitting = JOptionPane.showConfirmDialog(myFrame, "Do you really want to quit the match?", 
                         "Quitting...", JOptionPane.YES_NO_OPTION);
-                if (isQuitting == JOptionPane.YES_OPTION) {
+                if (isQuitting == JOptionPane.YES_OPTION) { /*Clicking YES, the main menu is displayed*/
                     final MenuView menu = new MenuViewImpl();
                     menu.showMenu();
-                    myFrame.setVisible(false); //C'è un altro modo?
+                    myFrame.setVisible(false);
                 }
             }
         });
