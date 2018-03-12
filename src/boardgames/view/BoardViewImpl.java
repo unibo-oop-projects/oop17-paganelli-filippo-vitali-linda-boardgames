@@ -1,10 +1,11 @@
 package boardgames.view;
 
+import java.awt.Color;
+import java.awt.GridLayout;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
 import javax.swing.GroupLayout;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -14,6 +15,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextPane;
 import javax.swing.ScrollPaneConstants;
+import javax.swing.border.LineBorder;
 
 
 /**
@@ -24,17 +26,19 @@ public class BoardViewImpl {
 
     private static final int CONSOLE_WIDTH = 6;
     private static final int CONSOLE_HEIGHT = 10;
+    private static final int CHESSBOARD_DIMENSION = 500; 
+    private static final int CHESSBOARD_SIDE = 8;
 
     private static final String TITLE = "Board Games";
     private static final String EXIT_BUTTON = "Exit";
     private static final String GRAVEYARD_P1 =  " Player 1: Graveyard ";
     private static final String GRAVEYARD_P2 = " Player 2: Graveyard ";
     private static final String MATCH_TIME = "Match Time:";
-    private static final String CHESSBOARD_PICTURE = "/Chessboard 1.png";
 
     private final JFrame myFrame;
-    private final JLabel chessboardPicture; //DA RIMUOVERE
-    
+    private final JPanel gridPanel;
+    private final JPanel centralPanel;
+   
     private final JScrollPane consoleContainer; /*The layout for the console with a vertical scrollbar*/
     private final JTextArea console; /*The inside of the console: HAS TO BE IMPROVED!!*/
     private final JTextPane graveyardPlayer1;
@@ -45,9 +49,6 @@ public class BoardViewImpl {
      * Constructor for the class.
      */
     public BoardViewImpl() {
-
-        /*Main JLabel for the chessboard, in which a JLabel is used to load a local-saved picture of the chessboard*/
-        this.chessboardPicture = new JLabel(new ImageIcon(getClass().getResource(CHESSBOARD_PICTURE)));
 
         /*Two JTextPane(s) for the players' graveyards, in which the eaten pieces will be stored*/
         this.graveyardPlayer1 = new JTextPane();
@@ -76,10 +77,17 @@ public class BoardViewImpl {
         //Avvio una nuova istanza dello stopwatch che prende come costruttore un tempo iniziale=0
 
 
+
+        /*A GridLayout is used to create 64 JButton for the chessboard with two nested if-cycle*/
+        this.gridPanel = new JPanel(new GridLayout(CHESSBOARD_SIDE, CHESSBOARD_SIDE)); /*The layout sets the number of rows and cols*/
+        this.gridPanel.setSize(CHESSBOARD_DIMENSION, CHESSBOARD_DIMENSION);
+        this.gridPanel.setBorder(new LineBorder(Color.BLACK));
+        setChessboardGrid(this.gridPanel);
+
         /*Central panel for the chessboard and the graveyards*/
-        final JPanel centralPanel = new JPanel();
-        final GroupLayout centralPanelLayout = new GroupLayout(centralPanel);
-        centralPanel.setLayout(centralPanelLayout);
+        this.centralPanel = new JPanel();
+        final GroupLayout centralPanelLayout = new GroupLayout(this.centralPanel);
+        this.centralPanel.setLayout(centralPanelLayout);
         centralPanelLayout.setAutoCreateGaps(true); /*Gaps are created between the different pieces*/
         centralPanelLayout.setAutoCreateContainerGaps(true);
 
@@ -90,7 +98,7 @@ public class BoardViewImpl {
                 .addComponent(this.graveyardPlayer1)
                 .addComponent(stopwatchLabel))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
-                        .addComponent(this.chessboardPicture)
+                        .addComponent(this.gridPanel)
                         .addGroup(centralPanelLayout.createSequentialGroup())
                         .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                                 .addComponent(this.consoleContainer)))
@@ -102,7 +110,7 @@ public class BoardViewImpl {
         centralPanelLayout.setVerticalGroup(centralPanelLayout.createSequentialGroup()
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
                         .addComponent(this.graveyardPlayer1)
-                        .addComponent(this.chessboardPicture)
+                        .addComponent(this.gridPanel)
                         .addComponent(this.graveyardPlayer2))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
                         .addGroup(centralPanelLayout.createSequentialGroup()
@@ -116,7 +124,7 @@ public class BoardViewImpl {
 
         /*The main frame*/
         this.myFrame = new JFrame(TITLE);
-        this.myFrame.getContentPane().add(centralPanel);
+        this.myFrame.getContentPane().add(this.centralPanel);
 
         this.myFrame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         this.myFrame.setVisible(true);
@@ -136,6 +144,24 @@ public class BoardViewImpl {
                 }
             }
         });
+    }
+
+    /*This method sets the grid and the JButton's colours*/
+    private void setChessboardGrid(final JPanel panel) {
+        for (int i = 0; i < CHESSBOARD_SIDE; i++) {
+            for (int j = 0; j < CHESSBOARD_SIDE; j++) {
+                final JButton jb = new JButton();
+                jb.setOpaque(true);
+                jb.setBorderPainted(false);
+                
+                if (((j % 2 == 1) && (i % 2 == 0)) || ((j % 2 == 0) && (i % 2 == 1))) {
+                    jb.setBackground(new Color(205, 189, 157));
+                } else {
+                    jb.setBackground(new Color(45, 29, 4));
+                }
+                panel.add(jb);
+            }
+        }
     }
 
 
