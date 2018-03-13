@@ -21,6 +21,7 @@ import javax.swing.JPanel;
 import javax.swing.WindowConstants;
 
 import boardgames.controller.GameController;
+import boardgames.controller.GameControllerImpl;
 import boardgames.controller.MyFont;
 import boardgames.controller.MyFontImpl;
 import boardgames.model.CheckersGame;
@@ -104,17 +105,13 @@ public final class MenuViewImpl implements MenuView {
         chess.addActionListener(e -> {
             this.frame.setVisible(false);
             new BoardViewImpl();
-            this.setGame(chess);
-            if (this.playWithTime()) {
-            }
+            this.startGame(CHESS, this.playWithTime());
         });
 
         checkers.addActionListener(e -> {
             this.frame.setVisible(false);
             new BoardViewImpl();
-            this.setGame(checkers);
-            if (this.playWithTime()) {
-            }
+            this.startGame(CHECKERS, this.playWithTime());
         });
 
         stats.addActionListener(e -> {
@@ -125,7 +122,6 @@ public final class MenuViewImpl implements MenuView {
             System.exit(0);
         });
 
-        this.frame.setResizable(false);
         this.frame.getContentPane().add(panel);
         this.frame.setLocationRelativeTo(null);
     }
@@ -135,12 +131,8 @@ public final class MenuViewImpl implements MenuView {
         this.frame.setVisible(true);
     }
 
-    private void setGame(final JButton jb) {
-        if (jb.getText().equals("Chess")) {
-            this.game = new ChessGame();
-        } else {
-            this.game = new CheckersGame();
-        }
+    private void startGame(final String gameName, final boolean isTimed) {
+        this.game = new GameControllerImpl(gameName, isTimed);
     }
 
     /**
