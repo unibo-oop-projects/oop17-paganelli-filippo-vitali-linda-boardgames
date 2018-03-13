@@ -1,7 +1,10 @@
 package boardgames.view;
 
 import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import java.awt.LayoutManager;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
@@ -20,7 +23,7 @@ import javax.swing.border.LineBorder;
 
 /**
  * This class creates a simple GUI to settle the BoardGames environment. Common
- * features are used for both a Chess and a Checkers match.
+ * features are used for both a Chess and a Checkers match (with or without time).
  */
 public class BoardViewImpl {
 
@@ -110,8 +113,7 @@ public class BoardViewImpl {
                         .addComponent(gridPanel)
                         .addGroup(centralPanelLayout.createSequentialGroup())
                         .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
-                                .addComponent(consoleContainer)
-                                ))
+                                .addComponent(consoleContainer)))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                            .addComponent(graveyardPlayer2)
                         .addComponent(exitButton))
