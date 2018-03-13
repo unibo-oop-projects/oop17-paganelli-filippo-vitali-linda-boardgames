@@ -24,12 +24,12 @@ public class Rook extends PieceImpl{
         List<Box> moves = new LinkedList<>();
 
         for(int i = 0; i < BOARD_SIZE; i++ ) {
-            moves.add(new Box(x,i, null));
             moves.add(new Box(i,y, null));
+            moves.add(new Box(x,i, null));
         }
-        
+     
         checkRangeMoves(moves);
-        checkBoxMoves(moves,b);
+       /* checkBoxMoves(moves,b);*/
         return moves;
     }
 
