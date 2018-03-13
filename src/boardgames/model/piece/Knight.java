@@ -3,6 +3,7 @@ package boardgames.model.piece;
 import java.util.LinkedList;
 import java.util.List;
 
+import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
 
@@ -14,8 +15,7 @@ public class Knight extends PieceImpl{
         this.setName("Knight");
     }
     
-    @Override
-    public List<Box> possibleMoves() {
+    public List<Box> possibleMoves(Board b) {
         int x = this.getBox().getX();
         int y = this.getBox().getY();
         
@@ -30,7 +30,9 @@ public class Knight extends PieceImpl{
         moves.add(new Box(x-1, y+2, null));
         moves.add(new Box(x-1, y-2, null));
         
-        return checkMoves(moves);
+        checkRangeMoves(moves);
+        checkBoxMoves(moves,b);
+        return moves;
     }
 
 	

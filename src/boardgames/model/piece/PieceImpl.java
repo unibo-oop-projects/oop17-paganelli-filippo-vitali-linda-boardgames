@@ -2,6 +2,7 @@ package boardgames.model.piece;
 
 import java.util.*;
 
+import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.utility.*;
 
@@ -55,7 +56,7 @@ public abstract class PieceImpl implements Piece {
         return this.name;
     }
 
-    public List<Box> checkMoves(List<Box> moves) {
+    public void checkRangeMoves(List<Box> moves) {
         for (int i = 0; i < moves.size(); i++) {
           
             if ((moves.get(i).getX() > BOARD_SIZE) || (moves.get(i).getX() < 0)) {
@@ -66,13 +67,24 @@ public abstract class PieceImpl implements Piece {
             }
 
         }
-
-        return moves;
     }
 
+    public void checkBoxMoves(List<Box> moves, Board b){
+        
+        for(int i = 0; i < moves.size(); i++) {
+            Box a = b.getBox(moves.get(i).getX(), moves.get(i).getY());
+            
+           if(!a.isEmpty()) {
+               if(a.getPiece().getColour() == moves.get(i).getPiece().getColour()) {
+                   moves.remove(i);
+               }
+           }
+        }
+    }
+    
     /*
      * 
      */
-    public abstract List<Box> possibleMoves();
+    public abstract List<Box> possibleMoves(Board b);
 
 }

@@ -1,7 +1,7 @@
 package boardgames.model.piece;
 
 import java.util.*;
-
+import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.utility.*;
 
@@ -15,7 +15,7 @@ public class Bishop extends PieceImpl {
         this.setName("Bishop");
     }
 
-    public List<Box> possibleMoves() {
+    public List<Box> possibleMoves(Board b) {
         int x = this.getBox().getX();
         int y = this.getBox().getY();
         List<Box> moves = new LinkedList<>();
@@ -30,7 +30,10 @@ public class Bishop extends PieceImpl {
             moves.add(new Box(--x2, i, null));
         }
 
-        return checkMoves(moves);
+        checkRangeMoves(moves);
+        checkBoxMoves(moves,b);
+        return moves;
+        
     }
 
 }
