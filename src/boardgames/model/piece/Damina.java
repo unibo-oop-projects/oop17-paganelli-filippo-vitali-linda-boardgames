@@ -1,17 +1,37 @@
 package boardgames.model.piece;
 
+import java.util.LinkedList;
 import java.util.List;
 
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
+import boardgames.utility.Colour;
 
 public class Damina extends PieceImpl{
-
+    
+    public Damina(Box position, Colour colour) {
+        this.setColour(colour);
+        this.setBox(position);
+        this.setName("Pawn");
+    }
+    
     @Override
     public List<Box> possibleMoves(Board b) {
-        // TODO Auto-generated method stub
-        return null;
+        int x;
+        int y;
+        x = this.getBox().getX();
+        y = this.getBox().getY();
+        
+        List<Box> moves = new LinkedList<>();
+        moves.add(new Box(x+1, y+1, null));
+        moves.add(new Box(x-1, y+1, null));
+        
+        checkRangeMoves(moves);
+        checkBoxMoves(moves, b);
+        return moves;
+       
     }
-//prova
+    
+    
 	
 }
