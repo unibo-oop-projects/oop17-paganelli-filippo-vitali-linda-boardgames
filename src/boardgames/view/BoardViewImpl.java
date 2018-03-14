@@ -20,6 +20,9 @@ import javax.swing.JTextPane;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.border.LineBorder;
 
+import boardgames.controller.StopwatchImpl;
+import boardgames.utility.stopwatch.MatchTimeImpl;
+
 
 /**
  * This class creates a simple GUI to settle the BoardGames environment. Common
@@ -57,6 +60,7 @@ public class BoardViewImpl {
     private static final String WHITE_KING_CHECKERS_PATH = "/White King (Checkers).png";*/
 
     private final JFrame myFrame;
+    private final StopwatchImpl stopwatchThread;
    
     /**
      * Constructor for the class.
@@ -86,8 +90,8 @@ public class BoardViewImpl {
 
         /*A JLabel used for the game stopwatch (=cronometro)*/
         final JLabel stopwatchLabel = new JLabel(MATCH_TIME);
-        //Creare classe stopwatch usando funzione di sistema System.nanoTime() con thread
-        //Avvio una nuova istanza dello stopwatch che prende come costruttore un tempo iniziale=0
+        this.stopwatchThread = new StopwatchImpl(new MatchTimeImpl(0, 0, 0));
+        
 
         
 
@@ -137,6 +141,7 @@ public class BoardViewImpl {
         /*The main frame*/
         this.myFrame = new JFrame(TITLE);
         this.myFrame.getContentPane().add(centralPanel);
+        this.stopwatchThread.start(); /*Start the stopwatch thread*/
 
         this.myFrame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         this.myFrame.pack();
