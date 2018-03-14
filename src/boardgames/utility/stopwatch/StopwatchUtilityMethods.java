@@ -7,18 +7,12 @@ package boardgames.utility.stopwatch;
 public final class StopwatchUtilityMethods {
 
     private static final int MAX_SECONDS_AND_MINUTES = 59;
-    private static final int MAX_HOURS = 23;
-    
+
     private StopwatchUtilityMethods() {
     }
     
     /*Controls that seconds, minutes respect the standard limits*/ 
     static boolean timeLimitsSecondsMinutes(final int i) {
-        return (i >= 0) && (i < MAX_SECONDS_AND_MINUTES);
-    }
-    
-    /*Controls that hours respect the standard limits*/ 
-    static boolean timeLimitsHours(final int i) {
-        return (i >= 0) && (i < MAX_HOURS);
+        return (i >= 0) && (i <= MAX_SECONDS_AND_MINUTES);
     }
 }

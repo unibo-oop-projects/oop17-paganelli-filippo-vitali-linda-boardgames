@@ -24,16 +24,16 @@ public class StopwatchImpl extends Thread {
     public void run() {
         while (true) {
             try {
-                SwingUtilities.invokeAndWait(()->advanceOneSecond());
-            } catch (Exception e) {
-                e.printStackTrace();
-                System.out.println("Error with the stopwatch!\n");
-            }
-            try {
                 sleep(1000);
             } catch (InterruptedException e) {
                 e.printStackTrace();
                 System.out.println("Error with the sleep method!\n");
+            }
+            try {
+                SwingUtilities.invokeAndWait(()->advanceOneSecond());
+            } catch (Exception e) {
+                e.printStackTrace();
+                System.out.println("Error with the stopwatch!\n");
             }
             System.out.print(myTime.getCurrentMatchTime() + "\n");
         }
