@@ -1,8 +1,8 @@
 package boardgames.utility.stopwatch;
 
-//import boardgames.utility.stopwatch.StopwatchUtilityMethods;
+import javax.swing.SwingUtilities;
 
-public class StopwatchImpl implements Stopwatch {
+public class StopwatchImpl extends Thread {
     
     private MatchTime myTime;
     
@@ -10,14 +10,24 @@ public class StopwatchImpl implements Stopwatch {
         this.myTime = time;
     }
 
-    @Override
     public MatchTime getCurrentTime() {
         return this.myTime;
     }
 
-    @Override
     public void advanceOneSecond() {
       this.myTime = new MatchTimeImpl(myTime.getHours(), myTime.getMinutes(), myTime.getSeconds()+1);
     }
-
+    
+    public void run() {
+        while (true) {
+            try {
+                SwingUtilities.invokeAndWait(()->advanceOneSecond());
+                
+                this.myTime = new MatchTimeImpl(myTime.getHours(), myTime.getMinutes(), myTime.getSeconds()+1);
+            } catch (Exception e) {
+                e.printStackTrace();
+                System.out.println("Error with the stopwatch!\n");
+            }
+        }
+    }
 }
