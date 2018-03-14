@@ -10,7 +10,7 @@ public interface MatchTime {
      * Method used to get the seconds, 
      * in a range from 0 to 59.
      * 
-     * @return seconds
+     * @return the current seconds
      */
     int getSeconds();
     
@@ -19,7 +19,7 @@ public interface MatchTime {
      * Method used to get the minutes, 
      * in a range from 0 to 59.
      * 
-     * @return minutes
+     * @return the current minutes
      */
     int getMinutes();
     
@@ -28,7 +28,7 @@ public interface MatchTime {
      * Method used to get the hours, 
      * in a range from 0 to 23.
      * 
-     * @return hours
+     * @return the current hours
      */
     int getHours();
     

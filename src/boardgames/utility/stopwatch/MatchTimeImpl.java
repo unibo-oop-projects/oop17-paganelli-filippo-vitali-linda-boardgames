@@ -14,10 +14,11 @@ public class MatchTimeImpl implements MatchTime {
     private final int minutes;
     private final int hours;
     
-    public MatchTimeImpl() {
-        this.seconds = 0;
-        this.minutes = 0;
-        this.hours = 0;
+    public MatchTimeImpl(final int h, final int m, final int s) {
+        this.seconds = s;
+        this.minutes = m;
+        this.hours = h;
+        checkMatchTime(this.seconds, this.minutes, this.hours);
     }
 
     @Override
