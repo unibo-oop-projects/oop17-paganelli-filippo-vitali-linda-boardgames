@@ -4,12 +4,14 @@ import javax.swing.SwingUtilities;
 
 import boardgames.utility.stopwatch.MatchTime;
 import boardgames.utility.stopwatch.MatchTimeImpl;
+import boardgames.view.BoardViewImpl;
 
 public class StopwatchImpl extends Thread {
     
     private MatchTime myTime;
     
     public StopwatchImpl(final MatchTime time) {
+        super();
         this.myTime = time;
     }
 
@@ -24,18 +26,19 @@ public class StopwatchImpl extends Thread {
     public void run() {
         while (true) {
             try {
-                sleep(1000);
+                sleep(1000); /*Waits 1000 milliseconds = 1 seconds*/
             } catch (InterruptedException e) {
                 e.printStackTrace();
-                System.out.println("Error with the sleep method!\n");
+                System.out.println("Error with sleep method!\n");
             }
             try {
-                SwingUtilities.invokeAndWait(()->advanceOneSecond());
+                SwingUtilities.invokeLater(()-> { advanceOneSecond();  });
             } catch (Exception e) {
                 e.printStackTrace();
-                System.out.println("Error with the stopwatch!\n");
+                System.out.println("Error with stopwatch method!\n");
             }
-            System.out.print(myTime.getCurrentMatchTime() + "\n");
+            
+            System.out.print(this.myTime.getCurrentMatchTime() + "\n");
         }
     }
 }

@@ -9,7 +9,7 @@ import boardgames.utility.stopwatch.StopwatchUtilityMethods;
 public class MatchTimeImpl implements MatchTime {
     
     private static final int LIMIT_ZERO = 10;
-    private static final int LIMIT_SECONDS_MINUTES = 59;
+    private static final int LIMIT_SECONDS_MINUTES = 60;
     
     private int seconds;
     private int minutes;

@@ -6,7 +6,7 @@ package boardgames.utility.stopwatch;
  */
 public final class StopwatchUtilityMethods {
 
-    private static final int MAX_SECONDS_AND_MINUTES = 59;
+    private static final int MAX_SECONDS_AND_MINUTES = 60;
 
     private StopwatchUtilityMethods() {
     }

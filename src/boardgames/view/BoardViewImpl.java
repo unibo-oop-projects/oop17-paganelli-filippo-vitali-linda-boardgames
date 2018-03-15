@@ -1,10 +1,7 @@
 package boardgames.view;
 
 import java.awt.Color;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.GridLayout;
-import java.awt.LayoutManager;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 
@@ -18,7 +15,6 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextPane;
 import javax.swing.ScrollPaneConstants;
-import javax.swing.border.LineBorder;
 
 import boardgames.controller.StopwatchImpl;
 import boardgames.utility.stopwatch.MatchTimeImpl;
@@ -60,7 +56,7 @@ public class BoardViewImpl {
     private static final String WHITE_KING_CHECKERS_PATH = "/White King (Checkers).png";*/
 
     private final JFrame myFrame;
-    private final StopwatchImpl stopwatchThread;
+    private final JTextArea stopwatchArea;
    
     /**
      * Constructor for the class.
@@ -90,8 +86,10 @@ public class BoardViewImpl {
 
         /*A JLabel used for the game stopwatch (=cronometro)*/
         final JLabel stopwatchLabel = new JLabel(MATCH_TIME);
-        this.stopwatchThread = new StopwatchImpl(new MatchTimeImpl(0, 0, 0));
-        
+        final StopwatchImpl stopwatchThread = new StopwatchImpl(new MatchTimeImpl(0, 0, 0));
+        this.stopwatchArea = new JTextArea(stopwatchThread.getCurrentTime().getCurrentMatchTime());
+        this.stopwatchArea.setOpaque(false); /*Set to make the background area invisible*/
+        this.stopwatchArea.setEditable(false);
 
         
 
@@ -112,7 +110,8 @@ public class BoardViewImpl {
         centralPanelLayout.setHorizontalGroup(centralPanelLayout.createSequentialGroup()
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                 .addComponent(graveyardPlayer1)
-                .addComponent(stopwatchLabel))
+                .addComponent(stopwatchLabel)
+                .addComponent(this.stopwatchArea))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addComponent(gridPanel)
                         .addGroup(centralPanelLayout.createSequentialGroup())
@@ -131,9 +130,12 @@ public class BoardViewImpl {
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
                         .addGroup(centralPanelLayout.createSequentialGroup()
                                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
-                                        .addComponent(stopwatchLabel)
+                                        .addComponent(stopwatchLabel) 
                                         .addComponent(consoleContainer)
                                         .addComponent(exitButton))))
+                .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
+                        .addGroup(centralPanelLayout.createSequentialGroup()
+                                .addComponent(this.stopwatchArea))) /*To be settled*/
         );
 
 
@@ -141,13 +143,12 @@ public class BoardViewImpl {
         /*The main frame*/
         this.myFrame = new JFrame(TITLE);
         this.myFrame.getContentPane().add(centralPanel);
-        this.stopwatchThread.start(); /*Start the stopwatch thread*/
 
         this.myFrame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         this.myFrame.pack();
         this.myFrame.setVisible(true);
         this.myFrame.setLocationRelativeTo(null); /*Sets the frame at the center of my desktop*/
-       // this.myFrame.setResizable(false); /*It's not possible to resize the window of the game*/
+        this.myFrame.setResizable(false); /*It's not possible to resize the window of the game*/
 
         /*A WindowAdapter to set the JDialog you get trying to exit the match*/
         this.myFrame.addWindowListener(new WindowAdapter() {
@@ -161,6 +162,7 @@ public class BoardViewImpl {
                 }
             }
         });
+        stopwatchThread.start(); /*Start the stopwatch thread*/
     }
 
     /*This method sets the grid and the JButton's colours*/
@@ -172,7 +174,7 @@ public class BoardViewImpl {
                 jb.setBorderPainted(false);
                 jb.setSize(BUTTON_SIDE, BUTTON_SIDE);
                 
-                if (((j % 2 == 1) && (i % 2 == 0)) || ((j % 2 == 0) && (i % 2 == 1))) {
+                if (((j % 2 != 0) && (i % 2 == 0)) || ((j % 2 == 0) && (i % 2 != 0))) {
                     jb.setBackground(new Color(205, 189, 157));
                 } else {
                     jb.setBackground(new Color(45, 29, 4));
@@ -180,6 +182,12 @@ public class BoardViewImpl {
                 myPanel.add(jb);
             }
         }
+    }
+    
+    /*This method update the stopwatchArea to display the time*/
+    public void updateGUI() {
+        this.stopwatchArea.validate();
+        this.stopwatchArea.repaint();
     }
 
 
