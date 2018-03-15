@@ -1,17 +1,20 @@
 package boardgames.controller;
 
+import java.lang.reflect.InvocationTargetException;
 import javax.swing.SwingUtilities;
 
 import boardgames.utility.stopwatch.MatchTime;
 import boardgames.utility.stopwatch.MatchTimeImpl;
 import boardgames.view.BoardViewImpl;
 
-public class StopwatchImpl extends Thread {
+public class StopwatchImpl implements Runnable {
     
     private MatchTime myTime;
+    private BoardViewImpl board;
     
     public StopwatchImpl(final MatchTime time) {
         super();
+        this.board = new BoardViewImpl();
         this.myTime = time;
     }
 
@@ -26,14 +29,14 @@ public class StopwatchImpl extends Thread {
     public void run() {
         while (true) {
             try {
-                sleep(1000); /*Waits 1000 milliseconds = 1 seconds*/
+                Thread.sleep(1000); /*Waits 1000 milliseconds = 1 seconds*/
             } catch (InterruptedException e) {
                 e.printStackTrace();
                 System.out.println("Error with sleep method!\n");
             }
             try {
-                SwingUtilities.invokeLater(()-> { advanceOneSecond();  });
-            } catch (Exception e) {
+                SwingUtilities.invokeAndWait(()-> { advanceOneSecond(); board.updateGUI(); });
+            } catch (InvocationTargetException | InterruptedException e) {
                 e.printStackTrace();
                 System.out.println("Error with stopwatch method!\n");
             }

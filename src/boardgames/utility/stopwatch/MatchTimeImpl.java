@@ -19,7 +19,7 @@ public class MatchTimeImpl implements MatchTime {
         this.seconds = s;
         this.minutes = m;
         this.hours = h;
-        checkMatchTime(this.seconds, this.minutes, this.hours);
+        checkMatchTime(this.seconds, this.minutes);
     }
 
     @Override
@@ -38,7 +38,7 @@ public class MatchTimeImpl implements MatchTime {
     }
     
     @Override
-    public boolean checkMatchTime(final int s, final int m, final int h) {
+    public boolean checkMatchTime(final int s, final int m) {
         if (!StopwatchUtilityMethods.timeLimitsSecondsMinutes(s) || !StopwatchUtilityMethods.timeLimitsSecondsMinutes(m)) {
             throw new IllegalArgumentException();
         } else {

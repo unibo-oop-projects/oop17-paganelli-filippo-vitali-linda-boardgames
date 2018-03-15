@@ -57,6 +57,7 @@ public class BoardViewImpl {
 
     private final JFrame myFrame;
     private final JTextArea stopwatchArea;
+    private final StopwatchImpl stopwatchThread;
    
     /**
      * Constructor for the class.
@@ -86,10 +87,10 @@ public class BoardViewImpl {
 
         /*A JLabel used for the game stopwatch (=cronometro)*/
         final JLabel stopwatchLabel = new JLabel(MATCH_TIME);
-        final StopwatchImpl stopwatchThread = new StopwatchImpl(new MatchTimeImpl(0, 0, 0));
+        this.stopwatchThread = new StopwatchImpl(new MatchTimeImpl(0, 0, 0));
         this.stopwatchArea = new JTextArea(stopwatchThread.getCurrentTime().getCurrentMatchTime());
         this.stopwatchArea.setOpaque(false); /*Set to make the background area invisible*/
-        this.stopwatchArea.setEditable(false);
+        this.stopwatchArea.setEditable(false); /*The stopwatch can't be edited by the users*/
 
         
 
@@ -162,7 +163,8 @@ public class BoardViewImpl {
                 }
             }
         });
-        stopwatchThread.start(); /*Start the stopwatch thread*/
+
+        stopwatchThread.run(); /*Start the stopwatch thread*/ 
     }
 
     /*This method sets the grid and the JButton's colours*/
@@ -188,6 +190,7 @@ public class BoardViewImpl {
     public void updateGUI() {
         this.stopwatchArea.validate();
         this.stopwatchArea.repaint();
+        this.stopwatchArea.setText(stopwatchThread.getCurrentTime().getCurrentMatchTime());
     }
 
 

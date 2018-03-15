@@ -35,15 +35,14 @@ public interface MatchTime {
     
     /**
      * Method used check whether the values
-     * (seconds/minutes/hours) are correct
-     * and respect the standard range limits.
+     * (seconds/minutes) are correct and 
+     * respect the standard range limits.
      * 
      * @param s, the current seconds
      * @param m, the current minutes
-     * @param h, the current hours
      * @return true if range are respected
      */
-    boolean checkMatchTime(final int s, final int m, final int h);
+    boolean checkMatchTime(final int s, final int m);
     
     /**
      * Method used to print the current
