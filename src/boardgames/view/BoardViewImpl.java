@@ -56,8 +56,8 @@ public class BoardViewImpl {
     private static final String WHITE_KING_CHECKERS_PATH = "/White King (Checkers).png";*/
 
     private final JFrame myFrame;
-    private final JTextArea stopwatchArea;
-    private final StopwatchImpl stopwatchThread;
+    private static JTextArea stopwatchArea;
+    private static StopwatchImpl stopwatchThread;
    
     /**
      * Constructor for the class.
@@ -87,10 +87,10 @@ public class BoardViewImpl {
 
         /*A JLabel used for the game stopwatch (=cronometro)*/
         final JLabel stopwatchLabel = new JLabel(MATCH_TIME);
-        this.stopwatchThread = new StopwatchImpl(new MatchTimeImpl(0, 0, 0));
-        this.stopwatchArea = new JTextArea(stopwatchThread.getCurrentTime().getCurrentMatchTime());
-        this.stopwatchArea.setOpaque(false); /*Set to make the background area invisible*/
-        this.stopwatchArea.setEditable(false); /*The stopwatch can't be edited by the users*/
+        stopwatchThread = new StopwatchImpl(new MatchTimeImpl(0, 0, 0));
+        stopwatchArea = new JTextArea(stopwatchThread.getCurrentTime().getCurrentMatchTime());
+        stopwatchArea.setOpaque(false); /*Set to make the background area invisible*/
+        stopwatchArea.setEditable(false); /*The stopwatch can't be edited by the users*/
 
         
 
@@ -112,7 +112,7 @@ public class BoardViewImpl {
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                 .addComponent(graveyardPlayer1)
                 .addComponent(stopwatchLabel)
-                .addComponent(this.stopwatchArea))
+                .addComponent(stopwatchArea))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addComponent(gridPanel)
                         .addGroup(centralPanelLayout.createSequentialGroup())
@@ -136,7 +136,7 @@ public class BoardViewImpl {
                                         .addComponent(exitButton))))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
                         .addGroup(centralPanelLayout.createSequentialGroup()
-                                .addComponent(this.stopwatchArea))) /*To be settled*/
+                                .addComponent(stopwatchArea))) /*To be settled*/
         );
 
 
@@ -187,10 +187,10 @@ public class BoardViewImpl {
     }
     
     /*This method update the stopwatchArea to display the time*/
-    public void updateGUI() {
-        this.stopwatchArea.validate();
-        this.stopwatchArea.repaint();
-        this.stopwatchArea.setText(stopwatchThread.getCurrentTime().getCurrentMatchTime());
+    public static void updateGUI() {
+        stopwatchArea.validate();
+        stopwatchArea.repaint();
+        stopwatchArea.setText(stopwatchThread.getCurrentTime().getCurrentMatchTime());
     }
 
 
@@ -201,4 +201,5 @@ public class BoardViewImpl {
     public static void main(final String[] args) throws java.io.IOException {
         new BoardViewImpl();    /*Main method to start the GUI*/
     }
+
 }
