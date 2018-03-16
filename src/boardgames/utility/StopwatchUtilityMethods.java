@@ -1,4 +1,4 @@
-package boardgames.utility.stopwatch;
+package boardgames.utility;
 
 /**
  * This class implements some utility methods
@@ -12,7 +12,7 @@ public final class StopwatchUtilityMethods {
     }
     
     /*Controls that seconds, minutes respect the standard limits*/ 
-    static boolean timeLimitsSecondsMinutes(final int i) {
+    public static boolean timeLimitsSecondsMinutes(final int i) {
         return (i >= 0) && (i <= MAX_SECONDS_AND_MINUTES);
     }
 }

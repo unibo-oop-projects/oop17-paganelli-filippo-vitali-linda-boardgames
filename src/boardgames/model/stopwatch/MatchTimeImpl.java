@@ -1,6 +1,6 @@
-package boardgames.utility.stopwatch;
+package boardgames.model.stopwatch;
 
-import boardgames.utility.stopwatch.StopwatchUtilityMethods;
+import boardgames.utility.StopwatchUtilityMethods;
 
 /**
  * This class implements an interface with different

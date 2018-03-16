@@ -1,4 +1,4 @@
-package boardgames.utility.stopwatch;
+package boardgames.model.stopwatch;
 
 /**
  * This interface implements basic methods to 

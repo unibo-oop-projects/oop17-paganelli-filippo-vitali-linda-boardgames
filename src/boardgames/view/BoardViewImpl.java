@@ -1,5 +1,6 @@
 package boardgames.view;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridLayout;
 import java.awt.event.WindowAdapter;
@@ -15,9 +16,10 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextPane;
 import javax.swing.ScrollPaneConstants;
+import javax.swing.border.LineBorder;
 
 import boardgames.controller.StopwatchImpl;
-import boardgames.utility.stopwatch.MatchTimeImpl;
+import boardgames.model.stopwatch.MatchTimeImpl;
 
 
 /**
@@ -56,14 +58,14 @@ public class BoardViewImpl {
     private static final String WHITE_KING_CHECKERS_PATH = "/White King (Checkers).png";*/
 
     private final JFrame myFrame;
-    private static JTextArea stopwatchArea;
-    private static StopwatchImpl stopwatchThread;
+    private static StopwatchImpl stopwatchThread = new StopwatchImpl(new MatchTimeImpl(0, 0, 0));
+    private static JTextArea stopwatchArea = new JTextArea();
    
     /**
      * Constructor for the class.
      */
     public BoardViewImpl() {
-
+        
         /*Two JTextPane(s) for the players' graveyards, in which the eaten pieces will be stored*/
         final JTextPane graveyardPlayer1 = new JTextPane();
         graveyardPlayer1.setText(GRAVEYARD_P1);
@@ -87,16 +89,15 @@ public class BoardViewImpl {
 
         /*A JLabel used for the game stopwatch (=cronometro)*/
         final JLabel stopwatchLabel = new JLabel(MATCH_TIME);
-        stopwatchThread = new StopwatchImpl(new MatchTimeImpl(0, 0, 0));
-        stopwatchArea = new JTextArea(stopwatchThread.getCurrentTime().getCurrentMatchTime());
+        stopwatchArea.setText(stopwatchThread.getCurrentTime().getCurrentMatchTime());
         stopwatchArea.setOpaque(false); /*Set to make the background area invisible*/
         stopwatchArea.setEditable(false); /*The stopwatch can't be edited by the users*/
 
         
 
         /*A GridLayout is used to create 64 JButton for the chessboard with two nested if-cycle*/
-        final JPanel gridPanel = new JPanel(new GridLayout(NUM_BUTTONS_PER_ROWS, NUM_BUTTONS_PER_ROWS));
-        gridPanel.setSize(CHESSBOARD_SIDE, CHESSBOARD_SIDE);
+        final JPanel gridPanel = new JPanel(new GridLayout(0, NUM_BUTTONS_PER_ROWS));
+        gridPanel.setBorder(new LineBorder(Color.BLACK));
         setChessboardGrid(gridPanel);
 
         /*Central panel for the chessboard and the graveyards*/
@@ -114,7 +115,7 @@ public class BoardViewImpl {
                 .addComponent(stopwatchLabel)
                 .addComponent(stopwatchArea))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
-                        .addComponent(gridPanel)
+                        .addComponent(gridPanel, CHESSBOARD_SIDE, CHESSBOARD_SIDE, CHESSBOARD_SIDE) /*HOW???*/
                         .addGroup(centralPanelLayout.createSequentialGroup())
                         .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                                 .addComponent(consoleContainer)))
@@ -126,7 +127,7 @@ public class BoardViewImpl {
         centralPanelLayout.setVerticalGroup(centralPanelLayout.createSequentialGroup()
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
                           .addComponent(graveyardPlayer1)
-                        .addComponent(gridPanel)
+                        .addComponent(gridPanel, CHESSBOARD_SIDE, CHESSBOARD_SIDE, CHESSBOARD_SIDE)
                           .addComponent(graveyardPlayer2))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
                         .addGroup(centralPanelLayout.createSequentialGroup()
@@ -138,9 +139,9 @@ public class BoardViewImpl {
                         .addGroup(centralPanelLayout.createSequentialGroup()
                                 .addComponent(stopwatchArea))) /*To be settled*/
         );
-
-
-
+        
+        
+        
         /*The main frame*/
         this.myFrame = new JFrame(TITLE);
         this.myFrame.getContentPane().add(centralPanel);
@@ -149,7 +150,6 @@ public class BoardViewImpl {
         this.myFrame.pack();
         this.myFrame.setVisible(true);
         this.myFrame.setLocationRelativeTo(null); /*Sets the frame at the center of my desktop*/
-        this.myFrame.setResizable(false); /*It's not possible to resize the window of the game*/
 
         /*A WindowAdapter to set the JDialog you get trying to exit the match*/
         this.myFrame.addWindowListener(new WindowAdapter() {
@@ -162,9 +162,9 @@ public class BoardViewImpl {
                     myFrame.setVisible(false);
                 }
             }
-        });
-
-        stopwatchThread.run(); /*Start the stopwatch thread*/ 
+        }); 
+        
+       // stopwatchThread.run(); /*Start the stopwatch thread*/
     }
 
     /*This method sets the grid and the JButton's colours*/
@@ -186,10 +186,9 @@ public class BoardViewImpl {
         }
     }
     
-    /*This method update the stopwatchArea to display the time*/
+    /*This method update the stopwatchArea to display the tim. 
+     * It has been made static to become thread-safee*/
     public static void updateGUI() {
-        stopwatchArea.validate();
-        stopwatchArea.repaint();
         stopwatchArea.setText(stopwatchThread.getCurrentTime().getCurrentMatchTime());
     }
 
