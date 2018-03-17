@@ -13,7 +13,7 @@ import boardgames.model.board.Box;
  */
 public interface GameController {
 
-    void setGame(BoardGames game, boolean isTimed);
+    void setGame(BoardGame game, boolean isTimed);
 
     /*
      * imposta il tipo di gioco -> getText dal pulsante della schermata principale +

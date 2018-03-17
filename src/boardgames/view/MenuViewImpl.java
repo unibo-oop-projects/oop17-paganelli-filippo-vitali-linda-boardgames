@@ -29,7 +29,7 @@ import boardgames.controller.MyFont;
 import boardgames.controller.MyFontImpl;
 import boardgames.model.CheckersGame;
 import boardgames.model.ChessGame;
-import boardgames.utility.BoardGames;
+import boardgames.utility.BoardGame;
 
 /**
  * Class that launch the boot menu.
@@ -111,7 +111,7 @@ public final class MenuViewImpl implements MenuView {
             final JButton jb = (JButton) e.getSource();
             this.frame.setVisible(false);
             new BoardViewImpl();
-            this.startGame(jb.getText().equals("CHESS") ? BoardGames.CHESS : BoardGames.CHECKERS, this.playWithTime());
+            this.startGame(jb.getText().equals("CHESS") ? BoardGame.CHESS : BoardGame.CHECKERS, this.playWithTime());
         };
 
         chess.addActionListener(ac);
@@ -133,7 +133,7 @@ public final class MenuViewImpl implements MenuView {
         this.frame.setVisible(true);
     }
 
-    private void startGame(final BoardGames gameName, final boolean isTimed) {
+    private void startGame(final BoardGame gameName, final boolean isTimed) {
         this.controller.setGame(gameName, isTimed);
     }
 
