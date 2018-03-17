@@ -1,6 +1,5 @@
 package boardgames.view;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridLayout;
 import java.awt.event.WindowAdapter;
@@ -16,7 +15,6 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextPane;
 import javax.swing.ScrollPaneConstants;
-import javax.swing.SwingConstants;
 import javax.swing.border.LineBorder;
 
 import boardgames.controller.StopwatchImpl;
@@ -89,19 +87,18 @@ public class BoardViewImpl {
 
         
         
-        /////WORK IN PROGRESS AREA/////
+        ///// /!\WORK IN PROGRESS AREA/!\ /////
         
         /*A JPanel used for the game stopwatch (=cronometro). It contains a
          * JLabel and a JTextAre in which the stopwatch thread is displayed*/
         final JPanel stopwatchPanel = new JPanel(new GridLayout(2, 1));
-        final JLabel stopwatchLabel = new JLabel(MATCH_TIME);
         stopwatchArea.setText(stopwatchThread.getCurrentTime().getCurrentMatchTime());
         stopwatchArea.setOpaque(false); /*Set to make the background area invisible*/
         stopwatchArea.setEditable(false);
-        stopwatchPanel.add(stopwatchLabel);
+        stopwatchPanel.add(new JLabel(MATCH_TIME));
         stopwatchPanel.add(stopwatchArea);
         
-        /////WORK IN PROGRESS AREA/////
+        ////// /!\WORK IN PROGRESS AREA/!\ /////
         
         
 
@@ -119,13 +116,21 @@ public class BoardViewImpl {
         centralPanelLayout.setAutoCreateContainerGaps(true);
 
         /*Generating a GroupLayout to align the chessboard and the two graveyards 
-         * above the console, the EXIT button and the stopwatch for the match*/
+         * above the console, the EXIT button and the stopwatch for the match.
+         * 
+         * The layout uses two axis: the SequentialGroup places the object on an
+         * horizontal-parallel axis; the ParallelGroup places them on a vertical-
+         * parallel axis. The GroupLayout.Alignment it's used to align components
+         * with different dimensions. Each component has three size in the layout: 
+         * the minimum, the preferred one and the maximum. Most of the components
+         * will be automatically resized. The Short.MAX_VALUE is used to make the
+         * component resize up to an infinite value. 0 means there's no minimum.*/
         centralPanelLayout.setHorizontalGroup(centralPanelLayout.createSequentialGroup()
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                 .addComponent(graveyardPlayer1)
-                .addComponent(stopwatchPanel))
+                .addComponent(stopwatchPanel, 0, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE))
                     .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
-                        .addComponent(gridPanel, CHESSBOARD_SIDE, CHESSBOARD_SIDE, CHESSBOARD_SIDE) /*HOW???*/
+                        .addComponent(gridPanel, 0, CHESSBOARD_SIDE, Short.MAX_VALUE) /*HOW???*/
                         .addComponent(consoleContainer))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                            .addComponent(graveyardPlayer2)
@@ -135,13 +140,13 @@ public class BoardViewImpl {
         centralPanelLayout.setVerticalGroup(centralPanelLayout.createSequentialGroup()
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
                           .addComponent(graveyardPlayer1)
-                        .addComponent(gridPanel, CHESSBOARD_SIDE, CHESSBOARD_SIDE, CHESSBOARD_SIDE) /*HOW???*/
+                        .addComponent(gridPanel, 0, CHESSBOARD_SIDE, Short.MAX_VALUE) /*HOW???*/
                           .addComponent(graveyardPlayer2))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addGroup(centralPanelLayout.createSequentialGroup()
                                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.TRAILING)
                                 .addComponent(consoleContainer)))
-                            .addComponent(stopwatchPanel)
+                            .addComponent(stopwatchPanel, 0, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE)
                             .addComponent(exitButton))
         );
         
