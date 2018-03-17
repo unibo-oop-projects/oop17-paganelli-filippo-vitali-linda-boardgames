@@ -29,6 +29,7 @@ public class Rook extends PieceImpl{
         }
      
         checkRangeMoves(moves);
+       /* checkPieceBoxMoves(moves, this);*/
        /* checkBoxMoves(moves,b);*/
         return moves;
     }

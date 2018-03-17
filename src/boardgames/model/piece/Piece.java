@@ -49,5 +49,10 @@ public interface Piece {
      * 
      */
     public void checkBoxMoves(List<Box> moves, Board b);
+    
+    /*
+     * 
+     */
+  //  public void checkPieceBoxMoves(List<Box> moves, Piece p);
 
 }
