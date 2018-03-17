@@ -54,6 +54,8 @@ public final class MenuViewImpl implements MenuView {
 
     private final MyFont font = new MyFontImpl();
 
+    private final GameController controller = new GameControllerImpl();
+
     /**
      * Constructor of the class.
      */
@@ -132,7 +134,7 @@ public final class MenuViewImpl implements MenuView {
     }
 
     private void startGame(final BoardGames gameName, final boolean isTimed) {
-        new GameControllerImpl(gameName, isTimed);
+        this.controller.setGame(gameName, isTimed);
     }
 
     /**
