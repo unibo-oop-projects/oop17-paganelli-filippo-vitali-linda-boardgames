@@ -7,6 +7,8 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
 import java.io.IOException;
@@ -19,6 +21,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.WindowConstants;
+import javax.swing.plaf.ActionMapUIResource;
 
 import boardgames.controller.GameController;
 import boardgames.controller.GameControllerImpl;
@@ -26,6 +29,7 @@ import boardgames.controller.MyFont;
 import boardgames.controller.MyFontImpl;
 import boardgames.model.CheckersGame;
 import boardgames.model.ChessGame;
+import boardgames.utility.BoardGames;
 
 /**
  * Class that launch the boot menu.
@@ -102,25 +106,22 @@ public final class MenuViewImpl implements MenuView {
         cnst.gridy++;
         panel.add(exit, cnst);
 
-        chess.addActionListener(e -> {
+        final ActionListener ac = e -> {
+            final JButton jb = (JButton) e.getSource();
             this.frame.setVisible(false);
             new BoardViewImpl();
-            this.startGame(CHESS, this.playWithTime());
-        });
+            this.startGame(jb.getText().equals("CHESS") ? BoardGames.CHESS : BoardGames.CHECKERS, this.playWithTime());
+        };
 
-        checkers.addActionListener(e -> {
-            this.frame.setVisible(false);
-            new BoardViewImpl();
-            this.startGame(CHECKERS, this.playWithTime());
-        });
+        chess.addActionListener(ac);
+
+        checkers.addActionListener(ac);
 
         stats.addActionListener(e -> {
             this.frame.setVisible(false);
         });
 
-        exit.addActionListener(e -> {
-            System.exit(0);
-        });
+        exit.addActionListener(e -> System.exit(0));
 
         this.frame.getContentPane().add(panel);
         this.frame.setLocationRelativeTo(null);
@@ -131,7 +132,7 @@ public final class MenuViewImpl implements MenuView {
         this.frame.setVisible(true);
     }
 
-    private void startGame(final String gameName, final boolean isTimed) {
+    private void startGame(final BoardGames gameName, final boolean isTimed) {
         this.game = new GameControllerImpl(gameName, isTimed);
     }
 

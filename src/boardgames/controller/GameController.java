@@ -16,10 +16,10 @@ public interface GameController {
      * imposta il tipo di gioco -> getText dal pulsante della schermata principale +
      * stato del checkbox che indica se si gioca a tempo
      */
-    public boolean setGame(boolean timeGame);
+    boolean setGame(boolean timeGame);
     
     /*
      * statistiche??
      */
-    public void getStatistics();
+    void getStatistics();
 }

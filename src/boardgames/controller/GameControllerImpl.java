@@ -1,12 +1,15 @@
 package boardgames.controller;
 
+import boardgames.utility.BoardGames;
+
 public class GameControllerImpl implements GameController {
 
-    private String gameName;
+    private BoardGames game;
     private boolean isTimed;
+    
 
-    public GameControllerImpl(String gameName, boolean isTimed) {
-        this.gameName = gameName;
+    public GameControllerImpl(BoardGames game, boolean isTimed) {
+        this.game = game;
         this.isTimed = isTimed;
     }
 
