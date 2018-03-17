@@ -15,7 +15,6 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextPane;
 import javax.swing.ScrollPaneConstants;
-import javax.swing.border.LineBorder;
 
 import boardgames.controller.StopwatchImpl;
 import boardgames.model.stopwatch.MatchTimeImpl;
@@ -29,8 +28,8 @@ public class BoardViewImpl {
 
     private static final int CONSOLE_WIDTH = 6;
     private static final int CONSOLE_HEIGHT = 10;
-    private static final int NUM_BUTTONS_PER_ROWS = 8;
-    private static final int CHESSBOARD_SIDE = 500;
+    private static final int NUM_BUTTONS_PER_ROWS = 9;
+    private static final int CHESSBOARD_SIDE = 563;
 
     private static final String TITLE = "Board Games";
     private static final String EXIT_BUTTON = "Exit";
@@ -104,7 +103,6 @@ public class BoardViewImpl {
 
         /*A GridLayout is used to create a 8x8 JButton for the chessboard with two nested if-cycle*/
         final JPanel gridPanel = new JPanel(new GridLayout(0, NUM_BUTTONS_PER_ROWS));
-        gridPanel.setBorder(new LineBorder(Color.BLACK));
         setChessboardGrid(gridPanel);
 
         /*A central panel for all the game components (chessboard, graveyards, 
@@ -180,18 +178,28 @@ public class BoardViewImpl {
 
     /*This method sets the grid and the JButton's colours*/
     private void setChessboardGrid(final JPanel myPanel) {
+        int characterToStringASCII = 65;
+        
         for (int i = 0; i < NUM_BUTTONS_PER_ROWS; i++) {
             for (int j = 0; j < NUM_BUTTONS_PER_ROWS; j++) {
                 final JButton jb = new JButton();
                 jb.setOpaque(true);
                 jb.setBorderPainted(false);
-              // jb.addActionListener(e -> { jb.setBackground(Color.red);});
                 
-                if (((j % 2 != 0) && (i % 2 == 0)) || ((j % 2 == 0) && (i % 2 != 0))) {
+                if (((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) && (i != 0) && (j != 0)) {
                     jb.setBackground(new Color(205, 189, 157));
-                } else {
+                    jb.setEnabled(true);
+                } else if ((j % 2 != 0 &&(i % 2 == 0) || (j % 2 == 0 && i % 2 != 0)) && (i != 0) && (j != 0)) {
                     jb.setBackground(new Color(45, 29, 4));
+                    jb.setEnabled(true);
+                } else if (i == 0 && j > 0) {
+                    jb.setText(Character.toString((char)characterToStringASCII++));
+                    jb.setEnabled(false);
+                } else if (j == 0 && i > 0) {
+                    jb.setText(String.valueOf(i));
+                    jb.setEnabled(false);
                 }
+                
                 myPanel.add(jb);
             }
         }
