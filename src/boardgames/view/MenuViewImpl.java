@@ -53,7 +53,6 @@ public final class MenuViewImpl implements MenuView {
     private final JCheckBox checkBox = new JCheckBox(CHECKBOX_MESSAGE);
 
     private final MyFont font = new MyFontImpl();
-    private GameController game;
 
     /**
      * Constructor of the class.
@@ -133,7 +132,7 @@ public final class MenuViewImpl implements MenuView {
     }
 
     private void startGame(final BoardGames gameName, final boolean isTimed) {
-        this.game = new GameControllerImpl(gameName, isTimed);
+        new GameControllerImpl(gameName, isTimed);
     }
 
     /**
