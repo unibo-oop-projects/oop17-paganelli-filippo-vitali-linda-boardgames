@@ -25,4 +25,6 @@ public interface Board {
      * 
      */
     public List<List<Box>> getAllBoxes();
+    
+    public boolean checkBox(int x, int y);
 }

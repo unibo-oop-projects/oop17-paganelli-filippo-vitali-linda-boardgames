@@ -5,7 +5,7 @@ import boardgames.utility.Pair;
 
 public class Box extends Pair<Integer, Integer> {
 
-    private final static int BOARD_SIZE = 7;
+    private final static int BOARD_SIZE = 8;
     private Piece current = null;
 
     public Box(Integer x, Integer y, Piece p) {
