@@ -7,31 +7,30 @@ import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
 
-public class Damina extends PieceImpl{
+public class CheckersPawn extends PieceImpl{
     
-    public Damina(Box position, Colour colour) {
+    public CheckersPawn(Box position, Colour colour) {
         this.setColour(colour);
         this.setBox(position);
         this.setName("Pawn");
     }
     
-    @Override
     public List<Box> possibleMoves(Board b) {
         int x;
         int y;
         x = this.getBox().getX();
-        y = this.getBox().getY();
+        y = this.getBox().getY();        
         
         List<Box> moves = new LinkedList<>();
+        
+        //moves: white(up-right) black(up-left)
         moves.add(new Box(x+1, y+1, null));
-        moves.add(new Box(x-1, y+1, null));
+        //moves: white(up-left) black(up-right)
+        moves.add(new Box(x-1, y+1, null));   
         
         checkRangeMoves(moves);
         checkBoxMoves(moves, b);
         return moves;
-       
+        
     }
-    
-    
-	
 }
