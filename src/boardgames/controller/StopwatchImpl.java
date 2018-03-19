@@ -9,11 +9,9 @@ import boardgames.view.BoardViewImpl;
 public class StopwatchImpl extends Thread {
     
     private MatchTime myTime;
-    private boolean shouldStop;
     
     public StopwatchImpl(final MatchTime time) {
         super();
-        this.shouldStop = false;
         this.myTime = time;
     }
 
@@ -30,23 +28,23 @@ public class StopwatchImpl extends Thread {
     }
     
     public void run() {
-        while (!shouldStop) {
+        while (!currentThread().isInterrupted()) {
             try {
                 sleep(1000); /*Waits 1000 milliseconds = 1 seconds*/
             } catch (InterruptedException e) {
                 e.printStackTrace();
-                System.out.println("Error with the Thread.sleep() method!\n");
             }
             try {
                 SwingUtilities.invokeLater(()-> { advanceOneSecond(); BoardViewImpl.updateGUI(); });
             } catch (Exception e) {
                 e.printStackTrace();
-                System.out.println("Error with the stopwatch updateGUI() method!\n");
             }
         }
     }
 
     public void setCounterOff() {
-        this.shouldStop = true;
+        if (currentThread().isAlive()) {
+            interrupt();
+        }
     }
 }
