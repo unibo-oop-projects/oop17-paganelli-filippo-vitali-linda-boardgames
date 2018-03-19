@@ -58,10 +58,10 @@ public class MatchTimeImpl implements MatchTime {
         } 
         return checkStringZero(this.hours) + this.hours + ":" + checkStringZero(this.minutes) + this.minutes + ":" + checkStringZero(this.seconds) + this.seconds;
     }
-    
+
     
     /**
-     * This method check wheter seconds, minutes 
+     * This method checks wheter seconds, minutes 
      * or hours are < 10 of >= 10.
      * 
      * @param i, the number to check
@@ -72,7 +72,7 @@ public class MatchTimeImpl implements MatchTime {
     }
     
     /**
-     * This method check wheter seconds or minutes 
+     * This method checks wheter seconds or minutes 
      * are equal to 59 or still < 59.
      * 
      * @param i, the number to check

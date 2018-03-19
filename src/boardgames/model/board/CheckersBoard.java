@@ -25,4 +25,10 @@ public class CheckersBoard implements Board {
         return null;
     }
 
+    @Override
+    public boolean checkBox(int x, int y) {
+        // TODO Auto-generated method stub
+        return false;
+    }
+
 }
