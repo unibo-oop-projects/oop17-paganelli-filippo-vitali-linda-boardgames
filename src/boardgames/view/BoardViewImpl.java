@@ -53,10 +53,10 @@ public class BoardViewImpl {
     private static final String WHITE_MEN_CHECKERS_PATH = "/White Men (Checkers).png";
     private static final String BLACK_KING_CHECKERS_PATH = "/Black King (Checkers).png";
     private static final String WHITE_KING_CHECKERS_PATH = "/White King (Checkers).png";*/
-
-    private final JFrame myFrame;
+    
     private static StopwatchImpl stopwatchThread = new StopwatchImpl(new MatchTimeImpl(0, 0, 0));
-    private static JTextArea stopwatchArea = new JTextArea();
+    private static JTextArea stopwatchArea = new JTextArea(stopwatchThread.getCurrentTime().getCurrentMatchTime());
+    private final JFrame myFrame;
    
     /**
      * Constructor for the class.
@@ -83,6 +83,7 @@ public class BoardViewImpl {
         /*A down-right edge EXIT button, to exit the current game and 
          * a down-right edge CANCEL button, to erase the last move*/
         final JButton exitButton = new JButton(EXIT_BUTTON);
+        exitButton.addActionListener(jb -> System.exit(0));
 
         
         
@@ -91,7 +92,6 @@ public class BoardViewImpl {
         /*A JPanel used for the game stopwatch (=cronometro). It contains a
          * JLabel and a JTextAre in which the stopwatch thread is displayed*/
         final JPanel stopwatchPanel = new JPanel(new GridLayout(2, 1));
-        stopwatchArea.setText(stopwatchThread.getCurrentTime().getCurrentMatchTime());
         stopwatchArea.setOpaque(false); /*Set to make the background area invisible*/
         stopwatchArea.setEditable(false);
         stopwatchPanel.add(new JLabel(MATCH_TIME));
@@ -166,19 +166,22 @@ public class BoardViewImpl {
                 final int isQuitting = JOptionPane.showConfirmDialog(myFrame, "Do you really want to quit the match?", 
                         "Quitting...", JOptionPane.YES_NO_OPTION);
                 if (isQuitting == JOptionPane.YES_OPTION) { /*Clicking YES, the main menu is displayed*/
+                    myFrame.dispose(); /*Terminates the current Jframe and cleans all its resources*/
+                    stopwatchThread.resetCurrentTime();
+                    stopwatchThread.setCounterOff();
                     final MenuView menu = new MenuViewImpl();
                     menu.showMenu();
-                    myFrame.setVisible(false);
                 }
             }
-        }); 
+        });
         
-       // stopwatchThread.run(); /*Start the stopwatch thread*/
-    }
-
+       stopwatchThread.run(); /*Start the stopwatch thread*/
+            }
+    
+    
     /*This method sets the grid and the JButton's colours*/
     private void setChessboardGrid(final JPanel myPanel) {
-        int characterToStringASCII = 65;
+        int characterToStringASCII = 65; /*Used to set the letters from A to H*/
         
         for (int i = 0; i < NUM_BUTTONS_PER_ROWS; i++) {
             for (int j = 0; j < NUM_BUTTONS_PER_ROWS; j++) {
@@ -186,20 +189,21 @@ public class BoardViewImpl {
                 jb.setOpaque(true);
                 jb.setBorderPainted(false);
                 
-                if (((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) && (i != 0) && (j != 0)) {
-                    jb.setBackground(new Color(205, 189, 157));
-                    jb.setEnabled(true);
-                } else if ((j % 2 != 0 &&(i % 2 == 0) || (j % 2 == 0 && i % 2 != 0)) && (i != 0) && (j != 0)) {
-                    jb.setBackground(new Color(45, 29, 4));
-                    jb.setEnabled(true);
-                } else if (i == 0 && j > 0) {
-                    jb.setText(Character.toString((char)characterToStringASCII++));
-                    jb.setEnabled(false);
-                } else if (j == 0 && i > 0) {
-                    jb.setText(String.valueOf(i));
-                    jb.setEnabled(false);
+                if (i > 0 && j > 0) { /*I'm NOT in the first row or in the first coloumn*/
+                    if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
+                        jb.setBackground(new Color(205, 189, 157));
+                    } else {
+                        jb.setBackground(new Color(45, 29, 4)); 
+                    }
+                } else {
+                    if (j > 0) { /*I'm in the first row (set to avoid the 0)*/
+                        jb.setText(Character.toString((char)characterToStringASCII++));
+                        jb.setEnabled(false);
+                    } else if (i > 0) { /*I'm in the first coloumn (set to avoid the 0)*/
+                        jb.setText(String.valueOf(i));
+                        jb.setEnabled(false);
+                    }
                 }
-                
                 myPanel.add(jb);
             }
         }

@@ -9,11 +9,11 @@ import boardgames.view.BoardViewImpl;
 public class StopwatchImpl implements Runnable {
     
     private MatchTime myTime;
-    private boolean isCounting;
+    private boolean shouldStop;
     
     public StopwatchImpl(final MatchTime time) {
         super();
-        this.isCounting = true;
+        this.shouldStop = false;
         this.myTime = time;
     }
 
@@ -22,7 +22,7 @@ public class StopwatchImpl implements Runnable {
     }
 
     public void advanceOneSecond() {
-      this.myTime = new MatchTimeImpl(myTime.getHours(), myTime.getMinutes(), myTime.getSeconds()+1);
+        this.myTime = new MatchTimeImpl(myTime.getHours(), myTime.getMinutes(), myTime.getSeconds()+1);
     }
     
     public void resetCurrentTime() {
@@ -30,7 +30,7 @@ public class StopwatchImpl implements Runnable {
     }
     
     public void run() {
-        while (isCounting) {
+        while (!shouldStop) {
             try {
                 Thread.sleep(1000); /*Waits 1000 milliseconds = 1 seconds*/
             } catch (InterruptedException e) {
@@ -45,12 +45,9 @@ public class StopwatchImpl implements Runnable {
             }
         }
     }
-    
+
     public void setCounterOff() {
-        this.isCounting = false;
-    }
-    
-    public void setCounterOn() {
-        this.isCounting = true;
+        this.shouldStop = true;
+        
     }
 }
