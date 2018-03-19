@@ -44,11 +44,11 @@ public interface MatchTime {
      */
     boolean checkMatchTime(final int s, final int m);
     
+    
     /**
      * Method used to print the current
      * time with a simple string.
      * @return current time with a string
      */
     String getCurrentMatchTime();
-    
 }

@@ -6,7 +6,7 @@ import boardgames.model.stopwatch.MatchTime;
 import boardgames.model.stopwatch.MatchTimeImpl;
 import boardgames.view.BoardViewImpl;
 
-public class StopwatchImpl implements Runnable {
+public class StopwatchImpl extends Thread {
     
     private MatchTime myTime;
     private boolean shouldStop;
@@ -32,7 +32,7 @@ public class StopwatchImpl implements Runnable {
     public void run() {
         while (!shouldStop) {
             try {
-                Thread.sleep(1000); /*Waits 1000 milliseconds = 1 seconds*/
+                sleep(1000); /*Waits 1000 milliseconds = 1 seconds*/
             } catch (InterruptedException e) {
                 e.printStackTrace();
                 System.out.println("Error with the Thread.sleep() method!\n");
@@ -48,6 +48,5 @@ public class StopwatchImpl implements Runnable {
 
     public void setCounterOff() {
         this.shouldStop = true;
-        
     }
 }

@@ -166,16 +166,18 @@ public class BoardViewImpl {
                 final int isQuitting = JOptionPane.showConfirmDialog(myFrame, "Do you really want to quit the match?", 
                         "Quitting...", JOptionPane.YES_NO_OPTION);
                 if (isQuitting == JOptionPane.YES_OPTION) { /*Clicking YES, the main menu is displayed*/
-                    myFrame.dispose(); /*Terminates the current Jframe and cleans all its resources*/
-                    stopwatchThread.resetCurrentTime();
-                    stopwatchThread.setCounterOff();
+                    myFrame.dispose(); /*Stops the execution of the current JFrame, cleaning its resources*/
+                    //stopwatchThread.setCounterOff();
+                    //stopwatchThread.resetCurrentTime();
                     final MenuView menu = new MenuViewImpl();
                     menu.showMenu();
                 }
             }
         });
         
-       stopwatchThread.run(); /*Start the stopwatch thread*/
+        /*Start the stopwatch thread. Start method is used
+         * because, otherwise, the EDT ain't able to launch*/
+        stopwatchThread.start();
             }
     
     
@@ -202,6 +204,9 @@ public class BoardViewImpl {
                     } else if (i > 0) { /*I'm in the first coloumn (set to avoid the 0)*/
                         jb.setText(String.valueOf(i));
                         jb.setEnabled(false);
+                    } else if (i == 0 && j == 0) { /*Hides the first button (0; 0)*/
+                        jb.setEnabled(false);
+                        jb.setOpaque(false);
                     }
                 }
                 myPanel.add(jb);
