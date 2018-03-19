@@ -1,9 +1,9 @@
 package boardgames.model;
 
 import java.util.List;
-import boardgames.model.*;
 import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
+import boardgames.utility.Colour;
 
 public interface Player {
 
@@ -33,5 +33,9 @@ public interface Player {
      * mangiati nel cimitero
      */
     public Box move(Piece current);
+    
+    public void addPiece(Piece p);
+    
+    public Colour getColour();
 
 }
