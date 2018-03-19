@@ -118,9 +118,7 @@ public final class MenuViewImpl implements MenuView {
 
         checkers.addActionListener(ac);
 
-        stats.addActionListener(e -> {
-            this.frame.setVisible(false);
-        });
+        stats.addActionListener(e -> this.frame.setVisible(false));
 
         exit.addActionListener(e -> System.exit(0));
 

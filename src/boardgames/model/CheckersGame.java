@@ -6,16 +6,22 @@ import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.model.board.CheckersBoard;
 
+/**
+ * Class that manages Checkers game.
+ *
+ */
 public class CheckersGame implements Game  {
-    private boolean timed ;
+    private boolean timed;
     private Board board;
     private Player player1;
     private Player player2;
     private GameController gameController;
     private boolean turn1 = true; //true se è il turno del player 1
-    
-    
-    public CheckersGame(boolean isTimed) {
+
+    /** Constructor of the class.
+     * @param isTimed
+     */
+    public CheckersGame(final boolean isTimed) {
         this.timed = isTimed;
         this.board = new CheckersBoard();
         this.gameController = new GameControllerImpl();
