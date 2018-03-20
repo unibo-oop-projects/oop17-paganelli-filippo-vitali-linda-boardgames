@@ -1,12 +1,12 @@
 package boardgames.model.board;
 
-import java.util.List;
+import boardgames.model.piece.Piece;
 
 /**
  * inizializzano la scacchiera.
  *
  */
-public class CheckersBoard implements Board {
+public class CheckersBoard extends BoardImpl {
 
     @Override
     public void reset() {
@@ -14,21 +14,9 @@ public class CheckersBoard implements Board {
     }
 
     @Override
-    public Box getBox(int x, int y) {
+    public Piece promotion() {
         // TODO Auto-generated method stub
         return null;
-    }
-
-    @Override
-    public List<List<Box>> getAllBoxes() {
-        // TODO Auto-generated method stub
-        return null;
-    }
-
-    @Override
-    public boolean checkBox(int x, int y) {
-        // TODO Auto-generated method stub
-        return false;
     }
 
 }

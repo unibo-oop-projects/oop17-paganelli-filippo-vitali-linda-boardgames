@@ -8,7 +8,7 @@ import boardgames.utility.*;
 
 public abstract class PieceImpl implements Piece {
 
-    private final static int BOARD_SIZE = 8;
+    protected final static int BOARD_SIZE = 8;
     private Box position = null;
     private String name = null;
     private Colour colour = null;
