@@ -1,33 +1,34 @@
 package boardgames.controller;
 
-import boardgames.utility.*;
-import boardgames.model.*;
+import boardgames.utility.BoardGame;
 import boardgames.model.board.Box;
 
 /**
- * decide se usare model scacchi (Chessboard) o model dama (Checkersboard) in
- * base al bottone del primo menù che viene cliccato. passa questo dato alla
- * board che dopo lancia l'inizializzazione. la board dopo parla solo con il
- * boardcontroller (che gestisce il gioco).
+ * This interface model the controller responsible of the game that will be
+ * launched.
  *
  */
 public interface GameController {
 
-    void setGame(BoardGame game, boolean isTimed);
+    /**
+     * Method that initialises which game will be played.
+     * 
+     * @param game 
+     * @param isTimed 
+     */
+    void selectGame(BoardGame game, boolean isTimed);
 
-    /*
-     * imposta il tipo di gioco -> getText dal pulsante della schermata principale +
-     * stato del checkbox che indica se si gioca a tempo
+    /**
+     * method that actually start which game has been selected.
      */
     void startGame();
 
-    /**method that return to BoardView the new move.
-     * @return box that contains the move
+    /**
+     * method that return to BoardView the new move.
+     * 
+     * @return box that contains the coordinates
      */
     Box getMove();
 
-    /*
-     * statistiche??
-     */
     void getStatistics();
 }

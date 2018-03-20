@@ -3,16 +3,24 @@ package boardgames.model;
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 
-
 /**
- * gestisce il gioco tra dama e scacchi.
+ * This interface set the contract for every board games.
  *
  */
 public interface Game {
 
-    Board setBoard();    
-    
+    /**
+     * @return initialised board of selected game.
+     */
+    Board setBoard();
+
+    /**
+     * @return position of players'move
+     */
     Box getMove();
-    
-    boolean getTurn();
+
+    /**
+     * @return true if it's the turn of white player
+     */
+    boolean isWhiteTurn();
 }

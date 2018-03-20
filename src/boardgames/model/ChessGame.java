@@ -18,7 +18,7 @@ public class ChessGame implements Game {
     }
 
     @Override
-    public boolean getTurn() {
+    public boolean isWhiteTurn() {
         // TODO Auto-generated method stub
         return false;
     }

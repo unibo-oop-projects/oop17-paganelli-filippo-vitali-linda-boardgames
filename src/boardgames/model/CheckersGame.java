@@ -10,15 +10,17 @@ import boardgames.model.board.CheckersBoard;
  * Class that manages Checkers game.
  *
  */
-public class CheckersGame implements Game  {
+public class CheckersGame implements Game {
     private boolean timed;
     private Board board;
-    private Player player1;
-    private Player player2;
+    private Player whitePlayer;
+    private Player blackPlayer;
     private GameController gameController;
-    private boolean turn1 = true; //true se è il turno del player 1
+    private boolean turn = true; // true se è il turno del white player
 
-    /** Constructor of the class.
+    /**
+     * Constructor of the class that set game with or without time.
+     * 
      * @param isTimed
      */
     public CheckersGame(final boolean isTimed) {
@@ -35,20 +37,19 @@ public class CheckersGame implements Game  {
 
     @Override
     public Box getMove() {
-        if(turn1) {
+        if (turn) {
             System.out.println("E' il turno del player 1");
-            turn1 = false;
-        }else {
+            turn = false;
+        } else {
             System.out.println("E' il turno del player 2");
-            turn1 = true;
+            turn = true;
         }
         return null;
     }
 
     @Override
-    public boolean getTurn() {
-        return this.turn1;
+    public boolean isWhiteTurn() {
+        return this.turn;
     }
-
 
 }
