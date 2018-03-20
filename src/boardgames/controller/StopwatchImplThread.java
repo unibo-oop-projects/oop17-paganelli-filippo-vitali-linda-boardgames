@@ -8,22 +8,24 @@ import boardgames.view.BoardViewImpl;
 
 public class StopwatchImplThread extends Thread {
     
-    private final StopwatchImpl myStopwatch; 
+    private StopwatchImpl myStopwatch; 
+    private boolean shouldStop;
     
     public StopwatchImplThread() {
         super();
         this.myStopwatch = new StopwatchImpl(new MatchTimeImpl(0, 0, 0));
+        this.shouldStop = false;
     }
 
     public void run() {
-        while (!currentThread().isInterrupted()) {
+        while (!shouldStop) {
             try {
                 sleep(1000); /*Waits 1000 milliseconds = 1 seconds*/
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
             try {
-                SwingUtilities.invokeLater(()-> { myStopwatch.advanceOneSecond(); BoardViewImpl.updateGUI(); });
+                SwingUtilities.invokeLater(()-> { this.myStopwatch.advanceOneSecond(); BoardViewImpl.updateGUI(this.myStopwatch); });
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -31,8 +33,7 @@ public class StopwatchImplThread extends Thread {
     }
 
     public void setCounterOff() {
-        if (currentThread().isAlive()) {
-            interrupt();
-        }
+        this.shouldStop = true;
+        this.myStopwatch = new StopwatchImpl(new MatchTimeImpl(0, 0, 0));
     }
 }

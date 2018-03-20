@@ -17,7 +17,7 @@ import javax.swing.JTextPane;
 import javax.swing.ScrollPaneConstants;
 
 import boardgames.controller.StopwatchImplThread;
-import boardgames.model.stopwatch.MatchTimeImpl;
+import boardgames.model.stopwatch.StopwatchImpl;
 
 
 /**
@@ -54,8 +54,9 @@ public class BoardViewImpl {
     private static final String BLACK_KING_CHECKERS_PATH = "/Black King (Checkers).png";
     private static final String WHITE_KING_CHECKERS_PATH = "/White King (Checkers).png";*/
     
-    private static StopwatchImplThread stopwatchThread = new StopwatchImplThread(new MatchTimeImpl(0, 0, 0));
-    private static JTextArea stopwatchArea = new JTextArea(stopwatchThread.getCurrentTime().getCurrentMatchTime());
+    private static JTextArea stopwatchArea = new JTextArea("00:00:00");
+    private StopwatchImplThread stopwatchThread = new StopwatchImplThread();
+    
     private final JFrame myFrame;
    
     /**
@@ -168,7 +169,7 @@ public class BoardViewImpl {
                 if (isQuitting == JOptionPane.YES_OPTION) { /*Clicking YES, the main menu is displayed*/
                     myFrame.dispose(); /*Stops ONLY the execution of the current JFrame, cleaning its resources in the OS*/
                     stopwatchThread.setCounterOff();
-                    stopwatchThread = new StopwatchImplThread(new MatchTimeImpl(0, 0, 0)); 
+                    stopwatchThread = new StopwatchImplThread(); /*Instatiate a new thread for the stopwatch*/
                     final MenuView menu = new MenuViewImpl();
                     menu.showMenu();
                 }
@@ -181,7 +182,7 @@ public class BoardViewImpl {
          * (EDT). That means overlap: the application will likely cause
          * an error. As I will "EXTENDS THREAD" the run() function will 
          * describe how the thread should work, but is start() that will 
-         * make it actualy work. This method creates a new control flow:
+         * make it actually worka. This method creates a new control-flow:
          * EDT can make each component work on its own, while I'm using
          * a new thread to handle the stopwatch functions.*/
             stopwatchThread.start();
@@ -223,8 +224,8 @@ public class BoardViewImpl {
     
     /*This method update the stopwatchArea to display the tim. 
      * It has been made static to become thread-safee*/
-    public static void updateGUI() {
-        stopwatchArea.setText(stopwatchThread.getCurrentTime().getCurrentMatchTime());
+    public static void updateGUI(final StopwatchImpl stopwatch) {
+        stopwatchArea.setText(stopwatch.getCurrentTime().getCurrentMatchTime());
     }
 
 

@@ -18,5 +18,4 @@ public class StopwatchImpl implements Stopwatch {
     public void advanceOneSecond() {
         this.myTime = new MatchTimeImpl(myTime.getHours(), myTime.getMinutes(), myTime.getSeconds()+1);
     }
-
 }
