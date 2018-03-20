@@ -16,7 +16,7 @@ import javax.swing.JTextArea;
 import javax.swing.JTextPane;
 import javax.swing.ScrollPaneConstants;
 
-import boardgames.controller.StopwatchImpl;
+import boardgames.controller.StopwatchImplThread;
 import boardgames.model.stopwatch.MatchTimeImpl;
 
 
@@ -54,7 +54,7 @@ public class BoardViewImpl {
     private static final String BLACK_KING_CHECKERS_PATH = "/Black King (Checkers).png";
     private static final String WHITE_KING_CHECKERS_PATH = "/White King (Checkers).png";*/
     
-    private static StopwatchImpl stopwatchThread = new StopwatchImpl(new MatchTimeImpl(0, 0, 0));
+    private static StopwatchImplThread stopwatchThread = new StopwatchImplThread(new MatchTimeImpl(0, 0, 0));
     private static JTextArea stopwatchArea = new JTextArea(stopwatchThread.getCurrentTime().getCurrentMatchTime());
     private final JFrame myFrame;
    
@@ -166,9 +166,9 @@ public class BoardViewImpl {
                 final int isQuitting = JOptionPane.showConfirmDialog(myFrame, "Do you really want to quit the match?", 
                         "Quitting...", JOptionPane.YES_NO_OPTION);
                 if (isQuitting == JOptionPane.YES_OPTION) { /*Clicking YES, the main menu is displayed*/
-                    myFrame.setVisible(false); /*Stops ONLY the execution of the current JFrame, cleaning its resources in the OS*/
+                    myFrame.dispose(); /*Stops ONLY the execution of the current JFrame, cleaning its resources in the OS*/
                     stopwatchThread.setCounterOff();
-                    stopwatchThread = new StopwatchImpl(new MatchTimeImpl(0, 0, 0));
+                    stopwatchThread = new StopwatchImplThread(new MatchTimeImpl(0, 0, 0)); 
                     final MenuView menu = new MenuViewImpl();
                     menu.showMenu();
                 }
@@ -200,9 +200,9 @@ public class BoardViewImpl {
                 
                 if (i > 0 && j > 0) { /*I'm NOT in the first row or in the first coloumn*/
                     if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
-                        jb.setBackground(new Color(205, 189, 157));
+                        jb.setBackground(new Color(45, 29, 4));
                     } else {
-                        jb.setBackground(new Color(45, 29, 4)); 
+                        jb.setBackground(new Color(205, 189, 157)); 
                     }
                 } else {
                     if (j > 0) { /*I'm in the first row (set to avoid the 0-line)*/

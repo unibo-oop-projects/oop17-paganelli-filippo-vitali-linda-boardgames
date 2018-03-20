@@ -19,7 +19,7 @@ public class MatchTimeImpl implements MatchTime {
         this.seconds = s;
         this.minutes = m;
         this.hours = h;
-        checkMatchTime(this.seconds, this.minutes);
+        checkMatchTime(s, m);
     }
 
     @Override
@@ -38,21 +38,19 @@ public class MatchTimeImpl implements MatchTime {
     }
     
     @Override
-    public boolean checkMatchTime(final int s, final int m) {
+    public void checkMatchTime(final int s, final int m) {
         if (!StopwatchUtilityMethods.timeLimitsSecondsMinutes(s) || !StopwatchUtilityMethods.timeLimitsSecondsMinutes(m)) {
             throw new IllegalArgumentException();
-        } else {
-            return true;
         }
     }
     
     @Override
     public String getCurrentMatchTime() {
-        if (checkSecondsMinutes59(this.seconds)) {
+        if (checkSecondsMinutes60(this.seconds)) {
             this.seconds = 0;
             this.minutes++;
         } 
-        if (checkSecondsMinutes59(this.minutes)) {
+        if (checkSecondsMinutes60(this.minutes)) {
             this.minutes = 0;
             this.hours++;
         } 
@@ -73,12 +71,12 @@ public class MatchTimeImpl implements MatchTime {
     
     /**
      * This method checks wheter seconds or minutes 
-     * are equal to 59 or still < 59.
+     * are equal to 60 or still < 60.
      * 
      * @param i, the number to check
-     * @return true if i < 59
+     * @return true if i < 60
      */
-    private boolean checkSecondsMinutes59(final int i) {
+    private boolean checkSecondsMinutes60(final int i) {
         return i == LIMIT_SECONDS_MINUTES ? true : false;
     }
 }

@@ -2,31 +2,19 @@ package boardgames.controller;
 
 import javax.swing.SwingUtilities;
 
-import boardgames.model.stopwatch.MatchTime;
 import boardgames.model.stopwatch.MatchTimeImpl;
+import boardgames.model.stopwatch.StopwatchImpl;
 import boardgames.view.BoardViewImpl;
 
-public class StopwatchImpl extends Thread {
+public class StopwatchImplThread extends Thread {
     
-    private MatchTime myTime;
+    private final StopwatchImpl myStopwatch; 
     
-    public StopwatchImpl(final MatchTime time) {
+    public StopwatchImplThread() {
         super();
-        this.myTime = time;
+        this.myStopwatch = new StopwatchImpl(new MatchTimeImpl(0, 0, 0));
     }
 
-    public MatchTime getCurrentTime() {
-        return this.myTime;
-    }
-
-    public void advanceOneSecond() {
-        this.myTime = new MatchTimeImpl(myTime.getHours(), myTime.getMinutes(), myTime.getSeconds()+1);
-    }
-    
-    public void resetCurrentTime() {
-        this.myTime = new MatchTimeImpl(0, 0, 0);
-    }
-    
     public void run() {
         while (!currentThread().isInterrupted()) {
             try {
@@ -35,7 +23,7 @@ public class StopwatchImpl extends Thread {
                 e.printStackTrace();
             }
             try {
-                SwingUtilities.invokeLater(()-> { advanceOneSecond(); BoardViewImpl.updateGUI(); });
+                SwingUtilities.invokeLater(()-> { myStopwatch.advanceOneSecond(); BoardViewImpl.updateGUI(); });
             } catch (Exception e) {
                 e.printStackTrace();
             }
