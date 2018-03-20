@@ -16,8 +16,7 @@ import javax.swing.JTextArea;
 import javax.swing.JTextPane;
 import javax.swing.ScrollPaneConstants;
 
-import boardgames.controller.StopwatchImpl;
-import boardgames.model.stopwatch.MatchTimeImpl;
+import boardgames.controller.StopwatchImplThread;
 
 
 /**
@@ -54,8 +53,9 @@ public class BoardViewImpl {
     private static final String BLACK_KING_CHECKERS_PATH = "/Black King (Checkers).png";
     private static final String WHITE_KING_CHECKERS_PATH = "/White King (Checkers).png";*/
     
-    private static StopwatchImpl stopwatchThread = new StopwatchImpl(new MatchTimeImpl(0, 0, 0));
-    private static JTextArea stopwatchArea = new JTextArea(stopwatchThread.getCurrentTime().getCurrentMatchTime());
+    private static JTextArea stopwatchArea = new JTextArea("00:00:00");
+    private StopwatchImplThread stopwatchThread = new StopwatchImplThread();
+    
     private final JFrame myFrame;
    
     /**
@@ -166,19 +166,26 @@ public class BoardViewImpl {
                 final int isQuitting = JOptionPane.showConfirmDialog(myFrame, "Do you really want to quit the match?", 
                         "Quitting...", JOptionPane.YES_NO_OPTION);
                 if (isQuitting == JOptionPane.YES_OPTION) { /*Clicking YES, the main menu is displayed*/
-                    myFrame.dispose(); /*Stops the execution of the current JFrame, cleaning its resources*/
-                    //stopwatchThread.setCounterOff();
-                    //stopwatchThread.resetCurrentTime();
+                    myFrame.dispose(); /*Stops ONLY the execution of the current JFrame, cleaning its resources in the OS*/
+                    stopwatchThread.setCounterOff();
+                    stopwatchThread = new StopwatchImplThread(); /*Instatiate a new thread for the stopwatch*/
                     final MenuView menu = new MenuViewImpl();
                     menu.showMenu();
                 }
             }
         });
         
-        /*Start the stopwatch thread. Start method is used
-         * because, otherwise, the EDT ain't able to launch*/
-        stopwatchThread.start();
-            }
+        /* Starts the stopwatch thread. Start() method is used because, 
+         * otherwise, with run() method we won't create a new thread to
+         * use for the stopwatch; instead we will work on the main one
+         * (EDT). That means overlap: the application will likely cause
+         * an error. As I will "EXTENDS THREAD" the run() function will 
+         * describe how the thread should work, but is start() that will 
+         * make it actually worka. This method creates a new control-flow:
+         * EDT can make each component work on its own, while I'm using
+         * a new thread to handle the stopwatch functions.*/
+            stopwatchThread.start();
+    }
     
     
     /*This method sets the grid and the JButton's colours*/
@@ -193,15 +200,15 @@ public class BoardViewImpl {
                 
                 if (i > 0 && j > 0) { /*I'm NOT in the first row or in the first coloumn*/
                     if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
-                        jb.setBackground(new Color(205, 189, 157));
+                        jb.setBackground(new Color(45, 29, 4));
                     } else {
-                        jb.setBackground(new Color(45, 29, 4)); 
+                        jb.setBackground(new Color(205, 189, 157)); 
                     }
                 } else {
-                    if (j > 0) { /*I'm in the first row (set to avoid the 0)*/
+                    if (j > 0) { /*I'm in the first row (set to avoid the 0-line)*/
                         jb.setText(Character.toString((char)characterToStringASCII++));
                         jb.setEnabled(false);
-                    } else if (i > 0) { /*I'm in the first coloumn (set to avoid the 0)*/
+                    } else if (i > 0) { /*I'm in the first coloumn (set to avoid the 0-line)*/
                         jb.setText(String.valueOf(i));
                         jb.setEnabled(false);
                     } else if (i == 0 && j == 0) { /*Hides the first button (0; 0)*/
@@ -216,8 +223,8 @@ public class BoardViewImpl {
     
     /*This method update the stopwatchArea to display the tim. 
      * It has been made static to become thread-safee*/
-    public static void updateGUI() {
-        stopwatchArea.setText(stopwatchThread.getCurrentTime().getCurrentMatchTime());
+    public static void updateGUI(final String stopwatchTime) {
+        stopwatchArea.setText(stopwatchTime);
     }
 
 

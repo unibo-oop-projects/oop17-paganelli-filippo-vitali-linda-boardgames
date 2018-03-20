@@ -40,9 +40,8 @@ public interface MatchTime {
      * 
      * @param s, the current seconds
      * @param m, the current minutes
-     * @return true if range are respected
      */
-    boolean checkMatchTime(final int s, final int m);
+    void checkMatchTime(final int s, final int m);
     
     
     /**

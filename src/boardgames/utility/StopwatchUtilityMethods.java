@@ -2,7 +2,8 @@ package boardgames.utility;
 
 /**
  * This class implements some utility methods
- * to generate a Stopwatch for the matches.
+ * to generate a Stopwatch for the match. It's 
+ * final to avoid any instance from outside.
  */
 public final class StopwatchUtilityMethods {
 
@@ -13,6 +14,6 @@ public final class StopwatchUtilityMethods {
     
     /*Controls that seconds, minutes respect the standard limits*/ 
     public static boolean timeLimitsSecondsMinutes(final int i) {
-        return (i >= 0) && (i <= MAX_SECONDS_AND_MINUTES);
+        return (i >= 0 && i <= MAX_SECONDS_AND_MINUTES);
     }
 }
