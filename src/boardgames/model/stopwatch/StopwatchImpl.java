@@ -5,7 +5,6 @@ public class StopwatchImpl implements Stopwatch {
     private MatchTime myTime;
     
     public StopwatchImpl(final MatchTime time) {
-        super();
         this.myTime = time;
     }
 

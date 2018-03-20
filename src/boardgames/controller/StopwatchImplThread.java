@@ -25,7 +25,7 @@ public class StopwatchImplThread extends Thread {
                 e.printStackTrace();
             }
             try {
-                SwingUtilities.invokeLater(()-> { this.myStopwatch.advanceOneSecond(); BoardViewImpl.updateGUI(this.myStopwatch); });
+                SwingUtilities.invokeLater(()-> { this.myStopwatch.advanceOneSecond(); BoardViewImpl.updateGUI(this.myStopwatch.getCurrentTime().getCurrentMatchTime()); });
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -33,7 +33,7 @@ public class StopwatchImplThread extends Thread {
     }
 
     public void setCounterOff() {
-        this.shouldStop = true;
         this.myStopwatch = new StopwatchImpl(new MatchTimeImpl(0, 0, 0));
+        this.shouldStop = true;
     }
 }

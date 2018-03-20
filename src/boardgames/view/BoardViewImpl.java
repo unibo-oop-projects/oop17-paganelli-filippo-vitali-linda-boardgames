@@ -17,7 +17,6 @@ import javax.swing.JTextPane;
 import javax.swing.ScrollPaneConstants;
 
 import boardgames.controller.StopwatchImplThread;
-import boardgames.model.stopwatch.StopwatchImpl;
 
 
 /**
@@ -224,8 +223,8 @@ public class BoardViewImpl {
     
     /*This method update the stopwatchArea to display the tim. 
      * It has been made static to become thread-safee*/
-    public static void updateGUI(final StopwatchImpl stopwatch) {
-        stopwatchArea.setText(stopwatch.getCurrentTime().getCurrentMatchTime());
+    public static void updateGUI(final String stopwatchTime) {
+        stopwatchArea.setText(stopwatchTime);
     }
 
 
