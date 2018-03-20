@@ -1,25 +1,41 @@
 package boardgames.controller;
 
+import boardgames.model.CheckersGame;
+import boardgames.model.ChessGame;
+import boardgames.model.Game;
+import boardgames.model.board.Box;
+import boardgames.utility.BoardGame;
+
 public class GameControllerImpl implements GameController {
 
-    private String gameName;
+    private BoardGame game;
     private boolean isTimed;
-
-    public GameControllerImpl(String gameName, boolean isTimed) {
-        this.gameName = gameName;
-        this.isTimed = isTimed;
-    }
-
+    private Game model;
+    
     @Override
-    public boolean setGame(boolean timeGame) {
-        // TODO Auto-generated method stub
-        return false;
+    public void startGame() {
+        if(this.game.equals(BoardGame.CHESS)){
+        this.model = new ChessGame(/*this.isTimed*/);
+        }else {
+            this.model = new CheckersGame(this.isTimed);
+        }
     }
 
     @Override
     public void getStatistics() {
         // TODO Auto-generated method stub
 
+    }
+
+    @Override
+    public void setGame(final BoardGame game, final boolean isTimed) {
+        this.game = game;
+        this.isTimed = isTimed;
+    }
+
+    @Override
+    public Box getMove() {
+        return this.model.getMove();
     }
 
 }

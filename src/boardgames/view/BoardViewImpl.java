@@ -158,7 +158,7 @@ public class BoardViewImpl {
         this.myFrame.pack();
         this.myFrame.setVisible(true);
         this.myFrame.setLocationRelativeTo(null); /*Sets the frame at the center of my desktop*/
-        this.myFrame.setResizable(false); /*The frame can't be resized*/
+//        this.myFrame.setResizable(false); /*The frame can't be resized*/
 
         /*A WindowAdapter to set the JDialog you get trying to exit the match*/
         this.myFrame.addWindowListener(new WindowAdapter() {

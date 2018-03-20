@@ -1,6 +1,8 @@
 package boardgames.model;
 
 import boardgames.model.board.Board;
+import boardgames.model.board.Box;
+
 
 /**
  * gestisce il gioco tra dama e scacchi.
@@ -8,9 +10,9 @@ import boardgames.model.board.Board;
  */
 public interface Game {
 
+    Board setBoard();    
     
-    //metodi?
-    Board setBoard();
+    Box getMove();
     
-    void getBoard();
+    boolean getTurn();
 }

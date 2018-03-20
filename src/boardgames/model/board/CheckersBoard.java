@@ -10,8 +10,7 @@ public class CheckersBoard implements Board {
 
     @Override
     public void reset() {
-        // TODO Auto-generated method stub
-
+        
     }
 
     @Override
