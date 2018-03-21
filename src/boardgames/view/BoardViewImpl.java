@@ -2,8 +2,6 @@ package boardgames.view;
 
 import java.awt.Color;
 import java.awt.GridLayout;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
 
 import javax.swing.GroupLayout;
 import javax.swing.JButton;
@@ -62,6 +60,7 @@ public class BoardViewImpl {
      * Constructor for the class.
      */
     public BoardViewImpl() {
+        this.myFrame = new JFrame(TITLE);
         
         /*Two JTextPane(s) for the players' graveyards, in which the eaten pieces will be stored*/
         final JTextPane graveyardPlayer1 = new JTextPane();
@@ -83,11 +82,20 @@ public class BoardViewImpl {
         /*A down-right edge EXIT button, to exit the current game and 
          * a down-right edge CANCEL button, to erase the last move*/
         final JButton exitButton = new JButton(EXIT_BUTTON);
-        exitButton.addActionListener(jb -> System.exit(0));
+        exitButton.addActionListener(jb -> { 
+                    final int isQuitting = JOptionPane.showConfirmDialog(myFrame, "Do you really want to quit the match?", 
+                            "Quitting...", JOptionPane.YES_NO_OPTION);
+                    if (isQuitting == JOptionPane.YES_OPTION) { /*Clicking YES, the main menu is displayed*/
+                        myFrame.dispose(); /*Stops ONLY the execution of the current JFrame, cleaning its resources in the OS*/
+                        stopwatchThread.setCounterOff();
+                        stopwatchThread = new StopwatchImplThread(); /*Instatiate a new thread for the stopwatch*/
+                        final MenuView menu = new MenuViewImpl();
+                        menu.showMenu();
+                    }
+                }
+        );
 
         
-        
-        ///// /!\WORK IN PROGRESS AREA/!\ /////
         
         /*A JPanel used for the game stopwatch (=cronometro). It contains a
          * JLabel and a JTextAre in which the stopwatch thread is displayed*/
@@ -95,11 +103,7 @@ public class BoardViewImpl {
         stopwatchArea.setOpaque(false); /*Set to make the background area invisible*/
         stopwatchArea.setEditable(false);
         stopwatchPanel.add(new JLabel(MATCH_TIME));
-        stopwatchPanel.add(stopwatchArea);
-        
-        ////// /!\WORK IN PROGRESS AREA/!\ /////
-        
-        
+        stopwatchPanel.add(stopwatchArea);                
 
         /*A GridLayout is used to create a 8x8 JButton for the chessboard with two nested if-cycle*/
         final JPanel gridPanel = new JPanel(new GridLayout(0, NUM_BUTTONS_PER_ROWS));
@@ -151,30 +155,14 @@ public class BoardViewImpl {
         
         
         /*The main frame of the game*/
-        this.myFrame = new JFrame(TITLE);
         this.myFrame.getContentPane().add(centralPanel);
 
-        this.myFrame.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        this.myFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.myFrame.pack();
         this.myFrame.setVisible(true);
         this.myFrame.setLocationRelativeTo(null); /*Sets the frame at the center of my desktop*/
-//        this.myFrame.setResizable(false); /*The frame can't be resized*/
+        this.myFrame.setResizable(false); /*The frame can't be resized*/
 
-        /*A WindowAdapter to set the JDialog you get trying to exit the match*/
-        this.myFrame.addWindowListener(new WindowAdapter() {
-            public void windowClosing(final WindowEvent e) {
-                final int isQuitting = JOptionPane.showConfirmDialog(myFrame, "Do you really want to quit the match?", 
-                        "Quitting...", JOptionPane.YES_NO_OPTION);
-                if (isQuitting == JOptionPane.YES_OPTION) { /*Clicking YES, the main menu is displayed*/
-                    myFrame.dispose(); /*Stops ONLY the execution of the current JFrame, cleaning its resources in the OS*/
-                    stopwatchThread.setCounterOff();
-                    stopwatchThread = new StopwatchImplThread(); /*Instatiate a new thread for the stopwatch*/
-                    final MenuView menu = new MenuViewImpl();
-                    menu.showMenu();
-                }
-            }
-        });
-        
         /* Starts the stopwatch thread. Start() method is used because, 
          * otherwise, with run() method we won't create a new thread to
          * use for the stopwatch; instead we will work on the main one
