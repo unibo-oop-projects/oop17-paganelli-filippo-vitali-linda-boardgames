@@ -21,7 +21,7 @@ public class CheckersGame implements Game {
     /**
      * Constructor of the class that set game with or without time.
      * 
-     * @param isTimed
+     * @param isTimed 
      */
     public CheckersGame(final boolean isTimed) {
         this.timed = isTimed;

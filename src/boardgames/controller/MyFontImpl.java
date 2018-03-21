@@ -8,13 +8,13 @@ import java.io.InputStream;
 import boardgames.view.MenuViewImpl;
 
 /**
- * 
+ * Class that get WildBasic_free font from classpath
  *
  */
-public final  class MyFontImpl implements MyFont{
-    
+public final class MyFontImpl implements MyFont {
+
     private static final int DIM_FONT = 40;
-    
+
     @Override
     public Font getFont() throws FontFormatException, IOException {
         final InputStream in = MenuViewImpl.class.getResourceAsStream("/font/WildBasic_free.ttf");

@@ -1,5 +1,4 @@
-package boardgames.controller; 
-
+package boardgames.controller;
 
 import boardgames.model.CheckersGame;
 import boardgames.model.ChessGame;
@@ -43,6 +42,4 @@ public class GameControllerImpl implements GameController {
     public final Box getMove() {
         return this.model.getMove();
     }
-
 }
-

@@ -5,15 +5,15 @@ import java.awt.FontFormatException;
 import java.io.IOException;
 
 /**
- * Class that get font file from classpath.
+ * Interface that model a simple getter of font file from classpath.
  *
  */
 public interface MyFont {
-    
+
     /**
      * @return new font
-     * @throws FontFormatException
-     * @throws IOException
+     * @throws FontFormatException 
+     * @throws IOException 
      */
     Font getFont() throws FontFormatException, IOException;
 }
