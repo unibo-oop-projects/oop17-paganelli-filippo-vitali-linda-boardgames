@@ -18,8 +18,9 @@ import boardgames.controller.StopwatchImplThread;
 
 
 /**
- * This class creates a simple GUI to settle the BoardGames environment. Common
- * features are used for both a Chess and a Checkers match (with or without time).
+ * This class creates a simple GUI to settle the BoardGames 
+ * environment. Common features are used for both a Chess 
+ * and a Checkers match (either with or without time).
  */
 public class BoardViewImpl {
 
@@ -71,24 +72,36 @@ public class BoardViewImpl {
         graveyardPlayer2.setText(GRAVEYARD_P2);
         graveyardPlayer2.setEditable(false);
 
-        /*A bottom JScrollPane for the game console, where the status of the game will be updated*/
+        /*A bottom JScrollPane for the game console, where the status of the game 
+         * will be updated. It has a line-wrap method (="andata a capo automatica"),
+         * that spilts the sentence if too long. A vertical scrollbar will appear,
+         * if necessary, but an horizontal one will NEVER due to the wrap method.*/
         final JTextArea console = new JTextArea(CONSOLE_WIDTH, CONSOLE_HEIGHT);
         console.setEditable(false); 
-        console.setLineWrap(true); /*If the sentence is too long, a line wrap is done (="andata a capo automatica")*/
+        console.setLineWrap(true);
         console.setWrapStyleWord(true);
         final JScrollPane consoleContainer = new JScrollPane(console);
-        consoleContainer.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED); /*If needed, a vertical scrollbar will appear*/
+        consoleContainer.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
 
         /*A down-right edge EXIT button, to exit the current game and 
-         * a down-right edge CANCEL button, to erase the last move*/
+         * a down-right edge CANCEL button, to erase the last move
+         * 
+         * The dispose() method is used to stop ONLY the execution of
+         * the current JFrame. That won't shut all the GUI up, but the
+         * selected frame only. The method will also clean the OS and
+         * set all the closed frame's resources free. A new thread is
+         * instatiated below, each time the JFrame closes. That means,
+         * when it'll be open again, a new thread will be available to
+         * start. Otherwise, the thread will be marked as "STOPPED" or
+         * "INTERRUPTED" and an IllegalStateException will be thrown.*/
         final JButton exitButton = new JButton(EXIT_BUTTON);
         exitButton.addActionListener(jb -> { 
-                    final int isQuitting = JOptionPane.showConfirmDialog(myFrame, "Do you really want to quit the match?", 
+                    final int isQuitting = JOptionPane.showConfirmDialog(this.myFrame, "Do you really want to quit the match?", 
                             "Quitting...", JOptionPane.YES_NO_OPTION);
-                    if (isQuitting == JOptionPane.YES_OPTION) { /*Clicking YES, the main menu is displayed*/
-                        myFrame.dispose(); /*Stops ONLY the execution of the current JFrame, cleaning its resources in the OS*/
+                    if (isQuitting == JOptionPane.YES_OPTION) {
+                        this.myFrame.dispose();
                         stopwatchThread.setCounterOff();
-                        stopwatchThread = new StopwatchImplThread(); /*Instatiate a new thread for the stopwatch*/
+                        stopwatchThread = new StopwatchImplThread();
                         final MenuView menu = new MenuViewImpl();
                         menu.showMenu();
                     }
@@ -98,7 +111,7 @@ public class BoardViewImpl {
         
         
         /*A JPanel used for the game stopwatch (=cronometro). It contains a
-         * JLabel and a JTextAre in which the stopwatch thread is displayed*/
+         * JLabel and a JTextArea in which the stopwatch thread is displayed*/
         final JPanel stopwatchPanel = new JPanel(new GridLayout(2, 1));
         stopwatchArea.setOpaque(false); /*Set to make the background area invisible*/
         stopwatchArea.setEditable(false);
@@ -117,10 +130,7 @@ public class BoardViewImpl {
         centralPanelLayout.setAutoCreateGaps(true); /*Gaps are auto-created between components*/
         centralPanelLayout.setAutoCreateContainerGaps(true);
 
-        /*Generating a GroupLayout to align the chessboard and the two graveyards 
-         * above the console, the EXIT button and the stopwatch for the match.
-         * 
-         * The layout uses two axis: the SequentialGroup places the object on an
+        /*The layout uses two axis: the SequentialGroup places the object on an
          * horizontal-parallel axis; the ParallelGroup places them on a vertical-
          * parallel axis. The GroupLayout.Alignment it's used to align components
          * with different dimensions. Each component has three size in the layout: 
@@ -132,7 +142,7 @@ public class BoardViewImpl {
                 .addComponent(graveyardPlayer1)
                 .addComponent(stopwatchPanel, 0, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE))
                     .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
-                        .addComponent(gridPanel, 0, CHESSBOARD_SIDE, Short.MAX_VALUE) /*HOW???*/
+                        .addComponent(gridPanel, 0, CHESSBOARD_SIDE, Short.MAX_VALUE)
                         .addComponent(consoleContainer))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                            .addComponent(graveyardPlayer2)
@@ -142,7 +152,7 @@ public class BoardViewImpl {
         centralPanelLayout.setVerticalGroup(centralPanelLayout.createSequentialGroup()
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
                           .addComponent(graveyardPlayer1)
-                        .addComponent(gridPanel, 0, CHESSBOARD_SIDE, Short.MAX_VALUE) /*HOW???*/
+                        .addComponent(gridPanel, 0, CHESSBOARD_SIDE, Short.MAX_VALUE)
                           .addComponent(graveyardPlayer2))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addGroup(centralPanelLayout.createSequentialGroup()
@@ -154,14 +164,14 @@ public class BoardViewImpl {
         
         
         
-        /*The main frame of the game*/
+        /*The main frame for both games*/
         this.myFrame.getContentPane().add(centralPanel);
 
         this.myFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.myFrame.pack();
         this.myFrame.setVisible(true);
         this.myFrame.setLocationRelativeTo(null); /*Sets the frame at the center of my desktop*/
-        this.myFrame.setResizable(false); /*The frame can't be resized*/
+        this.myFrame.setResizable(false);
 
         /* Starts the stopwatch thread. Start() method is used because, 
          * otherwise, with run() method we won't create a new thread to
@@ -175,8 +185,14 @@ public class BoardViewImpl {
             stopwatchThread.start();
     }
     
-    
-    /*This method sets the grid and the JButton's colours*/
+
+    /**
+     * This methods sets the JButtons in the grid (with their
+     * colours) and the axis, with numbers and letters, used
+     * to define the coordinates for each button.
+     * 
+     * @param myPanel
+     */
     private void setChessboardGrid(final JPanel myPanel) {
         int characterToStringASCII = 65; /*Used to set the letters from A to H*/
         
@@ -186,20 +202,20 @@ public class BoardViewImpl {
                 jb.setOpaque(true);
                 jb.setBorderPainted(false);
                 
-                if (i > 0 && j > 0) { /*I'm NOT in the first row or in the first coloumn*/
+                if (i > 0 && j > 0) { /*I'm NOT in the first row nor in the first coloumn*/
                     if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
                         jb.setBackground(new Color(45, 29, 4));
                     } else {
                         jb.setBackground(new Color(205, 189, 157)); 
                     }
                 } else {
-                    if (j > 0) { /*I'm in the first row (set to avoid the 0-line)*/
+                    if (j > 0) { /*I'm in the first row (j > 0 to avoid the 0-line)*/
                         jb.setText(Character.toString((char)characterToStringASCII++));
                         jb.setEnabled(false);
-                    } else if (i > 0) { /*I'm in the first coloumn (set to avoid the 0-line)*/
+                    } else if (i > 0) { /*I'm in the first coloumn (i > 0 to avoid the 0-line)*/
                         jb.setText(String.valueOf(i));
                         jb.setEnabled(false);
-                    } else if (i == 0 && j == 0) { /*Hides the first button (0; 0)*/
+                    } else if (i == 0 && j == 0) { /*Hides the very first button (0; 0)*/
                         jb.setEnabled(false);
                         jb.setOpaque(false);
                     }
@@ -208,20 +224,26 @@ public class BoardViewImpl {
             }
         }
     }
-    
-    /*This method update the stopwatchArea to display the tim. 
-     * It has been made static to become thread-safee*/
+
+    /**
+     * This method updates the view of the Stopwatch,
+     * using the information taken from the model. It
+     * has been made static to become thread-safe.
+     * 
+     * @param stopwatchTime
+     */
     public static void updateGUI(final String stopwatchTime) {
         stopwatchArea.setText(stopwatchTime);
     }
 
 
     /**
+     * Main method to start the current GUI.
+     * 
      * @throws java.io.IOException 
      * @param args 
      */
     public static void main(final String[] args) throws java.io.IOException {
-        new BoardViewImpl();    /*Main method to start the GUI*/
+        new BoardViewImpl();
     }
-
 }

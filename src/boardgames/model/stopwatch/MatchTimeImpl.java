@@ -15,6 +15,13 @@ public class MatchTimeImpl implements MatchTime {
     private int minutes;
     private int hours;
     
+    /**
+     * Constructor for the class.
+     * 
+     * @param h, hours
+     * @param m, minutes
+     * @param s, seconds
+     */
     public MatchTimeImpl(final int h, final int m, final int s) {
         this.seconds = s;
         this.minutes = m;
@@ -63,7 +70,7 @@ public class MatchTimeImpl implements MatchTime {
      * or hours are < 10 of >= 10.
      * 
      * @param i, the number to check
-     * @return 0 if the number is <10, an empty string otherwise
+     * @return 0 if the number is < 10
      */
     private String checkStringZero(final int i) {
         return i < LIMIT_ZERO ? "0" : "";
@@ -74,7 +81,7 @@ public class MatchTimeImpl implements MatchTime {
      * are equal to 60 or still < 60.
      * 
      * @param i, the number to check
-     * @return true if i < 60
+     * @return true, if i < 60
      */
     private boolean checkSecondsMinutes60(final int i) {
         return i == LIMIT_SECONDS_MINUTES ? true : false;

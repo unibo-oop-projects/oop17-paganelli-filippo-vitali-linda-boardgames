@@ -11,12 +11,19 @@ public class StopwatchImplThread extends Thread {
     private StopwatchImpl myStopwatch; 
     private boolean shouldStop;
     
+    /**
+     * Constructor for the class.
+     */
     public StopwatchImplThread() {
         super();
         this.myStopwatch = new StopwatchImpl(new MatchTimeImpl(0, 0, 0));
         this.shouldStop = false;
     }
 
+    /**
+     * This method sets the behaviour
+     * of the executing thread.
+     */
     public void run() {
         while (!shouldStop) {
             try {
@@ -32,6 +39,12 @@ public class StopwatchImplThread extends Thread {
         }
     }
 
+    /**
+     * This method set the variable true, in order
+     * to stop the working thread. It also creates
+     * a new instance of the stopwatch, so that it
+     * will be possible to make it start again.
+     */
     public void setCounterOff() {
         this.myStopwatch = new StopwatchImpl(new MatchTimeImpl(0, 0, 0));
         this.shouldStop = true;
