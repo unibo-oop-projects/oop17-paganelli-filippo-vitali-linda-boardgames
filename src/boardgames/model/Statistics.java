@@ -55,21 +55,12 @@ public interface Statistics {
 	/*
 	 * 
 	 */
-	public int getParP1(String game, boolean timeGame);
-	
+	public int getParP(String game, boolean timeGame);
+
 	/*
 	 * 
 	 */
-	public int getParP2(String game, boolean timeGame);
-	
-	/*
-	 * 
-	 */
-	public void addParP1(String game, boolean timeGame);
-	
-	/*
-	 * 
-	 */
-	public void addParP2(String game, boolean timeGame);
+	public void addParP(String game, boolean timeGame);
+
 	
 }
