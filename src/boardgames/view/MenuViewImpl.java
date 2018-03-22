@@ -132,7 +132,7 @@ public final class MenuViewImpl implements MenuView {
     }
 
     private void startGame(final BoardGame gameName, final boolean isTimed) {
-        this.controller.setGame(gameName, isTimed);
+        this.controller.selectGame(gameName, isTimed);
     }
 
     /**
