@@ -1,5 +1,9 @@
 package boardgames.model.stopwatch;
 
+/**
+ * This interface creates the methods for a 
+ * stopwatch, using the MatchTimeImpl class.
+ */
 public interface Stopwatch {
 
     /**

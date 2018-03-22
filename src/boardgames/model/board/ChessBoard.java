@@ -106,7 +106,55 @@ public class ChessBoard extends BoardImpl{
        this.addBlackStartPiece(qB);
        this.board.get(BLACK_QUEEN_X).get(BLACK_QUEEN_Y).setPiece(qB);
        
+       Rook r1W = new Rook(this.board.get(WHITE_1ROOK_X).get(WHITE_1ROOK_Y), Colour.White);
+       this.addWhiteStartPiece(r1W);
+       this.board.get(WHITE_1ROOK_X).get(WHITE_1ROOK_Y).setPiece(r1W);
 
+       Rook r2W = new Rook(this.board.get(WHITE_2ROOK_X).get(WHITE_2ROOK_Y), Colour.White);
+       this.addWhiteStartPiece(r2W);
+       this.board.get(WHITE_2ROOK_X).get(WHITE_2ROOK_Y).setPiece(r2W);
+       
+       Rook r1B = new Rook(this.board.get(BLACK_1ROOK_X).get(BLACK_1ROOK_Y), Colour.Black);
+       this.addBlackStartPiece(r1B);
+       this.board.get(BLACK_1ROOK_X).get(BLACK_1ROOK_Y).setPiece(r1B);
+       
+       Rook r2B = new Rook(this.board.get(BLACK_2ROOK_X).get(BLACK_2ROOK_Y), Colour.Black);
+       this.addBlackStartPiece(r2B);
+       this.board.get(BLACK_2ROOK_X).get(BLACK_2ROOK_Y).setPiece(r2B);
+       
+       Bishop b1W = new Bishop(this.board.get(WHITE_1BISHOP_X).get(WHITE_1BISHOP_Y), Colour.White);
+       this.addWhiteStartPiece(b1W);
+       this.board.get(WHITE_1BISHOP_X).get(WHITE_1BISHOP_Y).setPiece(b1W);
+
+       Bishop b2W = new Bishop(this.board.get(WHITE_2BISHOP_X).get(WHITE_2BISHOP_Y), Colour.White);
+       this.addWhiteStartPiece(b2W);
+       this.board.get(WHITE_2BISHOP_X).get(WHITE_2BISHOP_Y).setPiece(b2W);
+       
+       Bishop b1B = new Bishop(this.board.get(BLACK_1BISHOP_X).get(BLACK_1BISHOP_Y), Colour.Black);
+       this.addBlackStartPiece(b1B);
+       this.board.get(BLACK_1BISHOP_X).get(BLACK_1BISHOP_Y).setPiece(b1B);
+       
+       Bishop b2B = new Bishop(this.board.get(BLACK_2BISHOP_X).get(BLACK_2BISHOP_Y), Colour.Black);
+       this.addBlackStartPiece(b2B);
+       this.board.get(BLACK_2BISHOP_X).get(BLACK_2BISHOP_Y).setPiece(b2B);
+       
+       Knight k1W = new Knight(this.board.get(WHITE_1KNIGHT_X).get(WHITE_1KNIGHT_Y), Colour.White);
+       this.addWhiteStartPiece(k1W);
+       this.board.get(WHITE_1KNIGHT_X).get(WHITE_1KNIGHT_Y).setPiece(k1W);
+
+       Knight k2W = new Knight(this.board.get(WHITE_2KNIGHT_X).get(WHITE_2KNIGHT_Y), Colour.White);
+       this.addWhiteStartPiece(k2W);
+       this.board.get(WHITE_2KNIGHT_X).get(WHITE_2KNIGHT_Y).setPiece(k2W);
+       
+       Knight k1B = new Knight(this.board.get(BLACK_1KNIGHT_X).get(BLACK_1KNIGHT_Y), Colour.Black);
+       this.addBlackStartPiece(k1B);
+       this.board.get(BLACK_1KNIGHT_X).get(BLACK_1KNIGHT_Y).setPiece(k1B);
+       
+       Knight k2B = new Knight(this.board.get(BLACK_2KNIGHT_X).get(BLACK_2KNIGHT_Y), Colour.Black);
+       this.addBlackStartPiece(k2B);
+       this.board.get(BLACK_2KNIGHT_X).get(BLACK_2KNIGHT_Y).setPiece(k2B);
+       
+       
     }
 
     public boolean isCheckMate() {
