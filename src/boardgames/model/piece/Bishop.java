@@ -7,7 +7,7 @@ import boardgames.utility.*;
 
 public class Bishop extends PieceImpl {
 
-    private final static int BOARD_SIZE = 8;
+  
     
     public Bishop(Box b, Colour c) {
         this.setBox(b);

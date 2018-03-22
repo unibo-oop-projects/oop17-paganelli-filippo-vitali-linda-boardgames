@@ -9,6 +9,8 @@ import boardgames.utility.Colour;
 
 public class Pawn extends PieceImpl{
 
+    private boolean isFirstMove = true;
+    
     public Pawn(Box current, Colour c) {
         this.setBox(current);
         this.setColour(c);
@@ -21,6 +23,11 @@ public class Pawn extends PieceImpl{
         int x = this.getBox().getX();
         int y = this.getBox().getY();
         List<Box> moves = new LinkedList<>();
+        
+        if(isFirstMove) {
+            moves.add(new Box(x,y+2,null));
+            this.isFirstMove = false;
+        }
         
         moves.add(new Box(x,y+1,null));
         
