@@ -3,8 +3,11 @@ package boardgames.model;
 import boardgames.controller.GameController;
 import boardgames.controller.GameControllerImpl;
 import boardgames.model.board.Board;
+import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.board.CheckersBoard;
+import boardgames.model.piece.Piece;
+import boardgames.utility.Colour;
 
 /**
  * Class that manages Checkers game.
@@ -12,7 +15,7 @@ import boardgames.model.board.CheckersBoard;
  */
 public class CheckersGame implements Game {
     private boolean timed;
-    private Board board;
+    private BoardImpl board;
     private Player whitePlayer;
     private Player blackPlayer;
     private GameController gameController;
@@ -26,11 +29,15 @@ public class CheckersGame implements Game {
     public CheckersGame(final boolean isTimed) {
         this.timed = isTimed;
         this.board = new CheckersBoard();
+        this.whitePlayer = new PlayerImpl(Colour.White);
+        this.blackPlayer = new PlayerImpl(Colour.Black);
         this.gameController = new GameControllerImpl();
     }
 
     @Override
     public Board setBoard() {
+        this.whitePlayer.getAllPieces();
+        this.blackPlayer.getAllPieces();
         this.board.reset();
         return this.board;
     }
@@ -50,6 +57,12 @@ public class CheckersGame implements Game {
     @Override
     public boolean isWhiteTurn() {
         return this.turn;
+    }
+
+    @Override
+    public Piece promotion() {
+        // TODO Auto-generated method stub
+        return null;
     }
 
 }
