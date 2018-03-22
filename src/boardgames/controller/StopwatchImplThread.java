@@ -9,7 +9,10 @@ import boardgames.view.BoardViewImpl;
 public class StopwatchImplThread extends Thread {
     
     private StopwatchImpl myStopwatch; 
-    private boolean shouldStop;
+    /*Volatile attribute is used to make sure the
+     * thread will read the current value of this
+     * variable and not a cache-stored version.*/
+    private volatile boolean shouldStop;
     
     /**
      * Constructor for the class.
@@ -21,19 +24,24 @@ public class StopwatchImplThread extends Thread {
     }
 
     /**
-     * This method sets the behaviour
-     * of the executing thread.
+     * This method sets the behaviour of the executing 
+     * thread: it updates the GUI with the current time.
      */
     public void run() {
         while (!shouldStop) {
             try {
-                sleep(1000); /*Waits 1000 milliseconds = 1 seconds*/
-            } catch (InterruptedException e) {
+                /*Difference: invokeLater() lets you call the thread directly on the EDT. The thread
+                 * is put in the event queue, so that the main UI is still able to interact with the
+                 * user. On the other hand, invokeAndWait() lets you call the thread on the EDT, but
+                 * waits until the thread-task is complete. That means, in the meanwhile the UI will
+                 * be frozen. Easly causes a deadlock (especially with Runnable interface).*/
+                SwingUtilities.invokeLater(()-> { BoardViewImpl.updateGUI(this.myStopwatch.getCurrentTime().getCurrentMatchTime()); this.myStopwatch.advanceOneSecond(); });
+            } catch (Exception e) {
                 e.printStackTrace();
             }
             try {
-                SwingUtilities.invokeLater(()-> { this.myStopwatch.advanceOneSecond(); BoardViewImpl.updateGUI(this.myStopwatch.getCurrentTime().getCurrentMatchTime()); });
-            } catch (Exception e) {
+                sleep(1000); /*Waits 1000 milliseconds = 1 seconds*/
+            } catch (InterruptedException e) {
                 e.printStackTrace();
             }
         }

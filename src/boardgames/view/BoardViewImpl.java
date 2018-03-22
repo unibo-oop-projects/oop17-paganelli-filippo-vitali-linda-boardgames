@@ -34,6 +34,8 @@ public class BoardViewImpl {
     private static final String GRAVEYARD_P1 =  " Player 1: Graveyard ";
     private static final String GRAVEYARD_P2 = " Player 2: Graveyard ";
     private static final String MATCH_TIME = "Match Time:";
+  //  private static final String INITIAL_TEXT_PART1 = "Welcome to BoardGames! A ";
+   // private static final String INITIAL_TEXT_PART2 = "match begins between Player1 and Player2!";
 
   /*private static final String BLACK_BISHOP_CHESS_PATH = "/Black Bishop (Chess).png";
     private static final String WHITE_BISHOP_CHESS_PATH = "/White Bishop (Chess).png";
@@ -80,6 +82,7 @@ public class BoardViewImpl {
         console.setEditable(false); 
         console.setLineWrap(true);
         console.setWrapStyleWord(true);
+      //  console.setText(INITIAL_TEXT_PART1 + "chess" + INITIAL_TEXT_PART2);
         final JScrollPane consoleContainer = new JScrollPane(console);
         consoleContainer.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
 
@@ -225,6 +228,7 @@ public class BoardViewImpl {
         }
     }
 
+    
     /**
      * This method updates the view of the Stopwatch,
      * using the information taken from the model. It
@@ -235,6 +239,18 @@ public class BoardViewImpl {
     public static void updateGUI(final String stopwatchTime) {
         stopwatchArea.setText(stopwatchTime);
     }
+    
+    
+    /**
+     * This method updates the console below the chessboard
+     * grid, with different statements, during the match.
+     */
+    public void updateConsole() {
+    }
+    
+    
+    
+    
 
 
     /**
