@@ -6,7 +6,7 @@ import boardgames.model.piece.Piece;
  * inizializzano la scacchiera.
  *
  */
-public class CheckersBoard extends BoardImpl {
+public class CheckersBoard extends Board {
 
     @Override
     public void reset() {

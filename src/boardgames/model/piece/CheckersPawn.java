@@ -7,7 +7,7 @@ import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
 
-public class CheckersPawn extends PieceImpl{
+public class CheckersPawn extends Piece{
     
     public CheckersPawn(Box position, Colour colour) {
         this.setColour(colour);

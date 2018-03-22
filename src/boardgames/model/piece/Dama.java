@@ -7,7 +7,7 @@ import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
 
-public class Dama extends PieceImpl {
+public class Dama extends Piece {
     
    public Dama (Box position, Colour colour) {
        this.setColour(colour);

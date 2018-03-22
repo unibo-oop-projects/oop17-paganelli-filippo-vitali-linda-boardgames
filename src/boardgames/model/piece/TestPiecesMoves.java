@@ -1,7 +1,6 @@
 package boardgames.model.piece;
 
 import boardgames.model.board.Board;
-import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.board.ChessBoard;
 import boardgames.utility.Colour;
@@ -12,10 +11,10 @@ public class TestPiecesMoves {
         // TODO Auto-generated method stub
        
 
-        BoardImpl b = new ChessBoard();
+        Board b = new ChessBoard();
         b.reset();
         
-        b.getBox(1, 1).getPiece();
+        b.getAllBoxes().get(1).get(0).getPiece().possibleMoves(b).forEach(a -> System.out.println(a.toString()));
         
     }
 

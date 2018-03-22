@@ -7,7 +7,7 @@ import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
 
-public class Queen extends PieceImpl{
+public class Queen extends Piece{
 
     private static final int BOARD_SIZE = 8;
     

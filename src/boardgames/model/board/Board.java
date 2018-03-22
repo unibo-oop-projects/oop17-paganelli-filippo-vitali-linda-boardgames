@@ -1,34 +1,53 @@
 package boardgames.model.board;
 
+import java.util.LinkedList;
 import java.util.List;
 
 import boardgames.model.piece.Piece;
 
-/**
- * inizializza il gioco in base a quello che gli viene detto da gamecontroller.
- *
- */
-public interface Board {
+public abstract class Board {
 
-    /*
-     * ritorna il box avente le coordinate passate
-     * 
-     */
-    public Box getBox(int x, int y);
+    protected final static int BOARD_SIZE = 8;
+    protected List<List<Box>> board;
+    private List<Piece> whiteStartPieces = new LinkedList<>();
+    private List<Piece> blackStartPieces = new LinkedList<>();
+    
+    
+    public abstract void reset();
+ 
+    public abstract Piece promotion();
+    
+    
+    public Box getBox(int x, int y) {
+        this.checkBox(x,y);
+        return this.board.get(x).get(y);
+    }
 
-    /*
-     * ritorna tutti i box della schacchiera
-     * 
-     */
-    public List<List<Box>> getAllBoxes();
+    public List<List<Box>> getAllBoxes() {
+        return this.board;
+    }
+
+    public List<Piece> whiteStartPieces() {
+        return this.whiteStartPieces;
+   }
     
-    public List<Piece> whiteStartPieces();
-    
-    public void addWhiteStartPiece(Piece p);
-    
-    public List<Piece> blackStartPieces();
-    
-    public void addBlackStartPiece(Piece p);
-    
-    public boolean checkBox(int x, int y);
+
+    public void addWhiteStartPiece(Piece p) {
+        this.whiteStartPieces.add(p);
+    }
+
+    public List<Piece> blackStartPieces() {
+        return this.blackStartPieces;
+    }
+
+    public void addBlackStartPiece(Piece p) {
+        this.blackStartPieces.add(p);
+    }
+    public boolean checkBox(int x, int y) {
+        if(((x < 0) || (x >= BOARD_SIZE)) || ((y < 0) || (y >= BOARD_SIZE))){
+            return false;
+        }
+        return true;
+    }
+
 }

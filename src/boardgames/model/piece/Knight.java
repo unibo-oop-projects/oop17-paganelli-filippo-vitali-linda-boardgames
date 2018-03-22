@@ -7,7 +7,7 @@ import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
 
-public class Knight extends PieceImpl{
+public class Knight extends Piece{
 
     public Knight(Box b, Colour c) {
         this.setBox(b);
@@ -31,7 +31,7 @@ public class Knight extends PieceImpl{
         moves.add(new Box(x-1, y-2, null));
         
         checkRangeMoves(moves);
-        checkBoxMoves(moves,b);
+      /*  checkBoxMoves(moves,b);*/
         return moves;
     }
 

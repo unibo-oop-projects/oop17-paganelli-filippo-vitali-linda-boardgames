@@ -7,7 +7,7 @@ import boardgames.model.piece.*;
 import boardgames.utility.Colour;
 
 
-public class ChessBoard extends BoardImpl{
+public class ChessBoard extends Board{
 
   
     private final static int PLAYER_PAWNS = 8;
@@ -58,12 +58,11 @@ public class ChessBoard extends BoardImpl{
     private final static int WHITE_2KNIGHT_Y = 0;
     
     private final static int BLACK_1KNIGHT_X = 1;
-    private final static int BLACK_1KNIGHT_Y = 0;
+    private final static int BLACK_1KNIGHT_Y = 7;
     
     private final static int BLACK_2KNIGHT_X = 6;
-    private final static int BLACK_2KNIGHT_Y = 0;
+    private final static int BLACK_2KNIGHT_Y = 7;
     
-    private List<List<Box>> board = this.getAllBoxes();
     
     public ChessBoard () {
         this.board = new LinkedList<>();

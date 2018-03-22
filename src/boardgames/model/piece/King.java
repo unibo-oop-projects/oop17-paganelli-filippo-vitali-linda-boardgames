@@ -7,7 +7,7 @@ import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.utility.*;
 
-public class King extends PieceImpl {
+public class King extends Piece {
 
     public King(Box current, Colour c) {
         this.setBox(current);

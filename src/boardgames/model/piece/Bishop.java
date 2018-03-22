@@ -5,7 +5,7 @@ import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.utility.*;
 
-public class Bishop extends PieceImpl {
+public class Bishop extends Piece{
 
   
     

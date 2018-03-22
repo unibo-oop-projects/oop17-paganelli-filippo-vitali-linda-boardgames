@@ -7,7 +7,7 @@ import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
 
-public class Pawn extends PieceImpl{
+public class Pawn extends Piece{
 
     private boolean isFirstMove = true;
     
