@@ -126,7 +126,7 @@ public class ChessBoard extends BoardImpl{
        this.addWhiteStartPiece(b1W);
        this.board.get(WHITE_1BISHOP_X).get(WHITE_1BISHOP_Y).setPiece(b1W);
 
-       Rook b2W = new Rook(this.board.get(WHITE_2BISHOP_X).get(WHITE_2BISHOP_Y), Colour.White);
+       Bishop b2W = new Bishop(this.board.get(WHITE_2BISHOP_X).get(WHITE_2BISHOP_Y), Colour.White);
        this.addWhiteStartPiece(b2W);
        this.board.get(WHITE_2BISHOP_X).get(WHITE_2BISHOP_Y).setPiece(b2W);
        
