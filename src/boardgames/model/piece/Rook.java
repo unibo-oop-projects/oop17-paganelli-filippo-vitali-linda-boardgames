@@ -30,7 +30,7 @@ public class Rook extends Piece{
      
         checkRangeMoves(moves);
        /* checkPieceBoxMoves(moves, this);*/
-       /* checkBoxMoves(moves,b);*/
+       checkBoxMoves(this,moves,b);
         return moves;
     }
 

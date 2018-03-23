@@ -93,7 +93,7 @@ public class ChessBoard extends Board{
        this.addWhiteStartPiece(kW);
        this.board.get(WHITE_KING_X).get(WHITE_KING_Y).setPiece(kW);
        
-       King kB = new King(this.board.get(BLACK_KING_X).get(BLACK_KING_Y), Colour.White);
+       King kB = new King(this.board.get(BLACK_KING_X).get(BLACK_KING_Y), Colour.Black);
        this.addBlackStartPiece(kB);
        this.board.get(BLACK_KING_X).get(BLACK_KING_Y).setPiece(kB);
        
@@ -101,7 +101,7 @@ public class ChessBoard extends Board{
        this.addWhiteStartPiece(qW);
        this.board.get(WHITE_QUEEN_X).get(WHITE_QUEEN_Y).setPiece(qW);
        
-       Queen qB = new Queen(this.board.get(BLACK_QUEEN_X).get(BLACK_QUEEN_Y), Colour.White);
+       Queen qB = new Queen(this.board.get(BLACK_QUEEN_X).get(BLACK_QUEEN_Y), Colour.Black);
        this.addBlackStartPiece(qB);
        this.board.get(BLACK_QUEEN_X).get(BLACK_QUEEN_Y).setPiece(qB);
        

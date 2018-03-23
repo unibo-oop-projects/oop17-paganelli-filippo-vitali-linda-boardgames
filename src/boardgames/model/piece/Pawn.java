@@ -50,7 +50,7 @@ public class Pawn extends Piece{
          }
         
         this.checkRangeMoves(moves);
-        this.checkBoxMoves(moves, b);
+        this.checkBoxMoves(this,moves, b);
         return moves;
     }
 

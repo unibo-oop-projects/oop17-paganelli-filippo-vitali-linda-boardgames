@@ -57,24 +57,25 @@ public abstract class Piece{
     }
 
     public void checkRangeMoves(List<Box> moves) {
-        for (int i = 0; i < moves.size(); i++) {
-          
-            int x = moves.get(i).getX();
-            int y = moves.get(i).getY();
-            
-            
-            
-        }
+  
+        for(int i=0;i<moves.size();i++) {
+            if((moves.get(i).getX() < 0) || (moves.get(i).getX() > BOARD_SIZE) 
+                    || (moves.get(i).getY() < 0) || (moves.get(i).getY() > BOARD_SIZE)) {
+                moves.remove(i);
+                i--;
+            }
+        };
     }
 
-    public void checkBoxMoves(List<Box> moves, Board b){
+    public void checkBoxMoves(Piece p,List<Box> moves, Board b){
         
         for(int i = 0; i < moves.size(); i++) {
             Box a = b.getBox(moves.get(i).getX(), moves.get(i).getY());
             
            if(!a.isEmpty()) {
-               if(a.getPiece().getColour() == moves.get(i).getPiece().getColour()) {
+               if(p.getColour() == a.getPiece().getColour()) {
                    moves.remove(i);
+                   i--;
                }
            }
         }

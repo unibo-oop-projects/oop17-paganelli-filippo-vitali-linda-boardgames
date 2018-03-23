@@ -31,7 +31,7 @@ public class Bishop extends Piece{
         }
 
         checkRangeMoves(moves);
-        checkBoxMoves(moves,b);
+        checkBoxMoves(this,moves,b);
         return moves;
         
     }

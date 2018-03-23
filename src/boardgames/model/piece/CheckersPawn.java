@@ -29,7 +29,7 @@ public class CheckersPawn extends Piece{
         moves.add(new Box(x-1, y+1, null));   
         
         checkRangeMoves(moves);
-        checkBoxMoves(moves, b);
+        checkBoxMoves(this,moves, b);
         return moves;
         
     }

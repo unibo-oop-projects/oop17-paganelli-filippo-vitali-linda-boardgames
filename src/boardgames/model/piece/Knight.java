@@ -31,7 +31,7 @@ public class Knight extends Piece{
         moves.add(new Box(x-1, y-2, null));
         
         checkRangeMoves(moves);
-      /*  checkBoxMoves(moves,b);*/
+        checkBoxMoves(this,moves,b);
         return moves;
     }
 
