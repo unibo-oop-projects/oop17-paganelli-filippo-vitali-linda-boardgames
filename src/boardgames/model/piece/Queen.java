@@ -32,7 +32,10 @@ public class Queen extends Piece{
                 if(b.getBox(x, i).getPiece().getColour() != this.getColour()) {
                     moves.add(new Box(x,i,null));
                     i = BOARD_SIZE;
+                } else {
+                    i = BOARD_SIZE;
                 }
+                
             } else {
                 /*il box è libero e quindi posso andarci sopra*/
                 moves.add(new Box(x,i,null));
@@ -48,7 +51,9 @@ public class Queen extends Piece{
                  * cioè lo mangio*/
                 if(b.getBox(x, i).getPiece().getColour() != this.getColour()) {
                     moves.add(new Box(x,i,null));
-                    i = BOARD_SIZE;
+                    i = 0;
+                } else {
+                    i = 0;
                 }
             } else {
                 /*il box è libero e quindi posso andarci sopra*/
@@ -65,6 +70,8 @@ public class Queen extends Piece{
                 if(b.getBox(i, y).getPiece().getColour() != this.getColour()) {
                     moves.add(new Box(i,y,null));
                     i = BOARD_SIZE;
+                } else {
+                    i = BOARD_SIZE;
                 }
             } else {
                 /*il box è libero e quindi posso andarci sopra*/
@@ -80,7 +87,9 @@ public class Queen extends Piece{
                  * cioè lo mangio*/
                 if(b.getBox(i, y).getPiece().getColour() != this.getColour()) {
                     moves.add(new Box(i,y,null));
-                    i = BOARD_SIZE;
+                    i = 0;
+                } else {
+                    i = 0;
                 }
             } else {
                 /*il box è libero e quindi posso andarci sopra*/

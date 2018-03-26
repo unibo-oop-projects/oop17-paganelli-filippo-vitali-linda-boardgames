@@ -80,17 +80,6 @@ public abstract class Piece{
            }
         }
     }
-    
-    
-//    public void checkPieceBoxMoves(List<Box> moves, Piece p) {
-//        
-//       for(int i =0; i<moves.size();i++) {
-//           if((moves.get(i).getX() == p.getBox().getX()) && (moves.get(i).getY() == p.getBox().getY())){
-//               moves.remove(i);
-//           }
-//       }
-//    }
-    
     /*
      * 
      */
