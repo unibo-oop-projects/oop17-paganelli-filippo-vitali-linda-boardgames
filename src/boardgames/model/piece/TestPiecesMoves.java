@@ -16,7 +16,7 @@ public class TestPiecesMoves {
         
         b.getAllBoxes().get(3).get(0).getPiece().possibleMoves(b).forEach(a -> System.out.println(a.toString()));
         
-        /*b.whiteStartPieces().forEach(a -> System.out.println(a.getBox().toString()));*/
+       /* b.whiteStartPieces().forEach(a -> System.out.println(a.getBox().toString()));*/
     }
 
 }

@@ -28,7 +28,8 @@ public class King extends Piece {
         moves.add(new Box(x - 1, y - 1, null));
         moves.add(new Box(x + 1, y - 1, null));
         moves.add(new Box(x - 1, y + 1, null));
-
+        
+        
         checkRangeMoves(moves);
         checkBoxMoves(this,moves,b);
         return moves;

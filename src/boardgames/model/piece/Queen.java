@@ -22,22 +22,75 @@ public class Queen extends Piece{
         int x = this.getBox().getX();
         int y = this.getBox().getY();
         List<Box> moves = new LinkedList<>();
+      
+        /*movimento dal basso verso alto*/
+        for(int i = y+1; i < BOARD_SIZE; i++) {
+            /*controllo se pezzo sopra è occupato*/
+            if(!b.getBox(x, i).isEmpty()) {
+                /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
+                 * cioè lo mangio*/
+                if(b.getBox(x, i).getPiece().getColour() != this.getColour()) {
+                    moves.add(new Box(x,i,null));
+                    i = BOARD_SIZE;
+                }
+            } else {
+                /*il box è libero e quindi posso andarci sopra*/
+                moves.add(new Box(x,i,null));
+            }
+        }
         
-        for (int i = y, x1 = x, x2 = x; i < BOARD_SIZE; i++) {
-            moves.add(new Box(++x1, i, null));
-            moves.add(new Box(--x2, i, null));
-        }
 
-        for (int i = y, x1 = x, x2 = x; i >= 0; i--) {
-            moves.add(new Box(++x1, i, null));
-            moves.add(new Box(--x2, i, null));
+        /*movimento dall alto verso basso*/
+        for(int i = y-1; i >= 0; i--) {
+            /*controllo se pezzo sopra è occupato*/
+            if(!b.getBox(x, i).isEmpty()) {
+                /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
+                 * cioè lo mangio*/
+                if(b.getBox(x, i).getPiece().getColour() != this.getColour()) {
+                    moves.add(new Box(x,i,null));
+                    i = BOARD_SIZE;
+                }
+            } else {
+                /*il box è libero e quindi posso andarci sopra*/
+                moves.add(new Box(x,i,null));
+            }
         }
-
-        for(int i = 0; i < BOARD_SIZE; i++ ) {
-            moves.add(new Box(i,y, null));
-            moves.add(new Box(x,i, null));
+        
+        /*movimento da sinistra verso destra*/
+        for(int i = x+1; i < BOARD_SIZE; i++) {
+            /*controllo se pezzo sopra è occupato*/
+            if(!b.getBox(i, y).isEmpty()) {
+                /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
+                 * cioè lo mangio*/
+                if(b.getBox(i, y).getPiece().getColour() != this.getColour()) {
+                    moves.add(new Box(i,y,null));
+                    i = BOARD_SIZE;
+                }
+            } else {
+                /*il box è libero e quindi posso andarci sopra*/
+                moves.add(new Box(i,y,null));
+            }
         }
-     
+        
+        /*movimento da destra verso sinistra*/
+        for(int i = x-1; i >= 0; i--) {
+            /*controllo se pezzo sopra è occupato*/
+            if(!b.getBox(i, y).isEmpty()) {
+                /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
+                 * cioè lo mangio*/
+                if(b.getBox(i, y).getPiece().getColour() != this.getColour()) {
+                    moves.add(new Box(i,y,null));
+                    i = BOARD_SIZE;
+                }
+            } else {
+                /*il box è libero e quindi posso andarci sopra*/
+                moves.add(new Box(i,y,null));
+            }
+        }
+        
+        
+        /* MANCANO MOVIMENTI DIAGONALI*/
+        
         checkRangeMoves(moves);
         checkBoxMoves(this,moves,b);
         return moves;
