@@ -24,7 +24,7 @@ public class Rook extends Piece{
         List<Box> moves = new LinkedList<>();
 
         /*movimento dal basso verso alto*/
-        for(int i = y+1; i < BOARD_SIZE; i++) {
+        for(int i = y+1; i <= BOARD_SIZE; i++) {
             /*controllo se pezzo sopra è occupato*/
             if(!b.getBox(x, i).isEmpty()) {
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
@@ -62,7 +62,7 @@ public class Rook extends Piece{
         }
         
         /*movimento da sinistra verso destra*/
-        for(int i = x+1; i < BOARD_SIZE; i++) {
+        for(int i = x+1; i <= BOARD_SIZE; i++) {
             /*controllo se pezzo sopra è occupato*/
             if(!b.getBox(i, y).isEmpty()) {
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
