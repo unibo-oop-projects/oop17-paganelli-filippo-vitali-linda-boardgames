@@ -8,8 +8,6 @@ import boardgames.model.board.Box;
 import boardgames.utility.Colour;
 
 public class Rook extends Piece{
-
-    private final static int BOARD_SIZE = 8;
     
     public Rook(Box current, Colour c) {
         this.setBox(current);

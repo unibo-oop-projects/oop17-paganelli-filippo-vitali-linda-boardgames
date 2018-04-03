@@ -39,8 +39,8 @@ public class ChessBoard extends Board{
     private final static int BLACK_2ROOK_X = 7;
     private final static int BLACK_2ROOK_Y = 7;
     
-    private final static int WHITE_1BISHOP_X = 3;
-    private final static int WHITE_1BISHOP_Y = 3;
+    private final static int WHITE_1BISHOP_X = 2;
+    private final static int WHITE_1BISHOP_Y = 0;
     
     private final static int WHITE_2BISHOP_X = 5;
     private final static int WHITE_2BISHOP_Y = 0;
@@ -54,8 +54,8 @@ public class ChessBoard extends Board{
     private final static int WHITE_1KNIGHT_X = 1;
     private final static int WHITE_1KNIGHT_Y = 0;
     
-    private final static int WHITE_2KNIGHT_X = 6;
-    private final static int WHITE_2KNIGHT_Y = 0;
+    private final static int WHITE_2KNIGHT_X = 4;
+    private final static int WHITE_2KNIGHT_Y = 4;
     
     private final static int BLACK_1KNIGHT_X = 1;
     private final static int BLACK_1KNIGHT_Y = 7;
