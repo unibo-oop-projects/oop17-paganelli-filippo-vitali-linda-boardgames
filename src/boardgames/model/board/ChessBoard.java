@@ -66,9 +66,9 @@ public class ChessBoard extends Board{
     
     public ChessBoard () {
         this.board = new LinkedList<>();
-        for(int i = 0; i < BOARD_SIZE; i++) {
+        for(int i = 0; i <= BOARD_SIZE; i++) {
             this.board.add(new LinkedList<Box>());
-            for(int y = 0; y < BOARD_SIZE;y++) {
+            for(int y = 0; y <= BOARD_SIZE;y++) {
                 this.board.get(i).add(new Box(i,y,null));
             }
         }
@@ -156,7 +156,15 @@ public class ChessBoard extends Board{
        
     }
 
-    public boolean isCheckMate() {
+    public boolean isCheckMate(Piece King) {
+        
+        /*
+         *    INSERISCO TUTTE LE POSSIBILI MOSSE DEI PEZZI DELL AVVERSARIO (CIOE' GIOCATORE
+         *    CON COLORE OPPOSTO A QUELLO DEL RE PASSATO COME ARGOMENTO)IN UNA LISTA: SE 
+         *    QUESTA LISTA CONTIENE TUTTE LE MOSSE DEL RE PASSATO COME ARGOMENTO 
+         *    SIGNIFICA CHE E' SCACCO MATTO
+         */
+        
         return false;
     }
 

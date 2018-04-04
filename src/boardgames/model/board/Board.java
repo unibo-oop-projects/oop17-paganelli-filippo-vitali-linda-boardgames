@@ -7,7 +7,7 @@ import boardgames.model.piece.Piece;
 
 public abstract class Board {
 
-    protected final static int BOARD_SIZE = 8;
+    protected final static int BOARD_SIZE = 7;
     protected List<List<Box>> board;
     private List<Piece> whiteStartPieces = new LinkedList<>();
     private List<Piece> blackStartPieces = new LinkedList<>();
@@ -44,7 +44,7 @@ public abstract class Board {
         this.blackStartPieces.add(p);
     }
     public boolean checkBox(int x, int y) {
-        if(((x < 0) || (x >= BOARD_SIZE)) || ((y < 0) || (y >= BOARD_SIZE))){
+        if(((x < 0) || (x > BOARD_SIZE)) || ((y < 0) || (y > BOARD_SIZE))){
             return false;
         }
         return true;

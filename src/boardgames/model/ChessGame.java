@@ -30,12 +30,5 @@ public class ChessGame implements Game {
         return null;
     }
     
-    /*campo board, due campi player
-     * 
-     * 
-     * 
-     * 
-     * 
-     * */
 
 }

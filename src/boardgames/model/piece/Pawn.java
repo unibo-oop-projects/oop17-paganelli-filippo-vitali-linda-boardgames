@@ -25,11 +25,15 @@ public class Pawn extends Piece{
         List<Box> moves = new LinkedList<>();
         
         if(isFirstMove) {
-            moves.add(new Box(x,y+2,null));
-            this.isFirstMove = false;
+            if((b.getBox(x, y+2).isEmpty()) && (b.getBox(x, y+1).isEmpty())) {
+                moves.add(new Box(x,y+2,null));
+                this.isFirstMove = false;
+            }
         }
         
-        moves.add(new Box(x,y+1,null));
+        if(b.getBox(x, y+1).isEmpty()) {
+            moves.add(new Box(x,y+1,null));
+        }
         
        /*  check if there is a piece of the opponent in the 
         *  box north-east of the piece
