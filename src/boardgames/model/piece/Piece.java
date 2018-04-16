@@ -9,15 +9,18 @@ import boardgames.utility.*;
 public abstract class Piece{
 
     protected final static int BOARD_SIZE = 7;
-    private Box position = null;
-    private String name = null;
-    private Colour colour = null;
-
+    private Box position;
+    private String name;
+    private Colour colour;
+    private Optional<Box> pos = Optional.ofNullable(position);
+    private Optional<Colour> col = Optional.ofNullable(colour);
+    private Optional<String> pieceName = Optional.ofNullable(name);
+    
     /*
      * ritorna il box su cui si trova il pezzo, se null significa che è morto
      */
     public Box getBox() {
-        return this.position;
+        return this.pos.get();
     }
 
     /*
@@ -32,7 +35,7 @@ public abstract class Piece{
      * ritorna il colore del pezzo e quindi se è del giocatore 1 o del giocatore 2
      */
     public Colour getColour() {
-        return colour;
+        return this.col.get();
     }
 
     /*
@@ -53,7 +56,7 @@ public abstract class Piece{
      * 
      */
     public String getName() {
-        return this.name;
+        return this.pieceName.get();
     }
 
     public void checkRangeMoves(List<Box> moves) {

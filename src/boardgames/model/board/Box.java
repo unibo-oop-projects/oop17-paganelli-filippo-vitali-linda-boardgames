@@ -1,12 +1,18 @@
 package boardgames.model.board;
 
+
+import java.util.Optional;
+
 import boardgames.model.piece.Piece;
 import boardgames.utility.Pair;
 
+
 public class Box extends Pair<Integer, Integer> {
 
-    private Piece current = null;
+    private Piece current;
 
+    private Optional<Piece> cu = Optional.ofNullable(current);
+    
     public Box(Integer x, Integer y, Piece p) {
         super(x, y);
         this.current = p;
@@ -16,11 +22,7 @@ public class Box extends Pair<Integer, Integer> {
      * ritorna true se il box è vuoto da un pezzo altrimenti false
      */
     public boolean isEmpty() {
-        if (this.current == null) {
-            return true;
-        } else {
-            return false;
-        }
+        return !this.cu.isPresent();
     }
 
     /*
@@ -36,7 +38,7 @@ public class Box extends Pair<Integer, Integer> {
      * 
      */
     public Piece getPiece() {
-        return this.current;
+        return this.cu.get();
     }
 
     @Override
