@@ -9,47 +9,49 @@ import boardgames.utility.*;
 public abstract class Piece{
 
     protected final static int BOARD_SIZE = 7;
-    private Box position;
-    private String name;
-    private Colour colour;
-    private Optional<Box> pos = Optional.ofNullable(position);
-    private Optional<Colour> col = Optional.ofNullable(colour);
-    private Optional<String> pieceName = Optional.ofNullable(name);
+    private Optional<Box> piecePosition = Optional.empty();
+    private Optional<Colour> pieceColour = Optional.empty();
+    private Optional<String> pieceName = Optional.empty();
+    
+    public Piece(final Box piecePosition, final Colour pieceColour) {
+        this.piecePosition = Optional.of(piecePosition);
+        this.pieceColour = Optional.of(pieceColour);
+    }
     
     /*
      * ritorna il box su cui si trova il pezzo, se null significa che è morto
      */
     public Box getBox() {
-        return this.pos.get();
+        return this.piecePosition.get();
     }
 
     /*
      * imposta il box su cui si trova il pezzo
      * 
      */
-    public void setBox(Box current) {
-        this.position = current;
+    public void setBox(final Box piecePosition) {
+        this.piecePosition = Optional.of(piecePosition);
     }
 
     /*
      * ritorna il colore del pezzo e quindi se è del giocatore 1 o del giocatore 2
      */
     public Colour getColour() {
-        return this.col.get();
+        return this.pieceColour.get();
     }
 
     /*
      * 
      */
-    public void setColour(Colour c) {
-        this.colour = c;
+    public void setColour(final Colour pieceColour) {
+        this.pieceColour = Optional.of(pieceColour);
     }
 
     /*
      * 
      */
-    public void setName(String name) {
-        this.name = name;
+    public void setName(final String name) {
+        this.pieceName = Optional.of(name);
     }
 
     /*
@@ -67,7 +69,7 @@ public abstract class Piece{
                 moves.remove(i);
                 i--;
             }
-        };
+        }
     }
 
     public void checkBoxMoves(Piece p,List<Box> moves, Board b){

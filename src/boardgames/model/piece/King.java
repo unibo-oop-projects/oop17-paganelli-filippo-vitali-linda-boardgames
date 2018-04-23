@@ -9,9 +9,8 @@ import boardgames.utility.*;
 
 public class King extends Piece {
 
-    public King(Box current, Colour c) {
-        this.setBox(current);
-        this.setColour(c);
+    public King(final Box piecePosition, final Colour pieceColour) {
+        super(piecePosition, pieceColour);
         this.setName("King");
     }
 

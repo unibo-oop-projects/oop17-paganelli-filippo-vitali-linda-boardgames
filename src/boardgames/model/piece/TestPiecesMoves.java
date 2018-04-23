@@ -14,10 +14,12 @@ public class TestPiecesMoves {
         Board b = new ChessBoard();
         b.reset();
        
-        b.getAllBoxes().get(4).get(4).getPiece().possibleMoves(b).forEach(a -> System.out.println(a.toString()));
-        System.out.println(b.getAllBoxes().get(4).get(4).getPiece().toString());
-        System.out.println(b.getAllBoxes().get(4).get(4).getPiece().possibleMoves(b).size());
+        for (int i = 1; i < 6; i++) {
+        b.getAllBoxes().get(i).get(1).getPiece().possibleMoves(b).forEach(a -> System.out.println(a.toString()));
+        System.out.println(b.getAllBoxes().get(i).get(1).getPiece().toString());
+        System.out.println(b.getAllBoxes().get(i).get(1).getPiece().possibleMoves(b).size());
        /* b.whiteStartPieces().forEach(a -> System.out.println(a.getBox().toString()));*/
-    }
+        }
 
+    }
 }

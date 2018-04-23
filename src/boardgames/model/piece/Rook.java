@@ -9,17 +9,16 @@ import boardgames.utility.Colour;
 
 public class Rook extends Piece{
     
-    public Rook(Box current, Colour c) {
-        this.setBox(current);
-        this.setColour(c);
+    public Rook(final Box piecePosition, final Colour pieceColour) {
+        super(piecePosition, pieceColour);
         this.setName("Rook");
     }
     
     @Override
     public List<Box> possibleMoves(Board b) {
-        int x = this.getBox().getX();
-        int y = this.getBox().getY();
-        List<Box> moves = new LinkedList<>();
+        final int x = this.getBox().getX();
+        final int y = this.getBox().getY();
+        final List<Box> moves = new LinkedList<>();
 
         /*movimento dal basso verso alto*/
         for(int i = y+1; i <= BOARD_SIZE; i++) {

@@ -7,18 +7,15 @@ import boardgames.utility.*;
 
 public class Bishop extends Piece{
 
-  
-    
-    public Bishop(Box b, Colour c) {
-        this.setBox(b);
-        this.setColour(c);
+    public Bishop(final Box piecePosition, final Colour pieceColour) {
+        super(piecePosition, pieceColour);
         this.setName("Bishop");
     }
 
     public List<Box> possibleMoves(Board b) {
-        int x = this.getBox().getX();
-        int y = this.getBox().getY();
-        List<Box> moves = new LinkedList<>();
+        final int x = this.getBox().getX();
+        final int y = this.getBox().getY();
+        final List<Box> moves = new LinkedList<>();
 
         
         /*movimento nord-ovest*/

@@ -9,20 +9,18 @@ import boardgames.utility.Colour;
 
 public class Pawn extends Piece{
 
-    private boolean isFirstMove = true;
-    
-    public Pawn(Box current, Colour c) {
-        this.setBox(current);
-        this.setColour(c);
+    private boolean isFirstMove = true;  
+    public Pawn(final Box piecePosition, final Colour pieceColour) {
+        super(piecePosition, pieceColour);
         this.setName("Pawn");
     }
 
     
     @Override
     public List<Box> possibleMoves(Board b) {
-        int x = this.getBox().getX();
-        int y = this.getBox().getY();
-        List<Box> moves = new LinkedList<>();
+        final int x = this.getBox().getX();
+        final int y = this.getBox().getY();
+        final List<Box> moves = new LinkedList<>();
         
         if(isFirstMove) {
             if((b.getBox(x, y+2).isEmpty()) && (b.getBox(x, y+1).isEmpty())) {

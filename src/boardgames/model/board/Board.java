@@ -8,7 +8,7 @@ import boardgames.model.piece.Piece;
 public abstract class Board {
 
     protected final static int BOARD_SIZE = 7;
-    protected List<List<Box>> board;
+    protected List<List<Box>> allPiecesOnBoard;
     private List<Piece> whiteStartPieces = new LinkedList<>();
     private List<Piece> blackStartPieces = new LinkedList<>();
     
@@ -18,32 +18,32 @@ public abstract class Board {
     public abstract Piece promotion();
     
     
-    public Box getBox(int x, int y) {
+    public Box getBox(final int x, final int y) {
         this.checkBox(x,y);
-        return this.board.get(x).get(y);
+        return this.allPiecesOnBoard.get(x).get(y);
     }
 
     public List<List<Box>> getAllBoxes() {
-        return this.board;
+        return this.allPiecesOnBoard;
     }
 
-    public List<Piece> whiteStartPieces() {
+    public List<Piece> getWhiteStartPieces() {
         return this.whiteStartPieces;
    }
     
 
-    public void addWhiteStartPiece(Piece p) {
-        this.whiteStartPieces.add(p);
+    public void addWhiteStartPiece(final Piece pieceAdded) {
+        this.whiteStartPieces.add(pieceAdded);
     }
 
-    public List<Piece> blackStartPieces() {
+    public List<Piece> getBlackStartPieces() {
         return this.blackStartPieces;
     }
 
-    public void addBlackStartPiece(Piece p) {
-        this.blackStartPieces.add(p);
+    public void addBlackStartPiece(final Piece pieceAdded) {
+        this.blackStartPieces.add(pieceAdded);
     }
-    public boolean checkBox(int x, int y) {
+    public boolean checkBox(final int x, final int y) {
         if(((x < 0) || (x > BOARD_SIZE)) || ((y < 0) || (y > BOARD_SIZE))){
             return false;
         }
