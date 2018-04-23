@@ -2,6 +2,7 @@ package boardgames.view;
 
 import java.awt.Color;
 import java.awt.GridLayout;
+import java.awt.Toolkit;
 
 import javax.swing.GroupLayout;
 import javax.swing.JButton;
@@ -24,10 +25,10 @@ import boardgames.controller.StopwatchImplThread;
  */
 public class BoardViewImpl {
 
-    private static final int CONSOLE_WIDTH = 6;
-    private static final int CONSOLE_HEIGHT = 10;
+    private static final double CONSOLE_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth()*0.005;
+    private static final double CONSOLE_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight()*0.001;
     private static final int NUM_BUTTONS_PER_ROWS = 9;
-    private static final int CHESSBOARD_SIDE = 563;
+    private static final double CHESSBOARD_SIDE = Toolkit.getDefaultToolkit().getScreenSize().getHeight()*0.6;
 
     private static final String TITLE = "Board Games";
     private static final String EXIT_BUTTON = "Exit";
@@ -37,22 +38,7 @@ public class BoardViewImpl {
   //  private static final String INITIAL_TEXT_PART1 = "Welcome to BoardGames! A ";
    // private static final String INITIAL_TEXT_PART2 = "match begins between Player1 and Player2!";
 
-  /*private static final String BLACK_BISHOP_CHESS_PATH = "/Black Bishop (Chess).png";
-    private static final String WHITE_BISHOP_CHESS_PATH = "/White Bishop (Chess).png";
-    private static final String BLACK_KING_CHESS_PATH = "/Black King (Chess).png";
-    private static final String WHITE_KING_CHESS_PATH = "/White King (Chess).png";
-    private static final String BLACK_KNIGHT_CHESS_PATH = "/Black Knight (Chess).png";
-    private static final String WHITE_KNIGHT_CHESS_PATH = "/White Knight (Chess).png";
-    private static final String BLACK_QUEEN_CHESS_PATH = "/Black Queen (Chess).png";
-    private static final String WHITE_QUEEN_CHESS_PATH = "/White Queen (Chess).png";
-    private static final String BLACK_ROOK_CHESS_PATH = "/Black Rook (Chess).png";
-    private static final String WHITE_ROOK_CHESS_PATH = "/White Rook (Chess).png";
-    private static final String BLACK_PAWN_CHESS_PATH = "/Black Pawn (Chess).png";
-    private static final String WHITE_PAWN_CHESS_PATH = "/White Pawn (Chess).png";
-    private static final String BLACK_MEN_CHECKERS_PATH = "/Black Men (Checkers).png";
-    private static final String WHITE_MEN_CHECKERS_PATH = "/White Men (Checkers).png";
-    private static final String BLACK_KING_CHECKERS_PATH = "/Black King (Checkers).png";
-    private static final String WHITE_KING_CHECKERS_PATH = "/White King (Checkers).png";*/
+
     
     private static JTextArea stopwatchArea = new JTextArea("00:00:00");
     private StopwatchImplThread stopwatchThread = new StopwatchImplThread();
@@ -78,8 +64,8 @@ public class BoardViewImpl {
          * will be updated. It has a line-wrap method (="andata a capo automatica"),
          * that spilts the sentence if too long. A vertical scrollbar will appear,
          * if necessary, but an horizontal one will NEVER due to the wrap method.*/
-        final JTextArea console = new JTextArea(CONSOLE_WIDTH, CONSOLE_HEIGHT);
-        console.setEditable(false); 
+        final JTextArea console = new JTextArea((int)CONSOLE_WIDTH, (int)CONSOLE_HEIGHT);
+        console.setEditable(true); 
         console.setLineWrap(true);
         console.setWrapStyleWord(true);
       //  console.setText(INITIAL_TEXT_PART1 + "chess" + INITIAL_TEXT_PART2);
@@ -98,6 +84,7 @@ public class BoardViewImpl {
          * start. Otherwise, the thread will be marked as "STOPPED" or
          * "INTERRUPTED" and an IllegalStateException will be thrown.*/
         final JButton exitButton = new JButton(EXIT_BUTTON);
+        
         exitButton.addActionListener(jb -> { 
                     final int isQuitting = JOptionPane.showConfirmDialog(this.myFrame, "Do you really want to quit the match?", 
                             "Quitting...", JOptionPane.YES_NO_OPTION);
@@ -145,7 +132,7 @@ public class BoardViewImpl {
                 .addComponent(graveyardPlayer1)
                 .addComponent(stopwatchPanel, 0, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE))
                     .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
-                        .addComponent(gridPanel, 0, CHESSBOARD_SIDE, Short.MAX_VALUE)
+                        .addComponent(gridPanel, 0,(int) CHESSBOARD_SIDE, Short.MAX_VALUE)
                         .addComponent(consoleContainer))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                            .addComponent(graveyardPlayer2)
@@ -155,7 +142,7 @@ public class BoardViewImpl {
         centralPanelLayout.setVerticalGroup(centralPanelLayout.createSequentialGroup()
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
                           .addComponent(graveyardPlayer1)
-                        .addComponent(gridPanel, 0, CHESSBOARD_SIDE, Short.MAX_VALUE)
+                        .addComponent(gridPanel, 0, (int)CHESSBOARD_SIDE, Short.MAX_VALUE)
                           .addComponent(graveyardPlayer2))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addGroup(centralPanelLayout.createSequentialGroup()
@@ -174,7 +161,7 @@ public class BoardViewImpl {
         this.myFrame.pack();
         this.myFrame.setVisible(true);
         this.myFrame.setLocationRelativeTo(null); /*Sets the frame at the center of my desktop*/
-        this.myFrame.setResizable(false);
+        this.myFrame.setResizable(true);
 
         /* Starts the stopwatch thread. Start() method is used because, 
          * otherwise, with run() method we won't create a new thread to
