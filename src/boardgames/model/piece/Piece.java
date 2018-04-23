@@ -61,7 +61,18 @@ public abstract class Piece{
         return this.pieceName.get();
     }
 
-    public void checkRangeMoves(List<Box> moves) {
+    public boolean checkRange(final int x, final int y) {
+        if((x < 0) || (x > BOARD_SIZE)){
+            return false;
+        } else if((y < 0) || (x > BOARD_SIZE)) {
+            return false;
+        } else {
+            return true;
+        }
+    }
+    
+    
+    public void checkRangeMoves(final List<Box> moves) {
   
         for(int i=0;i<moves.size();i++) {
             if((moves.get(i).getX() < 0) || (moves.get(i).getX() > BOARD_SIZE) 
@@ -72,10 +83,10 @@ public abstract class Piece{
         }
     }
 
-    public void checkBoxMoves(Piece p,List<Box> moves, Board b){
+    public void checkBoxMoves(final Piece p,final List<Box> moves,final Board b){
         
         for(int i = 0; i < moves.size(); i++) {
-            Box a = b.getBox(moves.get(i).getX(), moves.get(i).getY());
+            final Box a = b.getBox(moves.get(i).getX(), moves.get(i).getY());
             
            if(!a.isEmpty()) {
                if(p.getColour() == a.getPiece().getColour()) {
@@ -85,6 +96,7 @@ public abstract class Piece{
            }
         }
     }
+    
     /*
      * 
      */

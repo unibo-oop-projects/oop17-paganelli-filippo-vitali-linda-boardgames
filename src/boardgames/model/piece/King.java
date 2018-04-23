@@ -14,7 +14,7 @@ public class King extends Piece {
         this.setName("King");
     }
 
-    public List<Box> possibleMoves(Board b) {
+    public List<Box> possibleMoves(final Board b) {
         final int x = this.getBox().getX();
         final int y = this.getBox().getY();
         final List<Box> moves = new LinkedList<>();

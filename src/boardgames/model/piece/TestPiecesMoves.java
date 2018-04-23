@@ -14,7 +14,7 @@ public class TestPiecesMoves {
         Board b = new ChessBoard();
         b.reset();
        
-        for (int i = 1; i < 6; i++) {
+        for (int i = 0; i < 8; i++) {
         b.getAllBoxes().get(i).get(1).getPiece().possibleMoves(b).forEach(a -> System.out.println(a.toString()));
         System.out.println(b.getAllBoxes().get(i).get(1).getPiece().toString());
         System.out.println(b.getAllBoxes().get(i).get(1).getPiece().possibleMoves(b).size());

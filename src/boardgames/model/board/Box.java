@@ -11,7 +11,7 @@ public class Box extends Pair<Integer, Integer> {
 
     private Optional<Piece> pieceInBox = Optional.empty();
     
-    public Box(Integer x, Integer y, Piece currentPiece) {
+    public Box(final Integer x,final Integer y,final Piece currentPiece) {
         super(x, y);
         this.pieceInBox = Optional.ofNullable(currentPiece);
     }
