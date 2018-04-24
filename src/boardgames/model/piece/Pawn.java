@@ -16,6 +16,8 @@ public class Pawn extends Piece{
     }
 
     
+    
+    
     @Override
     public List<Box> possibleMoves(final Board b) {
         final int x = this.getBox().getX();
