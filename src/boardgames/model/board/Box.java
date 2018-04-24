@@ -9,28 +9,26 @@ import boardgames.utility.Pair;
 
 public class Box extends Pair<Integer, Integer> {
 
-    private Piece current;
-
-    private Optional<Piece> cu = Optional.ofNullable(current);
+    private Optional<Piece> pieceInBox = Optional.empty();
     
-    public Box(Integer x, Integer y, Piece p) {
+    public Box(final Integer x,final Integer y,final Piece currentPiece) {
         super(x, y);
-        this.current = p;
+        this.pieceInBox = Optional.ofNullable(currentPiece);
     }
 
     /*
      * ritorna true se il box è vuoto da un pezzo altrimenti false
      */
     public boolean isEmpty() {
-        return !this.cu.isPresent();
+        return !this.pieceInBox.isPresent();
     }
 
     /*
      * imposta il pezzo passato nel box
      * 
      */
-    public void setPiece(Piece p) {
-        this.current = p;
+    public void setPiece(final Piece currentPiece) {
+        this.pieceInBox = Optional.ofNullable(currentPiece);
     }
 
     /*
@@ -38,7 +36,7 @@ public class Box extends Pair<Integer, Integer> {
      * 
      */
     public Piece getPiece() {
-        return this.cu.get();
+        return this.pieceInBox.get();
     }
 
     @Override

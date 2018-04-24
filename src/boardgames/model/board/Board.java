@@ -8,46 +8,49 @@ import boardgames.model.piece.Piece;
 public abstract class Board {
 
     protected final static int BOARD_SIZE = 7;
-    protected List<List<Box>> board;
-    private List<Piece> whiteStartPieces = new LinkedList<>();
-    private List<Piece> blackStartPieces = new LinkedList<>();
+    protected List<List<Box>> allPiecesOnBoard;
+    final private List<Piece> whiteStartPieces;
+    final private List<Piece> blackStartPieces;
     
+    public Board() {
+        this.allPiecesOnBoard = new LinkedList<>();
+        this.whiteStartPieces = new LinkedList<>();
+        this.blackStartPieces = new LinkedList<>();
+    }
     
     public abstract void reset();
  
     public abstract Piece promotion();
     
     
-    public Box getBox(int x, int y) {
+    public Box getBox(final int x, final int y) {
         this.checkBox(x,y);
-        return this.board.get(x).get(y);
+        return this.allPiecesOnBoard.get(x).get(y);
     }
 
     public List<List<Box>> getAllBoxes() {
-        return this.board;
+        return this.allPiecesOnBoard;
     }
 
-    public List<Piece> whiteStartPieces() {
+    public List<Piece> getWhiteStartPieces() {
         return this.whiteStartPieces;
    }
     
 
-    public void addWhiteStartPiece(Piece p) {
-        this.whiteStartPieces.add(p);
+    public void addWhiteStartPiece(final Piece pieceAdded) {
+        this.whiteStartPieces.add(pieceAdded);
     }
 
-    public List<Piece> blackStartPieces() {
+    public List<Piece> getBlackStartPieces() {
         return this.blackStartPieces;
     }
 
-    public void addBlackStartPiece(Piece p) {
-        this.blackStartPieces.add(p);
+    public void addBlackStartPiece(final Piece pieceAdded) {
+        this.blackStartPieces.add(pieceAdded);
     }
-    public boolean checkBox(int x, int y) {
-        if(((x < 0) || (x > BOARD_SIZE)) || ((y < 0) || (y > BOARD_SIZE))){
-            return false;
-        }
-        return true;
+    public boolean checkBox(final int x, final int y) {
+        return ((x < 0) || (x > BOARD_SIZE)) || ((y < 0) || (y > BOARD_SIZE));
+        
     }
 
 }

@@ -9,16 +9,15 @@ import boardgames.utility.*;
 
 public class King extends Piece {
 
-    public King(Box current, Colour c) {
-        this.setBox(current);
-        this.setColour(c);
+    public King(final Box piecePosition, final Colour pieceColour) {
+        super(piecePosition, pieceColour);
         this.setName("King");
     }
 
-    public List<Box> possibleMoves(Board b) {
-        int x = this.getBox().getX();
-        int y = this.getBox().getY();
-        List<Box> moves = new LinkedList<>();
+    public List<Box> possibleMoves(final Board b) {
+        final int x = this.getBox().getX();
+        final int y = this.getBox().getY();
+        final List<Box> moves = new LinkedList<>();
 
         moves.add(new Box(x + 1, y, null));
         moves.add(new Box(x, y + 1, null));

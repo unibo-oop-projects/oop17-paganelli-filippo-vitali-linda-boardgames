@@ -37,15 +37,16 @@ public class BoardViewImpl {
     private static final double CHESSBOARD_SIDE = Toolkit.getDefaultToolkit().getScreenSize().getHeight()
             * PERC_RESIZE_CHESSBOARD_SIDE;
 
-//    private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-    private static final String TITLE = "Board Games";
+
+    private static final String TITLE = "BoardsGames";
+    
     private static final String EXIT_BUTTON = "Exit";
     private static final String GRAVEYARD_P1 = " Player 1: Graveyard ";
     private static final String GRAVEYARD_P2 = " Player 2: Graveyard ";
     private static final String MATCH_TIME = "Match Time:";
-    // private static final String INITIAL_TEXT_PART1 = "Welcome to BoardGames! A ";
-    // private static final String INITIAL_TEXT_PART2 = "match begins between
-    // Player1 and Player2!";
+    
+    private static final String STARTGAME_STATEMENT1 = "Welcome to BoardGames! A new match between Player1 and Player2 begins! Ready?";
+
 
     private static JTextArea stopwatchArea = new JTextArea("00:00:00");
     private StopwatchImplThread stopwatchThread = new StopwatchImplThread();
@@ -80,7 +81,9 @@ public class BoardViewImpl {
         console.setEditable(false);
         console.setLineWrap(true);
         console.setWrapStyleWord(true);
-        // console.setText(INITIAL_TEXT_PART1 + "chess" + INITIAL_TEXT_PART2);
+
+        console.setText(" " + STARTGAME_STATEMENT1 + "\n");
+
         final JScrollPane consoleContainer = new JScrollPane(console);
         consoleContainer.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
 
@@ -97,6 +100,7 @@ public class BoardViewImpl {
          * IllegalStateException will be thrown.
          */
         final JButton exitButton = new JButton(EXIT_BUTTON);
+        
 
         exitButton.addActionListener(jb -> {
             final int isQuitting = JOptionPane.showConfirmDialog(this.myFrame, "Do you really want to quit the match?",
@@ -209,7 +213,7 @@ public class BoardViewImpl {
 
                         final ImageIcon icon = new ImageIcon(blackBishopChess);
                         jb = new JButton(icon);
-                        jb.setBackground(new Color(88, 56, 7));
+                        jb.setBackground(new Color(49,25, 4));
                     } else {
                         jb.setBackground(new Color(205, 189, 157));
                     }
@@ -244,7 +248,7 @@ public class BoardViewImpl {
      * This method updates the console below the chessboard grid, with different
      * statements, during the match.
      */
-    public void updateConsole() {
+    public static void updateConsoleLog() {
     }
 
     /**
@@ -257,3 +261,6 @@ public class BoardViewImpl {
         new BoardViewImpl();
     }
 }
+
+
+
