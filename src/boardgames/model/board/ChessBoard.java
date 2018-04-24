@@ -51,8 +51,8 @@ public class ChessBoard extends Board{
     private final static int WHITE_1KNIGHT_X = 1;
     private final static int WHITE_1KNIGHT_Y = 0;
     
-    private final static int WHITE_2KNIGHT_X = 4;
-    private final static int WHITE_2KNIGHT_Y = 4;
+    private final static int WHITE_2KNIGHT_X = 6;
+    private final static int WHITE_2KNIGHT_Y = 0;
     
     private final static int BLACK_1KNIGHT_X = 1;
     private final static int BLACK_1KNIGHT_Y = 7;
@@ -62,7 +62,7 @@ public class ChessBoard extends Board{
     
     
     public ChessBoard () {
-        this.allPiecesOnBoard = new LinkedList<>();
+        super();
         for(int i = 0; i <= BOARD_SIZE; i++) {
             this.allPiecesOnBoard.add(new LinkedList<Box>());
             for(int y = 0; y <= BOARD_SIZE;y++) {

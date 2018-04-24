@@ -9,9 +9,14 @@ public abstract class Board {
 
     protected final static int BOARD_SIZE = 7;
     protected List<List<Box>> allPiecesOnBoard;
-    private List<Piece> whiteStartPieces = new LinkedList<>();
-    private List<Piece> blackStartPieces = new LinkedList<>();
+    final private List<Piece> whiteStartPieces;
+    final private List<Piece> blackStartPieces;
     
+    public Board() {
+        this.allPiecesOnBoard = new LinkedList<>();
+        this.whiteStartPieces = new LinkedList<>();
+        this.blackStartPieces = new LinkedList<>();
+    }
     
     public abstract void reset();
  
@@ -44,10 +49,8 @@ public abstract class Board {
         this.blackStartPieces.add(pieceAdded);
     }
     public boolean checkBox(final int x, final int y) {
-        if(((x < 0) || (x > BOARD_SIZE)) || ((y < 0) || (y > BOARD_SIZE))){
-            return false;
-        }
-        return true;
+        return ((x < 0) || (x > BOARD_SIZE)) || ((y < 0) || (y > BOARD_SIZE));
+        
     }
 
 }

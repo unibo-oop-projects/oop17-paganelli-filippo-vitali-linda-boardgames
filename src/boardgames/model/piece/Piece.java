@@ -62,13 +62,7 @@ public abstract class Piece{
     }
 
     public boolean checkRange(final int x, final int y) {
-        if((x < 0) || (x > BOARD_SIZE)){
-            return false;
-        } else if((y < 0) || (x > BOARD_SIZE)) {
-            return false;
-        } else {
-            return true;
-        }
+        return !(((x < 0) || (x > BOARD_SIZE)) || ((y < 0) || (x > BOARD_SIZE)));
     }
     
     
@@ -88,11 +82,9 @@ public abstract class Piece{
         for(int i = 0; i < moves.size(); i++) {
             final Box a = b.getBox(moves.get(i).getX(), moves.get(i).getY());
             
-           if(!a.isEmpty()) {
-               if(p.getColour() == a.getPiece().getColour()) {
+           if((!a.isEmpty()) && (p.getColour() == a.getPiece().getColour())) {
                    moves.remove(i);
-                   i--;
-               }
+                   i--;       
            }
         }
     }
