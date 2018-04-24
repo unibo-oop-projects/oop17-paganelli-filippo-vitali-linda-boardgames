@@ -4,7 +4,7 @@ import boardgames.view.MenuView;
 import boardgames.view.MenuViewImpl;
 
 /**
- * Class that start the game.
+ * Class that starts the game.
  *
  */
 public final class ApplicationLauncher {

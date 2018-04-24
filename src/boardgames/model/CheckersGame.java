@@ -3,7 +3,7 @@ package boardgames.model;
 import boardgames.controller.GameController;
 import boardgames.controller.GameControllerImpl;
 import boardgames.model.board.Board;
-import boardgames.model.board.BoardImpl;
+//import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.board.CheckersBoard;
 import boardgames.model.piece.Piece;
@@ -15,7 +15,7 @@ import boardgames.utility.Colour;
  */
 public class CheckersGame implements Game {
     private boolean timed;
-    private BoardImpl board;
+//    private BoardImpl board;
     private Player whitePlayer;
     private Player blackPlayer;
     private GameController gameController;
@@ -28,7 +28,7 @@ public class CheckersGame implements Game {
      */
     public CheckersGame(final boolean isTimed) {
         this.timed = isTimed;
-        this.board = new CheckersBoard();
+//        this.board = new CheckersBoard();
         this.whitePlayer = new PlayerImpl(Colour.White);
         this.blackPlayer = new PlayerImpl(Colour.Black);
         this.gameController = new GameControllerImpl();
@@ -38,8 +38,9 @@ public class CheckersGame implements Game {
     public Board setBoard() {
         this.whitePlayer.getAllPieces();
         this.blackPlayer.getAllPieces();
-        this.board.reset();
-        return this.board;
+//        this.board.reset();
+//        return this.board;
+        return null;
     }
 
     @Override
