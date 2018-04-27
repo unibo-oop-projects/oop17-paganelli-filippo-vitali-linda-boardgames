@@ -4,7 +4,16 @@ import java.awt.Color;
 import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
+import javax.sound.midi.ControllerEventListener;
 import javax.swing.GroupLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -17,8 +26,9 @@ import javax.swing.JTextArea;
 import javax.swing.JTextPane;
 import javax.swing.ScrollPaneConstants;
 
-import boardgames.controller.Icon;
+import boardgames.controller.MyIcon;
 import boardgames.controller.StopwatchImplThread;
+import boardgames.utility.BoardGame;
 
 /**
  * This class creates a simple GUI to settle the BoardGames environment. Common
@@ -26,6 +36,7 @@ import boardgames.controller.StopwatchImplThread;
  * without time).
  */
 public class BoardViewImpl {
+
     private static final double PERC_RESIZE_CONSOLE_WIDTH = 0.005;
     private static final double PERC_RESIZE_CONSOLE_HEIGHT = 0.001;
     private static final double PERC_RESIZE_CHESSBOARD_SIDE = 0.6;
@@ -37,27 +48,36 @@ public class BoardViewImpl {
     private static final double CHESSBOARD_SIDE = Toolkit.getDefaultToolkit().getScreenSize().getHeight()
             * PERC_RESIZE_CHESSBOARD_SIDE;
 
-
     private static final String TITLE = "BoardsGames";
-    
+
     private static final String EXIT_BUTTON = "Exit";
     private static final String GRAVEYARD_P1 = " Player 1: Graveyard ";
     private static final String GRAVEYARD_P2 = " Player 2: Graveyard ";
     private static final String MATCH_TIME = "Match Time:";
-    
+
     private static final String STARTGAME_STATEMENT1 = "Welcome to BoardGames! A new match between Player1 and Player2 begins! Ready?";
 
-
+    private List<List<JButton>> buttons = new LinkedList<>();
+    private MyIcon iconList = new MyIcon();
+    
     private static JTextArea stopwatchArea = new JTextArea("00:00:00");
     private StopwatchImplThread stopwatchThread = new StopwatchImplThread();
 
     private final JFrame myFrame;
-
+    
     /**
      * Constructor for the class.
      */
     public BoardViewImpl() {
         this.myFrame = new JFrame(TITLE);
+        
+        
+        /*popolo la lista di liste*/
+        for (int i = 0; i < 8; i++) {
+            this.buttons.add(new ArrayList<>());
+        }
+        System.out.println("ciao");
+        System.out.println("1 " + this.buttons.size());
 
         /*
          * Two JTextPane(s) for the players' graveyards, in which the eaten pieces will
@@ -100,7 +120,6 @@ public class BoardViewImpl {
          * IllegalStateException will be thrown.
          */
         final JButton exitButton = new JButton(EXIT_BUTTON);
-        
 
         exitButton.addActionListener(jb -> {
             final int isQuitting = JOptionPane.showConfirmDialog(this.myFrame, "Do you really want to quit the match?",
@@ -128,7 +147,7 @@ public class BoardViewImpl {
          * A GridLayout is used to create a 8x8 JButton for the chessboard with two
          * nested if-cycle
          */
-        final JPanel gridPanel = new JPanel(new GridLayout(0, NUM_BUTTONS));
+        final JPanel gridPanel = new JPanel(new GridLayout(NUM_BUTTONS, NUM_BUTTONS));
         setChessboardGrid(gridPanel);
 
         /*
@@ -200,20 +219,28 @@ public class BoardViewImpl {
      */
     private void setChessboardGrid(final JPanel myPanel) {
         int characterToStringASCII = 65; /* Used to set the letters from A to H */
-        final URL blackBishopChess = Icon.class.getResource("/images/BlackBishop(Chess).png");
-
+        final URL blackBishopChess = MyIcon.class.getResource("/images/BlackBishop(Chess).png");
+        JButton jb = null;
         for (int i = 0; i < NUM_BUTTONS; i++) {
             for (int j = 0; j < NUM_BUTTONS; j++) {
-                JButton jb = new JButton();
+                ImageIcon icon = null;
+                
+                for(int h = 0;h<4;h++) {
+
+                   icon = new ImageIcon(iconList.piecesListIcon(BoardGame.CHESS).get(i));
+                }
+                
+                jb = new JButton(icon);
+
                 jb.setOpaque(true);
                 jb.setBorderPainted(false);
-
+                
+                
                 if (i > 0 && j > 0) { /* I'm NOT in the first row nor in the first coloumn */
                     if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
-
-                        final ImageIcon icon = new ImageIcon(blackBishopChess);
-                        jb = new JButton(icon);
-                        jb.setBackground(new Color(49,25, 4));
+                 
+                        jb = new JButton();
+                        jb.setBackground(new Color(49, 25, 4));
                     } else {
                         jb.setBackground(new Color(205, 189, 157));
                     }
@@ -229,11 +256,14 @@ public class BoardViewImpl {
                         jb.setOpaque(false);
                     }
                 }
+                
                 myPanel.add(jb);
             }
+            
         }
-    }
+    
 
+    }
     /**
      * This method updates the view of the Stopwatch, using the information taken
      * from the model. It has been made static to become thread-safe.
@@ -261,6 +291,3 @@ public class BoardViewImpl {
         new BoardViewImpl();
     }
 }
-
-
-
