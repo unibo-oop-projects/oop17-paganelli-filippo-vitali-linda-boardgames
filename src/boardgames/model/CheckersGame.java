@@ -34,14 +34,6 @@ public class CheckersGame implements Game {
         this.gameController = new GameControllerImpl();
     }
 
-    @Override
-    public Board setBoard() {
-        this.whitePlayer.getAllPieces();
-        this.blackPlayer.getAllPieces();
-//        this.board.reset();
-//        return this.board;
-        return null;
-    }
 
     @Override
     public Box getMove() {
@@ -62,6 +54,12 @@ public class CheckersGame implements Game {
 
     @Override
     public Piece promotion() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public Board getBoard() {
         // TODO Auto-generated method stub
         return null;
     }

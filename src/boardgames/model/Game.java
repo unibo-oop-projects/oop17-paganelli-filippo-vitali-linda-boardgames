@@ -27,5 +27,6 @@ public interface Game {
     boolean isWhiteTurn();
     
     Piece promotion();
+
 }
 
