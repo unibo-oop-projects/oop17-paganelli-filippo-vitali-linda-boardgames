@@ -2,6 +2,7 @@ package boardgames.controller;
 
 import java.awt.Font;
 import java.awt.FontFormatException;
+import java.awt.Toolkit;
 import java.io.IOException;
 import java.io.InputStream;
 
@@ -13,7 +14,7 @@ import boardgames.view.MenuViewImpl;
  */
 public final class MyFontImpl implements MyFont {
 
-    private static final int DIM_FONT = 40;
+    private static final int DIM_FONT = (int) (Toolkit.getDefaultToolkit().getScreenSize().getHeight()*0.04);
 
     @Override
     public Font getFont() throws FontFormatException, IOException {

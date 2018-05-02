@@ -13,7 +13,7 @@ public interface Game {
     /**
      * @return initialised board of selected game.
      */
-    Board setBoard();
+    Board getBoard();
 
     /**
      * @return position of players'move

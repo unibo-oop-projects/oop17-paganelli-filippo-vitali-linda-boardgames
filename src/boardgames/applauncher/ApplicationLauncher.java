@@ -1,5 +1,6 @@
 package boardgames.applauncher;
 
+import boardgames.controller.GameControllerImpl;
 import boardgames.view.MenuView;
 import boardgames.view.MenuViewImpl;
 
@@ -20,7 +21,8 @@ public final class ApplicationLauncher {
      *            unused
      */
     public static void main(final String[] args) {
-        final MenuView v = new MenuViewImpl();
+        GameControllerImpl controller = GameControllerImpl.getGameControllerImpl();
+        final MenuView v = new MenuViewImpl(controller);
         v.showMenu();
     }
 

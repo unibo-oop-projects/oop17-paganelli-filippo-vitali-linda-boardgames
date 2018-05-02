@@ -54,12 +54,14 @@ public final class MenuViewImpl implements MenuView {
 
     private final MyFont font = new MyFontImpl();
 
-    private final GameController controller = new GameControllerImpl();
+    private GameControllerImpl controller;
 
     /**
      * Constructor of the class.
      */
-    public MenuViewImpl() {
+    public MenuViewImpl(final GameControllerImpl c) {
+        this.controller = c;
+        
         final JButton chess = new JButton(CHESS);
         final JButton checkers = new JButton(CHECKERS);
         final JButton stats = new JButton(STATISTICS);
@@ -110,8 +112,12 @@ public final class MenuViewImpl implements MenuView {
         final ActionListener ac = e -> {
             final JButton jb = (JButton) e.getSource();
             this.frame.setVisible(false);
-            new BoardViewImpl();
-            this.startGame(jb.getText().equals("CHESS") ? BoardGame.CHESS : BoardGame.CHECKERS, this.playWithTime());
+            
+            new BoardViewImpl(controller);
+           this.controller.selectGame(jb.getText().equals("Chess") ? BoardGame.CHESS : BoardGame.CHECKERS
+                   , this.playWithTime());
+           controller.startGame();
+           
         };
 
         chess.addActionListener(ac);
@@ -131,9 +137,9 @@ public final class MenuViewImpl implements MenuView {
         this.frame.setVisible(true);
     }
 
-    private void startGame(final BoardGame gameName, final boolean isTimed) {
-        this.controller.selectGame(gameName, isTimed);
-    }
+//    private void startGame(final BoardGame gameName, final boolean isTimed) {
+//        this.controller.selectGame(gameName, isTimed);
+//    }
 
     /**
      * @return true if is a game with time

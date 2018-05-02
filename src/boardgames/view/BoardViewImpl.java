@@ -7,8 +7,10 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
@@ -26,9 +28,12 @@ import javax.swing.JTextArea;
 import javax.swing.JTextPane;
 import javax.swing.ScrollPaneConstants;
 
+import boardgames.controller.GameControllerImpl;
 import boardgames.controller.MyIcon;
 import boardgames.controller.StopwatchImplThread;
+import boardgames.model.board.Box;
 import boardgames.utility.BoardGame;
+import boardgames.utility.Pair;
 
 /**
  * This class creates a simple GUI to settle the BoardGames environment. Common
@@ -44,7 +49,7 @@ public class BoardViewImpl {
             * PERC_RESIZE_CONSOLE_WIDTH;
     private static final double CONSOLE_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight()
             * PERC_RESIZE_CONSOLE_HEIGHT;
-    private static final int NUM_BUTTONS = 9;
+    private static final int NUM_BUTTONS = 8;
     private static final double CHESSBOARD_SIDE = Toolkit.getDefaultToolkit().getScreenSize().getHeight()
             * PERC_RESIZE_CHESSBOARD_SIDE;
 
@@ -57,28 +62,42 @@ public class BoardViewImpl {
 
     private static final String STARTGAME_STATEMENT1 = "Welcome to BoardGames! A new match between Player1 and Player2 begins! Ready?";
 
-    private List<List<JButton>> buttons = new LinkedList<>();
-    private MyIcon iconList = new MyIcon();
+    private Map<Pair<Integer, Integer>, JButton> buttons = new HashMap<>();
+
     
     private static JTextArea stopwatchArea = new JTextArea("00:00:00");
     private StopwatchImplThread stopwatchThread = new StopwatchImplThread();
 
     private final JFrame myFrame;
     
+  
+    
+    private GameControllerImpl controller;
+    
     /**
      * Constructor for the class.
      */
-    public BoardViewImpl() {
+    public BoardViewImpl(GameControllerImpl c) {
+        this.controller = c;
+        final URL blackBishopChess = MyIcon.class.getResource("/images/BlackRook(Chess).png");
+        final URL whiteBishopChess = MyIcon.class.getResource("/images/WhiteRook(Chess).png");
+        ImageIcon icon = new ImageIcon(blackBishopChess);
+        ImageIcon icon2 = new ImageIcon(whiteBishopChess);
         this.myFrame = new JFrame(TITLE);
+//        buttons.put(new Pair<>(0, 0), new  JButton(icon));
+//        buttons.put(new Pair<>(7, 0), new  JButton(icon2));
         
-        
-        /*popolo la lista di liste*/
-        for (int i = 0; i < 8; i++) {
-            this.buttons.add(new ArrayList<>());
-        }
-        System.out.println("ciao");
-        System.out.println("1 " + this.buttons.size());
 
+        
+        List<List<Box>> l =  controller.getGameBoard().getAllBoxes();
+        
+        for ( int i = 0 ; i<8;i++) {
+       //    buttons.get(new Pair<X, Y>(0, 1)).setIcon(defaultIcon);
+        }
+        
+        
+        
+        
         /*
          * Two JTextPane(s) for the players' graveyards, in which the eaten pieces will
          * be stored
@@ -128,7 +147,7 @@ public class BoardViewImpl {
                 this.myFrame.dispose();
                 stopwatchThread.setCounterOff();
                 stopwatchThread = new StopwatchImplThread();
-                final MenuView menu = new MenuViewImpl();
+                final MenuView menu = new MenuViewImpl(c);
                 menu.showMenu();
             }
         });
@@ -148,7 +167,7 @@ public class BoardViewImpl {
          * nested if-cycle
          */
         final JPanel gridPanel = new JPanel(new GridLayout(NUM_BUTTONS, NUM_BUTTONS));
-        setChessboardGrid(gridPanel);
+        setBoardGrid(gridPanel);
 
         /*
          * A central panel for all the game components (chessboard, graveyards, console,
@@ -217,45 +236,48 @@ public class BoardViewImpl {
      * 
      * @param myPanel
      */
-    private void setChessboardGrid(final JPanel myPanel) {
-        int characterToStringASCII = 65; /* Used to set the letters from A to H */
-        final URL blackBishopChess = MyIcon.class.getResource("/images/BlackBishop(Chess).png");
+    private void setBoardGrid(final JPanel myPanel) {
+//        int characterToStringASCII = 65; /* Used to set the letters from A to H */
         JButton jb = null;
         for (int i = 0; i < NUM_BUTTONS; i++) {
             for (int j = 0; j < NUM_BUTTONS; j++) {
-                ImageIcon icon = null;
+                jb = new JButton();
                 
-                for(int h = 0;h<4;h++) {
-
-                   icon = new ImageIcon(iconList.piecesListIcon(BoardGame.CHESS).get(i));
-                }
+                this.buttons.put(new Pair<>(i, j),jb);
+               
+//              
+//               if(i==0 && j ==0) {
+//                   jb =  buttons.get(new Pair<>(0, 0));
+//                 }
+//               if(i==7 && j ==0) {
+//                   jb =  buttons.get(new Pair<>(7, 0));
+//               }
+//
+//                jb.setOpaque(true);
+//                jb.setBorderPainted(false);
                 
-                jb = new JButton(icon);
-
-                jb.setOpaque(true);
-                jb.setBorderPainted(false);
-                
-                
-                if (i > 0 && j > 0) { /* I'm NOT in the first row nor in the first coloumn */
+               // if (i > 0 && j > 0) { /* I'm NOT in the first row nor in the first coloumn */
                     if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
                  
-                        jb = new JButton();
-                        jb.setBackground(new Color(49, 25, 4));
+                       // jb = new JButton();
+                        jb.setBackground(new Color(174, 125, 39));
                     } else {
                         jb.setBackground(new Color(205, 189, 157));
                     }
-                } else {
-                    if (j > 0) { /* I'm in the first row (j > 0 to avoid the 0-line) */
-                        jb.setText(Character.toString((char) characterToStringASCII++));
-                        jb.setEnabled(false);
-                    } else if (i > 0) { /* I'm in the first coloumn (i > 0 to avoid the 0-line) */
-                        jb.setText(String.valueOf(i));
-                        jb.setEnabled(false);
-                    } else if (i == 0 && j == 0) { /* Hides the very first button (0; 0) */
-                        jb.setEnabled(false);
-                        jb.setOpaque(false);
-                    }
-                }
+                    jb.setBorderPainted(false);
+                //}
+//                }else {
+//                    if (j > 0) { /* I'm in the first row (j > 0 to avoid the 0-line) */
+//                        jb.setText(Character.toString((char) characterToStringASCII++));
+//                        jb.setEnabled(false);
+//                    } else if (i > 0) { /* I'm in the first coloumn (i > 0 to avoid the 0-line) */
+//                        jb.setText(String.valueOf(i));
+//                        jb.setEnabled(false);
+//                    } else if (i == 0 && j == 0) { /* Hides the very first button (0; 0) */
+//                        jb.setEnabled(false);
+//                        jb.setOpaque(false);
+//                    }
+//                }
                 
                 myPanel.add(jb);
             }
@@ -287,7 +309,7 @@ public class BoardViewImpl {
      * @throws java.io.IOException
      * @param args
      */
-    public static void main(final String[] args) throws java.io.IOException {
-        new BoardViewImpl();
-    }
+//    public static void main(final String[] args) throws java.io.IOException {
+//        new BoardViewImpl();
+//    }
 }
