@@ -31,6 +31,10 @@ public class Box extends Pair<Integer, Integer> {
         this.pieceInBox = Optional.ofNullable(currentPiece);
     }
 
+    public Pair<Integer, Integer> getPair() {
+        return new Pair<>(this.getX(), this.getY());
+    }
+    
     /*
      * ritorna il pezzo che occupa il box
      * 
