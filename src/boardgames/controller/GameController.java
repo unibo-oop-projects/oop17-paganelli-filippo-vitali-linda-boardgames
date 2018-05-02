@@ -1,3 +1,4 @@
+
 package boardgames.controller;
 
 import boardgames.utility.BoardGame;
@@ -70,3 +71,4 @@ public interface GameController {
      */
     public void promotion(Piece p);
 }
+

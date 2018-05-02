@@ -1,3 +1,4 @@
+
 package boardgames.model;
 
 import boardgames.model.board.Board;
@@ -27,3 +28,4 @@ public interface Game {
     
     Piece promotion();
 }
+

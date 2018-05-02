@@ -1,3 +1,4 @@
+
 package boardgames.controller;
 
 import boardgames.model.CheckersGame;
@@ -29,3 +30,4 @@ public interface BoardController {
 
 
 }
+
