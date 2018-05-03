@@ -12,13 +12,13 @@ public class ChessBoard extends Board{
     private final static int PLAYER_WHITE_PAWNS_ROW = 1;
     private final static int PLAYER_BLACK_PAWNS_ROW = 6;
     
-    private final static int WHITE_KING_X = 4;
+    private final static int WHITE_KING_X = 3;
     private final static int WHITE_KING_Y = 0;
     
     private final static int BLACK_KING_X = 4;
     private final static int BLACK_KING_Y = 7;
     
-    private final static int WHITE_QUEEN_X = 3;
+    private final static int WHITE_QUEEN_X = 4;
     private final static int WHITE_QUEEN_Y = 0;
     
     private final static int BLACK_QUEEN_X = 3;
