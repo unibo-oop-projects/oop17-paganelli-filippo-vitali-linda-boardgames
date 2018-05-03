@@ -41,6 +41,23 @@ import boardgames.utility.Pair;
  * without time).
  */
 public class BoardViewImpl {
+    private static final URL BLACKBISHOPCHESS = MyIcon.class.getResource("/images/BlackBishop(Chess).png");
+    private static final URL BLACKKINGCHESS = MyIcon.class.getResource("/images/BlackKing(Chess).png");
+    private static final URL BLACKKNIGHTCHESS = MyIcon.class.getResource("/images/BlackKnight(Chess).png");
+    private static final URL BLACKPAWNCHESS = MyIcon.class.getResource("/images/BlackPawn(Chess).png");
+    private static final URL BLACKQUEENCHESS = MyIcon.class.getResource("/images/BlackQueen(Chess).png");
+    private static final URL BLACKROOKCHESS = MyIcon.class.getResource("/images/BlackRook(Chess).png");
+    private static final URL WHITEBISHOPCHESS = MyIcon.class.getResource("/images/WhiteBishop(Chess).png");
+    private static final URL WHITEKINGCHESS = MyIcon.class.getResource("/images/WhiteKing(Chess).png");
+    private static final URL WHITEKNIGHTCHESS = MyIcon.class.getResource("/images/WhiteKnight(Chess).png");
+    private static final URL WHITEPAWNCHESS = MyIcon.class.getResource("/images/WhitePawn(Chess).png");
+    private static final URL WHITEQUEENCHESS = MyIcon.class.getResource("/images/WhiteQueen(Chess).png");
+    private static final URL WHITEROOKCHESS = MyIcon.class.getResource("/images/WhiteRook(Chess).png");
+
+    private static final URL BLACKKINGCHECKERS = MyIcon.class.getResource("/images/BlackKing(Checkers).png");
+    private static final URL BLACKMENCHECKERS = MyIcon.class.getResource("/images/BlackMen(Checkers).png");
+    private static final URL WHITEKINGCHECKERS = MyIcon.class.getResource("/images/WhiteKing(Checkers).png");
+    private static final URL WHITEMENCHECKERS = MyIcon.class.getResource("/images/WhiteMen(Checkers).png");
 
     private static final double PERC_RESIZE_CONSOLE_WIDTH = 0.005;
     private static final double PERC_RESIZE_CONSOLE_HEIGHT = 0.001;
@@ -60,7 +77,7 @@ public class BoardViewImpl {
     private static final String GRAVEYARD_P2 = " Player 2: Graveyard ";
     private static final String MATCH_TIME = "Match Time:";
 
-    private static final String STARTGAME_STATEMENT1 = "Welcome to BoardGames! A new match between Player1 and Player2 begins! Ready?";
+    private static final String STARTGAME_STATEMENT1 = "Welcome to BoardGames! A new match begins, ready?";
 
     private Map<Pair<Integer, Integer>, JButton> buttons = new HashMap<>();
 
@@ -79,22 +96,9 @@ public class BoardViewImpl {
      */
     public BoardViewImpl(GameControllerImpl c) {
         this.controller = c;
-        final URL blackBishopChess = MyIcon.class.getResource("/images/BlackRook(Chess).png");
-        final URL whiteBishopChess = MyIcon.class.getResource("/images/WhiteRook(Chess).png");
-        ImageIcon icon = new ImageIcon(blackBishopChess);
-        ImageIcon icon2 = new ImageIcon(whiteBishopChess);
-        this.myFrame = new JFrame(TITLE);
-//        buttons.put(new Pair<>(0, 0), new  JButton(icon));
-//        buttons.put(new Pair<>(7, 0), new  JButton(icon2));
-        
 
-        
-        List<List<Box>> l =  controller.getGameBoard().getAllBoxes();
-        
-        for ( int i = 0 ; i<8;i++) {
-       //    buttons.get(new Pair<X, Y>(0, 1)).setIcon(defaultIcon);
-        }
-        
+        this.myFrame = new JFrame(TITLE);
+         
         
         
         
@@ -168,7 +172,7 @@ public class BoardViewImpl {
          */
         final JPanel gridPanel = new JPanel(new GridLayout(NUM_BUTTONS, NUM_BUTTONS));
         setBoardGrid(gridPanel);
-
+        this.fillMap();
         /*
          * A central panel for all the game components (chessboard, graveyards, console,
          * stopwatch and button(s). The panel uses a GroupLayout
@@ -239,30 +243,23 @@ public class BoardViewImpl {
     private void setBoardGrid(final JPanel myPanel) {
 //        int characterToStringASCII = 65; /* Used to set the letters from A to H */
         JButton jb = null;
-        for (int i = 0; i < NUM_BUTTONS; i++) {
-            for (int j = 0; j < NUM_BUTTONS; j++) {
+        for (int i = NUM_BUTTONS-1; i >=0; i--) {
+            for (int j = NUM_BUTTONS-1; j>=0; j--) {
                 jb = new JButton();
                 
-                this.buttons.put(new Pair<>(i, j),jb);
-               
-//              
-//               if(i==0 && j ==0) {
-//                   jb =  buttons.get(new Pair<>(0, 0));
-//                 }
-//               if(i==7 && j ==0) {
-//                   jb =  buttons.get(new Pair<>(7, 0));
-//               }
-//
-//                jb.setOpaque(true);
-//                jb.setBorderPainted(false);
+               this.buttons.put(new Pair<>(i, j),jb);
+
+                jb.setOpaque(true);
+                jb.setBorderPainted(false);
                 
                // if (i > 0 && j > 0) { /* I'm NOT in the first row nor in the first coloumn */
                     if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
                  
                        // jb = new JButton();
-                        jb.setBackground(new Color(174, 125, 39));
-                    } else {
                         jb.setBackground(new Color(205, 189, 157));
+                        
+                    } else {
+                        jb.setBackground(new Color(174, 125, 39));
                     }
                     jb.setBorderPainted(false);
                 //}
@@ -283,7 +280,6 @@ public class BoardViewImpl {
             }
             
         }
-    
 
     }
     /**
@@ -295,6 +291,53 @@ public class BoardViewImpl {
     public static void updateGUI(final String stopwatchTime) {
         stopwatchArea.setText(stopwatchTime);
     }
+    
+    private void fillMap() {
+        ImageIcon whiterook = new ImageIcon(WHITEROOKCHESS);
+        ImageIcon whiteknight = new ImageIcon(WHITEKNIGHTCHESS);
+        ImageIcon whitebishop = new ImageIcon(WHITEBISHOPCHESS);
+        ImageIcon whitequeen = new ImageIcon(WHITEQUEENCHESS);
+        ImageIcon whiteking = new ImageIcon(WHITEKINGCHESS);
+        ImageIcon whitepawn = new ImageIcon(WHITEPAWNCHESS);
+
+        ImageIcon blackrook = new ImageIcon(BLACKROOKCHESS);
+        ImageIcon blackknight = new ImageIcon(BLACKKNIGHTCHESS);
+        ImageIcon blackbishop = new ImageIcon(BLACKBISHOPCHESS);
+        ImageIcon blackqueen = new ImageIcon(BLACKQUEENCHESS);
+        ImageIcon blackking = new ImageIcon(BLACKKINGCHESS);
+        ImageIcon blackpawn = new ImageIcon(BLACKPAWNCHESS);
+
+        List<List<Box>> l = controller.getGameBoard().getAllBoxes();
+
+//        for (int i = 0; i < 8; i++) {
+//            for (int j = 0; j < 8; j++) {
+                this.buttons.get(l.get(0).get(0).getPair()).setIcon(whiterook);
+                this.buttons.get(l.get(0).get(1).getPair()).setIcon(whiteknight);
+                this.buttons.get(l.get(0).get(2).getPair()).setIcon(whitebishop);
+                this.buttons.get(l.get(0).get(3).getPair()).setIcon(whiteking);
+                this.buttons.get(l.get(0).get(4).getPair()).setIcon(whitequeen);
+                this.buttons.get(l.get(0).get(5).getPair()).setIcon(whitebishop);
+                this.buttons.get(l.get(0).get(6).getPair()).setIcon(whiteknight);
+                this.buttons.get(l.get(0).get(7).getPair()).setIcon(whiterook);
+                for (int j = 0; j < 8; j++) {
+                this.buttons.get(l.get(1).get(j).getPair()).setIcon(whitepawn);
+                }
+                
+                this.buttons.get(l.get(7).get(0).getPair()).setIcon(blackrook);
+                this.buttons.get(l.get(7).get(1).getPair()).setIcon(blackknight);
+                this.buttons.get(l.get(7).get(2).getPair()).setIcon(blackbishop);
+                this.buttons.get(l.get(7).get(3).getPair()).setIcon(blackking);
+                this.buttons.get(l.get(7).get(4).getPair()).setIcon(blackqueen);
+                this.buttons.get(l.get(7).get(5).getPair()).setIcon(blackbishop);
+                this.buttons.get(l.get(7).get(6).getPair()).setIcon(blackknight);
+                this.buttons.get(l.get(7).get(7).getPair()).setIcon(blackrook);
+                for (int j = 0; j < 8; j++) {
+                this.buttons.get(l.get(6).get(j).getPair()).setIcon(blackpawn);
+                }
+//            }
+//
+//        }
+    }
 
     /**
      * This method updates the console below the chessboard grid, with different
@@ -303,13 +346,4 @@ public class BoardViewImpl {
     public static void updateConsoleLog() {
     }
 
-    /**
-     * Main method to start the current GUI.
-     * 
-     * @throws java.io.IOException
-     * @param args
-     */
-//    public static void main(final String[] args) throws java.io.IOException {
-//        new BoardViewImpl();
-//    }
 }
