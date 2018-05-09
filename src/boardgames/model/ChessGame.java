@@ -1,7 +1,6 @@
 package boardgames.model;
 
 import boardgames.model.board.Board;
-import boardgames.model.board.Box;
 import boardgames.model.board.ChessBoard;
 import boardgames.model.piece.Piece;
 
@@ -17,13 +16,6 @@ public class ChessGame implements Game {
     @Override
     public Board getBoard() {
         return this.cb;
-     
-    }
-
-    @Override
-    public Box getMove() {
-        // TODO Auto-generated method stub
-        return null;
     }
 
     @Override
