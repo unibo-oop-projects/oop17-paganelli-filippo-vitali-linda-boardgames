@@ -18,6 +18,12 @@ public abstract class Piece{
         this.pieceColour = Optional.of(pieceColour);
     }
     
+    @Override
+    public String toString() {
+        return "Piece [piecePosition=" + piecePosition + ", pieceColour=" + pieceColour + ", pieceName=" + pieceName
+                + "]";
+    }
+
     /*
      * ritorna il box su cui si trova il pezzo, se null significa che è morto
      */

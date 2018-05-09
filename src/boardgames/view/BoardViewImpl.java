@@ -3,6 +3,8 @@ package boardgames.view;
 import java.awt.Color;
 import java.awt.GridLayout;
 import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -32,6 +34,8 @@ import boardgames.controller.GameControllerImpl;
 import boardgames.controller.MyIcon;
 import boardgames.controller.StopwatchImplThread;
 import boardgames.model.board.Box;
+import boardgames.model.piece.King;
+import boardgames.model.piece.Piece;
 import boardgames.utility.BoardGame;
 import boardgames.utility.Pair;
 
@@ -78,19 +82,31 @@ public class BoardViewImpl {
     private static final String MATCH_TIME = "Match Time:";
 
     private static final String STARTGAME_STATEMENT1 = "Welcome to BoardGames! A new match begins, ready?";
+    
+    ImageIcon whiterook = new ImageIcon(WHITEROOKCHESS);
+    ImageIcon whiteknight = new ImageIcon(WHITEKNIGHTCHESS);
+    ImageIcon whitebishop = new ImageIcon(WHITEBISHOPCHESS);
+    ImageIcon whitequeen = new ImageIcon(WHITEQUEENCHESS);
+    ImageIcon whiteking = new ImageIcon(WHITEKINGCHESS);
+    ImageIcon whitepawn = new ImageIcon(WHITEPAWNCHESS);
 
-    private Map<Pair<Integer, Integer>, JButton> buttons = new HashMap<>();
-
+    ImageIcon blackrook = new ImageIcon(BLACKROOKCHESS);
+    ImageIcon blackknight = new ImageIcon(BLACKKNIGHTCHESS);
+    ImageIcon blackbishop = new ImageIcon(BLACKBISHOPCHESS);
+    ImageIcon blackqueen = new ImageIcon(BLACKQUEENCHESS);
+    ImageIcon blackking = new ImageIcon(BLACKKINGCHESS);
+    ImageIcon blackpawn = new ImageIcon(BLACKPAWNCHESS);
+    
+    private final Map<Pair<Integer,Integer>,JButton> buttons = new HashMap<>();
+    
     
     private static JTextArea stopwatchArea = new JTextArea("00:00:00");
     private StopwatchImplThread stopwatchThread = new StopwatchImplThread();
 
     private final JFrame myFrame;
-    
-  
-    
+
     private GameControllerImpl controller;
-    
+
     /**
      * Constructor for the class.
      */
@@ -98,10 +114,20 @@ public class BoardViewImpl {
         this.controller = c;
 
         this.myFrame = new JFrame(TITLE);
-         
-        
-        
-        
+
+
+//        for (int i = 0; i < NUM_BUTTONS; i++) {
+//            this.buttons.add(new LinkedList<>());
+//        }
+//
+//        for (int j = 0; j < NUM_BUTTONS; j++) {
+//            for (int i = 0; i < NUM_BUTTONS; i++) {
+//                this.buttons.get(i).add(new JButton());
+//                this.buttons.get(i).get(j).addActionListener(b);
+//            }
+//        }
+//        System.out.println(this.buttons.size());
+//        System.out.println(this.buttons.get(7).size());
         /*
          * Two JTextPane(s) for the players' graveyards, in which the eaten pieces will
          * be stored
@@ -172,9 +198,9 @@ public class BoardViewImpl {
          */
         final JPanel gridPanel = new JPanel(new GridLayout(NUM_BUTTONS, NUM_BUTTONS));
         setBoardGrid(gridPanel);
-        this.fillMap();
+        this.arrangeInitPiecesIcon();
         /*
-         * A central panel for all the game components (chessboard, graveyards, console,
+         * A central panel for all the game components (board, graveyards, console,
          * stopwatch and button(s). The panel uses a GroupLayout
          */
         final JPanel centralPanel = new JPanel();
@@ -241,46 +267,34 @@ public class BoardViewImpl {
      * @param myPanel
      */
     private void setBoardGrid(final JPanel myPanel) {
-//        int characterToStringASCII = 65; /* Used to set the letters from A to H */
-        JButton jb = null;
-        for (int i = NUM_BUTTONS-1; i >=0; i--) {
-            for (int j = NUM_BUTTONS-1; j>=0; j--) {
-                jb = new JButton();
-                
-               this.buttons.put(new Pair<>(i, j),jb);
 
-                jb.setOpaque(true);
+        for (int i = NUM_BUTTONS-1; i >= 0 ; i--) {
+            for (int j = 0; j< NUM_BUTTONS; j++) {
+
+                final JButton jb = new JButton();
+
+                this.buttons.put(new Pair<>(j, i), jb);
+
+                jb.addActionListener(e -> {
+
+                    buttons.get(new Pair<>(7, 7)).setBackground(Color.BLACK);
+
+                });
+
+                if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
+
+                  
+                   jb.setBackground(new Color(174, 125, 39));
+                   
+                } else {
+                    jb.setBackground(new Color(205, 189, 157));
+                }
                 jb.setBorderPainted(false);
-                
-               // if (i > 0 && j > 0) { /* I'm NOT in the first row nor in the first coloumn */
-                    if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
-                 
-                       // jb = new JButton();
-                        jb.setBackground(new Color(205, 189, 157));
-                        
-                    } else {
-                        jb.setBackground(new Color(174, 125, 39));
-                    }
-                    jb.setBorderPainted(false);
-                //}
-//                }else {
-//                    if (j > 0) { /* I'm in the first row (j > 0 to avoid the 0-line) */
-//                        jb.setText(Character.toString((char) characterToStringASCII++));
-//                        jb.setEnabled(false);
-//                    } else if (i > 0) { /* I'm in the first coloumn (i > 0 to avoid the 0-line) */
-//                        jb.setText(String.valueOf(i));
-//                        jb.setEnabled(false);
-//                    } else if (i == 0 && j == 0) { /* Hides the very first button (0; 0) */
-//                        jb.setEnabled(false);
-//                        jb.setOpaque(false);
-//                    }
-//                }
-                
+
                 myPanel.add(jb);
             }
-            
-        }
 
+        }
     }
     /**
      * This method updates the view of the Stopwatch, using the information taken
@@ -291,52 +305,43 @@ public class BoardViewImpl {
     public static void updateGUI(final String stopwatchTime) {
         stopwatchArea.setText(stopwatchTime);
     }
-    
-    private void fillMap() {
-        ImageIcon whiterook = new ImageIcon(WHITEROOKCHESS);
-        ImageIcon whiteknight = new ImageIcon(WHITEKNIGHTCHESS);
-        ImageIcon whitebishop = new ImageIcon(WHITEBISHOPCHESS);
-        ImageIcon whitequeen = new ImageIcon(WHITEQUEENCHESS);
-        ImageIcon whiteking = new ImageIcon(WHITEKINGCHESS);
-        ImageIcon whitepawn = new ImageIcon(WHITEPAWNCHESS);
 
-        ImageIcon blackrook = new ImageIcon(BLACKROOKCHESS);
-        ImageIcon blackknight = new ImageIcon(BLACKKNIGHTCHESS);
-        ImageIcon blackbishop = new ImageIcon(BLACKBISHOPCHESS);
-        ImageIcon blackqueen = new ImageIcon(BLACKQUEENCHESS);
-        ImageIcon blackking = new ImageIcon(BLACKKINGCHESS);
-        ImageIcon blackpawn = new ImageIcon(BLACKPAWNCHESS);
-
-        List<List<Box>> l = controller.getGameBoard().getAllBoxes();
-
-//        for (int i = 0; i < 8; i++) {
-//            for (int j = 0; j < 8; j++) {
-                this.buttons.get(l.get(0).get(0).getPair()).setIcon(whiterook);
-                this.buttons.get(l.get(0).get(1).getPair()).setIcon(whiteknight);
-                this.buttons.get(l.get(0).get(2).getPair()).setIcon(whitebishop);
-                this.buttons.get(l.get(0).get(3).getPair()).setIcon(whiteking);
-                this.buttons.get(l.get(0).get(4).getPair()).setIcon(whitequeen);
-                this.buttons.get(l.get(0).get(5).getPair()).setIcon(whitebishop);
-                this.buttons.get(l.get(0).get(6).getPair()).setIcon(whiteknight);
-                this.buttons.get(l.get(0).get(7).getPair()).setIcon(whiterook);
-                for (int j = 0; j < 8; j++) {
-                this.buttons.get(l.get(1).get(j).getPair()).setIcon(whitepawn);
-                }
-                
-                this.buttons.get(l.get(7).get(0).getPair()).setIcon(blackrook);
-                this.buttons.get(l.get(7).get(1).getPair()).setIcon(blackknight);
-                this.buttons.get(l.get(7).get(2).getPair()).setIcon(blackbishop);
-                this.buttons.get(l.get(7).get(3).getPair()).setIcon(blackking);
-                this.buttons.get(l.get(7).get(4).getPair()).setIcon(blackqueen);
-                this.buttons.get(l.get(7).get(5).getPair()).setIcon(blackbishop);
-                this.buttons.get(l.get(7).get(6).getPair()).setIcon(blackknight);
-                this.buttons.get(l.get(7).get(7).getPair()).setIcon(blackrook);
-                for (int j = 0; j < 8; j++) {
-                this.buttons.get(l.get(6).get(j).getPair()).setIcon(blackpawn);
-                }
-//            }
-//
-//        }
+    private void arrangeInitPiecesIcon() {
+        System.out.println(controller.getGameBoard().getBlackStartPieces());
+        for(int i = 0;i<8;i++) {
+        final Pair<Integer,Integer> p = controller.getGameBoard().getBlackStartPieces().get(i).getBox().getPair();
+         this.buttons.get(p).setIcon(blackpawn);
+        }
+        final Pair<Integer,Integer> p = controller.getGameBoard().getBlackStartPieces().get(8).getBox().getPair();
+        final Pair<Integer,Integer> p1 = controller.getGameBoard().getBlackStartPieces().get(9).getBox().getPair();
+        final Pair<Integer,Integer> p2 = controller.getGameBoard().getBlackStartPieces().get(10).getBox().getPair();
+        final Pair<Integer,Integer> p3 = controller.getGameBoard().getBlackStartPieces().get(11).getBox().getPair();
+        final Pair<Integer,Integer> p4 = controller.getGameBoard().getBlackStartPieces().get(12).getBox().getPair();
+        final Pair<Integer,Integer> p5 = controller.getGameBoard().getBlackStartPieces().get(13).getBox().getPair();
+        final Pair<Integer,Integer> p6 = controller.getGameBoard().getBlackStartPieces().get(14).getBox().getPair();
+        final Pair<Integer,Integer> p7 = controller.getGameBoard().getBlackStartPieces().get(15).getBox().getPair();
+//        final Pair<Integer,Integer> p8 = controller.getGameBoard().getBlackStartPieces().get(16).getBox().getPair();
+        this.buttons.get(p).setIcon(blackking);
+      System.out.println(p.getX() + "y " + p.getY());
+        this.buttons.get(p1).setIcon(blackqueen);
+        System.out.println(p1.getX() + "y " + p1.getY());
+        this.buttons.get(p2).setIcon(blackrook);
+        System.out.println(p2.getX() + "y " + p2.getY());
+        this.buttons.get(p3).setIcon(blackrook);
+        System.out.println(p3.getX() + "y " + p3.getY());
+        this.buttons.get(p4).setIcon(blackbishop);
+        System.out.println(p4.getX() + "y " + p4.getY());
+        this.buttons.get(p5).setIcon(blackbishop);
+        System.out.println(p5.getX() + "y " + p5.getY());
+        this.buttons.get(p6).setIcon(blackknight);
+        System.out.println(p6.getX() + "y " + p6.getY());
+        this.buttons.get(p7).setIcon(blackknight);
+        System.out.println(p7.getX() + "y " + p7.getY());
+//        this.buttons.get(p8).setIcon(blackpawn);
+        
+        
+//         System.out.println(p.getX() + "y " + p.getY());
+         
     }
 
     /**
