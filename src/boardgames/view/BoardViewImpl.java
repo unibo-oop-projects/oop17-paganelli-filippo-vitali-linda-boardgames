@@ -81,7 +81,8 @@ public class BoardViewImpl {
     private static final String GRAVEYARD_P2 = " Player 2: Graveyard ";
     private static final String MATCH_TIME = "Match Time:";
 
-    private static final String STARTGAME_STATEMENT1 = "Welcome to BoardGames! A new match begins, ready?";
+    private static final String STARTGAME_STATEMENT1 = "Welcome to BoardGames! A new match begins, ready?"+ 
+    " White player moves first";
     
     ImageIcon whiterook = new ImageIcon(WHITEROOKCHESS);
     ImageIcon whiteknight = new ImageIcon(WHITEKNIGHTCHESS);
@@ -268,24 +269,17 @@ public class BoardViewImpl {
      */
     private void setBoardGrid(final JPanel myPanel) {
 
-        for (int i = NUM_BUTTONS-1; i >= 0 ; i--) {
-            for (int j = 0; j< NUM_BUTTONS; j++) {
+        for (int i = NUM_BUTTONS - 1; i >= 0; i--) {
+            for (int j = 0; j < NUM_BUTTONS; j++) {
 
                 final JButton jb = new JButton();
 
                 this.buttons.put(new Pair<>(j, i), jb);
 
-                jb.addActionListener(e -> {
-
-                    buttons.get(new Pair<>(7, 7)).setBackground(Color.BLACK);
-
-                });
-
                 if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
 
-                  
-                   jb.setBackground(new Color(174, 125, 39));
-                   
+                    jb.setBackground(new Color(174, 125, 39));
+
                 } else {
                     jb.setBackground(new Color(205, 189, 157));
                 }
@@ -307,41 +301,51 @@ public class BoardViewImpl {
     }
 
     private void arrangeInitPiecesIcon() {
-        System.out.println(controller.getGameBoard().getBlackStartPieces());
-        for(int i = 0;i<8;i++) {
-        final Pair<Integer,Integer> p = controller.getGameBoard().getBlackStartPieces().get(i).getBox().getPair();
-         this.buttons.get(p).setIcon(blackpawn);
+
+        for (int i = 0; i < NUM_BUTTONS; i++) {
+            final Pair<Integer, Integer> p = controller.getGameBoard().getBlackStartPieces().get(i).getBox().getPair();
+            this.buttons.get(p).setIcon(blackpawn);
         }
-        final Pair<Integer,Integer> p = controller.getGameBoard().getBlackStartPieces().get(8).getBox().getPair();
-        final Pair<Integer,Integer> p1 = controller.getGameBoard().getBlackStartPieces().get(9).getBox().getPair();
-        final Pair<Integer,Integer> p2 = controller.getGameBoard().getBlackStartPieces().get(10).getBox().getPair();
-        final Pair<Integer,Integer> p3 = controller.getGameBoard().getBlackStartPieces().get(11).getBox().getPair();
-        final Pair<Integer,Integer> p4 = controller.getGameBoard().getBlackStartPieces().get(12).getBox().getPair();
-        final Pair<Integer,Integer> p5 = controller.getGameBoard().getBlackStartPieces().get(13).getBox().getPair();
-        final Pair<Integer,Integer> p6 = controller.getGameBoard().getBlackStartPieces().get(14).getBox().getPair();
-        final Pair<Integer,Integer> p7 = controller.getGameBoard().getBlackStartPieces().get(15).getBox().getPair();
-//        final Pair<Integer,Integer> p8 = controller.getGameBoard().getBlackStartPieces().get(16).getBox().getPair();
+        final Pair<Integer, Integer> p = controller.getGameBoard().getBlackStartPieces().get(8).getBox().getPair(); 
+        final Pair<Integer, Integer> p1 = controller.getGameBoard().getBlackStartPieces().get(9).getBox().getPair(); 
+        final Pair<Integer, Integer> p2 = controller.getGameBoard().getBlackStartPieces().get(10).getBox().getPair();
+        final Pair<Integer, Integer> p3 = controller.getGameBoard().getBlackStartPieces().get(11).getBox().getPair(); 
+        final Pair<Integer, Integer> p4 = controller.getGameBoard().getBlackStartPieces().get(12).getBox().getPair(); 
+        final Pair<Integer, Integer> p5 = controller.getGameBoard().getBlackStartPieces().get(13).getBox().getPair();
+        final Pair<Integer, Integer> p6 = controller.getGameBoard().getBlackStartPieces().get(14).getBox().getPair();
+        final Pair<Integer, Integer> p7 = controller.getGameBoard().getBlackStartPieces().get(15).getBox().getPair();
         this.buttons.get(p).setIcon(blackking);
-      System.out.println(p.getX() + "y " + p.getY());
         this.buttons.get(p1).setIcon(blackqueen);
-        System.out.println(p1.getX() + "y " + p1.getY());
         this.buttons.get(p2).setIcon(blackrook);
-        System.out.println(p2.getX() + "y " + p2.getY());
         this.buttons.get(p3).setIcon(blackrook);
-        System.out.println(p3.getX() + "y " + p3.getY());
         this.buttons.get(p4).setIcon(blackbishop);
-        System.out.println(p4.getX() + "y " + p4.getY());
         this.buttons.get(p5).setIcon(blackbishop);
-        System.out.println(p5.getX() + "y " + p5.getY());
         this.buttons.get(p6).setIcon(blackknight);
-        System.out.println(p6.getX() + "y " + p6.getY());
         this.buttons.get(p7).setIcon(blackknight);
-        System.out.println(p7.getX() + "y " + p7.getY());
-//        this.buttons.get(p8).setIcon(blackpawn);
         
-        
-//         System.out.println(p.getX() + "y " + p.getY());
-         
+        for (int i = 0; i < NUM_BUTTONS; i++) {
+            final Pair<Integer, Integer> pl = controller.getGameBoard().getWhiteStartPieces().get(i).getBox().getPair();
+            this.buttons.get(pl).setIcon(whitepawn);
+        }
+
+        final Pair<Integer, Integer> p0 = controller.getGameBoard().getWhiteStartPieces().get(8).getBox().getPair();
+        final Pair<Integer, Integer> p11 = controller.getGameBoard().getWhiteStartPieces().get(9).getBox().getPair();
+        final Pair<Integer, Integer> p22 = controller.getGameBoard().getWhiteStartPieces().get(10).getBox().getPair();
+        final Pair<Integer, Integer> p33 = controller.getGameBoard().getWhiteStartPieces().get(11).getBox().getPair();
+        final Pair<Integer, Integer> p44 = controller.getGameBoard().getWhiteStartPieces().get(12).getBox().getPair();
+        final Pair<Integer, Integer> p55 = controller.getGameBoard().getWhiteStartPieces().get(13).getBox().getPair();
+        final Pair<Integer, Integer> p66 = controller.getGameBoard().getWhiteStartPieces().get(14).getBox().getPair();
+        final Pair<Integer, Integer> p77 = controller.getGameBoard().getWhiteStartPieces().get(15).getBox().getPair();
+        this.buttons.get(p0).setIcon(whiteking);
+        this.buttons.get(p11).setIcon(whitequeen);
+        this.buttons.get(p22).setIcon(whiterook);
+        this.buttons.get(p33).setIcon(whiterook);
+        this.buttons.get(p44).setIcon(whitebishop);
+        this.buttons.get(p55).setIcon(whitebishop);
+        this.buttons.get(p66).setIcon(whiteknight);
+        this.buttons.get(p77).setIcon(whiteknight);
+
+
     }
 
     /**

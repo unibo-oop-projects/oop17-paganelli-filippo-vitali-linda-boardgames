@@ -25,7 +25,7 @@ public class ChessBoard extends Board{
     private final static int BLACK_QUEEN_Y = 7;
     
     private final static int WHITE_1ROOK_X = 0;
-    private final static int WHITE_1ROOK_Y = 2;
+    private final static int WHITE_1ROOK_Y = 0;
     
     private final static int WHITE_2ROOK_X = 7;
     private final static int WHITE_2ROOK_Y = 0;
