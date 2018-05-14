@@ -29,4 +29,5 @@ public interface Player {
     
     public Colour getColour();
 
+    void promotion(Piece pieceToUpgrade, Piece pieceUpgraded);
 }
