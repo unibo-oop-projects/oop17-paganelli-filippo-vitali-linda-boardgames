@@ -2,7 +2,6 @@ package boardgames.model;
 
 import java.util.LinkedList;
 import java.util.List;
-
 import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
 import boardgames.utility.Colour;
@@ -14,13 +13,12 @@ public class PlayerImpl implements Player {
     
    /* private Piece current;*/
     
-    public PlayerImpl(Colour colourOfPlayer) {
+    public PlayerImpl(final Colour colourOfPlayer) {
         this.colourOfPlayer = colourOfPlayer;
-        this.playerPieces = new LinkedList<>();
     }
     
     @Override
-    public List<Piece> getAllPieces() {
+    public List<Piece> getPlayerPieces() {
         return this.playerPieces;
     }
 
@@ -32,15 +30,8 @@ public class PlayerImpl implements Player {
     }
 
     @Override
-    public void setPiece(Piece current) {
-        // TODO Auto-generated method stub
-
-    }
-
-    @Override
-    public Box move(Piece current) {
-        // TODO Auto-generated method stub
-        return null;
+    public void setPiece(List<Piece> playerPieces) {
+        this.playerPieces = playerPieces;
     }
 
     @Override
