@@ -19,12 +19,6 @@ public interface Player {
      */
     public void removePiece(Piece p);
 
-    /*
-     * imposta la lista iniziale dei pezzi del giocatore
-     * whiteStartPieces o blackStartPieces
-     */
-    public void setPiece(List<Piece> playerPieces);
-
     public void addPiece(Piece p);
     
     public Colour getColour();

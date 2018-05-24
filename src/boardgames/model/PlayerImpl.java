@@ -19,6 +19,11 @@ public class PlayerImpl implements Player {
     public PlayerImpl(final Colour colourOfPlayer, final Board board) {
         this.colourOfPlayer = colourOfPlayer;
         this.board = board;
+        if(colourOfPlayer == Colour.Black) {
+            this.playerPieces = this.board.getBlackStartPieces();
+        } else {
+            this.playerPieces = this.board.getWhiteStartPieces();
+        }
     }
     
     @Override
@@ -29,13 +34,10 @@ public class PlayerImpl implements Player {
     @Override
     public void removePiece(Piece p) {
         if(this.playerPieces.contains(p)) {
+            p.getBox().setPiece(null);
             this.playerPieces.remove(p);
+            
         }
-    }
-
-    @Override
-    public void setPiece(List<Piece> playerPieces) {
-        this.playerPieces = playerPieces;
     }
 
     @Override
@@ -46,21 +48,19 @@ public class PlayerImpl implements Player {
     @Override
     public void addPiece(Piece p) {
         this.playerPieces.add(p);
-        
     }
 
     @Override
     public void promotion(Piece pieceToUpgrade, Piece pieceUpgraded) {
-        pieceToUpgrade.getBox().setPiece(pieceUpgraded);
-        if(pieceToUpgrade.getColour() == Colour.White) {
-            this.board.getWhiteStartPieces().remove(pieceToUpgrade);
-            this.board.getWhiteStartPieces().add(pieceUpgraded);
-        } else {
-            this.board.getBlackStartPieces().remove(pieceToUpgrade);
-            this.board.getBlackStartPieces().add(pieceUpgraded);
-        }
-
-        
+       
+        if(pieceToUpgrade.getColour() == this.colourOfPlayer && pieceUpgraded.getColour() == this.colourOfPlayer) {
+            // substitution in the box of the piece that has to be upgraded
+            pieceToUpgrade.getBox().setPiece(pieceUpgraded);
+            pieceUpgraded.setBox(pieceToUpgrade.getBox());
+            this.playerPieces.remove(pieceToUpgrade);
+            this.playerPieces.add(pieceUpgraded);
+            
+        }  
     }
     
 }

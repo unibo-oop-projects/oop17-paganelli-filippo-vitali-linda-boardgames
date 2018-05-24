@@ -10,15 +10,13 @@ public class ChessGame implements Game {
     private final Board cb;
     private final Player whitePlayer;
     private final Player blackPlayer;
-    private final Colour gameTurn;
+    private Colour gameTurn;
     
     public ChessGame() {
         this.cb = new ChessBoard();
         this.cb.reset();
         this.whitePlayer = new PlayerImpl(Colour.White, cb);
-        this.whitePlayer.setPiece(this.cb.getWhiteStartPieces());
         this.blackPlayer = new PlayerImpl(Colour.Black, cb);
-        this.blackPlayer.setPiece(this.cb.getBlackStartPieces());
         this.gameTurn = Colour.White;
     }
     
@@ -33,7 +31,22 @@ public class ChessGame implements Game {
     }
 
 
+    public void setGameTurn(final Colour turn) {
+        if(this.gameTurn != turn) {
+            this.gameTurn = turn;
+        }
+    }
     
+    public void promotion(final Colour player, final Piece toUpgrade, final Piece upgraded) {
+        if(player == Colour.Black) {
+            this.blackPlayer.promotion(toUpgrade, upgraded);
+        } else {
+            this.whitePlayer.promotion(toUpgrade, upgraded);
+        }
+    }
 
+    
+    
+    
 }
 
