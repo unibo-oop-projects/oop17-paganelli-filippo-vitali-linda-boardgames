@@ -4,7 +4,7 @@ import javax.swing.SwingUtilities;
 
 import boardgames.model.stopwatch.MatchTimeImpl;
 import boardgames.model.stopwatch.StopwatchImpl;
-import boardgames.view.BoardViewImpl;
+import boardgames.view.ViewImpl;
 
 public class StopwatchImplThread extends Thread {
     
@@ -35,7 +35,7 @@ public class StopwatchImplThread extends Thread {
                  * user. On the other hand, invokeAndWait() lets you call the thread on the EDT, but
                  * waits until the thread-task is complete. That means, in the meanwhile the UI will
                  * be frozen. Easly causes a deadlock (especially with Runnable interface).*/
-                SwingUtilities.invokeLater(()-> { BoardViewImpl.updateGUI(this.myStopwatch.getCurrentTime().getCurrentMatchTime()); this.myStopwatch.advanceOneSecond(); });
+                SwingUtilities.invokeLater(()-> { ViewImpl.updateGUI(this.myStopwatch.getCurrentTime().getCurrentMatchTime()); this.myStopwatch.advanceOneSecond(); });
             } catch (Exception e) {
                 e.printStackTrace();
             }

@@ -21,7 +21,7 @@ public final class ApplicationLauncher {
      *            unused
      */
     public static void main(final String[] args) {
-        GameControllerImpl controller = GameControllerImpl.getGameControllerImpl();
+        final GameControllerImpl controller = GameControllerImpl.getGameControllerImpl();
         final MenuView v = new MenuViewImpl(controller);
         v.showMenu();
     }

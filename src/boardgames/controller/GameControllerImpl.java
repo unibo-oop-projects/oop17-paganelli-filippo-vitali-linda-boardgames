@@ -22,10 +22,8 @@ public class GameControllerImpl implements GameController {
     private BoardGame game;
     private boolean isTimed;
     private boolean ca;
-    private Game model = new ChessGame();
-  
-    
-    
+    private Game model;
+
     public static GameControllerImpl getGameControllerImpl() {
         return SINGLETON;
     } 
@@ -33,9 +31,7 @@ public class GameControllerImpl implements GameController {
     @Override
     public final void startGame() {
         if (this.game.equals(BoardGame.CHESS)) {
-            this.model = new ChessGame(/* this.isTimed */);
-           
-            
+            this.model = new ChessGame();
         } else {
             this.model = new CheckersGame(this.isTimed);
         }
@@ -92,9 +88,5 @@ public class GameControllerImpl implements GameController {
     public Board getGameBoard() {
         return this.model.getBoard();
     }
-    
-    
-    
-    
-    
+
 }
