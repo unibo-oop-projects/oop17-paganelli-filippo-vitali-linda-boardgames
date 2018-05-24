@@ -2,8 +2,8 @@
 package boardgames.model;
 
 import boardgames.model.board.Board;
-import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
+import boardgames.utility.Colour;
 
 /**
  * This interface set the contract for every board games.
@@ -17,16 +17,11 @@ public interface Game {
     Board getBoard();
 
     /**
-     * @return position of players'move
-     */
-    Box getMove();
-
-    /**
      * @return true if it's the turn of white player
      */
-    boolean isWhiteTurn();
+    Colour getGameTurn();
     
-    Piece promotion();
+    
 
 }
 

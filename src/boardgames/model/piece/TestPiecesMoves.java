@@ -14,11 +14,15 @@ public class TestPiecesMoves {
         Board b = new ChessBoard();
         b.reset();
        
-        for (int i = 0; i < 8; i++) {
-        b.getAllBoxes().get(i).get(1).getPiece().possibleMoves(b).forEach(a -> System.out.println(a.toString()));
-        System.out.println(b.getAllBoxes().get(i).get(1).getPiece().toString());
-        System.out.println(b.getAllBoxes().get(i).get(1).getPiece().possibleMoves(b).size());
-       /* b.whiteStartPieces().forEach(a -> System.out.println(a.getBox().toString()));*/
+//        for (int i = 0; i < 8; i++) {
+//        b.getAllBoxes().get(i).get(1).getPiece().possibleMoves(b).forEach(a -> System.out.println(a.toString()));
+//        System.out.println(b.getAllBoxes().get(i).get(1).getPiece().toString());
+//        System.out.println(b.getAllBoxes().get(i).get(1).getPiece().possibleMoves(b).size());
+//       /* b.whiteStartPieces().forEach(a -> System.out.println(a.getBox().toString()));*/
+//        }
+        
+        for (Piece p : b.getWhiteStartPieces()) {
+            System.out.println(p.getBox().getX()+" "+p.getBox().getY());
         }
 
     }

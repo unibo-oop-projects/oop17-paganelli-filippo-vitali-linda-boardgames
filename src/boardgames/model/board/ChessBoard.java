@@ -12,16 +12,16 @@ public class ChessBoard extends Board{
     private final static int PLAYER_WHITE_PAWNS_ROW = 1;
     private final static int PLAYER_BLACK_PAWNS_ROW = 6;
     
-    private final static int WHITE_KING_X = 4;
+    private final static int WHITE_KING_X = 3;
     private final static int WHITE_KING_Y = 0;
     
     private final static int BLACK_KING_X = 4;
     private final static int BLACK_KING_Y = 7;
     
-    private final static int WHITE_QUEEN_X = 3;
+    private final static int WHITE_QUEEN_X = 4;
     private final static int WHITE_QUEEN_Y = 0;
     
-    private final static int BLACK_QUEEN_X = 3;
+    private final static int BLACK_QUEEN_X = 4;
     private final static int BLACK_QUEEN_Y = 7;
     
     private final static int WHITE_1ROOK_X = 0;
@@ -72,20 +72,18 @@ public class ChessBoard extends Board{
     }
     
     public void reset() {
-        final int y1 = PLAYER_WHITE_PAWNS_ROW;
-        final int y2 = PLAYER_BLACK_PAWNS_ROW;
        for(int i = 0; i<PLAYER_PAWNS;i++) {
            /*   Initialization of white player's pawns
             */
-           final Pawn pW = new Pawn(this.allPiecesOnBoard.get(i).get(y1),Colour.White);
+           final Pawn pW = new Pawn(this.allPiecesOnBoard.get(i).get(PLAYER_WHITE_PAWNS_ROW),Colour.White);
            this.addWhiteStartPiece(pW);
-           this.allPiecesOnBoard.get(i).get(y1).setPiece(pW);
+           this.allPiecesOnBoard.get(i).get(PLAYER_WHITE_PAWNS_ROW).setPiece(pW);
            
            /*   Initialization of black player's pawns
             */
-           final Pawn pB = new Pawn(this.allPiecesOnBoard.get(i).get(y2),Colour.Black);
+           final Pawn pB = new Pawn(this.allPiecesOnBoard.get(i).get(PLAYER_BLACK_PAWNS_ROW),Colour.Black);
            this.addBlackStartPiece(pB);
-           this.allPiecesOnBoard.get(i).get(y2).setPiece(pB);
+           this.allPiecesOnBoard.get(i).get(PLAYER_BLACK_PAWNS_ROW).setPiece(pB);
        }
        
        final King kW = new King(this.allPiecesOnBoard.get(WHITE_KING_X).get(WHITE_KING_Y), Colour.White);
