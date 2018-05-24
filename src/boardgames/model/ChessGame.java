@@ -12,15 +12,25 @@ import boardgames.utility.Colour;
 public class ChessGame implements Game {
 
     private final Board cb;
+    private final static int WHITE_KING_X = 3;
+    private final static int WHITE_KING_Y = 0; 
+    private final static int BLACK_KING_X = 3;
+    private final static int BLACK_KING_Y = 7;
     private final Player whitePlayer;
     private final Player blackPlayer;
     private final List<String> whiteGraveyard;
     private final List<String> blackGraveyard;
+    private final Piece whiteKing;
+    private final Piece blackKing;
+    private final boolean isTimed;
     private Colour gameTurn;
     
-    public ChessGame() {
+    public ChessGame(final boolean isTimed) {
         this.cb = new ChessBoard();
+        this.isTimed = isTimed;
         this.cb.reset();
+        this.whiteKing = cb.getBox(WHITE_KING_X, WHITE_KING_Y).getPiece();
+        this.blackKing = cb.getBox(BLACK_KING_X, BLACK_KING_Y).getPiece();
         this.whiteGraveyard = new LinkedList<>();
         this.blackGraveyard = new LinkedList<>();
         this.whitePlayer = new PlayerImpl(Colour.White, cb);
@@ -55,9 +65,9 @@ public class ChessGame implements Game {
             final Box currentPosition = pieceToMove.getBox();
             //controllo se il giocatore possiede il pezzo passato
             if (this.getPlayer(player).getPlayerPieces().contains(pieceToMove)) {
-                //controllo se nella nuova posizione è presente un pezzo avversario
+                //controllo se il pezzo può spostarsi nella nuova posizione indicata
                 if(pieceToMove.possibleMoves(cb).contains(newPosition)) {
-                    //se si mangia e si sposta
+                    //se è presente un pezzo avversario lo mangia e si sposta
                     if(newPosition.getPiece().getColour() != pieceToMove.getColour()) {
                         this.eat(pieceToMove,newPosition.getPiece());
                     } else {
@@ -65,6 +75,10 @@ public class ChessGame implements Game {
                         pieceToMove.setBox(newPosition);
                         cb.getBox(newPosition.getX(), newPosition.getY()).setPiece(pieceToMove);
                     }
+                    
+                    if(this.isCheckMate(player)) {
+                        // PLAYER HA VINTO LA PARTITA
+                    };
                     //aggiorno il box precedente del pezzo spostato
                     currentPosition.setPiece(null);
                 }
@@ -95,6 +109,37 @@ public class ChessGame implements Game {
             return this.blackPlayer;
         } else {
             return this.whitePlayer;
+        }
+    }
+    
+    
+    public boolean isCheckMate(final Colour playerWhoEatKing) {
+        final List<Box> allMovesPossible = new LinkedList<>();      
+        
+        this.getPlayer(playerWhoEatKing).getPlayerPieces().stream().forEach(a -> allMovesPossible.addAll(a.possibleMoves(cb)));
+        
+        if(playerWhoEatKing == Colour.Black) {
+            //per ogni mossa possibile del re bianco, controllo se è contenuta tra le mosse possibili dei pezzi neri
+            for(int i = 0; i < this.whiteKing.possibleMoves(cb).size(); i++) {
+                //basta una mossa del re non contenuta per indicare che non è scacco matto
+                //poiche il re può muoversi in quella posizione senza essere mangiato
+                if(!allMovesPossible.contains(this.whiteKing.possibleMoves(cb).get(i))) {
+                    return false;
+                }
+            }
+            return true;
+            
+        } else {      
+          //per ogni mossa possibile del re nero, controllo se è contenuta tra le mosse possibili dei pezzi bianchi
+            for(int i = 0; i < this.blackKing.possibleMoves(cb).size(); i++) {
+                //basta una mossa del re non contenuta per indicare che non è scacco matto
+                //poiche il re può muoversi in quella posizione senza essere mangiato
+                if(!allMovesPossible.contains(this.blackKing.possibleMoves(cb).get(i))) {
+                    return false;
+                }
+            }
+            return true;
+            
         }
     }
     

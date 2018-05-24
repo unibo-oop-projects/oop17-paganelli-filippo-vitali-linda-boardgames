@@ -21,7 +21,7 @@ public class TestPiecesMoves {
 //        }
       
         
-        ChessGame cb = new ChessGame();
+        ChessGame cb = new ChessGame(false);
         
         for(int i=0; i < 16; i++) {
             System.out.println(cb.getPlayer(Colour.Black).getPlayerPieces().get(i).getName());

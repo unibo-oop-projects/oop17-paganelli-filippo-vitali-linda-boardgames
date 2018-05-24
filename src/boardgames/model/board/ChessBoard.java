@@ -15,13 +15,13 @@ public class ChessBoard extends Board{
     private final static int WHITE_KING_X = 3;
     private final static int WHITE_KING_Y = 0;
     
-    private final static int BLACK_KING_X = 1;
-    private final static int BLACK_KING_Y = 2;
+    private final static int BLACK_KING_X = 3;
+    private final static int BLACK_KING_Y = 7;
     
     private final static int WHITE_QUEEN_X = 4;
     private final static int WHITE_QUEEN_Y = 0;
     
-    private final static int BLACK_QUEEN_X = 3;
+    private final static int BLACK_QUEEN_X = 4;
     private final static int BLACK_QUEEN_Y = 7;
     
     private final static int WHITE_1ROOK_X = 0;
@@ -153,20 +153,5 @@ public class ChessBoard extends Board{
        
     }
 
-    public boolean isCheckMate(final Piece king) {
-        
-        /*
-         *    INSERISCO TUTTE LE POSSIBILI MOSSE DEI PEZZI DELL AVVERSARIO (CIOE' GIOCATORE
-         *    CON COLORE OPPOSTO A QUELLO DEL RE PASSATO COME ARGOMENTO)IN UNA LISTA: SE 
-         *    QUESTA LISTA CONTIENE TUTTE LE MOSSE DEL RE PASSATO COME ARGOMENTO 
-         *    SIGNIFICA CHE E' SCACCO MATTO
-         */
-        
-        return false;
-    }
 
-    @Override
-    public Piece promotion() {
-        return null;
-    }
 }

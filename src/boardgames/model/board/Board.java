@@ -19,9 +19,6 @@ public abstract class Board {
     }
     
     public abstract void reset();
- 
-    public abstract Piece promotion();
-    
     
     public Box getBox(final int x, final int y) {
         this.checkBox(x,y);
