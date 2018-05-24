@@ -1,5 +1,7 @@
 package boardgames.model.piece;
 
+import boardgames.model.ChessGame;
+import boardgames.model.Game;
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.model.board.ChessBoard;
@@ -11,19 +13,31 @@ public class TestPiecesMoves {
         // TODO Auto-generated method stub
        
 
-        Board b = new ChessBoard();
-        b.reset();
-       
 //        for (int i = 0; i < 8; i++) {
 //        b.getAllBoxes().get(i).get(1).getPiece().possibleMoves(b).forEach(a -> System.out.println(a.toString()));
 //        System.out.println(b.getAllBoxes().get(i).get(1).getPiece().toString());
 //        System.out.println(b.getAllBoxes().get(i).get(1).getPiece().possibleMoves(b).size());
 //       /* b.whiteStartPieces().forEach(a -> System.out.println(a.getBox().toString()));*/
 //        }
+      
         
-        for (Piece p : b.getWhiteStartPieces()) {
-            System.out.println(p.getBox().getX()+" "+p.getBox().getY());
+        ChessGame cb = new ChessGame();
+        
+        for(int i=0; i < 16; i++) {
+            System.out.println(cb.getPlayer(Colour.Black).getPlayerPieces().get(i).getName());
         }
-
+        
+        
+        
+        cb.move(Colour.White, cb.getBoard().getBox(0, 1).getPiece(), cb.getBoard().getBox(1, 2));
+        
+        System.out.println();
+        System.out.println();
+        System.out.println();
+        
+        for(int i=0; i < 15; i++) {
+            System.out.println(cb.getPlayer(Colour.Black).getPlayerPieces().get(i).getName());
+        }
+        
     }
 }
