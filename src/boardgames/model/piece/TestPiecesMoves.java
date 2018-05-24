@@ -27,7 +27,8 @@ public class TestPiecesMoves {
             System.out.println(cb.getPlayer(Colour.Black).getPlayerPieces().get(i).getName());
         }
         
-        
+        System.out.println(cb.getBoard().getBox(0, 1).getPiece().getName());
+        System.out.println(cb.getBoard().getBox(1, 2).getPiece().getName());
         
         cb.move(Colour.White, cb.getBoard().getBox(0, 1).getPiece(), cb.getBoard().getBox(1, 2));
         
@@ -38,6 +39,10 @@ public class TestPiecesMoves {
         for(int i=0; i < 15; i++) {
             System.out.println(cb.getPlayer(Colour.Black).getPlayerPieces().get(i).getName());
         }
+        
+        System.out.println(cb.getBoard().getBox(1, 2).getPiece().getName());
+        System.out.println(cb.getBoard().getBox(0, 1).getPiece().getName());
+        
         
     }
 }
