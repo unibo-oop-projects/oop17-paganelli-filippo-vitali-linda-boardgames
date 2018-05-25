@@ -15,7 +15,7 @@ public class ChessGame implements Game {
     private final static int WHITE_KING_X = 3;
     private final static int WHITE_KING_Y = 0; 
     private final static int BLACK_KING_X = 3;
-    private final static int BLACK_KING_Y = 2;
+    private final static int BLACK_KING_Y = 7;
     private String winner;
     private final Player whitePlayer;
     private final Player blackPlayer;
