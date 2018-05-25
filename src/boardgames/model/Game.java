@@ -30,5 +30,6 @@ public interface Game {
     
     public void promotion(final Colour player, final Piece toUpgrade, final Piece upgraded);
 
+    public String getWinner();
 }
 

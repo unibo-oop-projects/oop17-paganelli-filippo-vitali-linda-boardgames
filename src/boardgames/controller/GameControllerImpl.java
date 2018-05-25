@@ -31,7 +31,7 @@ public class GameControllerImpl implements GameController {
     @Override
     public final void startGame() {
         if (this.game.equals(BoardGame.CHESS)) {
-            this.model = new ChessGame();
+            this.model = new ChessGame(false);
         } else {
             this.model = new CheckersGame(this.isTimed);
         }

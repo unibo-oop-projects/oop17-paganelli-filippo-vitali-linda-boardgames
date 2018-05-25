@@ -21,28 +21,36 @@ public class TestPiecesMoves {
 //        }
       
         
-        ChessGame cb = new ChessGame(false);
+//        ChessGame cb = new ChessGame(false);
+//        
+//        for(int i=0; i < 16; i++) {
+//            System.out.println(cb.getPlayer(Colour.Black).getPlayerPieces().get(i).getName());
+//        }
+//        
+//        System.out.println(cb.getBoard().getBox(0, 1).getPiece().getName());
+//        System.out.println(cb.getBoard().getBox(1, 2).getPiece().getName());
+//        
+//        cb.move(Colour.White, cb.getBoard().getBox(0, 1).getPiece(), cb.getBoard().getBox(1, 2));
+//        
+//        System.out.println();
+//        System.out.println();
+//        System.out.println();
+//        
+//        for(int i=0; i < 15; i++) {
+//            System.out.println(cb.getPlayer(Colour.Black).getPlayerPieces().get(i).getName());
+//        }
+//        
+//        System.out.println(cb.getBoard().getBox(1, 2).getPiece().getName());
+//        System.out.println(cb.getBoard().getBox(0, 1).getPiece().getName());
         
-        for(int i=0; i < 16; i++) {
-            System.out.println(cb.getPlayer(Colour.Black).getPlayerPieces().get(i).getName());
-        }
         
-        System.out.println(cb.getBoard().getBox(0, 1).getPiece().getName());
-        System.out.println(cb.getBoard().getBox(1, 2).getPiece().getName());
+        ChessGame cg = new ChessGame(false);
         
-        cb.move(Colour.White, cb.getBoard().getBox(0, 1).getPiece(), cb.getBoard().getBox(1, 2));
+        System.out.println(cg.getBoard().getBox(0, 4).getPiece().getName());
         
-        System.out.println();
-        System.out.println();
-        System.out.println();
+        cg.move(Colour.White, cg.getBoard().getBox(0, 4).getPiece(), cg.getBoard().getBox(0, 3));
         
-        for(int i=0; i < 15; i++) {
-            System.out.println(cb.getPlayer(Colour.Black).getPlayerPieces().get(i).getName());
-        }
-        
-        System.out.println(cb.getBoard().getBox(1, 2).getPiece().getName());
-        System.out.println(cb.getBoard().getBox(0, 1).getPiece().getName());
-        
+        System.out.println(cg.getWinner());
         
     }
 }
