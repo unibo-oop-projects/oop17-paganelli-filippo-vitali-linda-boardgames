@@ -13,10 +13,6 @@ public class CheckersBoard extends Board {
         
     }
 
-    @Override
-    public Piece promotion() {
-        // TODO Auto-generated method stub
-        return null;
-    }
+ 
 
 }

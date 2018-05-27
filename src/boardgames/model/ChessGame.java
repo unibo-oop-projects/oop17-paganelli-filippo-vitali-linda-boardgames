@@ -104,8 +104,7 @@ public class ChessGame implements Game {
         this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
         
     }
-    
-    
+
     public Player getPlayer(final Colour colourOfPlayer) {
         if(colourOfPlayer == Colour.Black) {
             return this.blackPlayer;

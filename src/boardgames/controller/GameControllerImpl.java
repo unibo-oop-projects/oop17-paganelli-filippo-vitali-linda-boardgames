@@ -19,7 +19,7 @@ import boardgames.utility.Colour;
 public class GameControllerImpl implements GameController {
 
     private static final GameControllerImpl SINGLETON = new GameControllerImpl();
-    private BoardGame game;
+    private BoardGame gameType;
     private boolean isTimed;
     private boolean ca;
     private Game model;
@@ -30,7 +30,7 @@ public class GameControllerImpl implements GameController {
 
     @Override
     public final void startGame() {
-        if (this.game.equals(BoardGame.CHESS)) {
+        if (this.gameType.equals(BoardGame.CHESS)) {
             this.model = new ChessGame(false);
         } else {
             this.model = new CheckersGame(this.isTimed);
@@ -45,13 +45,13 @@ public class GameControllerImpl implements GameController {
 
     @Override
     public final void selectGame(final BoardGame game, final boolean isTimed) {
-        this.game = game;
+        this.gameType = game;
         this.isTimed = isTimed;
     }
 
     @Override
     public final Box getMove() {
-        return this.model.getMove();
+        return null;
     }
 
     @Override

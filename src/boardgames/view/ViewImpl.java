@@ -83,14 +83,20 @@ public class ViewImpl {
     private final JFrame myFrame;
 
     private GameControllerImpl controller;
-    private  ChessBoardView chessBoard;
+    private BoardView board;
+
 
     /**
      * Constructor for the class.
      */
-    public ViewImpl(GameControllerImpl c) {
+    public ViewImpl(GameControllerImpl c, BoardGame bg) {
         this.controller = c;
-        chessBoard = new ChessBoardView(buttons,controller);
+        if(bg.equals(BoardGame.CHESS)) {
+        board = new ChessBoardView(buttons,controller);
+        }else {
+            board = new CheckersBoardView(/*buttons,controller*/);
+
+        }
 
         this.myFrame = new JFrame(TITLE);
 
@@ -160,7 +166,7 @@ public class ViewImpl {
          */
         final JPanel gridPanel = new JPanel(new GridLayout(NUM_BUTTONS, NUM_BUTTONS));
         setBoardGrid(gridPanel);
-        this.chessBoard.arrangeInitPiecesIcon();
+        this.board.arrangeInitPiecesIcon();
         /*
          * A central panel for all the game components (board, graveyards, console,
          * stopwatch and button(s). The panel uses a GroupLayout

@@ -12,7 +12,7 @@ import boardgames.controller.GameControllerImpl;
 import boardgames.controller.MyIcon;
 import boardgames.utility.Pair;
 
-public class ChessBoardView {
+public class ChessBoardView implements BoardView{
     
     private static final URL BLACKBISHOPCHESS = MyIcon.class.getResource("/images/BlackBishop(Chess).png");
     private static final URL BLACKKINGCHESS = MyIcon.class.getResource("/images/BlackKing(Chess).png");
@@ -55,8 +55,8 @@ public class ChessBoardView {
 }
  
  
- 
- void arrangeInitPiecesIcon() {
+ @Override
+ public void arrangeInitPiecesIcon() {
 
      for (int i = 0; i < NUM_BUTTONS; i++) {
          final Pair<Integer, Integer> p = controller.getGameBoard().getBlackStartPieces().get(i).getBox().getPair();

@@ -55,6 +55,7 @@ public final class MenuViewImpl implements MenuView {
     private final MyFont font = new MyFontImpl();
 
     private GameControllerImpl controller;
+    private BoardGame gameType;
 
     /**
      * Constructor of the class.
@@ -112,14 +113,11 @@ public final class MenuViewImpl implements MenuView {
         final ActionListener ac = e -> {
             final JButton jb = (JButton) e.getSource();
             this.frame.setVisible(false);
-
-           this.controller.selectGame(jb.getText().equals("Chess") ? BoardGame.CHESS : BoardGame.CHECKERS, 
-                   this.playWithTime());
+            this.gameType = jb.getText().equals("Chess") ? BoardGame.CHESS : BoardGame.CHECKERS;
+            this.controller.selectGame(gameType, this.playWithTime());
             controller.startGame();
-            
-            new ViewImpl(controller);
+            new ViewImpl(controller,gameType); 
         };
-        
 
         chess.addActionListener(ac);
 
