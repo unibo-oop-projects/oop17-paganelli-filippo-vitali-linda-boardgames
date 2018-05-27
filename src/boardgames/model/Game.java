@@ -2,6 +2,7 @@
 package boardgames.model;
 
 import boardgames.model.board.Board;
+import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
 import boardgames.utility.Colour;
 
@@ -31,5 +32,7 @@ public interface Game {
     public void promotion(final Colour player, final Piece toUpgrade, final Piece upgraded);
 
     public String getWinner();
+
+
 }
 

@@ -44,13 +44,7 @@ import boardgames.utility.Pair;
  * features are used for both a Chess and a Checkers match (either with or
  * without time).
  */
-public class ViewImpl {
-
-
-    private static final URL BLACKKINGCHECKERS = MyIcon.class.getResource("/images/BlackKing(Checkers).png");
-    private static final URL BLACKMENCHECKERS = MyIcon.class.getResource("/images/BlackMen(Checkers).png");
-    private static final URL WHITEKINGCHECKERS = MyIcon.class.getResource("/images/WhiteKing(Checkers).png");
-    private static final URL WHITEMENCHECKERS = MyIcon.class.getResource("/images/WhiteMen(Checkers).png");
+public class GameView {
 
     private static final double PERC_RESIZE_CONSOLE_WIDTH = 0.005;
     private static final double PERC_RESIZE_CONSOLE_HEIGHT = 0.001;
@@ -87,16 +81,15 @@ public class ViewImpl {
 
 
     /**
-     * Constructor for the class.
+     * Class that set the main view of every games.
+     * 
+     * @param c the controller of all games
+     * @param bg the type of game that will be start
      */
-    public ViewImpl(GameControllerImpl c, BoardGame bg) {
-        this.controller = c;
-        if(bg.equals(BoardGame.CHESS)) {
-        board = new ChessBoardView(buttons,controller);
-        }else {
-            board = new CheckersBoardView(/*buttons,controller*/);
+    public GameView(final GameControllerImpl c, final BoardGame bg) {
 
-        }
+        this.controller = c;
+
 
         this.myFrame = new JFrame(TITLE);
 
@@ -165,7 +158,16 @@ public class ViewImpl {
          * nested if-cycle
          */
         final JPanel gridPanel = new JPanel(new GridLayout(NUM_BUTTONS, NUM_BUTTONS));
-        setBoardGrid(gridPanel);
+        
+        
+        setBoardGrid(gridPanel,bg);
+
+        if (bg.equals(BoardGame.CHESS)) {
+            this.board = new ChessBoardView(buttons, controller);
+        } else {
+            this.board = new CheckersBoardView(buttons, controller);
+        }
+        
         this.board.arrangeInitPiecesIcon();
         /*
          * A central panel for all the game components (board, graveyards, console,
@@ -234,7 +236,7 @@ public class ViewImpl {
      * 
      * @param myPanel
      */
-    private void setBoardGrid(final JPanel myPanel) {
+    private void setBoardGrid(final JPanel myPanel, final BoardGame bg) {
 
         for (int i = NUM_BUTTONS - 1; i >= 0; i--) {
             for (int j = 0; j < NUM_BUTTONS; j++) {
@@ -243,12 +245,21 @@ public class ViewImpl {
 
                 this.buttons.put(new Pair<>(j, i), jb);
 
+                if(bg.equals(BoardGame.CHESS)) {
                 if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
 
                     jb.setBackground(new Color(174, 125, 39));
 
                 } else {
                     jb.setBackground(new Color(205, 189, 157));
+                }
+                }else {
+                    if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
+                        jb.setBackground(new Color(205, 189, 157));
+
+                    } else {
+                        jb.setBackground(new Color(174, 125, 39));
+                    } 
                 }
                 jb.setBorderPainted(false);
 

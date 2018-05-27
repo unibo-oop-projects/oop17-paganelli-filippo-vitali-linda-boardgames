@@ -63,12 +63,7 @@ public interface GameController {
     public Player getPlayer(Colour p);
     
     public void setPlayer(Player p);
-    /*
-     * esegue la promozione del pezzo passato, che dovrà essere un pedone, schacchi
-     * : tramite view viene indicato il nuovo pezzo che prenderà il suo posto fra
-     * regina, torre, alfiere, cavallo >> viene visualizzato menù nella view con le opzioni (checkbox)
-     * dama: il pedone diventa automaticamente un damone
-     */
-    public void promotion(Piece p);
+  
+
 }
 

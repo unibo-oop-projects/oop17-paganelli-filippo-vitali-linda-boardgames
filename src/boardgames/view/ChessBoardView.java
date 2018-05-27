@@ -12,7 +12,7 @@ import boardgames.controller.GameControllerImpl;
 import boardgames.controller.MyIcon;
 import boardgames.utility.Pair;
 
-public class ChessBoardView implements BoardView{
+public class ChessBoardView extends BoardView{
     
     private static final URL BLACKBISHOPCHESS = MyIcon.class.getResource("/images/BlackBishop(Chess).png");
     private static final URL BLACKKINGCHESS = MyIcon.class.getResource("/images/BlackKing(Chess).png");
@@ -41,24 +41,17 @@ public class ChessBoardView implements BoardView{
     private ImageIcon blackking = new ImageIcon(BLACKKINGCHESS);
     private ImageIcon blackpawn = new ImageIcon(BLACKPAWNCHESS);
     
-    private static final int NUM_BUTTONS = 8;
-
     
-    Map<Pair<Integer, Integer>, JButton> buttons;
-    GameControllerImpl controller;
-    private Map<Pair<Integer, Integer>, JButton> whitePieces = new HashMap<>();
-    private Map<Pair<Integer, Integer>, JButton> blackPieces = new HashMap<>();
     
- public ChessBoardView(Map<Pair<Integer, Integer>, JButton> buttons, GameControllerImpl controller) {
-     this.buttons = buttons;
-     this.controller = controller;
+ public ChessBoardView(Map<Pair<Integer, Integer>, JButton> bts, GameControllerImpl ctr) {
+     super(bts,ctr);
 }
  
  
  @Override
  public void arrangeInitPiecesIcon() {
 
-     for (int i = 0; i < NUM_BUTTONS; i++) {
+     for (int i = 0; i < BoardView.getNumButtons(); i++) {
          final Pair<Integer, Integer> p = controller.getGameBoard().getBlackStartPieces().get(i).getBox().getPair();
          this.buttons.get(p).setIcon(blackpawn);
          this.blackPieces.put(p, this.buttons.get(p));
@@ -92,7 +85,7 @@ public class ChessBoardView implements BoardView{
      this.blackPieces.put(p7,this.buttons.get(p7));
      
      
-     for (int i = 0; i < NUM_BUTTONS; i++) {
+     for (int i = 0; i < BoardView.getNumButtons(); i++) {
          final Pair<Integer, Integer> pl = controller.getGameBoard().getWhiteStartPieces().get(i).getBox().getPair();
          this.buttons.get(pl).setIcon(whitepawn);
          this.whitePieces.put(pl, this.buttons.get(pl));

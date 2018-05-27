@@ -33,7 +33,7 @@ public class GameControllerImpl implements GameController {
         if (this.gameType.equals(BoardGame.CHESS)) {
             this.model = new ChessGame(false);
         } else {
-            this.model = new CheckersGame(this.isTimed);
+            this.model = new CheckersGame();
         }
     }
 
@@ -72,11 +72,6 @@ public class GameControllerImpl implements GameController {
         return null;
     }
 
-    @Override
-    public void promotion(Piece p) {
-        // TODO Auto-generated method stub
-        
-    }
 
     @Override
     public void setPlayer(Player p) {

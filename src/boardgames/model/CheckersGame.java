@@ -20,46 +20,64 @@ public class CheckersGame implements Game {
     private Player blackPlayer;
     private GameController gameController;
     private boolean turn = true; // true se è il turno del white player
+    private final Board cb;
+
 
     /**
-     * Constructor of the class that set game with or without time.
-     * 
-     * @param isTimed 
+     * Constructor of the class.
+     *
      */
-    public CheckersGame(final boolean isTimed) {
-        this.timed = isTimed;
-//        this.board = new CheckersBoard();
-        this.whitePlayer = new PlayerImpl(Colour.White);
-        this.blackPlayer = new PlayerImpl(Colour.Black);
+    public CheckersGame() {
+        this.cb = new CheckersBoard();
+        cb.reset();
+        this.whitePlayer = new PlayerImpl(Colour.White, cb);
+        this.blackPlayer = new PlayerImpl(Colour.Black, cb);
         this.gameController = new GameControllerImpl();
     }
 
 
     @Override
-    public Box getMove() {
-        if (turn) {
-            System.out.println("E' il turno del player 1");
-            turn = false;
-        } else {
-            System.out.println("E' il turno del player 2");
-            turn = true;
-        }
-        return null;
-    }
-
-    @Override
-    public boolean isWhiteTurn() {
-        return this.turn;
-    }
-
-    @Override
-    public Piece promotion() {
+    public Board getBoard() {
         // TODO Auto-generated method stub
         return null;
     }
 
+
     @Override
-    public Board getBoard() {
+    public Colour getGameTurn() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+
+    @Override
+    public void setGameTurn(Colour turn) {
+        // TODO Auto-generated method stub
+        
+    }
+
+
+    @Override
+    public Player getPlayer(Colour colourOfPlayer) {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    /*
+     * esegue la promozione del pezzo passato, che dovrà essere un pedone, schacchi
+     * : tramite view viene indicato il nuovo pezzo che prenderà il suo posto fra
+     * regina, torre, alfiere, cavallo >> viene visualizzato menù nella view con le opzioni (checkbox)
+     * dama: il pedone diventa automaticamente un damone
+     */
+    @Override
+    public void promotion(Colour player, Piece toUpgrade, Piece upgraded) {
+        // TODO Auto-generated method stub
+        
+    }
+
+
+    @Override
+    public String getWinner() {
         // TODO Auto-generated method stub
         return null;
     }
