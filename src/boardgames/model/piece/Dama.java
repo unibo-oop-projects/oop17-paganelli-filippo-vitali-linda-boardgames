@@ -9,9 +9,8 @@ import boardgames.utility.Colour;
 
 public class Dama extends Piece {
     
-   public Dama (Box position, Colour colour) {
-       this.setColour(colour);
-       this.setBox(position);
+   public Dama (final Box piecePosition, final Colour pieceColour) {
+       super(piecePosition, pieceColour);
        this.setName("Dama");
    }
    
