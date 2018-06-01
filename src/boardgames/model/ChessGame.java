@@ -2,6 +2,7 @@ package boardgames.model;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
 
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
@@ -74,7 +75,7 @@ public class ChessGame implements Game {
                     } else {
                         //se no si sposta
                         pieceToMove.setBox(newPosition);
-                        cb.getBox(newPosition.getX(), newPosition.getY()).setPiece(pieceToMove);
+                        cb.getBox(newPosition.getX(), newPosition.getY()).setPiece(Optional.of(pieceToMove));
                     }
                     
                     if(this.isCheckMate(player)) {
@@ -82,7 +83,7 @@ public class ChessGame implements Game {
                         this.winner = "White";
                     };
                     //aggiorno il box precedente del pezzo spostato
-                    currentPosition.setPiece(null);
+                    currentPosition.setPiece(Optional.empty());
                 }
             }
         }
@@ -99,7 +100,7 @@ public class ChessGame implements Game {
         // il pezzo affamato si sposta sul pezzo avversario mangiandolo
         hungry.setBox(pieceEaten.getBox());
         // aggiorno il box
-        pieceEaten.getBox().setPiece(hungry);
+        pieceEaten.getBox().setPiece(Optional.of(hungry));
         // elimino il pezzo mangiato
         this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
         

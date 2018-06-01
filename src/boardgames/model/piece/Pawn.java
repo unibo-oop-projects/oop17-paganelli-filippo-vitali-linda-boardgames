@@ -2,6 +2,7 @@ package boardgames.model.piece;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
 
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
@@ -27,14 +28,14 @@ public class Pawn extends Piece{
         if(this.getColour() == Colour.White) {
             if(isFirstMove) {
                 if((b.getBox(x, y+2).isEmpty()) && (b.getBox(x, y+1).isEmpty())) {
-                    moves.add(new Box(x,y+2,null));
+                    moves.add(new Box(x,y+2,Optional.empty()));
                     this.isFirstMove = false;
                 }
             }
         
             if(this.checkRange(x, y+1)) {
                 if(b.getBox(x, y+1).isEmpty()) {
-                    moves.add(new Box(x,y+1,null));
+                    moves.add(new Box(x,y+1,Optional.empty()));
                 }
             }
         
@@ -44,7 +45,7 @@ public class Pawn extends Piece{
             if(this.checkRange(x+1, y+1)) {
                 if(!b.getBox(x+1, y+1).isEmpty()) {
                     if(b.getBox(x+1, y+1).getPiece().getColour() != this.getColour()) {
-                        moves.add(new Box(x+1,y+1,null));
+                        moves.add(new Box(x+1,y+1,Optional.empty()));
                     }
                 }
             }        
@@ -55,7 +56,7 @@ public class Pawn extends Piece{
             if(this.checkRange(x-1, y+1)) {
                 if(!b.getBox(x-1, y+1).isEmpty()) {
                     if( b.getBox(x-1, y+1).getPiece().getColour() != this.getColour()) {
-                        moves.add(new Box(x-1,y+1,null));
+                        moves.add(new Box(x-1,y+1,Optional.empty()));
                     }
                 }
             }
@@ -66,14 +67,14 @@ public class Pawn extends Piece{
         } else {
             if(isFirstMove) {
                 if((b.getBox(x, y-2).isEmpty()) && (b.getBox(x, y-2).isEmpty())) {
-                    moves.add(new Box(x,y-2,null));
+                    moves.add(new Box(x,y-2,Optional.empty()));
                     this.isFirstMove = false;
                 }
             }
             
             if(this.checkRange(x, y-1)) {
                 if(b.getBox(x, y-1).isEmpty()) {
-                    moves.add(new Box(x,y-1,null));
+                    moves.add(new Box(x,y-1,Optional.empty()));
                 }
             }
             
@@ -83,7 +84,7 @@ public class Pawn extends Piece{
             if(this.checkRange(x+1, y-1)) {
                 if(!b.getBox(x+1, y-1).isEmpty()) {
                    if(b.getBox(x+1, y-1).getPiece().getColour() != this.getColour()) {
-                       moves.add(new Box(x+1,y-1,null));
+                       moves.add(new Box(x+1,y-1,Optional.empty()));
                    }
                 }
             }        
@@ -94,7 +95,7 @@ public class Pawn extends Piece{
             if(this.checkRange(x-1, y-1)) {
                 if(!b.getBox(x-1, y-1).isEmpty()) {
                     if( b.getBox(x-1, y-1).getPiece().getColour() != this.getColour()) {
-                        moves.add(new Box(x-1,y-1,null));
+                        moves.add(new Box(x-1,y-1,Optional.empty()));
                     }
                 }
             }
