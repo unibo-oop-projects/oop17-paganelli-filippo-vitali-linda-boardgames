@@ -13,6 +13,7 @@ import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
@@ -69,13 +70,13 @@ public class GameView {
 
 
 
-    private final Map<Pair<Integer, Integer>, JButton> buttons = new HashMap<>();
-
     private static JTextArea stopwatchArea = new JTextArea("00:00:00");
     private StopwatchImplThread stopwatchThread = new StopwatchImplThread();
 
     private final JFrame myFrame;
 
+
+    private final Map<JButton, Box> buttons = new HashMap<>(); 
     private GameControllerImpl controller;
     private BoardView board;
 
@@ -89,7 +90,6 @@ public class GameView {
     public GameView(final GameControllerImpl c, final BoardGame bg) {
 
         this.controller = c;
-
 
         this.myFrame = new JFrame(TITLE);
 
@@ -158,15 +158,14 @@ public class GameView {
          * nested if-cycle
          */
         final JPanel gridPanel = new JPanel(new GridLayout(NUM_BUTTONS, NUM_BUTTONS));
-        
-        
-        setBoardGrid(gridPanel,bg);
 
         if (bg.equals(BoardGame.CHESS)) {
             this.board = new ChessBoardView(buttons, controller);
         } else {
             this.board = new CheckersBoardView(buttons, controller);
         }
+        
+        this.setBoardGrid(gridPanel,bg);
         
         this.board.arrangeInitPiecesIcon();
         /*
@@ -238,29 +237,22 @@ public class GameView {
      */
     private void setBoardGrid(final JPanel myPanel, final BoardGame bg) {
 
-        for (int i = NUM_BUTTONS - 1; i >= 0; i--) {
-            for (int j = 0; j < NUM_BUTTONS; j++) {
+        for (int j = NUM_BUTTONS-1; j >=0; j--) {
+            for (int i = 0; i<NUM_BUTTONS ; i++) {
 
-                final JButton jb = new JButton();
-
-                this.buttons.put(new Pair<>(j, i), jb);
-
-                if(bg.equals(BoardGame.CHESS)) {
+                final JButton jb = new JButton(i + "," + j);
+                
                 if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
-
-                    jb.setBackground(new Color(174, 125, 39));
+                    this.board.setFirstBoxColor(jb);
 
                 } else {
-                    jb.setBackground(new Color(205, 189, 157));
-                }
-                }else {
-                    if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
-                        jb.setBackground(new Color(205, 189, 157));
+                    this.board.setSecondBoxColor(jb);
 
-                    } else {
-                        jb.setBackground(new Color(174, 125, 39));
-                    } 
                 }
+
+                this.buttons.put(jb, new Box(i, j, null/*Optional.empty()*/));
+              
+
                 jb.setBorderPainted(false);
 
                 myPanel.add(jb);

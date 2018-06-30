@@ -1,4 +1,4 @@
-package boardgames.model;
+package boardgames.controller;
 
 public interface Statistics {
 

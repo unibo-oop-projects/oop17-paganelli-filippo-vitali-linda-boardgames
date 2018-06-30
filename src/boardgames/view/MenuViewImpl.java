@@ -139,7 +139,7 @@ public final class MenuViewImpl implements MenuView {
   
 
     /**
-     * @return true if is a game with time
+     * @return true if is a game with timer
      */
     private boolean playWithTime() {
         return this.checkBox.isSelected();
