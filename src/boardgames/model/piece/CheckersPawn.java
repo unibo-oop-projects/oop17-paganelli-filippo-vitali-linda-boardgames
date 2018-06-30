@@ -10,7 +10,7 @@ public class CheckersPawn extends Piece{
 
     public CheckersPawn(final Box piecePosition, final Colour pieceColour) {
         super(piecePosition, pieceColour);
-        this.setName("CheckersPawn");
+        this.setName("Pawn");
     }
     
     public List<Box> possibleMoves(final Board b) {

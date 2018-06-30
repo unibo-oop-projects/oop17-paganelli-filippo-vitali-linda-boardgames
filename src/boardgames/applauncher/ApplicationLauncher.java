@@ -13,6 +13,16 @@ public final class ApplicationLauncher {
     private ApplicationLauncher() {
 
     }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
 
     /**
      * Main class.
