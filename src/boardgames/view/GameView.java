@@ -5,6 +5,7 @@ import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseListener;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -165,6 +166,16 @@ public class GameView {
             this.board = new CheckersBoardView(buttons, controller);
         }
         
+        
+        ActionListener sl = new ActionListener() {
+            
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                // TODO Auto-generated method stub
+                
+            }
+        };
+        
         this.setBoardGrid(gridPanel,bg);
         
         this.board.arrangeInitPiecesIcon();
@@ -240,19 +251,18 @@ public class GameView {
         for (int j = NUM_BUTTONS-1; j >=0; j--) {
             for (int i = 0; i<NUM_BUTTONS ; i++) {
 
-                final JButton jb = new JButton(i + "," + j);
+                final JButton jb = new JButton();
                 
                 if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
+                    
                     this.board.setFirstBoxColor(jb);
-
                 } else {
                     this.board.setSecondBoxColor(jb);
-
                 }
 
-                this.buttons.put(jb, new Box(i, j, null/*Optional.empty()*/));
-              
-
+                this.buttons.put(jb, new Box(i, j, Optional.empty()));
+               
+                
                 jb.setBorderPainted(false);
 
                 myPanel.add(jb);
