@@ -1,5 +1,8 @@
 package boardgames.model;
 
+import java.util.LinkedList;
+import java.util.List;
+
 import boardgames.controller.GameController;
 import boardgames.controller.GameControllerImpl;
 import boardgames.model.board.Board;
@@ -16,51 +19,50 @@ import boardgames.utility.Colour;
 public class CheckersGame implements Game {
     private boolean timed;
 //    private BoardImpl board;
-    private Player whitePlayer;
-    private Player blackPlayer;
-    private GameController gameController;
-    private boolean turn = true; // true se è il turno del white player
+    private final Player whitePlayer;
+    private final Player blackPlayer;
+    private Colour turn; // true se è il turno del white player
     private final Board cb;
-
-
+    private String playerwinner;
+    private final List<String> wgraveyard;
+    private final List<String> bgraveyard;
     /**
      * Constructor of the class.
      *
      */
     public CheckersGame() {
         this.cb = new CheckersBoard();
+        this.timed = timed;
         cb.reset();
         this.whitePlayer = new PlayerImpl(Colour.White, cb);
         this.blackPlayer = new PlayerImpl(Colour.Black, cb);
-        this.gameController = new GameControllerImpl();
+        this.turn = Colour.White;
+        this.wgraveyard = new LinkedList<>();
+        this.bgraveyard = new LinkedList<>();
     }
 
 
-    @Override
     public Board getBoard() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.cb;
     }
 
-
-    @Override
     public Colour getGameTurn() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.turn;
     }
 
 
-    @Override
-    public void setGameTurn(Colour turn) {
-        // TODO Auto-generated method stub
-        
+    public void setGameTurn(final Colour turn) {
+        if(this.turn != turn) {
+            this.turn = turn;
+        }
     }
 
-
-    @Override
-    public Player getPlayer(Colour colourOfPlayer) {
-        // TODO Auto-generated method stub
-        return null;
+    public Player getPlayer(final Colour colourOfPlayer) {
+            if(colourOfPlayer == Colour.Black) {
+                return this.blackPlayer;
+            } else {
+                return this.whitePlayer;
+            }
     }
 
     /*
@@ -70,16 +72,12 @@ public class CheckersGame implements Game {
      * dama: il pedone diventa automaticamente un damone
      */
     @Override
-    public void promotion(Colour player, Piece toUpgrade, Piece upgraded) {
+    public void promotion(final Colour player,final Piece toUpgrade,final Piece upgraded) {
         // TODO Auto-generated method stub
         
     }
 
-
-    @Override
     public String getWinner() {
-        // TODO Auto-generated method stub
-        return null;
+        return this.playerwinner;
     }
-
 }

@@ -2,6 +2,7 @@ package boardgames.model.piece;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
 
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
@@ -20,14 +21,14 @@ public class Knight extends Piece{
         final int y = this.getBox().getY();
         final List<Box> moves = new LinkedList<>();
         
-        moves.add(new Box(x+2, y+1, null));
-        moves.add(new Box(x+2, y-1, null));
-        moves.add(new Box(x+1, y+2, null));
-        moves.add(new Box(x+1, y-2, null));
-        moves.add(new Box(x-2, y+1, null));
-        moves.add(new Box(x-2, y-1, null));
-        moves.add(new Box(x-1, y+2, null));
-        moves.add(new Box(x-1, y-2, null));
+        moves.add(new Box(x+2, y+1, Optional.empty()));
+        moves.add(new Box(x+2, y-1, Optional.empty()));
+        moves.add(new Box(x+1, y+2, Optional.empty()));
+        moves.add(new Box(x+1, y-2, Optional.empty()));
+        moves.add(new Box(x-2, y+1, Optional.empty()));
+        moves.add(new Box(x-2, y-1, Optional.empty()));
+        moves.add(new Box(x-1, y+2, Optional.empty()));
+        moves.add(new Box(x-1, y-2, Optional.empty()));
         
         checkRangeMoves(moves);
         checkBoxMoves(this,moves,b);

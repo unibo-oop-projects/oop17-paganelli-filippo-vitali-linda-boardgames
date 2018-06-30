@@ -11,9 +11,9 @@ public class Box extends Pair<Integer, Integer> {
 
     private Optional<Piece> pieceInBox = Optional.empty();
     
-    public Box(final Integer x,final Integer y,final Piece currentPiece) {
+    public Box(final Integer x,final Integer y,final Optional<Piece> currentPiece) {
         super(x, y);
-        this.pieceInBox = Optional.ofNullable(currentPiece);
+        this.pieceInBox = currentPiece;
     }
 
     /*
@@ -27,8 +27,8 @@ public class Box extends Pair<Integer, Integer> {
      * imposta il pezzo passato nel box
      * 
      */
-    public void setPiece(final Piece currentPiece) {
-        this.pieceInBox = Optional.ofNullable(currentPiece);
+    public void setPiece(final Optional<Piece> currentPiece) {
+        this.pieceInBox = currentPiece;
     }
 
     public Pair<Integer, Integer> getPair() {

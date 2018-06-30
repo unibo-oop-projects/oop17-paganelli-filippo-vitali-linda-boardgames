@@ -2,6 +2,7 @@ package boardgames.model;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
 
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
@@ -10,7 +11,7 @@ import boardgames.utility.Colour;
 
 public class PlayerImpl implements Player {
 
-    private List<Piece> playerPieces = null;
+    private List<Piece> playerPieces;
     private final Colour colourOfPlayer;
     private final Board board;
     
@@ -34,7 +35,7 @@ public class PlayerImpl implements Player {
     @Override
     public void removePiece(Piece p) {
         if(this.playerPieces.contains(p)) {
-            p.getBox().setPiece(null);
+            p.getBox().setPiece(Optional.empty());
             this.playerPieces.remove(p);
             
         }
@@ -55,7 +56,7 @@ public class PlayerImpl implements Player {
        
         if(pieceToUpgrade.getColour() == this.colourOfPlayer && pieceUpgraded.getColour() == this.colourOfPlayer) {
             // substitution in the box of the piece that has to be upgraded
-            pieceToUpgrade.getBox().setPiece(pieceUpgraded);
+            pieceToUpgrade.getBox().setPiece(Optional.of(pieceUpgraded));
             pieceUpgraded.setBox(pieceToUpgrade.getBox());
             this.playerPieces.remove(pieceToUpgrade);
             this.playerPieces.add(pieceUpgraded);
