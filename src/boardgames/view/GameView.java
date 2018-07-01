@@ -167,14 +167,7 @@ public class GameView {
         }
         
         
-        ActionListener sl = new ActionListener() {
-            
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                // TODO Auto-generated method stub
-                
-            }
-        };
+       
         
         this.setBoardGrid(gridPanel,bg);
         
@@ -248,27 +241,31 @@ public class GameView {
      */
     private void setBoardGrid(final JPanel myPanel, final BoardGame bg) {
 
-        for (int j = NUM_BUTTONS-1; j >=0; j--) {
-            for (int i = 0; i<NUM_BUTTONS ; i++) {
+        for (int j = NUM_BUTTONS - 1; j >= 0; j--) {
+            for (int i = 0; i < NUM_BUTTONS; i++) {
 
                 final JButton jb = new JButton();
                 
+                
+
                 if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
-                    
+
                     this.board.setFirstBoxColor(jb);
                 } else {
                     this.board.setSecondBoxColor(jb);
                 }
 
                 this.buttons.put(jb, new Box(i, j, Optional.empty()));
-               
-                
+
                 jb.setBorderPainted(false);
 
                 myPanel.add(jb);
             }
 
         }
+        this.buttons.keySet().forEach(x -> x.addActionListener(e -> {
+            
+        }));
     }
     /**
      * This method updates the view of the Stopwatch, using the information taken

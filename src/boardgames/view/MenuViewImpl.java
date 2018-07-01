@@ -116,7 +116,7 @@ public final class MenuViewImpl implements MenuView {
             this.gameType = jb.getText().equals("Chess") ? BoardGame.CHESS : BoardGame.CHECKERS;
             this.controller.selectGame(gameType, this.playWithTime());
             this.controller.startGame();
-            new GameView(controller,gameType); 
+            new GameView(controller, gameType); 
         };
 
         chess.addActionListener(ac);
@@ -136,7 +136,6 @@ public final class MenuViewImpl implements MenuView {
         this.frame.setVisible(true);
     }
 
-  
 
     /**
      * @return true if is a game with timer
