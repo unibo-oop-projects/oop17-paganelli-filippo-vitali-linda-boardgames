@@ -38,7 +38,7 @@ public interface GameController {
      * 
      * @return box that contains the coordinates
      */
-    Box getMove();
+    void makeMove();
 
     void getStatistics();
     

@@ -264,7 +264,9 @@ public class GameView {
 
         }
         this.buttons.keySet().forEach(x -> x.addActionListener(e -> {
-            
+            final JButton b = (JButton) e.getSource();
+            b.setBackground(Color.BLACK);
+            controller.makeMove();
         }));
     }
     /**

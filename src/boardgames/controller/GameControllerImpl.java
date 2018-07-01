@@ -38,9 +38,8 @@ public class GameControllerImpl implements GameController {
     }
 
     @Override
-    public void getStatistics() {
-        // TODO Auto-generated method stub
-
+    public Board getGameBoard() {
+        return this.model.getBoard();
     }
 
     @Override
@@ -50,8 +49,14 @@ public class GameControllerImpl implements GameController {
     }
 
     @Override
-    public final Box getMove() {
-        return null;
+    public void makeMove() {
+        
+    }
+    
+    @Override
+    public void getStatistics() {
+        // TODO Auto-generated method stub
+
     }
 
     @Override
@@ -79,9 +84,6 @@ public class GameControllerImpl implements GameController {
         
     }
 
-    @Override
-    public Board getGameBoard() {
-        return this.model.getBoard();
-    }
+  
 
 }
