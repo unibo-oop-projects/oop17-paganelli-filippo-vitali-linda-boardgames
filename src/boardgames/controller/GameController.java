@@ -3,6 +3,9 @@ package boardgames.controller;
 
 import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
+
+import java.util.List;
+
 import boardgames.model.Player;
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
@@ -33,13 +36,14 @@ public interface GameController {
     
     
 
-    /**
-     * method that return to BoardView the new move.
-     * 
-     * @return box that contains the coordinates
+    
+    /**Method that sets the start point and the arrival point before moves the piece.
+     * @param p 
+     * @return list of possible moves of a piece, which the player needs to decide the move
      */
-    void makeMove();
+    List<Box> prepareMove(Piece p);
 
+    
     void getStatistics();
     
     

@@ -1,5 +1,7 @@
 package boardgames.controller;
 
+import java.util.List;
+
 import boardgames.model.CheckersGame;
 import boardgames.model.ChessGame;
 import boardgames.model.Game;
@@ -10,6 +12,7 @@ import boardgames.model.board.ChessBoard;
 import boardgames.model.piece.Piece;
 import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
+import boardgames.view.GameView;
 
 /**
  * This class implement the controller responsible of the game that will be
@@ -23,6 +26,7 @@ public class GameControllerImpl implements GameController {
     private boolean isTimed;
     private boolean ca;
     private Game model;
+    private GameView view;
 
     public static GameControllerImpl getGameControllerImpl() {
         return SINGLETON;
@@ -49,8 +53,10 @@ public class GameControllerImpl implements GameController {
     }
 
     @Override
-    public void makeMove() {
-        
+    public List<Box> prepareMove(Piece p) {
+       
+     return p.possibleMoves(model.getBoard());
+//     System.out.println(p.getName() + p.getColour() + p.getBox().getPair());
     }
     
     @Override

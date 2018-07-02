@@ -26,7 +26,7 @@ public interface Game {
      * 
      */
     void setGameTurn(Colour turn);
-    
+        
     public Player getPlayer(final Colour colourOfPlayer);
     
     public void promotion(final Colour player, final Piece toUpgrade, final Piece upgraded);

@@ -59,8 +59,8 @@ public class ChessGame implements Game {
     public void promotion(final Colour player, final Piece toUpgrade, final Piece upgraded) {
         this.getPlayer(player).promotion(toUpgrade, upgraded);
     }
-
     
+  
     public void move(final Colour player, final Piece pieceToMove, final Box newPosition) {
         //controllo se è il turno del giocatore passato
         if(player == this.gameTurn) {

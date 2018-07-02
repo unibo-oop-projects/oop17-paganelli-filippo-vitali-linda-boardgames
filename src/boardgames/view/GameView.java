@@ -1,12 +1,16 @@
 package boardgames.view;
 
 import java.awt.Color;
+import java.awt.Component;
+import java.awt.Graphics;
 import java.awt.GridLayout;
+import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseListener;
 import java.net.URL;
+import java.security.cert.PKIXRevocationChecker.Option;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -31,14 +35,17 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextPane;
 import javax.swing.ScrollPaneConstants;
+import javax.swing.border.Border;
 
 import boardgames.controller.GameControllerImpl;
 import boardgames.controller.MyIcon;
 import boardgames.controller.StopwatchImplThread;
 import boardgames.model.board.Box;
+import boardgames.model.board.ChessBoard;
 import boardgames.model.piece.King;
 import boardgames.model.piece.Piece;
 import boardgames.utility.BoardGame;
+import boardgames.utility.Colour;
 import boardgames.utility.Pair;
 
 /**
@@ -66,27 +73,26 @@ public class GameView {
     private static final String GRAVEYARD_P2 = " Player 2: Graveyard ";
     private static final String MATCH_TIME = "Match Time:";
 
-    private static final String STARTGAME_STATEMENT1 = "Welcome to BoardGames! A new match begins, ready?"+ 
-    " White player moves first";
-
-
+    private static final String STARTGAME_STATEMENT1 = "Welcome to BoardGames! A new match begins, ready?"
+            + " White player moves first";
 
     private static JTextArea stopwatchArea = new JTextArea("00:00:00");
     private StopwatchImplThread stopwatchThread = new StopwatchImplThread();
 
     private final JFrame myFrame;
+    private ActionListener al;
 
-
-    private final Map<JButton, Box> buttons = new HashMap<>(); 
+    private final Map<JButton, Box> buttons = new HashMap<>();
     private GameControllerImpl controller;
     private BoardView board;
-
 
     /**
      * Class that set the main view of every games.
      * 
-     * @param c the controller of all games
-     * @param bg the type of game that will be start
+     * @param c
+     *            the controller of all games
+     * @param bg
+     *            the type of game that will be start
      */
     public GameView(final GameControllerImpl c, final BoardGame bg) {
 
@@ -165,12 +171,9 @@ public class GameView {
         } else {
             this.board = new CheckersBoardView(buttons, controller);
         }
-        
-        
-       
-        
-        this.setBoardGrid(gridPanel,bg);
-        
+
+        this.setBoardGrid(gridPanel, bg);
+
         this.board.arrangeInitPiecesIcon();
         /*
          * A central panel for all the game components (board, graveyards, console,
@@ -245,15 +248,8 @@ public class GameView {
             for (int i = 0; i < NUM_BUTTONS; i++) {
 
                 final JButton jb = new JButton();
-                
-                
 
-                if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
-
-                    this.board.setFirstBoxColor(jb);
-                } else {
-                    this.board.setSecondBoxColor(jb);
-                }
+                this.setBoxesBackground(i, j, jb);
 
                 this.buttons.put(jb, new Box(i, j, Optional.empty()));
 
@@ -263,12 +259,50 @@ public class GameView {
             }
 
         }
+        this.setButtonsAction();
+
+    }
+
+    public void drawMoves(final Box b) {
+
+    }
+
+    private void setBoxesBackground(final int i, final int j, final JButton jb) {
+        if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
+
+            this.board.setFirstBoxColor(jb);
+        } else {
+            this.board.setSecondBoxColor(jb);
+        }
+    }
+
+    /**
+     * Implements the buttons action listener.
+     */
+    private void setButtonsAction() {
         this.buttons.keySet().forEach(x -> x.addActionListener(e -> {
             final JButton b = (JButton) e.getSource();
-            b.setBackground(Color.BLACK);
-            controller.makeMove();
+
+            final List<Box> moves = controller.prepareMove(buttons.get(b).getPiece());
+
+            this.buttons.keySet().forEach(jb -> {
+                if (jb.getBackground() == Color.cyan) {
+                    jb.setBorderPainted(false);
+                    this.setBoxesBackground(buttons.get(jb).getX(), buttons.get(jb).getY(), jb);
+                }
+            });
+            for (final Box box : moves) {
+                for (final JButton bj : this.buttons.keySet()) {
+                    if (box.getPair().equals(buttons.get(bj).getPair())) {
+                        bj.setBackground(Color.cyan);
+                        bj.setBorderPainted(true);
+                    }
+                }
+            }
+            // b.setIcon(null);
         }));
     }
+
     /**
      * This method updates the view of the Stopwatch, using the information taken
      * from the model. It has been made static to become thread-safe.
