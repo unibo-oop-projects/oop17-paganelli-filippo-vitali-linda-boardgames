@@ -1,5 +1,6 @@
 package boardgames.controller;
 
+import java.util.Collections;
 import java.util.List;
 
 import boardgames.model.CheckersGame;
@@ -27,6 +28,7 @@ public class GameControllerImpl implements GameController {
     private boolean ca;
     private Game model;
     private GameView view;
+    private Colour turn = Colour.White;
 
     public static GameControllerImpl getGameControllerImpl() {
         return SINGLETON;
@@ -53,9 +55,12 @@ public class GameControllerImpl implements GameController {
     }
 
     @Override
-    public List<Box> prepareMove(Piece p) {
-        
+    public List<Box> prepareMove(final Piece p) {
+        if (p.getColour() == turn) {
         return p.possibleMoves(model.getBoard());
+        } else {
+            return Collections.emptyList();
+        }
     }
     
     @Override
@@ -66,8 +71,7 @@ public class GameControllerImpl implements GameController {
 
     @Override
     public Colour getTurn() {
-        // TODO Auto-generated method stub
-        return null;
+        return turn;
     }
 
     @Override

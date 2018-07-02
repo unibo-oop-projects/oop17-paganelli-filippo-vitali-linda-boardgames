@@ -280,9 +280,9 @@ public class GameView {
      * Implements the buttons action listener.
      */
     private void setButtonsAction() {
+        //implementare try catch
         this.buttons.keySet().forEach(x -> x.addActionListener(e -> {
             final JButton b = (JButton) e.getSource();
-
             final List<Box> moves = controller.prepareMove(buttons.get(b).getPiece());
 
             this.buttons.keySet().forEach(jb -> {
