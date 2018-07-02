@@ -3,6 +3,7 @@ package boardgames.controller;
 
 import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
+import boardgames.view.GameView;
 
 import java.util.List;
 
@@ -31,6 +32,7 @@ public interface GameController {
      */
     void startGame();
     
+    void movePieceTo(Box b,GameView gv);
     
     Board getGameBoard();
     

@@ -27,7 +27,8 @@ public class GameControllerImpl implements GameController {
     private boolean isTimed;
     private boolean ca;
     private Game model;
-    private GameView view;
+    private GameView view ;
+    private Piece piece;
     private Colour turn = Colour.White;
 
     public static GameControllerImpl getGameControllerImpl() {
@@ -57,9 +58,22 @@ public class GameControllerImpl implements GameController {
     @Override
     public List<Box> prepareMove(final Piece p) {
         if (p.getColour() == turn) {
+            piece=p;
         return p.possibleMoves(model.getBoard());
         } else {
             return Collections.emptyList();
+        }
+    }
+    
+    @Override
+    public void movePieceTo(Box b, GameView gv) {
+        view = gv;
+        model.move(turn, piece, b);
+        view.drawMoves(piece.getBox(),b);
+        if(turn.equals(Colour.Black)) {
+            turn = Colour.White;
+        }else {
+            turn = Colour.Black;
         }
     }
     

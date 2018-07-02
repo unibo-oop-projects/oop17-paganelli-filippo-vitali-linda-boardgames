@@ -263,8 +263,25 @@ public class GameView {
 
     }
 
-    public void drawMoves(final Box b) {
-
+    public void drawMoves(final Box from , final Box to) {
+        for(final JButton j : buttons.keySet()) {
+            if(buttons.get(j).equals(to)) {
+                for(final JButton b : buttons.keySet()) {
+                    if(buttons.get(b).equals(from)) {
+                        j.setIcon(b.getIcon());
+                        b.setIcon(null);
+                    }
+                }
+               
+            }
+        }
+        this.buttons.keySet().forEach(jb -> {
+            if (jb.getBackground() == Color.cyan) {
+                jb.setBorderPainted(false);
+                this.setBoxesBackground(buttons.get(jb).getX(), buttons.get(jb).getY(), jb);
+            }
+        });
+        
     }
 
     private void setBoxesBackground(final int i, final int j, final JButton jb) {
@@ -281,9 +298,13 @@ public class GameView {
      */
     private void setButtonsAction() {
         //implementare try catch
+        
         this.buttons.keySet().forEach(x -> x.addActionListener(e -> {
             final JButton b = (JButton) e.getSource();
+
+            if (b.getIcon() != null) {
             final List<Box> moves = controller.prepareMove(buttons.get(b).getPiece());
+            
 
             this.buttons.keySet().forEach(jb -> {
                 if (jb.getBackground() == Color.cyan) {
@@ -300,7 +321,11 @@ public class GameView {
                     }
                 }
             }
-            // b.setIcon(null);
+            } else {
+                controller.movePieceTo(buttons.get(b), this);
+                
+            }
+            
         }));
     }
 

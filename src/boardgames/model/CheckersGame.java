@@ -82,5 +82,12 @@ public class CheckersGame implements Game {
     }
 
 
+    @Override
+    public void move(Colour player, Piece pieceToMove, Box newPosition) {
+        // TODO Auto-generated method stub
+        
+    }
+
+
    
 }

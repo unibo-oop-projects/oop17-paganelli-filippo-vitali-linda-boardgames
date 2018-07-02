@@ -22,6 +22,8 @@ public interface Game {
      */
     Colour getGameTurn();
     
+    void move(final Colour player, final Piece pieceToMove, final Box newPosition);
+    
     /*
      * 
      */
