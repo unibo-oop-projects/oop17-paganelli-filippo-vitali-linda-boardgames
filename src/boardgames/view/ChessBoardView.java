@@ -12,14 +12,7 @@ import boardgames.controller.GameControllerImpl;
 import boardgames.model.board.Box;
 
 public class ChessBoardView extends BoardView {
-    
-    private static final Integer R1 = 174;
-    private static final Integer G1 = 125;
-    private static final Integer B1 = 39;
-    private static final Integer R2 = 205;
-    private static final Integer G2 = 189;
-    private static final Integer B2 = 157;
-   
+
 
     public ChessBoardView(Map<JButton, Box> bts, GameControllerImpl ctr) {
         super(bts, ctr);
@@ -28,12 +21,12 @@ public class ChessBoardView extends BoardView {
 
     @Override
     void setFirstBoxColor(final JButton jb) {
-        jb.setBackground(new Color(R1, G1, B1));
+        jb.setBackground(new Color(BoardView.getRgb1()));
 
     }
     @Override
     void setSecondBoxColor(final JButton jb) {
-        jb.setBackground(new Color(R2, G2, B2));
+        jb.setBackground(new Color(BoardView.getRgb2()));
 
     }
 

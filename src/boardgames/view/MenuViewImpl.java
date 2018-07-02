@@ -25,8 +25,7 @@ import javax.swing.plaf.ActionMapUIResource;
 
 import boardgames.controller.GameController;
 import boardgames.controller.GameControllerImpl;
-import boardgames.controller.MyFont;
-import boardgames.controller.MyFontImpl;
+
 import boardgames.model.CheckersGame;
 import boardgames.model.ChessGame;
 import boardgames.utility.BoardGame;
@@ -38,6 +37,8 @@ import boardgames.utility.BoardGame;
 public final class MenuViewImpl implements MenuView {
 
     private static final double PERC_RESIZE_MENU = 0.3;
+    
+    private static final int DIM_FONT = (int) (Toolkit.getDefaultToolkit().getScreenSize().getHeight()*0.04);
 
     private static final String GAME_NAME = "Board Games";
     private static final String CHECKBOX_MESSAGE = "Play with time";
@@ -51,8 +52,6 @@ public final class MenuViewImpl implements MenuView {
     private final JPanel panel = new JPanel();
     private final JLabel label = new JLabel(GAME_NAME);
     private final JCheckBox checkBox = new JCheckBox(CHECKBOX_MESSAGE);
-
-    private final MyFont font = new MyFontImpl();
 
     private GameControllerImpl controller;
     private BoardGame gameType;
@@ -83,7 +82,7 @@ public final class MenuViewImpl implements MenuView {
         });
 
         try {
-            label.setFont(this.font.getFont());
+            label.setFont(this.getFont());
         } catch (FontFormatException | IOException e1) {
             System.out.println("File not found");
         }
@@ -136,6 +135,16 @@ public final class MenuViewImpl implements MenuView {
         this.frame.setVisible(true);
     }
 
+    /**
+     * @return font from classpath
+     * @throws FontFormatException
+     * @throws IOException
+     */
+    private Font getFont() throws FontFormatException, IOException {
+        final InputStream in = MenuViewImpl.class.getResourceAsStream("/font/WildBasic_free.ttf");
+        final Font font = Font.createFont(Font.TRUETYPE_FONT, in);
+        return font.deriveFont(Font.PLAIN, DIM_FONT);
+    }
 
     /**
      * @return true if is a game with timer

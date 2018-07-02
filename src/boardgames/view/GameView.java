@@ -38,7 +38,7 @@ import javax.swing.ScrollPaneConstants;
 import javax.swing.border.Border;
 
 import boardgames.controller.GameControllerImpl;
-import boardgames.controller.MyIcon;
+
 import boardgames.controller.StopwatchImplThread;
 import boardgames.model.board.Box;
 import boardgames.model.board.ChessBoard;
@@ -291,6 +291,7 @@ public class GameView {
                     this.setBoxesBackground(buttons.get(jb).getX(), buttons.get(jb).getY(), jb);
                 }
             });
+            
             for (final Box box : moves) {
                 for (final JButton bj : this.buttons.keySet()) {
                     if (box.getPair().equals(buttons.get(bj).getPair())) {

@@ -17,8 +17,19 @@ public abstract class BoardView {
     private Map<JButton, Box> buttons;
 
     private GameControllerImpl controller;
+    
+    private static final Integer RGB1 = 11435303;
+    private static final Integer RGB2 = 13483421;
 
     /* GUARDARE ABRSTRACT METHOD E TEMPLATE METHOD */
+
+    public static Integer getRgb1() {
+        return RGB1;
+    }
+
+    public static Integer getRgb2() {
+        return RGB2;
+    }
 
     public static int getNumButtons() {
         return NUM_BUTTONS;

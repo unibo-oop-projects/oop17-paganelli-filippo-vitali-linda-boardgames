@@ -54,9 +54,8 @@ public class GameControllerImpl implements GameController {
 
     @Override
     public List<Box> prepareMove(Piece p) {
-       
-     return p.possibleMoves(model.getBoard());
-//     System.out.println(p.getName() + p.getColour() + p.getBox().getPair());
+        
+        return p.possibleMoves(model.getBoard());
     }
     
     @Override
