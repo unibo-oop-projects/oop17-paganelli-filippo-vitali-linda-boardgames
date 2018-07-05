@@ -14,24 +14,6 @@ public final class ApplicationLauncher {
 
     }
 
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
     /**
      * Main class.
      * 
