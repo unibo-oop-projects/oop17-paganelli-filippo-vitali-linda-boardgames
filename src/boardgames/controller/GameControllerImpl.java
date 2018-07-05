@@ -9,7 +9,6 @@ import boardgames.model.Game;
 import boardgames.model.Player;
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
-import boardgames.model.board.ChessBoard;
 import boardgames.model.piece.Piece;
 import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
@@ -56,7 +55,7 @@ public class GameControllerImpl implements GameController {
     }
 
     @Override
-    public List<Box> prepareMove(final Piece p) {
+    public List<Box> prepareToMove(final Piece p) {
         if (p.getColour() == turn) {
             piece=p;
         return p.possibleMoves(model.getBoard());
@@ -107,6 +106,7 @@ public class GameControllerImpl implements GameController {
         
     }
 
+ 
   
 
 }
