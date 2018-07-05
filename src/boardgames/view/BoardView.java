@@ -12,28 +12,16 @@ import boardgames.model.piece.Piece;
 
 public abstract class BoardView {
 
-    private static final int NUM_BUTTONS = 8;
-
-    private Map<JButton, Box> buttons;
-
-    private GameControllerImpl controller;
     
     private static final Integer RGB1 = 11435303;
     private static final Integer RGB2 = 13483421;
 
+    private final Map<JButton, Box> buttons;
+
+    private final GameControllerImpl controller;
+
+
     /* GUARDARE ABRSTRACT METHOD E TEMPLATE METHOD */
-
-    public static Integer getRgb1() {
-        return RGB1;
-    }
-
-    public static Integer getRgb2() {
-        return RGB2;
-    }
-
-    public static int getNumButtons() {
-        return NUM_BUTTONS;
-    }
 
     public BoardView(Map<JButton, Box> buttons, GameControllerImpl controller) {
         this.buttons = buttons;
@@ -70,6 +58,24 @@ public abstract class BoardView {
     }
 
     abstract void setFirstBoxColor(JButton jb);
+    
 
     abstract void setSecondBoxColor(JButton jb);
+    
+
+    /**
+     * @return darker color of the board's box
+     */
+    public static Integer getRgb1() {
+        return RGB1;
+    }
+
+    /**
+     * @return lighter color of the board's box
+     */
+    public static Integer getRgb2() {
+        return RGB2;
+    }
+
+  
 }

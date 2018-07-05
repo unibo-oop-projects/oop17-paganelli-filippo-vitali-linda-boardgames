@@ -31,29 +31,25 @@ public interface GameController {
      * method that actually start which game has been selected.
      */
     void startGame();
-    
-    void movePieceTo(Box b,GameView gv);
-    
-    Board getGameBoard();
-    
-    
 
-    
+    void movePieceTo(Box b,GameView gv);
+
+    Board getGameBoard();
+
     /**Method that sets the start point and the arrival point before moves the piece.
      * @param p 
      * @return list of possible moves of a piece, which the player needs to decide the move
      */
-    List<Box> prepareMove(Piece p);
+    List<Box> prepareToMove(Piece p);
 
-    
+
     void getStatistics();
-    
-    
+
     /*
      * ritorna il colore del giocatore a cui tocca giocare white sempre giocatore 1,
      * black sempre giocatore 2
      */
-    
+
     public Colour getTurn();
 
     /*
@@ -67,9 +63,9 @@ public interface GameController {
      * 
      */
     public Player getPlayer(Colour p);
-    
+
+
     public void setPlayer(Player p);
-  
 
 }
 

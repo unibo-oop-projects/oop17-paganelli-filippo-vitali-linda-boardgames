@@ -303,7 +303,7 @@ public class GameView {
             final JButton b = (JButton) e.getSource();
 
             if (b.getIcon() != null) {
-            final List<Box> moves = controller.prepareMove(buttons.get(b).getPiece());
+            final List<Box> moves = controller.prepareToMove(buttons.get(b).getPiece());
             
 
             this.buttons.keySet().forEach(jb -> {
