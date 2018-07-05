@@ -32,7 +32,7 @@ public class CheckersBoard extends Board {
    
     public void reset() {
         for( int e=0; e <= CHECKERS_PAWN; e++ ) {
-            for( int i=1; i < BOARD_SIZE; i+=2 ) {
+            for( int i=1; i <=BOARD_SIZE; i+=2 ) {
                 //initialization of first and third white row 
                 final CheckersPawn cp0 = new CheckersPawn(this.allPiecesOnBoard.get(i).get(FIRST_WHITE_ROW),Colour.White);
                 this.addWhiteStartPiece(cp0);
@@ -47,7 +47,7 @@ public class CheckersBoard extends Board {
                 this.addWhiteStartPiece(cp1);   
                 this.allPiecesOnBoard.get(c).get(SECOND_WHITE_ROW).setPiece(Optional.of(cp1));
             }
-            for( int d=0; d < BOARD_SIZE; d+=2 ) {
+            for( int d=0; d <BOARD_SIZE; d+=2 ) {
                 //initialization of first and third black row
                 final CheckersPawn cp7 = new CheckersPawn(this.allPiecesOnBoard.get(d).get(FIRST_BLACK_ROW),Colour.Black);
                 this.addBlackStartPiece(cp7);
@@ -56,7 +56,7 @@ public class CheckersBoard extends Board {
                 this.addBlackStartPiece(cp5);
                 this.allPiecesOnBoard.get(d).get(THIRD_BLACK_ROW).setPiece(Optional.of(cp5));               
             }
-            for( int b=0; b < BOARD_SIZE; b+=2 ) {
+            for( int b=1; b <=BOARD_SIZE; b+=2 ) {
                 //initializatiom of second black row
                 final CheckersPawn cp6 = new CheckersPawn(this.allPiecesOnBoard.get(b).get(SECOND_BLACK_ROW),Colour.Black);
                 this.addBlackStartPiece(cp6);
