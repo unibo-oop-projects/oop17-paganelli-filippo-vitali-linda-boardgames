@@ -9,7 +9,6 @@ import boardgames.model.Game;
 import boardgames.model.Player;
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
-import boardgames.model.board.ChessBoard;
 import boardgames.model.piece.Piece;
 import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
@@ -25,9 +24,10 @@ public class GameControllerImpl implements GameController {
     private static final GameControllerImpl SINGLETON = new GameControllerImpl();
     private BoardGame gameType;
     private boolean isTimed;
+    private boolean ca;
     private Game model;
-    private GameView view;
-    private Piece pieceToMove;
+    private GameView view ;
+    private Piece piece;
     private Colour turn = Colour.White;
 
     public static GameControllerImpl getGameControllerImpl() {
@@ -57,22 +57,25 @@ public class GameControllerImpl implements GameController {
     @Override
     public List<Box> prepareToMove(final Piece p) {
         if (p.getColour() == turn) {
-            this.pieceToMove = p;
+            piece=p;
         return p.possibleMoves(model.getBoard());
         } else {
             return Collections.emptyList();
         }
     }
-
+    
     @Override
-    public void movePieceTo(final Box b, final GameView gv) {
+    public void movePieceTo(Box b, GameView gv) {
         view = gv;
-        model.move(turn, pieceToMove, b);
-        view.drawMoves(pieceToMove.getBox(), b);
-        turn = turn.equals(Colour.Black) ? Colour.White : Colour.Black;
-
+        model.move(turn, piece, b);
+        view.drawMoves(piece.getBox(),b);
+        if(turn.equals(Colour.Black)) {
+            turn = Colour.White;
+        }else {
+            turn = Colour.Black;
+        }
     }
-
+    
     @Override
     public void getStatistics() {
         // TODO Auto-generated method stub
@@ -103,6 +106,7 @@ public class GameControllerImpl implements GameController {
         
     }
 
+ 
   
 
 }
