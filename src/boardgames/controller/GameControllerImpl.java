@@ -25,10 +25,9 @@ public class GameControllerImpl implements GameController {
     private static final GameControllerImpl SINGLETON = new GameControllerImpl();
     private BoardGame gameType;
     private boolean isTimed;
-    private boolean ca;
     private Game model;
-    private GameView view ;
-    private Piece piece;
+    private GameView view;
+    private Piece pieceToMove;
     private Colour turn = Colour.White;
 
     public static GameControllerImpl getGameControllerImpl() {
@@ -56,27 +55,24 @@ public class GameControllerImpl implements GameController {
     }
 
     @Override
-    public List<Box> prepareMove(final Piece p) {
+    public List<Box> prepareToMove(final Piece p) {
         if (p.getColour() == turn) {
-            piece=p;
+            this.pieceToMove = p;
         return p.possibleMoves(model.getBoard());
         } else {
             return Collections.emptyList();
         }
     }
-    
+
     @Override
-    public void movePieceTo(Box b, GameView gv) {
+    public void movePieceTo(final Box b, final GameView gv) {
         view = gv;
-        model.move(turn, piece, b);
-        view.drawMoves(piece.getBox(),b);
-        if(turn.equals(Colour.Black)) {
-            turn = Colour.White;
-        }else {
-            turn = Colour.Black;
-        }
+        model.move(turn, pieceToMove, b);
+        view.drawMoves(pieceToMove.getBox(), b);
+        turn = turn.equals(Colour.Black) ? Colour.White : Colour.Black;
+
     }
-    
+
     @Override
     public void getStatistics() {
         // TODO Auto-generated method stub
