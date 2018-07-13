@@ -39,8 +39,8 @@ public class Box extends Pair<Integer, Integer> {
      * ritorna il pezzo che occupa il box
      * 
      */
-    public Piece getPiece() {
-        return this.pieceInBox.get();
+    public Optional <Piece> getPiece() {
+        return this.pieceInBox;
     }
 
     @Override
@@ -48,7 +48,7 @@ public class Box extends Pair<Integer, Integer> {
         if (this.isEmpty()) {
             return "Box: x=" + this.getX() + ", y=" + this.getY();
         } else {
-            return "Box: x=" + this.getX() + ", y=" + this.getY() + " " + this.getPiece().getName();
+            return "Box: x=" + this.getX() + ", y=" + this.getY() + " " + this.getPiece().get().getName();
         }
     }
 

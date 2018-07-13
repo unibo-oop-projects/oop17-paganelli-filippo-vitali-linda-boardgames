@@ -31,8 +31,8 @@ public class ChessGame implements Game {
         this.cb = new ChessBoard();
         this.isTimed = isTimed;
         this.cb.reset();
-        this.whiteKing = cb.getBox(WHITE_KING_X, WHITE_KING_Y).getPiece();
-        this.blackKing = cb.getBox(BLACK_KING_X, BLACK_KING_Y).getPiece();
+        this.whiteKing = cb.getBox(WHITE_KING_X, WHITE_KING_Y).getPiece().get();
+        this.blackKing = cb.getBox(BLACK_KING_X, BLACK_KING_Y).getPiece().get();
         this.whiteGraveyard = new LinkedList<>();
         this.blackGraveyard = new LinkedList<>();
         this.whitePlayer = new PlayerImpl(Colour.White, cb);
@@ -70,8 +70,8 @@ public class ChessGame implements Game {
                 //controllo se il pezzo può spostarsi nella nuova posizione indicata
                 if(pieceToMove.possibleMoves(cb).contains(newPosition)) {
                     //se è presente un pezzo avversario lo mangia e si sposta
-                    if((!newPosition.isEmpty()) && (newPosition.getPiece().getColour() != pieceToMove.getColour())) {
-                        this.eat(pieceToMove,newPosition.getPiece());
+                    if((!newPosition.isEmpty()) && (newPosition.getPiece().get().getColour() != pieceToMove.getColour())) {
+                        this.eat(pieceToMove,newPosition.getPiece().get());
                     } else {
                         //se no si sposta
                         pieceToMove.setBox(newPosition);

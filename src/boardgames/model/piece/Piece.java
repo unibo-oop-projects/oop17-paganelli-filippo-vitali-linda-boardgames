@@ -88,7 +88,7 @@ public abstract class Piece{
         for(int i = 0; i < moves.size(); i++) {
             final Box a = b.getBox(moves.get(i).getX(), moves.get(i).getY());
             
-           if((!a.isEmpty()) && (p.getColour() == a.getPiece().getColour())) {
+           if((!a.isEmpty()) && (p.getColour() == a.getPiece().get().getColour())) {
                    moves.remove(i);
                    i--;       
            }

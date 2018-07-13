@@ -46,9 +46,9 @@ public class TestPiecesMoves {
         
         ChessGame cg = new ChessGame(false);
         
-        System.out.println(cg.getBoard().getBox(0, 4).getPiece().getName());
+        System.out.println(cg.getBoard().getBox(0, 4).getPiece().get().getName());
         
-        cg.move(Colour.White, cg.getBoard().getBox(0, 4).getPiece(), cg.getBoard().getBox(0, 3));
+        cg.move(Colour.White, cg.getBoard().getBox(0, 4).getPiece().get(), cg.getBoard().getBox(0, 3));
         
         System.out.println(cg.getWinner());
         
