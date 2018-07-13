@@ -25,12 +25,23 @@ public class GameControllerImpl implements GameController {
     private static final GameControllerImpl SINGLETON = new GameControllerImpl();
     private BoardGame gameType;
     private boolean isTimed;
-    private boolean ca;
     private Game model;
     private GameView view;
     private Piece startPiece;
     private Board board;
-    private Colour turn = Colour.White;
+    private Colour turn;
+    
+    
+    private GameControllerImpl() {
+        this.turn = Colour.White;
+        this.model = null;
+        this.board = null;
+        this.view = null;
+        this.startPiece = null;
+        this.gameType = null;
+    }
+    
+    
 
     public static GameControllerImpl getGameControllerImpl() {
         return SINGLETON;

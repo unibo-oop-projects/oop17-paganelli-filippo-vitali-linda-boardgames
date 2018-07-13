@@ -145,12 +145,13 @@ public class GameView {
             if (isQuitting == JOptionPane.YES_OPTION) {
 
                 stopwatchThread.setCounterOff();
-//                stopwatchThread = new StopwatchImplThread();
+                stopwatchThread = new StopwatchImplThread();
+                this.myFrame.dispose();
 //                final GameControllerImpl controller = GameControllerImpl.getGameControllerImpl();
 //                final MenuView v = new MenuViewImpl(controller);
 //                v.showMenu();
                 System.exit(0);
-                this.myFrame.dispose();
+
             }
         });
 
@@ -305,7 +306,7 @@ public class GameView {
 
         this.buttons.keySet().forEach(x -> x.addActionListener(e -> {
             final JButton b = (JButton) e.getSource();
-
+            
             if (b.getIcon() != null) {
             final List<Box> moves = controller.prepareToMove(buttons.get(b).getPiece().get());
 

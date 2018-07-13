@@ -49,7 +49,6 @@ public abstract class BoardView {
 
     abstract void setFirstBoxColor(JButton jb);
 
-
     abstract void setSecondBoxColor(JButton jb);
 
 
