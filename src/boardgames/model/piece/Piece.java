@@ -99,5 +99,26 @@ public abstract class Piece{
      * 
      */
     public abstract List<Box> possibleMoves(Board b);
+    
+    /*
+     * ritorna true se deve mangiare più volte, false altrimenti
+     */
+//    public boolean checkersPawnMoves(final Piece p, final List<Box> moves, final Board b) {
+//        
+//        final int x = this.getBox().getX();
+//        final int y = this.getBox().getY();
+//            
+//        if (this.checkRange(x+1, y+1)){
+//            if(!b.getBox(x+1, y+1).isEmpty()) {
+//                if(b.getBox(x+1, y+1).getPiece().get().getColour() != this.getColour()) {
+//                      
+//                }
+//            } else {
+//                moves.add(new Box(x+1, y+1, Optional.empty()));
+//            }
+//                
+//        }
+//        return false;
+//    }
 
 }
