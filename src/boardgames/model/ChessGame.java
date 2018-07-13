@@ -25,8 +25,7 @@ public class ChessGame implements Game {
     private final Piece whiteKing;
     private final Piece blackKing;
     private final boolean isTimed;
-    private Colour gameTurn;
-    
+
     public ChessGame(final boolean isTimed) {
         this.cb = new ChessBoard();
         this.isTimed = isTimed;
@@ -37,23 +36,11 @@ public class ChessGame implements Game {
         this.blackGraveyard = new LinkedList<>();
         this.whitePlayer = new PlayerImpl(Colour.White, cb);
         this.blackPlayer = new PlayerImpl(Colour.Black, cb);
-        this.gameTurn = Colour.White;
     }
     
     @Override
     public Board getBoard() {
         return this.cb;
-    }
-
-    @Override
-    public Colour getGameTurn() {
-        return this.gameTurn;
-    }
-
-    public void setGameTurn(final Colour turn) {
-        if(this.gameTurn != turn) {
-            this.gameTurn = turn;
-        }
     }
     
     public void promotion(final Colour player, final Piece toUpgrade, final Piece upgraded) {
@@ -62,8 +49,7 @@ public class ChessGame implements Game {
     
   
     public void move(final Colour player, final Piece pieceToMove, final Box newPosition) {
-        //controllo se è il turno del giocatore passato
-        if(player == this.gameTurn) {
+
             final Box currentPosition = pieceToMove.getBox();
             //controllo se il giocatore possiede il pezzo passato
             if (this.getPlayer(player).getPlayerPieces().contains(pieceToMove)) {
@@ -86,7 +72,6 @@ public class ChessGame implements Game {
                     currentPosition.setPiece(Optional.empty());
                 }
             }
-        }
     }
     
     public void eat(final Piece hungry,Piece pieceEaten) { 
