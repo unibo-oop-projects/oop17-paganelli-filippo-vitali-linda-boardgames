@@ -143,12 +143,13 @@ public class GameView {
             final int isQuitting = JOptionPane.showConfirmDialog(this.myFrame, "Do you really want to quit the match?",
                     "Quitting...", JOptionPane.YES_NO_OPTION);
             if (isQuitting == JOptionPane.YES_OPTION) {
-                
+
                 stopwatchThread.setCounterOff();
-                stopwatchThread = new StopwatchImplThread();
-                final GameControllerImpl controller = GameControllerImpl.getGameControllerImpl();
-                final MenuView v = new MenuViewImpl(controller);
-                v.showMenu();
+//                stopwatchThread = new StopwatchImplThread();
+//                final GameControllerImpl controller = GameControllerImpl.getGameControllerImpl();
+//                final MenuView v = new MenuViewImpl(controller);
+//                v.showMenu();
+                System.exit(0);
                 this.myFrame.dispose();
             }
         });
@@ -272,7 +273,7 @@ public class GameView {
                 for (final JButton b : buttons.keySet()) {
                     if (buttons.get(b).equals(from)) {
                         j.setIcon(b.getIcon());
-                        buttons.get(j).setPiece(Optional.of(buttons.get(b).getPiece()));
+                        buttons.get(j).setPiece(buttons.get(b).getPiece());
                         buttons.get(b).setPiece(Optional.empty());
                         b.setIcon(null);
                     }
@@ -306,7 +307,7 @@ public class GameView {
             final JButton b = (JButton) e.getSource();
 
             if (b.getIcon() != null) {
-            final List<Box> moves = controller.prepareToMove(buttons.get(b).getPiece());
+            final List<Box> moves = controller.prepareToMove(buttons.get(b).getPiece().get());
 
 
             this.repaint();

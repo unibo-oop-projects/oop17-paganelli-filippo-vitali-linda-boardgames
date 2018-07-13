@@ -8,6 +8,7 @@ import boardgames.view.MenuViewImpl;
  * Class that starts the game.
  *
  */
+
 public final class ApplicationLauncher {
 
     private ApplicationLauncher() {
