@@ -59,8 +59,8 @@ public class ChessGame implements Game {
     public void promotion(final Colour player, final Piece toUpgrade, final Piece upgraded) {
         this.getPlayer(player).promotion(toUpgrade, upgraded);
     }
+
     
-  
     public void move(final Colour player, final Piece pieceToMove, final Box newPosition) {
         //controllo se è il turno del giocatore passato
         if(player == this.gameTurn) {
@@ -88,7 +88,7 @@ public class ChessGame implements Game {
             }
         }
     }
-    
+
     public void eat(final Piece hungry,Piece pieceEaten) { 
         if(pieceEaten.getColour() == Colour.Black) {
             //se il pezzo da mangiare è nero va aggiunto nel cimitero bianco
@@ -96,7 +96,7 @@ public class ChessGame implements Game {
         } else {
             this.blackGraveyard.add(pieceEaten.getName());
         }
-        
+
         // il pezzo affamato si sposta sul pezzo avversario mangiandolo
         hungry.setBox(pieceEaten.getBox());
         // aggiorno il box

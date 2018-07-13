@@ -22,7 +22,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
-
+import boardgames.applauncher.*;
 import javax.sound.midi.ControllerEventListener;
 import javax.swing.GroupLayout;
 import javax.swing.ImageIcon;
@@ -37,6 +37,7 @@ import javax.swing.JTextPane;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.border.Border;
 
+import boardgames.applauncher.ApplicationLauncher;
 import boardgames.controller.GameControllerImpl;
 
 import boardgames.controller.StopwatchImplThread;
@@ -142,11 +143,13 @@ public class GameView {
             final int isQuitting = JOptionPane.showConfirmDialog(this.myFrame, "Do you really want to quit the match?",
                     "Quitting...", JOptionPane.YES_NO_OPTION);
             if (isQuitting == JOptionPane.YES_OPTION) {
-                this.myFrame.dispose();
+                
                 stopwatchThread.setCounterOff();
                 stopwatchThread = new StopwatchImplThread();
-                final MenuView menu = new MenuViewImpl(c);
-                menu.showMenu();
+                final GameControllerImpl controller = GameControllerImpl.getGameControllerImpl();
+                final MenuView v = new MenuViewImpl(controller);
+                v.showMenu();
+                this.myFrame.dispose();
             }
         });
 
@@ -263,30 +266,30 @@ public class GameView {
 
     }
 
-    public void drawMoves(final Box from , final Box to) {
-        for(final JButton j : buttons.keySet()) {
-            if(buttons.get(j).equals(to)) {
-                for(final JButton b : buttons.keySet()) {
-                    if(buttons.get(b).equals(from)) {
+    public void drawMoves(final Box from, final Box to) {
+        for (final JButton j : buttons.keySet()) {
+            if (buttons.get(j).equals(to)) {
+                for (final JButton b : buttons.keySet()) {
+                    if (buttons.get(b).equals(from)) {
                         j.setIcon(b.getIcon());
+                        buttons.get(j).setPiece(Optional.of(buttons.get(b).getPiece()));
+                        buttons.get(b).setPiece(Optional.empty());
                         b.setIcon(null);
                     }
                 }
-               
+
             }
         }
-        this.buttons.keySet().forEach(jb -> {
-            if (jb.getBackground() == Color.cyan) {
-                jb.setBorderPainted(false);
-                this.setBoxesBackground(buttons.get(jb).getX(), buttons.get(jb).getY(), jb);
-            }
-        });
-        
+        this.repaint();
     }
 
+    /** Set the colors of the board that are inverse for checkers and chess.
+     * @param i first coordinate
+     * @param j second coordinate
+     * @param jb button to color
+     */
     private void setBoxesBackground(final int i, final int j, final JButton jb) {
         if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
-
             this.board.setFirstBoxColor(jb);
         } else {
             this.board.setSecondBoxColor(jb);
@@ -298,21 +301,16 @@ public class GameView {
      */
     private void setButtonsAction() {
         //implementare try catch
-        
+
         this.buttons.keySet().forEach(x -> x.addActionListener(e -> {
             final JButton b = (JButton) e.getSource();
 
             if (b.getIcon() != null) {
             final List<Box> moves = controller.prepareToMove(buttons.get(b).getPiece());
-            
 
-            this.buttons.keySet().forEach(jb -> {
-                if (jb.getBackground() == Color.cyan) {
-                    jb.setBorderPainted(false);
-                    this.setBoxesBackground(buttons.get(jb).getX(), buttons.get(jb).getY(), jb);
-                }
-            });
-            
+
+            this.repaint();
+
             for (final Box box : moves) {
                 for (final JButton bj : this.buttons.keySet()) {
                     if (box.getPair().equals(buttons.get(bj).getPair())) {
@@ -323,17 +321,33 @@ public class GameView {
             }
             } else {
                 controller.movePieceTo(buttons.get(b), this);
-                
+
             }
-            
+
         }));
     }
+    
+    
+ 
+    /**
+     * Method that repaint the board's color after every move.
+     */
+    private void repaint() {
+        this.buttons.keySet().forEach(jb -> {
+            if (jb.getBackground() == Color.cyan) {
+                jb.setBorderPainted(false);
+                this.setBoxesBackground(buttons.get(jb).getX(), buttons.get(jb).getY(), jb);
+            }
+        });
+    }
+    
+    
 
     /**
      * This method updates the view of the Stopwatch, using the information taken
      * from the model. It has been made static to become thread-safe.
      * 
-     * @param stopwatchTime
+     * @param stopwatchTime 
      */
     public static void updateGUI(final String stopwatchTime) {
         stopwatchArea.setText(stopwatchTime);

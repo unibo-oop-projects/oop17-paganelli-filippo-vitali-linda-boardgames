@@ -12,7 +12,7 @@ import boardgames.model.piece.Piece;
 
 public abstract class BoardView {
 
-    
+
     private static final Integer RGB1 = 11435303;
     private static final Integer RGB2 = 13483421;
 
@@ -30,38 +30,28 @@ public abstract class BoardView {
 
     abstract String nameIconExtension();
 
+    /**
+     * Place the images corresponding to the pieces on the board.
+     */
     public void arrangeInitPiecesIcon() {
 
         for (final JButton bj : this.buttons.keySet()) {
-            for (final Piece p : controller.getGameBoard().getBlackStartPieces()) {
+            for (final Piece p : controller.getGamePieces()) {
                 if (this.buttons.get(bj).getPair().equals(p.getBox().getPair())) {
                     this.buttons.get(bj).setPiece(Optional.of(p));
                     bj.setIcon(new ImageIcon(CheckersBoardView.class
-                            .getResource("/images/" + "Black" + p.getName() + this.nameIconExtension())));
-
+                            .getResource("/images/" + p.getColour().toString() + p.getName() + this.nameIconExtension())));
                 }
             }
         }
-
-        for (final JButton bj : this.buttons.keySet()) {
-            for (final Piece p : controller.getGameBoard().getWhiteStartPieces()) {
-                if (this.buttons.get(bj).getPair().equals(p.getBox().getPair())) {
-                    this.buttons.get(bj).setPiece(Optional.of(p));
-                    bj.setIcon(new ImageIcon(CheckersBoardView.class
-                            .getResource("/images/" + "White" + p.getName() + this.nameIconExtension())));
-
-                }
-            }
-        }
-
 
     }
 
     abstract void setFirstBoxColor(JButton jb);
-    
+
 
     abstract void setSecondBoxColor(JButton jb);
-    
+
 
     /**
      * @return darker color of the board's box
@@ -77,5 +67,4 @@ public abstract class BoardView {
         return RGB2;
     }
 
-  
 }

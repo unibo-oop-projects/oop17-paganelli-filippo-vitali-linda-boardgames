@@ -1,5 +1,6 @@
 package boardgames.controller;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -26,8 +27,9 @@ public class GameControllerImpl implements GameController {
     private boolean isTimed;
     private boolean ca;
     private Game model;
-    private GameView view ;
-    private Piece piece;
+    private GameView view;
+    private Piece startPiece;
+    private Board board;
     private Colour turn = Colour.White;
 
     public static GameControllerImpl getGameControllerImpl() {
@@ -41,11 +43,21 @@ public class GameControllerImpl implements GameController {
         } else {
             this.model = new CheckersGame();
         }
+        this.board = model.getBoard();
     }
 
     @Override
     public Board getGameBoard() {
-        return this.model.getBoard();
+        return this.board;
+    }
+
+    @Override
+    public List<Piece> getGamePieces() {
+        List<Piece> allPieces = new ArrayList<>();
+        allPieces.addAll(this.board.getBlackStartPieces());
+        allPieces.addAll(this.board.getWhiteStartPieces());
+        return allPieces;
+
     }
 
     @Override
@@ -57,30 +69,26 @@ public class GameControllerImpl implements GameController {
     @Override
     public List<Box> prepareToMove(final Piece p) {
         if (p.getColour() == turn) {
-            piece=p;
-        return p.possibleMoves(model.getBoard());
+            startPiece = p;
+        return p.possibleMoves(this.board);
         } else {
             return Collections.emptyList();
         }
     }
-    
+
     @Override
-    public void movePieceTo(Box b, GameView gv) {
+    public void movePieceTo(final Box b, final GameView gv) {
         view = gv;
-        model.move(turn, piece, b);
-        view.drawMoves(piece.getBox(),b);
-        if(turn.equals(Colour.Black)) {
+        model.move(turn, startPiece, b); //mi deve tornare true o false se mi posso 
+                                         //muovere o meno e bisogna metterlo sia per dama che per scacchi uguale
+        view.drawMoves(startPiece.getBox(), b);
+        if (turn.equals(Colour.Black)) {
             turn = Colour.White;
-        }else {
+        } else {
             turn = Colour.Black;
         }
     }
-    
-    @Override
-    public void getStatistics() {
-        // TODO Auto-generated method stub
 
-    }
 
     @Override
     public Colour getTurn() {
