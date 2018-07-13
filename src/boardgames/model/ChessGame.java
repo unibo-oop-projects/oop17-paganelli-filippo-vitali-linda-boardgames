@@ -80,7 +80,7 @@ public class ChessGame implements Game {
                     
                     if(this.isCheckMate(player)) {
                         // PLAYER HA VINTO LA PARTITA
-                        this.winner = "White";
+                        this.winner = player.toString();
                     };
                     //aggiorno il box precedente del pezzo spostato
                     currentPosition.setPiece(Optional.empty());
