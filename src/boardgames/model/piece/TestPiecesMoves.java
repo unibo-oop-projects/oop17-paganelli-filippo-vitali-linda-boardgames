@@ -43,14 +43,15 @@ public class TestPiecesMoves {
 //        System.out.println(cb.getBoard().getBox(1, 2).getPiece().getName());
 //        System.out.println(cb.getBoard().getBox(0, 1).getPiece().getName());
         
-        
-        ChessGame cg = new ChessGame(false);
-        
-        System.out.println(cg.getBoard().getBox(0, 4).getPiece().getName());
-        
-        cg.move(Colour.White, cg.getBoard().getBox(0, 4).getPiece(), cg.getBoard().getBox(0, 3));
-        
-        System.out.println(cg.getWinner());
+//        ChessGame cg = new ChessGame(false);
+//        
+//        System.out.println(cg.getBoard().getBox(0, 4).getPiece().get().getName());
+//        
+//        cg.move(Colour.White, cg.getBoard().getBox(0, 4).getPiece().get(), cg.getBoard().getBox(0, 3));
+//        
+//        System.out.println(cg.getWinner());
+//     
+        System.out.println(Colour.Black.toString());
         
     }
 }

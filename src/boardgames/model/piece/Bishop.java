@@ -24,7 +24,7 @@ public class Bishop extends Piece{
             if(!b.getBox(x1, i).isEmpty()) {
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
-                if(b.getBox(x1, i).getPiece().getColour() != this.getColour()) {
+                if(b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(x1,i,null));
                     i = BOARD_SIZE;
                 } else {
@@ -44,7 +44,7 @@ public class Bishop extends Piece{
             if(!b.getBox(x1, i).isEmpty()) {
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
-                if(b.getBox(x1, i).getPiece().getColour() != this.getColour()) {
+                if(b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(x1,i,null));
                     i = 0;
                 } else {
@@ -62,7 +62,7 @@ public class Bishop extends Piece{
             if(!b.getBox(x1, i).isEmpty()) {
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
-                if(b.getBox(x1, i).getPiece().getColour() != this.getColour()) {
+                if(b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(x1,i,null));
                     i = BOARD_SIZE;
                 } else {
@@ -82,7 +82,7 @@ public class Bishop extends Piece{
             if(!b.getBox(x1, i).isEmpty()) {
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
-                if(b.getBox(x1, i).getPiece().getColour() != this.getColour()) {
+                if(b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(x1,i,null));
                     i = 0;
                 } else {

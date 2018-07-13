@@ -17,24 +17,13 @@ public interface Game {
      */
     Board getBoard();
 
-    /**
-     * @return true if it's the turn of white player
-     */
-    Colour getGameTurn();
-    
     void move(final Colour player, final Piece pieceToMove, final Box newPosition);
-    
-    /*
-     * 
-     */
-    void setGameTurn(Colour turn);
-        
+ 
     public Player getPlayer(final Colour colourOfPlayer);
     
     public void promotion(final Colour player, final Piece toUpgrade, final Piece upgraded);
 
     public String getWinner();
-
 
 }
 

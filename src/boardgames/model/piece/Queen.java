@@ -26,7 +26,7 @@ public class Queen extends Piece{
             if(!b.getBox(x, i).isEmpty()) {
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
-                if(b.getBox(x, i).getPiece().getColour() != this.getColour()) {
+                if(b.getBox(x, i).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(x,i,null));
                     i = BOARD_SIZE;
                 } else {
@@ -46,7 +46,7 @@ public class Queen extends Piece{
             if(!b.getBox(x, i).isEmpty()) {
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
-                if(b.getBox(x, i).getPiece().getColour() != this.getColour()) {
+                if(b.getBox(x, i).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(x,i,null));
                     i = 0;
                 } else {
@@ -64,7 +64,7 @@ public class Queen extends Piece{
             if(!b.getBox(i, y).isEmpty()) {
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
-                if(b.getBox(i, y).getPiece().getColour() != this.getColour()) {
+                if(b.getBox(i, y).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(i,y,null));
                     i = BOARD_SIZE;
                 } else {
@@ -82,7 +82,7 @@ public class Queen extends Piece{
             if(!b.getBox(i, y).isEmpty()) {
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
-                if(b.getBox(i, y).getPiece().getColour() != this.getColour()) {
+                if(b.getBox(i, y).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(i,y,null));
                     i = 0;
                 } else {
@@ -102,7 +102,7 @@ public class Queen extends Piece{
             if(!b.getBox(x1, i).isEmpty()) {
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
-                if(b.getBox(x1, i).getPiece().getColour() != this.getColour()) {
+                if(b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(x1,i,null));
                     i = BOARD_SIZE;
                 } else {
@@ -122,7 +122,7 @@ public class Queen extends Piece{
             if(!b.getBox(x1, i).isEmpty()) {
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
-                if(b.getBox(x1, i).getPiece().getColour() != this.getColour()) {
+                if(b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(x1,i,null));
                     i = 0;
                 } else {
@@ -140,7 +140,7 @@ public class Queen extends Piece{
             if(!b.getBox(x1, i).isEmpty()) {
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
-                if(b.getBox(x1, i).getPiece().getColour() != this.getColour()) {
+                if(b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(x1,i,null));
                     i = BOARD_SIZE;
                 } else {
@@ -160,7 +160,7 @@ public class Queen extends Piece{
             if(!b.getBox(x1, i).isEmpty()) {
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
-                if(b.getBox(x1, i).getPiece().getColour() != this.getColour()) {
+                if(b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(x1,i,null));
                     i = 0;
                 } else {

@@ -25,35 +25,22 @@ public class ChessGame implements Game {
     private final Piece whiteKing;
     private final Piece blackKing;
     private final boolean isTimed;
-    private Colour gameTurn;
-    
+
     public ChessGame(final boolean isTimed) {
         this.cb = new ChessBoard();
         this.isTimed = isTimed;
         this.cb.reset();
-        this.whiteKing = cb.getBox(WHITE_KING_X, WHITE_KING_Y).getPiece();
-        this.blackKing = cb.getBox(BLACK_KING_X, BLACK_KING_Y).getPiece();
+        this.whiteKing = cb.getBox(WHITE_KING_X, WHITE_KING_Y).getPiece().get();
+        this.blackKing = cb.getBox(BLACK_KING_X, BLACK_KING_Y).getPiece().get();
         this.whiteGraveyard = new LinkedList<>();
         this.blackGraveyard = new LinkedList<>();
         this.whitePlayer = new PlayerImpl(Colour.White, cb);
         this.blackPlayer = new PlayerImpl(Colour.Black, cb);
-        this.gameTurn = Colour.White;
     }
     
     @Override
     public Board getBoard() {
         return this.cb;
-    }
-
-    @Override
-    public Colour getGameTurn() {
-        return this.gameTurn;
-    }
-
-    public void setGameTurn(final Colour turn) {
-        if(this.gameTurn != turn) {
-            this.gameTurn = turn;
-        }
     }
     
     public void promotion(final Colour player, final Piece toUpgrade, final Piece upgraded) {
@@ -62,16 +49,15 @@ public class ChessGame implements Game {
 
     
     public void move(final Colour player, final Piece pieceToMove, final Box newPosition) {
-        //controllo se è il turno del giocatore passato
-        if(player == this.gameTurn) {
+
             final Box currentPosition = pieceToMove.getBox();
             //controllo se il giocatore possiede il pezzo passato
             if (this.getPlayer(player).getPlayerPieces().contains(pieceToMove)) {
                 //controllo se il pezzo può spostarsi nella nuova posizione indicata
                 if(pieceToMove.possibleMoves(cb).contains(newPosition)) {
                     //se è presente un pezzo avversario lo mangia e si sposta
-                    if((!newPosition.isEmpty()) && (newPosition.getPiece().getColour() != pieceToMove.getColour())) {
-                        this.eat(pieceToMove,newPosition.getPiece());
+                    if((!newPosition.isEmpty()) && (newPosition.getPiece().get().getColour() != pieceToMove.getColour())) {
+                        this.eat(pieceToMove,newPosition.getPiece().get());
                     } else {
                         //se no si sposta
                         pieceToMove.setBox(newPosition);
@@ -80,13 +66,12 @@ public class ChessGame implements Game {
                     
                     if(this.isCheckMate(player)) {
                         // PLAYER HA VINTO LA PARTITA
-                        this.winner = "White";
+                        this.winner = player.toString();
                     };
                     //aggiorno il box precedente del pezzo spostato
                     currentPosition.setPiece(Optional.empty());
                 }
             }
-        }
     }
 
     public void eat(final Piece hungry,Piece pieceEaten) { 
