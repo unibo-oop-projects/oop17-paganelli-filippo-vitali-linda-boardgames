@@ -29,7 +29,6 @@ public class ChessGame extends Game {
         this.kingB = new CheckMateImpl(this, this.board.getBox(BLACK_KING_X, BLACK_KING_Y).getPiece().get(), this.blackPlayer);
     }
 
-
     public boolean move(final Colour player, final Piece pieceToMove, final Box newPosition) {
 
         final Box currentPosition = pieceToMove.getBox();

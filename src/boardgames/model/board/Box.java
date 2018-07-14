@@ -2,10 +2,8 @@ package boardgames.model.board;
 
 
 import java.util.Optional;
-
 import boardgames.model.piece.Piece;
 import boardgames.utility.Pair;
-
 
 public class Box extends Pair<Integer, Integer> {
 
