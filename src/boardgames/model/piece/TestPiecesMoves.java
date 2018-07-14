@@ -10,9 +10,7 @@ import boardgames.utility.Colour;
 public class TestPiecesMoves {
 
     public static void main(String[] args) {
-        // TODO Auto-generated method stub
-       
-
+   
 //        for (int i = 0; i < 8; i++) {
 //        b.getAllBoxes().get(i).get(1).getPiece().possibleMoves(b).forEach(a -> System.out.println(a.toString()));
 //        System.out.println(b.getAllBoxes().get(i).get(1).getPiece().toString());
@@ -51,7 +49,21 @@ public class TestPiecesMoves {
 //        
 //        System.out.println(cg.getWinner());
 //     
-        System.out.println(Colour.Black.toString());
         
+        //check mossa possibile pedone dopo aver fatto la prima mossa
+        ChessGame cb = new ChessGame(false);
+        
+        Pawn a = (Pawn) cb.getBoard().getBox(1, 1).getPiece().get();
+        
+        cb.move(Colour.White, a, cb.getBoard().getBox(1, 3));
+        
+        a.possibleMoves(cb.getBoard()).forEach(b -> System.out.println(b));
+        System.out.println(a.possibleMoves(cb.getBoard()).size());
+        
+        // check mosse possibili pedone con pezzi avversari mangiabili
+        cb.move(Colour.White, a, cb.getBoard().getBox(1, 4));
+        cb.move(Colour.White, a, cb.getBoard().getBox(1, 5));
+        a.possibleMoves(cb.getBoard()).forEach(b -> System.out.println(b));
+        System.out.println(a.possibleMoves(cb.getBoard()).size());
     }
 }

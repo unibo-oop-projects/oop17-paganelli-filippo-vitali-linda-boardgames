@@ -1,11 +1,13 @@
 package boardgames.model.piece;
 
-import java.util.*;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Optional;
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
-import boardgames.utility.*;
+import boardgames.utility.Colour;
 
-public class Bishop extends Piece{
+public class Bishop extends Piece {
 
     public Bishop(final Box piecePosition, final Colour pieceColour) {
         super(piecePosition, pieceColour);
@@ -19,13 +21,13 @@ public class Bishop extends Piece{
 
         
         /*movimento nord-ovest*/
-        for(int i = y+1, x1 = x-1; i <= BOARD_SIZE; i++,x1--) {
+        for(int i = y+1, x1 = x-1; (i <= BOARD_SIZE) && (x1 >= 0); i++,x1--) {
             /*controllo se pezzo sopra è occupato*/
             if(!b.getBox(x1, i).isEmpty()) {
-                /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
-                 * cioè lo mangio*/
+                /*se il box è occupato da un pezzo avversario posso mangiarlo */
                 if(b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(x1,i,Optional.empty()));
+                    // non posso scavalcare i pezzi quindi si esce dal ciclo for
                     i = BOARD_SIZE;
                 } else {
                     i = BOARD_SIZE;
@@ -39,13 +41,13 @@ public class Bishop extends Piece{
         
 
         /*movimento sud-ovest*/
-        for(int i = y-1, x1=x-1; i >= 0; i--,x1--) {
+        for(int i = y-1, x1 = x-1; (i >= 0) && (x1 >= 0); i--,x1--) {
             /*controllo se pezzo sopra è occupato*/
             if(!b.getBox(x1, i).isEmpty()) {
-                /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
-                 * cioè lo mangio*/
+                /*se il box è occupato da un pezzo avversario posso mangiarlo */
                 if(b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(x1,i,Optional.empty()));
+                 // non posso scavalcare i pezzi quindi si esce dal ciclo for
                     i = 0;
                 } else {
                     i = 0;
@@ -55,15 +57,16 @@ public class Bishop extends Piece{
                 moves.add(new Box(x1,i,Optional.empty()));
             }
         }
+        
         
         /*movimento nord-est*/
-        for(int i = y+1, x1 = x+1; i <= BOARD_SIZE; i++,x1++) {
+        for(int i = y+1, x1 = x+1; (i <= BOARD_SIZE) && (x1 <= BOARD_SIZE); i++,x1++) {
             /*controllo se pezzo sopra è occupato*/
             if(!b.getBox(x1, i).isEmpty()) {
-                /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
-                 * cioè lo mangio*/
+                /*se il box è occupato da un pezzo avversario posso mangiarlo*/
                 if(b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(x1,i,Optional.empty()));
+                 // non posso scavalcare i pezzi quindi si esce dal ciclo for
                     i = BOARD_SIZE;
                 } else {
                     i = BOARD_SIZE;
@@ -76,14 +79,14 @@ public class Bishop extends Piece{
         }
         
 
-        /*movimento sud-ovest*/
-        for(int i = y-1, x1=x+1; i >= 0; i--,x1++) {
+        /*movimento sud-est*/
+        for(int i = y-1, x1=x+1; (i >= 0) && (x1 <= BOARD_SIZE); i--,x1++) {
             /*controllo se pezzo sopra è occupato*/
             if(!b.getBox(x1, i).isEmpty()) {
-                /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
-                 * cioè lo mangio*/
+                /*se il box è occupato da un pezzo avversario posso mangiarlo*/
                 if(b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(x1,i,Optional.empty()));
+                 // non posso scavalcare i pezzi quindi si esce dal ciclo for
                     i = 0;
                 } else {
                     i = 0;

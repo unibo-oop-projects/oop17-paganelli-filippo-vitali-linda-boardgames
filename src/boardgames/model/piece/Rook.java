@@ -20,14 +20,14 @@ public class Rook extends Piece{
         final int y = this.getBox().getY();
         final List<Box> moves = new LinkedList<>();
 
-        /*movimento dal basso verso alto*/
+        /*movimento nord*/
         for(int i = y+1; i <= BOARD_SIZE; i++) {
-            /*controllo se pezzo sopra è occupato*/
+            /*controllo se il box sopra è occupato*/
             if(!b.getBox(x, i).isEmpty()) {
-                /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
-                 * cioè lo mangio*/
+                /*se il box è occupato da un pezzo avversario posso mangiarlo*/
                 if(b.getBox(x, i).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(x,i,Optional.empty()));
+                    //non posso scavalcare i pezzi quindi esco dal ciclo for
                     i = BOARD_SIZE;
                 } else {
                     i = BOARD_SIZE;
@@ -40,14 +40,14 @@ public class Rook extends Piece{
         }
         
 
-        /*movimento dall alto verso basso*/
+        /*movimento sud*/
         for(int i = y-1; i >= 0; i--) {
             /*controllo se pezzo sopra è occupato*/
             if(!b.getBox(x, i).isEmpty()) {
-                /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
-                 * cioè lo mangio*/
+                /*se il box è occupato da un pezzo avversario posso mangiarlo*/
                 if(b.getBox(x, i).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(x,i,Optional.empty()));
+                  //non posso scavalcare i pezzi quindi esco dal ciclo for
                     i = 0;
                 } else {
                     i = 0;
@@ -58,14 +58,14 @@ public class Rook extends Piece{
             }
         }
         
-        /*movimento da sinistra verso destra*/
+        /*movimento est*/
         for(int i = x+1; i <= BOARD_SIZE; i++) {
             /*controllo se pezzo sopra è occupato*/
             if(!b.getBox(i, y).isEmpty()) {
-                /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
-                 * cioè lo mangio*/
+                /*se il box è occupato da un pezzo avversario posso mangiarlo*/
                 if(b.getBox(i, y).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(i,y,Optional.empty()));
+                  //non posso scavalcare i pezzi quindi esco dal ciclo for
                     i = BOARD_SIZE;
                 } else {
                     i = BOARD_SIZE;
@@ -76,14 +76,14 @@ public class Rook extends Piece{
             }
         }
         
-        /*movimento da destra verso sinistra*/
+        /*movimento ovest*/
         for(int i = x-1; i >= 0; i--) {
             /*controllo se pezzo sopra è occupato*/
             if(!b.getBox(i, y).isEmpty()) {
-                /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
-                 * cioè lo mangio*/
+                /*se il box è occupato da un pezzo avversario posso mangiarlo*/
                 if(b.getBox(i, y).getPiece().get().getColour() != this.getColour()) {
                     moves.add(new Box(i,y,Optional.empty()));
+                  //non posso scavalcare i pezzi quindi esco dal ciclo for
                     i = 0;
                 } else {
                     i = 0;
