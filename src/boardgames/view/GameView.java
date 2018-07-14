@@ -252,7 +252,7 @@ public class GameView {
         for (int j = NUM_BUTTONS - 1; j >= 0; j--) {
             for (int i = 0; i < NUM_BUTTONS; i++) {
 
-                final JButton jb = new JButton();
+                final JButton jb = new JButton(i + "," + j);
 
                 this.setBoxesBackground(i, j, jb);
 
@@ -264,19 +264,30 @@ public class GameView {
             }
 
         }
-        this.setButtonsAction();
+        this.showPossibleMoves();
 
     }
 
     public void drawMoves(final Box from, final Box to) {
-        for (final JButton j : buttons.keySet()) {
-            if (buttons.get(j).equals(to)) {
-                for (final JButton b : buttons.keySet()) {
-                    if (buttons.get(b).equals(from)) {
-                        j.setIcon(b.getIcon());
-                        buttons.get(j).setPiece(buttons.get(b).getPiece());
-                        buttons.get(b).setPiece(Optional.empty());
-                        b.setIcon(null);
+       
+        for (final JButton arrivalButton : buttons.keySet()) {
+            if (buttons.get(arrivalButton).equals(to)) {
+                for (final JButton startButton : buttons.keySet()) {
+                    if (buttons.get(startButton).equals(from)) {
+                        arrivalButton.setIcon(startButton.getIcon());
+                        startButton.setIcon(null);
+//                        buttons.get(arrivalButton).getPiece().get().setBox(to);
+                        buttons.get(startButton).getPiece().get().setBox(to);
+                        
+                        buttons.get(arrivalButton).setPiece(buttons.get(startButton).getPiece());
+                        buttons.get(startButton).setPiece(Optional.empty());
+                       
+                        
+                        
+                        System.out.println(buttons.get(arrivalButton).getPiece().get().getBox().getPair());
+                        System.out.println(": "+buttons.get(arrivalButton).getPair());
+                        
+                        
                     }
                 }
 
@@ -301,16 +312,14 @@ public class GameView {
     /**
      * Implements the buttons action listener.
      */
-    private void setButtonsAction() {
+    private void showPossibleMoves() {
         //implementare try catch
 
         this.buttons.keySet().forEach(x -> x.addActionListener(e -> {
             final JButton b = (JButton) e.getSource();
-            
+
             if (b.getIcon() != null) {
             final List<Box> moves = controller.prepareToMove(buttons.get(b).getPiece().get());
-
-
             this.repaint();
 
             for (final Box box : moves) {
@@ -328,8 +337,7 @@ public class GameView {
 
         }));
     }
-    
-    
+
  
     /**
      * Method that repaint the board's color after every move.

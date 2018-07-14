@@ -50,12 +50,14 @@ public interface GameController {
      */
 
     public Colour getTurn();
+    
+
 
     /*
      * imposta il turno del giocatore tramite il colore, sapendo che white sempre
      * giocatore 1 e black sempre giocatore 2
      */
-    public void setTurn(Colour turn);
+    public void changeTurn();
 
     /*
      * ritorna il giocatore indicato tramite il colore

@@ -19,7 +19,7 @@ import boardgames.view.GameView;
  * launched.
  *
  */
-public class GameControllerImpl implements GameController {
+public final class GameControllerImpl implements GameController {
 
     private static final GameControllerImpl SINGLETON = new GameControllerImpl();
     private BoardGame gameType;
@@ -80,7 +80,7 @@ public class GameControllerImpl implements GameController {
     public List<Box> prepareToMove(final Piece p) {
         if (p.getColour() == turn) {
             startPiece = p;
-        return p.possibleMoves(this.board);
+        return p.possibleMoves(model.getBoard());
         } else {
             return Collections.emptyList();
         }
@@ -89,14 +89,15 @@ public class GameControllerImpl implements GameController {
     @Override
     public void movePieceTo(final Box b, final GameView gv) {
         view = gv;
-        model.move(turn, startPiece, b); //mi deve tornare true o false se mi posso 
-                                         //muovere o meno e bisogna metterlo sia per dama che per scacchi uguale
-        view.drawMoves(startPiece.getBox(), b);
-        if (turn.equals(Colour.Black)) {
-            turn = Colour.White;
-        } else {
-            turn = Colour.Black;
+        System.out.println("Start Piece: "+startPiece.getBox().getPair());
+        System.out.println("End Piece: "+b.getPair());
+        if (model.move(turn, startPiece, b)) {
+        
         }
+        
+        view.drawMoves(startPiece.getBox(), b);
+        this.changeTurn();
+
     }
 
 
@@ -106,9 +107,12 @@ public class GameControllerImpl implements GameController {
     }
 
     @Override
-    public void setTurn(Colour turn) {
-        // TODO Auto-generated method stub
-        
+    public void changeTurn() {
+        if (turn.equals(Colour.Black)) {
+            turn = Colour.White;
+        } else {
+            turn = Colour.Black;
+        }
     }
 
     @Override
