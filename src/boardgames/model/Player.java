@@ -1,7 +1,6 @@
 package boardgames.model;
 
 import java.util.List;
-import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
 import boardgames.utility.Colour;
 
@@ -17,11 +16,10 @@ public interface Player {
      * rimuove il pezzo indicato dai pezzi del giocatore
      * 
      */
-    public void removePiece(Piece p);
+    public void removePiece(final Piece p);
 
-    public void addPiece(Piece p);
+    public void addPiece(final Piece p);
     
     public Colour getColour();
 
-    void promotion(Piece pieceToUpgrade, Piece pieceUpgraded);
 }

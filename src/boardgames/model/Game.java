@@ -3,7 +3,6 @@ package boardgames.model;
 
 import java.util.List;
 import java.util.Optional;
-
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
@@ -39,8 +38,18 @@ public abstract class Game {
         }
     }
     
-    public void promotion(final Colour player, final Piece toUpgrade, final Piece upgraded) {
-        this.getPlayer(player).promotion(toUpgrade, upgraded);
+    public boolean promotion(final Colour player, final Piece toUpgrade, final Piece upgraded) {
+        
+        // se tutte due i pezzi indicati hanno lo stesso colore del giocatore effettuo la promozione
+        if(toUpgrade.getColour() == player && upgraded.getColour() == player) {
+            toUpgrade.getBox().setPiece(Optional.of(upgraded));
+            upgraded.setBox(toUpgrade.getBox());
+            this.getPlayer(player).getPlayerPieces().remove(toUpgrade);
+            this.getPlayer(player).getPlayerPieces().add(upgraded);
+            return true;
+        }  else {
+            return false;
+        }
     }
 
     // ritorna true se il giocatore passato ha vinto, altrimenti false

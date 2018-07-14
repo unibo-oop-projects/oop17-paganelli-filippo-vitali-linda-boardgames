@@ -15,10 +15,7 @@ public class Pawn extends Piece{
         super(piecePosition, pieceColour);
         this.setName("Pawn");
     }
-
-    
-    
-    
+ 
     @Override
     public List<Box> possibleMoves(final Board b) {
         final int x = this.getBox().getX();
@@ -55,7 +52,7 @@ public class Pawn extends Piece{
              */ 
             if(this.checkRange(x-1, y+1)) {
                 if(!b.getBox(x-1, y+1).isEmpty()) {
-                    if( b.getBox(x-1, y+1).getPiece().get().getColour() != this.getColour()) {
+                    if(b.getBox(x-1, y+1).getPiece().get().getColour() != this.getColour()) {
                         moves.add(new Box(x-1,y+1,Optional.empty()));
                     }
                 }
@@ -95,7 +92,7 @@ public class Pawn extends Piece{
             if(this.checkRange(x-1, y-1)) {
                 if(!b.getBox(x-1, y-1).isEmpty()) {
                     if(b.getBox(x-1, y-1).getPiece().get().getColour() != this.getColour()) {
-                        moves.add(new Box(x-1,y-1,Optional.empty()));
+                        moves.add(new Box(x-1, y-1, Optional.empty()));
                     }
                 }
             }

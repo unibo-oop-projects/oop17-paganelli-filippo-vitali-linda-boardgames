@@ -3,7 +3,6 @@ package boardgames.controller;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 import boardgames.model.CheckersGame;
 import boardgames.model.ChessGame;
 import boardgames.model.Game;

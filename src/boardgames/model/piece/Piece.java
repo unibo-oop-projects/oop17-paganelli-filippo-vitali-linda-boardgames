@@ -20,8 +20,7 @@ public abstract class Piece{
     
     @Override
     public String toString() {
-        return "Piece [piecePosition=" + piecePosition + ", pieceColour=" + pieceColour + ", pieceName=" + pieceName
-                + "]";
+        return "Piece [Position = "+piecePosition+", Colour = "+pieceColour+", Name="+pieceName+"]";
     }
 
     /*
@@ -83,6 +82,7 @@ public abstract class Piece{
         }
     }
 
+    // elimina dalle mosse possibili i box contenenti pezzi dello stesso colore di chi sta muovendo
     public void checkBoxMoves(final Piece p,final List<Box> moves,final Board b){
         
         for(int i = 0; i < moves.size(); i++) {
