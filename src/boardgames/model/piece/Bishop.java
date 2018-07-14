@@ -25,7 +25,7 @@ public class Bishop extends Piece{
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
                 if(b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
-                    moves.add(new Box(x1,i,null));
+                    moves.add(new Box(x1,i,Optional.empty()));
                     i = BOARD_SIZE;
                 } else {
                     i = BOARD_SIZE;
@@ -33,7 +33,7 @@ public class Bishop extends Piece{
                 
             } else {
                 /*il box è libero e quindi posso andarci sopra*/
-                moves.add(new Box(x1,i,null));
+                moves.add(new Box(x1,i,Optional.empty()));
             }
         }
         
@@ -45,14 +45,14 @@ public class Bishop extends Piece{
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
                 if(b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
-                    moves.add(new Box(x1,i,null));
+                    moves.add(new Box(x1,i,Optional.empty()));
                     i = 0;
                 } else {
                     i = 0;
                 }
             } else {
                 /*il box è libero e quindi posso andarci sopra*/
-                moves.add(new Box(x1,i,null));
+                moves.add(new Box(x1,i,Optional.empty()));
             }
         }
         
@@ -63,7 +63,7 @@ public class Bishop extends Piece{
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
                 if(b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
-                    moves.add(new Box(x1,i,null));
+                    moves.add(new Box(x1,i,Optional.empty()));
                     i = BOARD_SIZE;
                 } else {
                     i = BOARD_SIZE;
@@ -71,7 +71,7 @@ public class Bishop extends Piece{
                 
             } else {
                 /*il box è libero e quindi posso andarci sopra*/
-                moves.add(new Box(x1,i,null));
+                moves.add(new Box(x1,i,Optional.empty()));
             }
         }
         
@@ -83,14 +83,14 @@ public class Bishop extends Piece{
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
                 if(b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
-                    moves.add(new Box(x1,i,null));
+                    moves.add(new Box(x1,i,Optional.empty()));
                     i = 0;
                 } else {
                     i = 0;
                 }
             } else {
                 /*il box è libero e quindi posso andarci sopra*/
-                moves.add(new Box(x1,i,null));
+                moves.add(new Box(x1,i,Optional.empty()));
             }
         }
        

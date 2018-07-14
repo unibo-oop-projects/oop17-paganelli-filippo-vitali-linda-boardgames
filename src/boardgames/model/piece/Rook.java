@@ -2,7 +2,7 @@ package boardgames.model.piece;
 
 import java.util.LinkedList;
 import java.util.List;
-
+import java.util.Optional;
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
@@ -27,7 +27,7 @@ public class Rook extends Piece{
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
                 if(b.getBox(x, i).getPiece().get().getColour() != this.getColour()) {
-                    moves.add(new Box(x,i,null));
+                    moves.add(new Box(x,i,Optional.empty()));
                     i = BOARD_SIZE;
                 } else {
                     i = BOARD_SIZE;
@@ -35,7 +35,7 @@ public class Rook extends Piece{
                 
             } else {
                 /*il box è libero e quindi posso andarci sopra*/
-                moves.add(new Box(x,i,null));
+                moves.add(new Box(x,i,Optional.empty()));
             }
         }
         
@@ -47,14 +47,14 @@ public class Rook extends Piece{
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
                 if(b.getBox(x, i).getPiece().get().getColour() != this.getColour()) {
-                    moves.add(new Box(x,i,null));
+                    moves.add(new Box(x,i,Optional.empty()));
                     i = 0;
                 } else {
                     i = 0;
                 }
             } else {
                 /*il box è libero e quindi posso andarci sopra*/
-                moves.add(new Box(x,i,null));
+                moves.add(new Box(x,i,Optional.empty()));
             }
         }
         
@@ -65,14 +65,14 @@ public class Rook extends Piece{
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
                 if(b.getBox(i, y).getPiece().get().getColour() != this.getColour()) {
-                    moves.add(new Box(i,y,null));
+                    moves.add(new Box(i,y,Optional.empty()));
                     i = BOARD_SIZE;
                 } else {
                     i = BOARD_SIZE;
                 }
             } else {
                 /*il box è libero e quindi posso andarci sopra*/
-                moves.add(new Box(i,y,null));
+                moves.add(new Box(i,y,Optional.empty()));
             }
         }
         
@@ -83,14 +83,14 @@ public class Rook extends Piece{
                 /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                  * cioè lo mangio*/
                 if(b.getBox(i, y).getPiece().get().getColour() != this.getColour()) {
-                    moves.add(new Box(i,y,null));
+                    moves.add(new Box(i,y,Optional.empty()));
                     i = 0;
                 } else {
                     i = 0;
                 }
             } else {
                 /*il box è libero e quindi posso andarci sopra*/
-                moves.add(new Box(i,y,null));
+                moves.add(new Box(i,y,Optional.empty()));
             }
         }
         

@@ -3,8 +3,6 @@ package boardgames.model;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
-
-import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.model.board.ChessBoard;
 import boardgames.model.piece.Piece;
@@ -41,15 +39,14 @@ public class ChessGame extends Game {
             if(pieceToMove.possibleMoves(board).contains(newPosition)) {
                 //se è presente un pezzo avversario lo mangia e si sposta
                 if((!newPosition.isEmpty()) && (newPosition.getPiece().get().getColour() != pieceToMove.getColour())) {
-                    this.eat(pieceToMove,newPosition.getPiece().get());
-                    
+                    this.eat(pieceToMove,newPosition.getPiece().get());                    
                 } else {
                     //se no si sposta
                     pieceToMove.setBox(newPosition);
                     board.getBox(newPosition.getX(), newPosition.getY()).setPiece(Optional.of(pieceToMove));
+                    this.eated = false;
                     return true;
-                }            
-                
+                }
                 //aggiorno il box precedente del pezzo spostato
                 currentPosition.setPiece(Optional.empty());
                 return true;
