@@ -25,8 +25,8 @@ public class ChessGame extends Game {
         this.blackGraveyard = new LinkedList<>();
         this.whitePlayer = new PlayerImpl(Colour.White, board);
         this.blackPlayer = new PlayerImpl(Colour.Black, board);
-        this.kingW = new CheckMateImpl(this.board, this.board.getBox(WHITE_KING_X, WHITE_KING_Y).getPiece().get(), this.whitePlayer);
-        this.kingB = new CheckMateImpl(this.board, this.board.getBox(BLACK_KING_X, BLACK_KING_Y).getPiece().get(), this.blackPlayer);
+        this.kingW = new CheckMateImpl(this, this.board.getBox(WHITE_KING_X, WHITE_KING_Y).getPiece().get(), this.whitePlayer);
+        this.kingB = new CheckMateImpl(this, this.board.getBox(BLACK_KING_X, BLACK_KING_Y).getPiece().get(), this.blackPlayer);
     }
 
 
