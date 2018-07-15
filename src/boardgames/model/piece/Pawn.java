@@ -2,13 +2,11 @@ package boardgames.model.piece;
 
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Optional;
-
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
 
-public class Pawn extends Piece{
+public class Pawn extends Piece {
 
     private boolean isFirstMove = true;  
     public Pawn(final Box piecePosition, final Colour pieceColour) {
@@ -24,25 +22,25 @@ public class Pawn extends Piece{
         
         if(this.getColour() == Colour.White) {
             if(isFirstMove) {
-                if((b.getBox(x, y+2).isEmpty()) && (b.getBox(x, y+1).isEmpty())) {
-                    moves.add(new Box(x,y+2,Optional.empty()));
+                if((b.getBox(x, y + 2).isEmpty()) && (b.getBox(x, y + 1).isEmpty())) {
+                    moves.add(b.getBox(x, y + 2));
                     this.isFirstMove = false;
                 }
             }
         
-            if(this.checkRange(x, y+1)) {
-                if(b.getBox(x, y+1).isEmpty()) {
-                    moves.add(new Box(x,y+1,Optional.empty()));
+            if(this.checkRange(x, y + 1)) {
+                if(b.getBox(x, y + 1).isEmpty()) {
+                    moves.add(b.getBox(x, y + 1));
                 }
             }
         
             /*  check if there is a piece of the opponent in the 
              *  box north-east of the piece
              */
-            if(this.checkRange(x+1, y+1)) {
-                if(!b.getBox(x+1, y+1).isEmpty()) {
-                    if(b.getBox(x+1, y+1).getPiece().get().getColour() != this.getColour()) {
-                        moves.add(new Box(x+1,y+1,Optional.empty()));
+            if(this.checkRange(x + 1, y + 1)) {
+                if(!b.getBox(x + 1, y + 1).isEmpty()) {
+                    if(b.getBox(x + 1, y + 1).getPiece().get().getColour() != this.getColour()) {
+                        moves.add(b.getBox(x + 1, y + 1));
                     }
                 }
             }        
@@ -50,10 +48,10 @@ public class Pawn extends Piece{
             /*  check if there is a piece of the opponent in the 
              *  box north-west of the piece
              */ 
-            if(this.checkRange(x-1, y+1)) {
-                if(!b.getBox(x-1, y+1).isEmpty()) {
-                    if(b.getBox(x-1, y+1).getPiece().get().getColour() != this.getColour()) {
-                        moves.add(new Box(x-1,y+1,Optional.empty()));
+            if(this.checkRange(x - 1, y + 1)) {
+                if(!b.getBox(x - 1, y + 1).isEmpty()) {
+                    if(b.getBox(x - 1, y + 1).getPiece().get().getColour() != this.getColour()) {
+                        moves.add(b.getBox(x - 1, y + 1));
                     }
                 }
             }
@@ -63,25 +61,25 @@ public class Pawn extends Piece{
         
         } else {
             if(isFirstMove) {
-                if((b.getBox(x, y-2).isEmpty()) && (b.getBox(x, y-2).isEmpty())) {
-                    moves.add(new Box(x,y-2,Optional.empty()));
+                if((b.getBox(x, y - 2).isEmpty()) && (b.getBox(x, y - 2).isEmpty())) {
+                    moves.add(b.getBox(x, y - 2));
                     this.isFirstMove = false;
                 }
             }
             
-            if(this.checkRange(x, y-1)) {
-                if(b.getBox(x, y-1).isEmpty()) {
-                    moves.add(new Box(x,y-1,Optional.empty()));
+            if(this.checkRange(x, y - 1)) {
+                if(b.getBox(x, y - 1).isEmpty()) {
+                    moves.add(b.getBox(x, y - 1));
                 }
             }
             
            /*  check if there is a piece of the opponent in the 
             *  box south-east of the piece
             */
-            if(this.checkRange(x+1, y-1)) {
-                if(!b.getBox(x+1, y-1).isEmpty()) {
-                   if(b.getBox(x+1, y-1).getPiece().get().getColour() != this.getColour()) {
-                       moves.add(new Box(x+1,y-1,Optional.empty()));
+            if(this.checkRange(x + 1, y - 1)) {
+                if(!b.getBox(x + 1, y - 1).isEmpty()) {
+                   if(b.getBox(x + 1, y - 1).getPiece().get().getColour() != this.getColour()) {
+                       moves.add(b.getBox(x + 1, y - 1));
                    }
                 }
             }        
@@ -89,10 +87,10 @@ public class Pawn extends Piece{
             /*  check if there is a piece of the opponent in the 
              *  box south-west of the piece
              */ 
-            if(this.checkRange(x-1, y-1)) {
-                if(!b.getBox(x-1, y-1).isEmpty()) {
-                    if(b.getBox(x-1, y-1).getPiece().get().getColour() != this.getColour()) {
-                        moves.add(new Box(x-1, y-1, Optional.empty()));
+            if(this.checkRange(x - 1, y - 1)) {
+                if(!b.getBox(x - 1, y - 1).isEmpty()) {
+                    if(b.getBox(x - 1, y - 1).getPiece().get().getColour() != this.getColour()) {
+                        moves.add(b.getBox(x - 1, y - 1));
                     }
                 }
             }

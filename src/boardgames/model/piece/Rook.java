@@ -2,12 +2,11 @@ package boardgames.model.piece;
 
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Optional;
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
 
-public class Rook extends Piece{
+public class Rook extends Piece {
     
     public Rook(final Box piecePosition, final Colour pieceColour) {
         super(piecePosition, pieceColour);
@@ -26,7 +25,7 @@ public class Rook extends Piece{
             if(!b.getBox(x, i).isEmpty()) {
                 /*se il box è occupato da un pezzo avversario posso mangiarlo*/
                 if(b.getBox(x, i).getPiece().get().getColour() != this.getColour()) {
-                    moves.add(new Box(x,i,Optional.empty()));
+                    moves.add(b.getBox(x, i));
                     //non posso scavalcare i pezzi quindi esco dal ciclo for
                     i = BOARD_SIZE;
                 } else {
@@ -35,7 +34,7 @@ public class Rook extends Piece{
                 
             } else {
                 /*il box è libero e quindi posso andarci sopra*/
-                moves.add(new Box(x,i,Optional.empty()));
+                moves.add(b.getBox(x, i));
             }
         }
         
@@ -46,7 +45,7 @@ public class Rook extends Piece{
             if(!b.getBox(x, i).isEmpty()) {
                 /*se il box è occupato da un pezzo avversario posso mangiarlo*/
                 if(b.getBox(x, i).getPiece().get().getColour() != this.getColour()) {
-                    moves.add(new Box(x,i,Optional.empty()));
+                    moves.add(b.getBox(x, i));
                   //non posso scavalcare i pezzi quindi esco dal ciclo for
                     i = 0;
                 } else {
@@ -54,7 +53,7 @@ public class Rook extends Piece{
                 }
             } else {
                 /*il box è libero e quindi posso andarci sopra*/
-                moves.add(new Box(x,i,Optional.empty()));
+                moves.add(b.getBox(x, i));
             }
         }
         
@@ -64,7 +63,7 @@ public class Rook extends Piece{
             if(!b.getBox(i, y).isEmpty()) {
                 /*se il box è occupato da un pezzo avversario posso mangiarlo*/
                 if(b.getBox(i, y).getPiece().get().getColour() != this.getColour()) {
-                    moves.add(new Box(i,y,Optional.empty()));
+                    moves.add(b.getBox(i, y));
                   //non posso scavalcare i pezzi quindi esco dal ciclo for
                     i = BOARD_SIZE;
                 } else {
@@ -72,7 +71,7 @@ public class Rook extends Piece{
                 }
             } else {
                 /*il box è libero e quindi posso andarci sopra*/
-                moves.add(new Box(i,y,Optional.empty()));
+                moves.add(b.getBox(i, y));
             }
         }
         
@@ -82,7 +81,7 @@ public class Rook extends Piece{
             if(!b.getBox(i, y).isEmpty()) {
                 /*se il box è occupato da un pezzo avversario posso mangiarlo*/
                 if(b.getBox(i, y).getPiece().get().getColour() != this.getColour()) {
-                    moves.add(new Box(i,y,Optional.empty()));
+                    moves.add(b.getBox(i, y));
                   //non posso scavalcare i pezzi quindi esco dal ciclo for
                     i = 0;
                 } else {
@@ -90,7 +89,7 @@ public class Rook extends Piece{
                 }
             } else {
                 /*il box è libero e quindi posso andarci sopra*/
-                moves.add(new Box(i,y,Optional.empty()));
+                moves.add(b.getBox(i, y));
             }
         }
         

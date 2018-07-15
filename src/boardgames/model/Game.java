@@ -8,7 +8,6 @@ import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
 import boardgames.utility.Colour;
 
-
 public abstract class Game {
 
     protected Board board;
