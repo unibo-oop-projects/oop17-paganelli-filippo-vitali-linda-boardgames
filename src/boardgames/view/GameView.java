@@ -138,6 +138,7 @@ public class GameView {
          * IllegalStateException will be thrown.
          */
         final JButton exitButton = new JButton(EXIT_BUTTON);
+       
 
         exitButton.addActionListener(jb -> {
 //            final int isQuitting = JOptionPane.showConfirmDialog(this.myFrame, "Do you really want to quit the match?",
@@ -270,6 +271,9 @@ public class GameView {
     }
 
     public void drawMoves(final Box from, final Box to) {
+        System.out.println("Metodo drawMoves: ");
+        System.out.println("From: " + from);
+        System.out.println("To: " + to);
        
         for (final JButton arrivalButton : buttons.keySet()) {
             if (buttons.get(arrivalButton).equals(to)) {
@@ -282,13 +286,7 @@ public class GameView {
                         
                         buttons.get(arrivalButton).setPiece(buttons.get(startButton).getPiece());
                         buttons.get(startButton).setPiece(Optional.empty());
-                       
-                        
-                        
-                        System.out.println(buttons.get(arrivalButton).getPiece().get().getBox().getPair());
-                        System.out.println(": "+buttons.get(arrivalButton).getPair());
-                        
-                        
+
                     }
                 }
 
@@ -320,7 +318,7 @@ public class GameView {
             final JButton b = (JButton) e.getSource();
 
             if (b.getIcon() != null) {
-            final List<Box> moves = controller.prepareToMove(buttons.get(b).getPiece().get());
+            final List<Box> moves = controller.getPossibleMoves(buttons.get(b).getPiece().get());
             this.repaint();
 
             for (final Box box : moves) {

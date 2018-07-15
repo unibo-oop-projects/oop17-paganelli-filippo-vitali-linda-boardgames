@@ -70,7 +70,7 @@ public final class GameControllerImpl implements GameController {
     }
 
     @Override
-    public List<Box> prepareToMove(final Piece p) {
+    public List<Box> getPossibleMoves(final Piece p) {
         if (p.getColour() == turn) {
             startPiece = p;
             return p.possibleMoves(model.getBoard());
@@ -82,12 +82,14 @@ public final class GameControllerImpl implements GameController {
     @Override
     public void movePieceTo(final Box b, final GameView gv) {
         view = gv;
-        System.out.println("Start Piece: " + startPiece.getBox().getPair());
-        System.out.println("End Piece: " + b.getPair());
-        if (model.move(turn, startPiece, b)) {
-            view.drawMoves(startPiece.getBox(), b);
-            this.changeTurn();
-        }
+        System.out.println("Start Piece: " + startPiece.getBox());
+        System.out.println("End Piece: " + b);
+
+//        model.move(turn, startPiece, b);
+
+        System.out.println("Start Piece dopo model view: " + startPiece.getBox());
+        view.drawMoves(startPiece.getBox(), b);
+        this.changeTurn();
 
     }
 
