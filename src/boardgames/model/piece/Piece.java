@@ -20,7 +20,7 @@ public abstract class Piece {
     
     @Override
     public String toString() {
-        return "Piece [Position = "+piecePosition+", Colour = "+pieceColour+", Name="+pieceName+"]";
+        return piecePosition.get().toString()+", Colour = "+pieceColour.get();
     }
 
     /*
@@ -67,7 +67,7 @@ public abstract class Piece {
     }
 
     public boolean checkRange(final int x, final int y) {
-        return (((x >= 0) && (x <= BOARD_SIZE)) && ((y >= 0) && (x >= BOARD_SIZE)));
+        return (((x >= 0) && (x <= BOARD_SIZE)) && ((y >= 0) && (y <= BOARD_SIZE)));
     }
       
     public void checkRangeMoves(final List<Box> moves) {

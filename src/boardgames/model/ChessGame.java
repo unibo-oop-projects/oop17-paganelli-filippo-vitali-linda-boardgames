@@ -43,6 +43,8 @@ public class ChessGame extends Game {
                     //se no si sposta
                     pieceToMove.setBox(newPosition);
                     board.getBox(newPosition.getX(), newPosition.getY()).setPiece(Optional.of(pieceToMove));
+                    //aggiorno il box precedente del pezzo spostato
+                    currentPosition.setPiece(Optional.empty());
                     this.eated = false;
                     return true;
                 }
