@@ -6,7 +6,7 @@ import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.utility.*;
 
-public abstract class Piece{
+public abstract class Piece {
 
     protected final static int BOARD_SIZE = 7;
     private Optional<Box> piecePosition = Optional.empty();
@@ -67,13 +67,11 @@ public abstract class Piece{
     }
 
     public boolean checkRange(final int x, final int y) {
-        return !(((x < 0) || (x > BOARD_SIZE)) || ((y < 0) || (x > BOARD_SIZE)));
+        return (((x >= 0) && (x <= BOARD_SIZE)) && ((y >= 0) && (x >= BOARD_SIZE)));
     }
-    
-    
+      
     public void checkRangeMoves(final List<Box> moves) {
-  
-        for(int i=0;i<moves.size();i++) {
+        for(int i = 0;i < moves.size(); i++) {
             if((moves.get(i).getX() < 0) || (moves.get(i).getX() > BOARD_SIZE) 
                     || (moves.get(i).getY() < 0) || (moves.get(i).getY() > BOARD_SIZE)) {
                 moves.remove(i);
@@ -83,8 +81,7 @@ public abstract class Piece{
     }
 
     // elimina dalle mosse possibili i box contenenti pezzi dello stesso colore di chi sta muovendo
-    public void checkBoxMoves(final Piece p,final List<Box> moves,final Board b){
-        
+    public void checkBoxMoves(final Piece p,final List<Box> moves,final Board b){        
         for(int i = 0; i < moves.size(); i++) {
             final Box a = b.getBox(moves.get(i).getX(), moves.get(i).getY());
             
