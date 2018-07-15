@@ -39,18 +39,13 @@ public final class GameControllerImpl implements GameController {
         this.gameType = null;
     }
 
-
     public static GameControllerImpl getGameControllerImpl() {
         return SINGLETON;
-    } 
+    }
 
     @Override
     public final void startGame() {
-        if (this.gameType.equals(BoardGame.CHESS)) {
-            this.model = new ChessGame(false);
-        } else {
-            this.model = new CheckersGame();
-        }
+        this.model = this.gameType.equals(BoardGame.CHESS) ? new ChessGame(false) : new CheckersGame();
         this.board = model.getBoard();
     }
 
@@ -78,7 +73,7 @@ public final class GameControllerImpl implements GameController {
     public List<Box> prepareToMove(final Piece p) {
         if (p.getColour() == turn) {
             startPiece = p;
-        return p.possibleMoves(model.getBoard());
+            return p.possibleMoves(model.getBoard());
         } else {
             return Collections.emptyList();
         }
@@ -88,16 +83,13 @@ public final class GameControllerImpl implements GameController {
     public void movePieceTo(final Box b, final GameView gv) {
         view = gv;
         System.out.println("Start Piece: " + startPiece.getBox().getPair());
-        System.out.println("End Piece: "+b.getPair());
-//        if (model.move(turn, startPiece, b)) {
-//        
-//        }
-        
-        view.drawMoves(startPiece.getBox(), b);
-        this.changeTurn();
+        System.out.println("End Piece: " + b.getPair());
+        if (model.move(turn, startPiece, b)) {
+            view.drawMoves(startPiece.getBox(), b);
+            this.changeTurn();
+        }
 
     }
-
 
     @Override
     public Colour getTurn() {
@@ -114,19 +106,15 @@ public final class GameControllerImpl implements GameController {
     }
 
     @Override
-    public Player getPlayer(Colour p) {
+    public Player getPlayer(final Colour p) {
         // TODO Auto-generated method stub
         return null;
     }
 
-
     @Override
-    public void setPlayer(Player p) {
+    public void setPlayer(final Player p) {
         // TODO Auto-generated method stub
-        
-    }
 
- 
-  
+    }
 
 }

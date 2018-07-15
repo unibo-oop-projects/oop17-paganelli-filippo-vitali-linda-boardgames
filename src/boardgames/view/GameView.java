@@ -140,19 +140,23 @@ public class GameView {
         final JButton exitButton = new JButton(EXIT_BUTTON);
 
         exitButton.addActionListener(jb -> {
-            final int isQuitting = JOptionPane.showConfirmDialog(this.myFrame, "Do you really want to quit the match?",
-                    "Quitting...", JOptionPane.YES_NO_OPTION);
-            if (isQuitting == JOptionPane.YES_OPTION) {
-
-                stopwatchThread.setCounterOff();
-                stopwatchThread = new StopwatchImplThread();
-                this.myFrame.dispose();
+//            final int isQuitting = JOptionPane.showConfirmDialog(this.myFrame, "Do you really want to quit the match?",
+//                    "Quitting...", JOptionPane.YES_NO_OPTION);
+//            if (isQuitting == JOptionPane.YES_OPTION) {
+//                stopwatchThread.setCounterOff();
+//                stopwatchThread = new StopwatchImplThread();
+//                this.myFrame.dispose();
+            
+            
+            
+            
 //                final GameControllerImpl controller = GameControllerImpl.getGameControllerImpl();
 //                final MenuView v = new MenuViewImpl(controller);
 //                v.showMenu();
-                System.exit(0);
+               
 
-            }
+//            }
+            System.exit(0);
         });
 
         /*
@@ -171,11 +175,8 @@ public class GameView {
          */
         final JPanel gridPanel = new JPanel(new GridLayout(NUM_BUTTONS, NUM_BUTTONS));
 
-        if (bg.equals(BoardGame.CHESS)) {
-            this.board = new ChessBoardView(buttons, controller);
-        } else {
-            this.board = new CheckersBoardView(buttons, controller);
-        }
+        this.board = bg.equals(BoardGame.CHESS) ? new ChessBoardView(buttons, controller)
+                : new CheckersBoardView(buttons, controller);
 
         this.setBoardGrid(gridPanel, bg);
 
