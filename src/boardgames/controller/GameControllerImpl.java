@@ -84,11 +84,11 @@ public final class GameControllerImpl implements GameController {
         view = gv;
         System.out.println("Start Piece: " + startPiece.getBox().getPair());
         System.out.println("End Piece: " + b.getPair());
-   //     if (model.move(turn, startPiece, b)) {
+        if (model.move(turn, startPiece, b)) {
             view.drawMoves(startPiece.getBox(), b);
             this.changeTurn();
-     //   }
-
+        }
+        
     }
 
     @Override
