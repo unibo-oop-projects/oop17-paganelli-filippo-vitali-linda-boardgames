@@ -6,6 +6,7 @@ import boardgames.utility.Colour;
 import boardgames.view.GameView;
 
 import java.util.List;
+import java.util.Optional;
 
 import boardgames.model.Player;
 import boardgames.model.board.Board;
@@ -37,19 +38,25 @@ public interface GameController {
     void movePieceTo(Box b,GameView gv);
 
     Board getGameBoard();
+    
+    void setPieceToMove(Optional<Piece> p);
+    
+    Optional<Piece> getPieceToMove();
+    
+    boolean isRightTurn();
 
     /**Method that sets the start point and the arrival point before moves the piece.
      * @param p 
      * @return list of possible moves of a piece, which the player needs to decide the move
      */
-    List<Box> getPossibleMoves(Piece p);
+    List<Box> getPossibleMoves(Optional<Piece> p);
 
     /*
      * ritorna il colore del giocatore a cui tocca giocare white sempre giocatore 1,
      * black sempre giocatore 2
      */
 
-    public Colour getTurn();
+    Colour getTurn();
     
 
 

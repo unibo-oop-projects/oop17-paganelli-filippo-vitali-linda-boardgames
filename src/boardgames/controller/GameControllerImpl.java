@@ -3,6 +3,8 @@ package boardgames.controller;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
+
 import boardgames.model.CheckersGame;
 import boardgames.model.ChessGame;
 import boardgames.model.Game;
@@ -26,7 +28,7 @@ public final class GameControllerImpl implements GameController {
     private boolean isTimed;
     private Game model;
     private GameView view;
-    private Piece startPiece;
+    private Optional<Piece> selectedPiece;
     private Board board;
     private Colour turn;
 
@@ -35,7 +37,7 @@ public final class GameControllerImpl implements GameController {
         this.model = null;
         this.board = null;
         this.view = null;
-        this.startPiece = null;
+        this.selectedPiece = Optional.empty();
         this.gameType = null;
     }
 
@@ -70,42 +72,55 @@ public final class GameControllerImpl implements GameController {
     }
 
     @Override
-    public List<Box> getPossibleMoves(final Piece p) {
-        if (p.getColour() == turn) {
-            startPiece = p;
-            return p.possibleMoves(model.getBoard());
+    public List<Box> getPossibleMoves(final Optional<Piece> p) {
+        if (this.isRightTurn()) {
+            return p.get().possibleMoves(model.getBoard());
         } else {
             return Collections.emptyList();
         }
     }
 
     @Override
+    public void setPieceToMove(final Optional<Piece> p) {
+        this.selectedPiece = p;
+
+    }
+
+    @Override
+    public Optional<Piece> getPieceToMove() {
+        return this.selectedPiece;
+    }
+
+    @Override
+    public boolean isRightTurn() {
+        return selectedPiece.get().getColour() == turn;
+    }
+
+    @Override
     public void movePieceTo(final Box b, final GameView gv) {
+        if (this.isRightTurn()) {
         view = gv;
 
-        System.out.println("Start Piece: " + startPiece.getBox());
-        System.out.println("End Piece: " + b);
+        System.out.println("selectedPiece impostato in precedenza è nel box: " + selectedPiece.get().getBox());
+        System.out.println("Posizione passata da view in cui spostare il pezzo: " + b);
 
-        model.move(turn, startPiece, b);
-
-        System.out.println("Start Piece dopo model view: " + startPiece.getBox());
-        view.drawMoves(startPiece.getBox(), b);
-        this.changeTurn();
-
+            if (model.move(turn, selectedPiece.get(), b)) {
+                view.drawMoves(selectedPiece.get().getBox(), b);
+                this.changeTurn();
+                setPieceToMove(Optional.empty());
+            }
+        }
     }
 
     @Override
     public Colour getTurn() {
-        return turn;
+        return this.turn;
     }
 
     @Override
     public void changeTurn() {
-        if (turn.equals(Colour.Black)) {
-            turn = Colour.White;
-        } else {
-            turn = Colour.Black;
-        }
+        this.turn = turn.equals(Colour.Black) ? Colour.White : Colour.Black;
+
     }
 
     @Override

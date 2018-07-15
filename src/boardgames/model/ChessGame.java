@@ -16,6 +16,7 @@ public class ChessGame extends Game {
     private final static int BLACK_KING_Y = 7;  
     private final CheckMateImpl kingW;
     private final CheckMateImpl kingB;
+    
 
     public ChessGame(final boolean isTimed) {
         this.board = new ChessBoard();
@@ -30,7 +31,6 @@ public class ChessGame extends Game {
     }
 
     public boolean move(final Colour player, final Piece pieceToMove, final Box newPosition) {
-
         final Box currentPosition = pieceToMove.getBox();
         //controllo se il giocatore possiede il pezzo passato
         if (this.getPlayer(player).getPlayerPieces().contains(pieceToMove)) {
