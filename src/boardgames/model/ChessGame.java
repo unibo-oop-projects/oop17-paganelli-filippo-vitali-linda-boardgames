@@ -38,7 +38,10 @@ public class ChessGame extends Game {
             if(pieceToMove.possibleMoves(board).contains(newPosition)) {
                 //se è presente un pezzo avversario lo mangia e si sposta
                 if((!newPosition.isEmpty()) && (newPosition.getPiece().get().getColour() != pieceToMove.getColour())) {
-                    this.eat(pieceToMove,newPosition.getPiece().get());                    
+                    this.eat(pieceToMove,newPosition.getPiece().get());
+                    //aggiorno il box precedente del pezzo spostato
+                    currentPosition.setPiece(Optional.empty());
+                    return true;
                 } else {
                     //se no si sposta
                     pieceToMove.setBox(newPosition);
@@ -48,9 +51,6 @@ public class ChessGame extends Game {
                     this.eated = false;
                     return true;
                 }
-                //aggiorno il box precedente del pezzo spostato
-                currentPosition.setPiece(Optional.empty());
-                return true;
             } else {
                 return false;
             }
