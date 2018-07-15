@@ -82,10 +82,11 @@ public final class GameControllerImpl implements GameController {
     @Override
     public void movePieceTo(final Box b, final GameView gv) {
         view = gv;
+
         System.out.println("Start Piece: " + startPiece.getBox());
         System.out.println("End Piece: " + b);
 
-//        model.move(turn, startPiece, b);
+        model.move(turn, startPiece, b);
 
         System.out.println("Start Piece dopo model view: " + startPiece.getBox());
         view.drawMoves(startPiece.getBox(), b);
