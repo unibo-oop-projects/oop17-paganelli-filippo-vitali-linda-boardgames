@@ -138,7 +138,7 @@ public class GameView {
          * IllegalStateException will be thrown.
          */
         final JButton exitButton = new JButton(EXIT_BUTTON);
-       
+
 
         exitButton.addActionListener(jb -> {
 //            final int isQuitting = JOptionPane.showConfirmDialog(this.myFrame, "Do you really want to quit the match?",
@@ -147,14 +147,11 @@ public class GameView {
 //                stopwatchThread.setCounterOff();
 //                stopwatchThread = new StopwatchImplThread();
 //                this.myFrame.dispose();
-            
-            
-            
-            
+
 //                final GameControllerImpl controller = GameControllerImpl.getGameControllerImpl();
 //                final MenuView v = new MenuViewImpl(controller);
 //                v.showMenu();
-               
+
 
 //            }
             System.exit(0);
@@ -258,7 +255,7 @@ public class GameView {
 
                 this.setBoxesBackground(i, j, jb);
 
-                this.buttons.put(jb, new Box(i, j, Optional.empty()));
+                this.buttons.put(jb, this.controller.getGameBoard().getBox(i, j));
 
                 jb.setBorderPainted(false);
 
@@ -274,25 +271,15 @@ public class GameView {
         System.out.println("Metodo drawMoves: ");
         System.out.println("From: " + from);
         System.out.println("To: " + to);
-        
+
         for (final JButton arrivalButton : buttons.keySet()) {
             if (buttons.get(arrivalButton).equals(to)) {
                 for (final JButton startButton : buttons.keySet()) {
                     if (buttons.get(startButton).equals(from)) {
                         arrivalButton.setIcon(startButton.getIcon());
                         startButton.setIcon(null);
-                        
-                        buttons.get(startButton).getPiece().get().setBox(to);
-                        buttons.get(arrivalButton).setPiece(buttons.get(startButton).getPiece());
-                        buttons.get(startButton).setPiece(Optional.empty());
-                      
-                        
-//                        buttons.values().forEach(x->{
-//                        System.out.println("Dopo aver mosso");
-//                            System.out.println(x.getPair() + "," + x.getPiece());
-//                        });
-                        
 
+//                        this.updatePiecePositionOBoard(startButton, arrivalButton, to);
 
                     }
                 }
@@ -319,26 +306,35 @@ public class GameView {
      * Implements the buttons action listener.
      */
     private void nextMoves() {
-        //implementare try catch
+        // implementare try catch
 
         this.buttons.keySet().forEach(x -> x.addActionListener(e -> {
             final JButton b = (JButton) e.getSource();
 
-            if (!buttons.get(b).getPiece().equals(Optional.empty()) ) {
+            if (!buttons.get(b).getPiece().equals(Optional.empty())) {
                 controller.setPieceToMove(buttons.get(b).getPiece());
                 this.lightUpPossibleMoves(b);
-           
-            } else if(!controller.getPieceToMove().equals(Optional.empty())){
-                System.out.println("Prima di muovere il pezzo, la casella selezionata contiene il pezzo empty: "+buttons.get(b).getPiece()+" box dove muovere: "+buttons.get(b));
+
+            } else if (!controller.getPieceToMove().equals(Optional.empty())) {
+                System.out.println("Prima di muovere il pezzo, la casella selezionata contiene il pezzo empty: "
+                        + buttons.get(b).getPiece() + " box dove muovere: " + buttons.get(b));
                 controller.movePieceTo(buttons.get(b), this);
 
             }
 
         }));
     }
-    
-    private void updatePiecePositionOBoard() {
+
+    private void updatePiecePositionOBoard(final JButton startButton, final JButton arrivalButton, final Box to) {
+
+        buttons.get(startButton).getPiece().get().setBox(to);
+        buttons.get(arrivalButton).setPiece(buttons.get(startButton).getPiece());
+        buttons.get(startButton).setPiece(Optional.empty());
         
+//      buttons.values().forEach(x->{
+//      System.out.println("Dopo aver mosso");
+//          System.out.println(x.getPair() + "," + x.getPiece());
+//      });
     }
     
     private void lightUpPossibleMoves(final JButton jb) {
@@ -346,7 +342,7 @@ public class GameView {
         final List<Box> moves = controller.getPossibleMoves(buttons.get(jb).getPiece());
         
         this.repaint();
-
+       
         for (final Box box : moves) {
             for (final JButton bj : this.buttons.keySet()) {
                 if (box.getPair().equals(buttons.get(bj).getPair())) {
@@ -361,15 +357,11 @@ public class GameView {
      * Method that repaint the board's color after every move.
      */
     private void repaint() {
-        this.buttons.keySet().forEach(jb -> {
-            if (jb.getBackground() == Color.cyan) {
-                jb.setBorderPainted(false);
-                this.setBoxesBackground(buttons.get(jb).getX(), buttons.get(jb).getY(), jb);
-            }
-        });
+        this.buttons.keySet().stream().filter(j -> j.getBackground().equals(Color.cyan))
+                .peek(j -> j.setBorderPainted(false))
+                .forEach(jb -> this.setBoxesBackground(buttons.get(jb).getX(), buttons.get(jb).getY(), jb));
+
     }
-    
-    
 
     /**
      * This method updates the view of the Stopwatch, using the information taken
