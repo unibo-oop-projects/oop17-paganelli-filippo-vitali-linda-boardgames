@@ -44,10 +44,10 @@ public abstract class BoardView {
                 }
             }
         }
-//        buttons.values().forEach(x->{
-//        System.out.println("Inizializzazione");
-//            System.out.println(x.getPair() + "," + x.getPiece());
-//        });
+        buttons.values().forEach(x->{
+        System.out.println("Inizializzazione");
+            System.out.println(x.getPair() + "," + x.getPiece());
+        });
     }
 
     abstract void setFirstBoxColor(JButton jb);

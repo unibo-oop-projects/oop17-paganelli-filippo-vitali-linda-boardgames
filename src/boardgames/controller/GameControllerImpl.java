@@ -29,6 +29,7 @@ public final class GameControllerImpl implements GameController {
     private Game model;
     private GameView view;
     private Optional<Piece> selectedPiece;
+    private Optional<Piece> pieceToEat;
     private Board board;
     private Colour turn;
 
@@ -38,6 +39,7 @@ public final class GameControllerImpl implements GameController {
         this.board = null;
         this.view = null;
         this.selectedPiece = Optional.empty();
+        this.pieceToEat = Optional.empty();
         this.gameType = null;
     }
 
@@ -85,6 +87,18 @@ public final class GameControllerImpl implements GameController {
         this.selectedPiece = p;
 
     }
+    
+
+    @Override
+    public void setPieceToEat(final Optional<Piece> p) {
+        this.pieceToEat = p;
+        
+    }
+    
+    @Override
+    public Optional<Piece> getPieceToEat() {
+        return this.pieceToEat;
+    }
 
     @Override
     public Optional<Piece> getPieceToMove() {
@@ -101,14 +115,16 @@ public final class GameControllerImpl implements GameController {
         if (this.isRightTurn()) {
         view = gv;
 
-        System.out.println("selectedPiece impostato in precedenza è nel box: " + selectedPiece.get().getBox());
-        System.out.println("Posizione passata da view in cui spostare il pezzo: " + b);
+//        System.out.println("selectedPiece impostato in precedenza è nel box: " + selectedPiece.get().getBox());
+//        System.out.println("Posizione passata da view in cui spostare il pezzo: " + b);
 
             if (model.move(turn, selectedPiece.get(), b)) {
-                view.drawMoves(selectedPiece.get().getBox(), b);
+                view.drawMoves(selectedPiece.get().getBox(), b, model.isEated());
+               
                 model.updateMove(selectedPiece.get(), b);
                 this.changeTurn();
                 setPieceToMove(Optional.empty());
+                setPieceToEat(Optional.empty());
             }
         }
     }
@@ -135,5 +151,6 @@ public final class GameControllerImpl implements GameController {
         // TODO Auto-generated method stub
 
     }
+
 
 }

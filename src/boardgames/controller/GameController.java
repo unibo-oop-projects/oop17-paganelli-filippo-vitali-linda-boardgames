@@ -40,8 +40,10 @@ public interface GameController {
     Board getGameBoard();
     
     void setPieceToMove(Optional<Piece> p);
+    void setPieceToEat(Optional<Piece> p);
     
     Optional<Piece> getPieceToMove();
+    Optional<Piece> getPieceToEat();
     
     boolean isRightTurn();
 
