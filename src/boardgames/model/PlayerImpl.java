@@ -13,7 +13,6 @@ public class PlayerImpl implements Player {
     private final Board board;
     
    /* private Piece current;*/
-    
     public PlayerImpl(final Colour colourOfPlayer, final Board board) {
         this.colourOfPlayer = colourOfPlayer;
         this.board = board;
@@ -33,8 +32,7 @@ public class PlayerImpl implements Player {
     public void removePiece(final Piece p) {
         if(this.playerPieces.contains(p)) {
             p.getBox().setPiece(Optional.empty());
-            this.playerPieces.remove(p);
-            
+            this.playerPieces.remove(p);      
         }
     }
 
@@ -44,9 +42,7 @@ public class PlayerImpl implements Player {
     }
 
     @Override
-    public void addPiece(Piece p) {
+    public void addPiece(final Piece p) {
         this.playerPieces.add(p);
-    }
-
-    
+    }  
 }

@@ -35,16 +35,16 @@ public class ChessGame extends Game {
         //controllo se il giocatore possiede il pezzo passato
         if (this.getPlayer(player).getPlayerPieces().contains(pieceToMove)) {
             //controllo se il pezzo può spostarsi nella nuova posizione indicata
-            if(pieceToMove.possibleMoves(board).contains(newPosition)) {
+            if (pieceToMove.possibleMoves(board).contains(newPosition)) {
                 //se è presente un pezzo avversario lo mangia e si sposta
-                if((!newPosition.isEmpty()) && (newPosition.getPiece().get().getColour() != pieceToMove.getColour())) {
-                    this.eat(pieceToMove,newPosition.getPiece().get());
+                if ((!newPosition.isEmpty()) && (newPosition.getPiece().get().getColour() != pieceToMove.getColour())) {
+                    this.eat(pieceToMove, newPosition.getPiece().get());
                     //aggiorno il box precedente del pezzo spostato
                     currentPosition.setPiece(Optional.empty());
                     return true;
                 } else {
                     //se no si sposta
-                    pieceToMove.setBox(newPosition);
+                   // pieceToMove.setBox(newPosition);
                     board.getBox(newPosition.getX(), newPosition.getY()).setPiece(Optional.of(pieceToMove));
                     //aggiorno il box precedente del pezzo spostato
                     currentPosition.setPiece(Optional.empty());
@@ -58,8 +58,7 @@ public class ChessGame extends Game {
         return false;
     }
 
-
-    public void eat(final Piece hungry,final Piece pieceEaten) { 
+    public void eat(final Piece hungry, final Piece pieceEaten) { 
         if(pieceEaten.getColour() == Colour.Black) {
             //se il pezzo da mangiare è nero va aggiunto nel cimitero bianco
             this.whiteGraveyard.add(pieceEaten.getName());
@@ -77,7 +76,7 @@ public class ChessGame extends Game {
     }
 
     @Override
-    public boolean isWinner(Colour player) {
+    public boolean isWinner(final Colour player) {
         if(player == Colour.White) {
             if(this.kingB.isCheckMate()) {
                 return true;
@@ -89,13 +88,8 @@ public class ChessGame extends Game {
                 return true;
             } else {
                 return false;
-            }
-            
+            }    
         }
     }
-    
-    
-
-
 }
 

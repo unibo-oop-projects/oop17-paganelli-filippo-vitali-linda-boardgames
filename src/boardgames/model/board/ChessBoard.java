@@ -2,12 +2,11 @@ package boardgames.model.board;
 
 import java.util.LinkedList;
 import java.util.Optional;
-
 import boardgames.model.piece.*;
 import boardgames.utility.Colour;
 
 
-public class ChessBoard extends Board{
+public class ChessBoard extends Board {
  
     private final static int PLAYER_PAWNS = 8;
     
@@ -61,8 +60,7 @@ public class ChessBoard extends Board{
     
     private final static int BLACK_2KNIGHT_X = 6;
     private final static int BLACK_2KNIGHT_Y = 7;
-    
-    
+     
     public ChessBoard () {
         super();
         for(int i = 0; i <= BOARD_SIZE; i++) {
@@ -74,16 +72,16 @@ public class ChessBoard extends Board{
     }
     
     public void reset() {
-       for(int i = 0; i<PLAYER_PAWNS;i++) {
+       for (int i = 0; i < PLAYER_PAWNS; i++) {
            /*   Initialization of white player's pawns
             */
-           final Pawn pW = new Pawn(this.allPiecesOnBoard.get(i).get(PLAYER_WHITE_PAWNS_ROW),Colour.White);
+           final Pawn pW = new Pawn(this.allPiecesOnBoard.get(i).get(PLAYER_WHITE_PAWNS_ROW), Colour.White);
            this.addWhiteStartPiece(pW);
            this.allPiecesOnBoard.get(i).get(PLAYER_WHITE_PAWNS_ROW).setPiece(Optional.of(pW));
            
            /*   Initialization of black player's pawns
             */
-           final Pawn pB = new Pawn(this.allPiecesOnBoard.get(i).get(PLAYER_BLACK_PAWNS_ROW),Colour.Black);
+           final Pawn pB = new Pawn(this.allPiecesOnBoard.get(i).get(PLAYER_BLACK_PAWNS_ROW), Colour.Black);
            this.addBlackStartPiece(pB);
            this.allPiecesOnBoard.get(i).get(PLAYER_BLACK_PAWNS_ROW).setPiece(Optional.of(pB));
        }
@@ -150,9 +148,7 @@ public class ChessBoard extends Board{
        
        final Knight k2B = new Knight(this.allPiecesOnBoard.get(BLACK_2KNIGHT_X).get(BLACK_2KNIGHT_Y), Colour.Black);
        this.addBlackStartPiece(k2B);
-       this.allPiecesOnBoard.get(BLACK_2KNIGHT_X).get(BLACK_2KNIGHT_Y).setPiece(Optional.of(k2B));
-       
-       
+       this.allPiecesOnBoard.get(BLACK_2KNIGHT_X).get(BLACK_2KNIGHT_Y).setPiece(Optional.of(k2B));    
     }
 
 

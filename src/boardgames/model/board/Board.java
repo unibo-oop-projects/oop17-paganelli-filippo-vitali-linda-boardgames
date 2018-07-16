@@ -2,7 +2,6 @@ package boardgames.model.board;
 
 import java.util.LinkedList;
 import java.util.List;
-
 import boardgames.model.piece.Piece;
 
 public abstract class Board {
@@ -33,7 +32,6 @@ public abstract class Board {
         return this.whiteStartPieces;
    }
     
-
     public void addWhiteStartPiece(final Piece pieceAdded) {
         this.whiteStartPieces.add(pieceAdded);
     }
@@ -45,9 +43,8 @@ public abstract class Board {
     public void addBlackStartPiece(final Piece pieceAdded) {
         this.blackStartPieces.add(pieceAdded);
     }
+    
     public boolean checkBox(final int x, final int y) {
-        return ((x < 0) || (x > BOARD_SIZE)) || ((y < 0) || (y > BOARD_SIZE));
-        
+        return ((x < 0) || (x > BOARD_SIZE)) || ((y < 0) || (y > BOARD_SIZE));      
     }
-
 }

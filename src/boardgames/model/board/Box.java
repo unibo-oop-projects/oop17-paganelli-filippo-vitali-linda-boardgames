@@ -8,12 +8,11 @@ import boardgames.utility.Pair;
 public class Box extends Pair<Integer, Integer> {
 
     private Optional<Piece> pieceInBox = Optional.empty();
-    
     public Box(final Integer x,final Integer y,final Optional<Piece> currentPiece) {
         super(x, y);
         this.pieceInBox = currentPiece;
     }
-
+    
     /*
      * ritorna true se il box è vuoto da un pezzo altrimenti false
      */
