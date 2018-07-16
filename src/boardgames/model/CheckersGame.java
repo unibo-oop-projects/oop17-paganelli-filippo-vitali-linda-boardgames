@@ -71,16 +71,11 @@ public class CheckersGame extends Game {
      * dama: il pedone diventa automaticamente un damone
      */
     @Override
-    public void promotion(final Colour player,final Piece toUpgrade,final Piece upgraded) {
+    public boolean promotion(final Colour player,final Piece toUpgrade,final Piece upgraded) {
+        return true;
+    }
         // TODO Auto-generated method stub
         
-    }
-
-    public String getWinner() {
-        return this.playerwinner;
-    }
-
-
     @Override
     public boolean move(Colour player, Piece pieceToMove, Box newPosition) {
         // TODO Auto-generated method stub
