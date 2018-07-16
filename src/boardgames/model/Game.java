@@ -25,9 +25,55 @@ public abstract class Game {
         return this.board;
     }
 
-    public abstract boolean move(final Colour player, final Piece pieceToMove, final Box newPosition);
- 
-    public abstract void eat(final Piece hungry, Piece pieceEaten);
+    public boolean move(final Colour player, final Piece pieceToMove, final Box newPosition) {
+        final Box currentPosition = pieceToMove.getBox();
+        //controllo se il giocatore possiede il pezzo passato
+        if (this.getPlayer(player).getPlayerPieces().contains(pieceToMove)) {
+            //controllo se il pezzo può spostarsi nella nuova posizione indicata
+            if (pieceToMove.possibleMoves(board).contains(newPosition)) {
+                //se è presente un pezzo avversario lo mangia e si sposta
+                if ((!newPosition.isEmpty()) && (newPosition.getPiece().get().getColour() != pieceToMove.getColour())) {
+                    this.eat(pieceToMove, newPosition.getPiece().get());
+                    //aggiorno il box precedente del pezzo spostato
+                    currentPosition.setPiece(Optional.empty());
+                    return true;
+                } else {
+                    //se no si sposta
+                   // pieceToMove.setBox(newPosition);
+                   // board.getBox(newPosition.getX(), newPosition.getY()).setPiece(Optional.of(pieceToMove));
+                    //aggiorno il box precedente del pezzo spostato
+                    currentPosition.setPiece(Optional.empty());
+                    this.eated = false;
+                    return true;
+                }
+            } else {
+                return false;
+            }
+        }       
+        return false;
+    }
+    
+    public void updateMove(final Piece pieceToMove, final Box newPosition) {
+        pieceToMove.setBox(newPosition);
+        board.getBox(newPosition.getX(), newPosition.getY()).setPiece(Optional.of(pieceToMove));
+    }
+
+    public void eat(final Piece hungry, final Piece pieceEaten) { 
+        if(pieceEaten.getColour() == Colour.Black) {
+            //se il pezzo da mangiare è nero va aggiunto nel cimitero bianco
+            this.whiteGraveyard.add(pieceEaten.getName());
+        } else {
+            this.blackGraveyard.add(pieceEaten.getName());
+        }
+        
+        // il pezzo affamato si sposta sul pezzo avversario mangiandolo
+        hungry.setBox(pieceEaten.getBox());
+        // aggiorno il box
+        pieceEaten.getBox().setPiece(Optional.of(hungry));
+        // elimino il pezzo mangiato
+        this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
+        this.eated = true;
+    }
     
     public Player getPlayer(final Colour colourOfPlayer) {
         if(colourOfPlayer == Colour.Black) {

@@ -1,3 +1,4 @@
+
 package boardgames.applauncher;
 
 import boardgames.controller.GameControllerImpl;
