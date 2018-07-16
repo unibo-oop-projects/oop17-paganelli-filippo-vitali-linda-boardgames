@@ -327,10 +327,10 @@ public class GameView {
 
     private void updatePiecePositionOBoard(final JButton startButton, final JButton arrivalButton, final Box to) {
 
-        buttons.get(startButton).getPiece().get().setBox(to);
-        buttons.get(arrivalButton).setPiece(buttons.get(startButton).getPiece());
-        buttons.get(startButton).setPiece(Optional.empty());
-        
+//        buttons.get(startButton).getPiece().get().setBox(to);
+//        buttons.get(arrivalButton).setPiece(buttons.get(startButton).getPiece());
+//        buttons.get(startButton).setPiece(Optional.empty());
+//        
 //      buttons.values().forEach(x->{
 //      System.out.println("Dopo aver mosso");
 //          System.out.println(x.getPair() + "," + x.getPiece());

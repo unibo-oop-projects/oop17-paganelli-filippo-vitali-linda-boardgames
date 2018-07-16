@@ -106,7 +106,6 @@ public final class GameControllerImpl implements GameController {
 
             if (model.move(turn, selectedPiece.get(), b)) {
                 view.drawMoves(selectedPiece.get().getBox(), b);
-                
                 this.changeTurn();
                 setPieceToMove(Optional.empty());
             }
