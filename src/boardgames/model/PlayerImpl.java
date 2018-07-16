@@ -16,7 +16,7 @@ public class PlayerImpl implements Player {
     public PlayerImpl(final Colour colourOfPlayer, final Board board) {
         this.colourOfPlayer = colourOfPlayer;
         this.board = board;
-        if(colourOfPlayer == Colour.Black) {
+        if (colourOfPlayer == Colour.Black) {
             this.playerPieces = this.board.getBlackStartPieces();
         } else {
             this.playerPieces = this.board.getWhiteStartPieces();
@@ -30,7 +30,7 @@ public class PlayerImpl implements Player {
 
     @Override
     public void removePiece(final Piece p) {
-        if(this.playerPieces.contains(p)) {
+        if (this.playerPieces.contains(p)) {
             p.getBox().setPiece(Optional.empty());
             this.playerPieces.remove(p);      
         }

@@ -1,4 +1,3 @@
-
 package boardgames.model;
 
 import java.util.List;
@@ -59,7 +58,7 @@ public abstract class Game {
     }
 
     public void eat(final Piece hungry, final Piece pieceEaten) { 
-        if(pieceEaten.getColour() == Colour.Black) {
+        if (pieceEaten.getColour() == Colour.Black) {
             //se il pezzo da mangiare è nero va aggiunto nel cimitero bianco
             this.whiteGraveyard.add(pieceEaten.getName());
         } else {
@@ -76,7 +75,7 @@ public abstract class Game {
     }
     
     public Player getPlayer(final Colour colourOfPlayer) {
-        if(colourOfPlayer == Colour.Black) {
+        if (colourOfPlayer == Colour.Black) {
             return this.blackPlayer;
         } else {
             return this.whitePlayer;
@@ -86,7 +85,7 @@ public abstract class Game {
     public boolean promotion(final Colour player, final Piece toUpgrade, final Piece upgraded) {
         
         // se tutte due i pezzi indicati hanno lo stesso colore del giocatore effettuo la promozione
-        if(toUpgrade.getColour() == player && upgraded.getColour() == player) {
+        if (toUpgrade.getColour() == player && upgraded.getColour() == player) {
             toUpgrade.getBox().setPiece(Optional.of(upgraded));
             upgraded.setBox(toUpgrade.getBox());
             this.getPlayer(player).getPlayerPieces().remove(toUpgrade);
@@ -98,10 +97,17 @@ public abstract class Game {
     }
 
     // ritorna true se il giocatore passato ha vinto, altrimenti false
-    public abstract boolean isWinner(Colour player);
+    public abstract boolean isWinner(final Colour player);
     
     public boolean isEated() {
         return this.eated;
     }
-}
 
+    public List<String> getWhiteGraveyard() {
+        return this.whiteGraveyard;
+    }
+    
+    public List<String> getBlackGraveyard() {
+        return this.blackGraveyard;
+    }
+}

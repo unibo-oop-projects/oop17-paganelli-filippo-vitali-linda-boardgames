@@ -43,8 +43,6 @@ public class King extends Piece {
         if (this.checkRange(x - 1, y + 1)) {
             moves.add(b.getBox(x - 1, y + 1));
         }
-        
-        checkRangeMoves(moves);
         checkBoxMoves(this, moves, b);
         return moves;
     }

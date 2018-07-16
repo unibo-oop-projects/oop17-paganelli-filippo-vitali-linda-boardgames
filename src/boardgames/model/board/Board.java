@@ -20,8 +20,9 @@ public abstract class Board {
     public abstract void reset();
     
     public Box getBox(final int x, final int y) {
-        this.checkBox(x,y);
-        return this.allPiecesOnBoard.get(x).get(y);
+      //  if(this.checkBox(x,y)) {
+            return this.allPiecesOnBoard.get(x).get(y);
+      //  }
     }
 
     public List<List<Box>> getAllBoxes() {
@@ -45,6 +46,6 @@ public abstract class Board {
     }
     
     public boolean checkBox(final int x, final int y) {
-        return ((x < 0) || (x > BOARD_SIZE)) || ((y < 0) || (y > BOARD_SIZE));      
+        return ((x <= 0) && (x >= BOARD_SIZE)) && ((y <= 0) && (y >= BOARD_SIZE));      
     }
 }

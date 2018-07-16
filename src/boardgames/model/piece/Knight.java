@@ -43,9 +43,7 @@ public class Knight extends Piece {
         if (this.checkRange(x - 1, y - 2)) {
             moves.add(b.getBox(x - 1, y - 2));
         }
-        
-        checkRangeMoves(moves);
-        checkBoxMoves(this, moves,b);
+        checkBoxMoves(this, moves, b);
         return moves;
     }	
 }

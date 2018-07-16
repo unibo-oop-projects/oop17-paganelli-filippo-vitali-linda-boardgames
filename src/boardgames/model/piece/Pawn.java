@@ -27,7 +27,6 @@ public class Pawn extends Piece {
                     moves.add(b.getBox(x, y + 1));
                     this.isFirstMove = false;
                 }
-                this.checkBoxMoves(this, moves, b);
                 return moves;
             } else {
             if (this.checkRange(x, y + 1)) {
@@ -93,7 +92,6 @@ public class Pawn extends Piece {
                         }
                     }
                 }       
-                this.checkBoxMoves(this, moves, b);
                 return moves;
             }
         }

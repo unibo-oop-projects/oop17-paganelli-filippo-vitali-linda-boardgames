@@ -1,11 +1,7 @@
 package boardgames.model;
 
 import java.util.LinkedList;
-import java.util.List;
-import java.util.Optional;
-import boardgames.model.board.Box;
 import boardgames.model.board.ChessBoard;
-import boardgames.model.piece.Piece;
 import boardgames.utility.Colour;
 
 public class ChessGame extends Game {
@@ -31,18 +27,10 @@ public class ChessGame extends Game {
 
     @Override
     public boolean isWinner(final Colour player) {
-        if(player == Colour.White) {
-            if(this.kingB.isCheckMate()) {
-                return true;
-            } else {
-                return false;
-            }
+        if (player == Colour.White) {
+            return this.kingB.isCheckMate();
         } else {
-            if(this.kingW.isCheckMate()) {
-                return true;
-            } else {
-                return false;
-            }    
+            return this.kingW.isCheckMate();
         }
     }
 }
