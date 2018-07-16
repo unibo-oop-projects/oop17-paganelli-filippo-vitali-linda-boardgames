@@ -251,7 +251,7 @@ public class GameView {
         for (int j = NUM_BUTTONS - 1; j >= 0; j--) {
             for (int i = 0; i < NUM_BUTTONS; i++) {
 
-                final JButton jb = new JButton(i + "," + j);
+                final JButton jb = new JButton(/*i + "," + j*/);
 
                 this.setBoxesBackground(i, j, jb);
 
