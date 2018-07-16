@@ -35,19 +35,26 @@ public abstract class BoardView {
      */
     public void arrangeInitPiecesIcon() {
 
-        for (final JButton bj : this.buttons.keySet()) {
-            for (final Piece p : controller.getGamePieces()) {
-                if (this.buttons.get(bj).getPair().equals(p.getBox().getPair())) {
-                    this.buttons.get(bj).setPiece(Optional.of(p));
-                    bj.setIcon(new ImageIcon(CheckersBoardView.class
-                            .getResource("/images/" + p.getColour().toString() + p.getName() + this.nameIconExtension())));
-                }
-            }
-        }
-        buttons.values().forEach(x->{
-        System.out.println("Inizializzazione");
-            System.out.println(x.getPair() + "," + x.getPiece());
-        });
+//        for (final JButton bj : this.buttons.keySet()) {
+//            for (final Piece p : controller.getGamePieces()) {
+//                if (this.buttons.get(bj).getPair().equals(p.getBox().getPair())) {
+//                    this.buttons.get(bj).setPiece(Optional.of(p));
+//                    bj.setIcon(new ImageIcon(CheckersBoardView.class
+//                            .getResource("/images/" + p.getColour().toString() + p.getName() + this.nameIconExtension())));
+//                }
+//            }
+//        }
+
+       controller.getGamePieces().forEach(gamePiece -> this.buttons.keySet().stream()
+               .filter(bj -> this.buttons.get(bj).getPair().equals(gamePiece.getBox().getPair()))
+               .forEach(bj -> {
+                   this.buttons.get(bj).setPiece(Optional.of(gamePiece));
+                   bj.setIcon(new ImageIcon(CheckersBoardView.class.getResource(
+                           "/images/" + gamePiece.getColour().toString() + gamePiece.getName() + this.nameIconExtension())));
+               }));
+    
+    
+    
     }
 
     abstract void setFirstBoxColor(JButton jb);

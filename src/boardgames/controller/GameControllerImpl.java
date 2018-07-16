@@ -119,7 +119,7 @@ public final class GameControllerImpl implements GameController {
 //        System.out.println("Posizione passata da view in cui spostare il pezzo: " + b);
 
             if (model.move(turn, selectedPiece.get(), b)) {
-                view.drawMoves(selectedPiece.get().getBox(), b, model.isEated());
+                view.drawMove(selectedPiece.get().getBox(), b, model.isEated());
                
                 model.updateMove(selectedPiece.get(), b);
                 this.changeTurn();

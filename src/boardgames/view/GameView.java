@@ -176,7 +176,7 @@ public class GameView {
         this.board = bg.equals(BoardGame.CHESS) ? new ChessBoardView(buttons, controller)
                 : new CheckersBoardView(buttons, controller);
 
-        this.setBoardGrid(gridPanel, bg);
+        this.initBoardGrid(gridPanel, bg);
 
         this.board.arrangeInitPiecesIcon();
         /*
@@ -246,7 +246,7 @@ public class GameView {
      * 
      * @param myPanel
      */
-    private void setBoardGrid(final JPanel myPanel, final BoardGame bg) {
+    private void initBoardGrid(final JPanel myPanel, final BoardGame bg) {
 
         for (int j = NUM_BUTTONS - 1; j >= 0; j--) {
             for (int i = 0; i < NUM_BUTTONS; i++) {
@@ -265,7 +265,7 @@ public class GameView {
         }
         this.buttons.keySet().forEach(x -> x.addActionListener(e -> {
             final JButton b = (JButton) e.getSource();
-            this.nextMove(b);
+            this.setMovement(b);
         }));
     }
 
@@ -274,7 +274,7 @@ public class GameView {
      * @param to 
      * @param isEated 
      */
-    public void drawMoves(final Box from, final Box to, final boolean isEated) {
+    public void drawMove(final Box from, final Box to, final boolean isEated) {
 //        System.out.println("Metodo drawMoves: ");
 //        System.out.println("From: " + from);
 //        System.out.println("To: " + to);
@@ -310,7 +310,7 @@ public class GameView {
     /**
      * 
      */
-    private void nextMove(final JButton b) {
+    private void setMovement(final JButton b) {
         // implementare try catch
 
         if (!buttons.get(b).getPiece().equals(Optional.empty())
@@ -334,6 +334,9 @@ public class GameView {
         }
     }
 
+    /**
+     * @param jb
+     */
     private void lightUpPossibleMoves(final JButton jb) {
 
         final List<Box> moves = controller.getPossibleMoves(buttons.get(jb).getPiece());
@@ -346,7 +349,7 @@ public class GameView {
                     j.setBackground(Color.cyan);
                     j.setBorderPainted(true);
                 });
-        
+
 //      for (final Box box : moves) {
 //      for (final JButton bj : this.buttons.keySet()) {
 //          if (box.getPair().equals(buttons.get(bj).getPair())) {
