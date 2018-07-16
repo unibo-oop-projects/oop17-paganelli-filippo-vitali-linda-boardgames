@@ -27,7 +27,7 @@ public abstract class Game {
 
     public abstract boolean move(final Colour player, final Piece pieceToMove, final Box newPosition);
  
-    public abstract void eat(final Piece hungry,Piece pieceEaten);
+    public abstract void eat(final Piece hungry, Piece pieceEaten);
     
     public Player getPlayer(final Colour colourOfPlayer) {
         if(colourOfPlayer == Colour.Black) {

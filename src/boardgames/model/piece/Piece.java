@@ -71,8 +71,8 @@ public abstract class Piece {
     }
       
     public void checkRangeMoves(final List<Box> moves) {
-        for(int i = 0;i < moves.size(); i++) {
-            if((moves.get(i).getX() < 0) || (moves.get(i).getX() > BOARD_SIZE) 
+        for (int i = 0; i < moves.size(); i++) {
+            if ((moves.get(i).getX() < 0) || (moves.get(i).getX() > BOARD_SIZE) 
                     || (moves.get(i).getY() < 0) || (moves.get(i).getY() > BOARD_SIZE)) {
                 moves.remove(i);
                 i--;
@@ -81,11 +81,11 @@ public abstract class Piece {
     }
 
     // elimina dalle mosse possibili i box contenenti pezzi dello stesso colore di chi sta muovendo
-    public void checkBoxMoves(final Piece p,final List<Box> moves,final Board b){        
-        for(int i = 0; i < moves.size(); i++) {
+    public void checkBoxMoves(final Piece p, final List<Box> moves, final Board b){        
+        for (int i = 0; i < moves.size(); i++) {
             final Box a = b.getBox(moves.get(i).getX(), moves.get(i).getY());
             
-           if((!a.isEmpty()) && (p.getColour() == a.getPiece().get().getColour())) {
+           if ((!a.isEmpty()) && (p.getColour() == a.getPiece().get().getColour())) {
                    moves.remove(i);
                    i--;       
            }
@@ -106,8 +106,8 @@ public abstract class Piece {
 //        final int y = this.getBox().getY();
 //            
 //        if (this.checkRange(x+1, y+1)){
-//            if(!b.getBox(x+1, y+1).isEmpty()) {
-//                if(b.getBox(x+1, y+1).getPiece().get().getColour() != this.getColour()) {
+//            if (!b.getBox(x+1, y+1).isEmpty()) {
+//                if (b.getBox(x+1, y+1).getPiece().get().getColour() != this.getColour()) {
 //                      
 //                }
 //            } else {
