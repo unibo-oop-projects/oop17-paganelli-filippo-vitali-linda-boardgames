@@ -80,12 +80,12 @@ public class CheckMateImpl implements CheckMate {
 
     @Override
     public void notifyCheckMate() {
-       this.observers.forEach(a -> a.updateCheckMateStatus);
+       this.observers.forEach(a -> a.updateCheckMateStatus());
     }
 
     @Override
     public void notifyCheck() {
-        this.observers.forEach(a -> a.updateCheckStatus);
+        this.observers.forEach(a -> a.updateCheckStatus());
     }
     
     
