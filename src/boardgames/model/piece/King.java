@@ -19,33 +19,38 @@ public class King extends Piece {
         final int y = this.getBox().getY();
         final List<Box> moves = new LinkedList<>();
 
-        if (this.checkRange(x + 1, y)) {
+        if (this.checkRange(x + 1, y)
+                && this.checkOpponent(x + 1, y, this.getColour(), b)) {
             moves.add(b.getBox(x + 1, y));
         }
-        if (this.checkRange(x, y + 1)) {
+        if (this.checkRange(x, y + 1)
+                && this.checkOpponent(x, y + 1, this.getColour(), b)) {
             moves.add(b.getBox(x, y + 1));
         }
-        if (this.checkRange(x - 1, y)) {
+        if (this.checkRange(x - 1, y)
+                && this.checkOpponent(x - 1, y, this.getColour(), b)) {
             moves.add(b.getBox(x - 1, y));
         }
-        if (this.checkRange(x, y - 1)) {
+        if (this.checkRange(x, y - 1)
+                && this.checkOpponent(x, y - 1, this.getColour(), b)) {
             moves.add(b.getBox(x, y - 1));
         }
-        if (this.checkRange( + 1, y + 1)) {
+        if (this.checkRange(x + 1, y + 1)
+                && this.checkOpponent(x + 1, y + 1, this.getColour(), b)) {
             moves.add(b.getBox(x + 1, y + 1));
         }
-        if (this.checkRange(x - 1, y - 1)) {
+        if (this.checkRange(x - 1, y - 1)
+                && this.checkOpponent(x - 1, y - 1, this.getColour(), b)) {
             moves.add(b.getBox(x - 1, y - 1));
         }
-        if (this.checkRange(x + 1, y - 1)) {
+        if (this.checkRange(x + 1, y - 1)
+                && this.checkOpponent(x + 1, y - 1, this.getColour(), b)) {
             moves.add(b.getBox(x + 1, y - 1));
         }
-        if (this.checkRange(x - 1, y + 1)) {
+        if (this.checkRange(x - 1, y + 1)
+                && this.checkOpponent(x - 2, y + 1, this.getColour(), b)) {
             moves.add(b.getBox(x - 1, y + 1));
         }
-        
-        checkRangeMoves(moves);
-        checkBoxMoves(this, moves, b);
         return moves;
     }
 }
