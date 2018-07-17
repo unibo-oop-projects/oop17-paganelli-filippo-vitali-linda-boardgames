@@ -16,7 +16,7 @@ public abstract class Game {
     protected List<String> blackGraveyard;
     protected boolean timed;
     protected boolean eated;
-    
+
     /**
      * @return initialized board of selected game.
      */

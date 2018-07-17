@@ -385,6 +385,24 @@ public class GameView {
         stopwatchArea.setText(stopwatchTime);
     }
 
+
+    public void updatePieceStatus() {
+        //inserire il pezzo mangiato nel cimitero
+    }
+    
+    public void updateCheckStatus() {
+        
+    }
+    
+    public void updateCheckMateStatus() {
+        //popUp fine gioco
+    }
+    
+    public void updatePromotionStatus() {
+        //popUp con scelta pezzi
+    }
+
+
     /**
      * This method updates the console below the chessboard grid, with different
      * statements, during the match.
