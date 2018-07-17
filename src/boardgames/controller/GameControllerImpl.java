@@ -50,7 +50,7 @@ public final class GameControllerImpl implements GameController {
         this.model = this.gameType.equals(BoardGame.CHESS) ? new ChessGame(false) : new CheckersGame();
         this.board = model.getBoard();
         this.view = new GameView(this, gameType); 
-//        this.model.attach(this.view);
+        this.model.attach(this.view);
        
     }
 
@@ -67,8 +67,7 @@ public final class GameControllerImpl implements GameController {
         return allPieces;
 
     }
-
-
+    
     @Override
     public List<Box> getPossibleMoves(final Optional<Piece> p) {
         if (this.isRightTurn()) {
