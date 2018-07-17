@@ -109,9 +109,8 @@ public final class MenuViewImpl implements MenuView {
             final JButton jb = (JButton) e.getSource();
             this.frame.dispose();
             this.gameType = jb.getText().equals("Chess") ? BoardGame.CHESS : BoardGame.CHECKERS;
-            this.controller.selectGame(gameType, this.playWithTime());
-            this.controller.startGame();
-            new GameView(controller, gameType); 
+            this.controller.setGameConfiguration(gameType, this.playWithTime());
+            
         };
 
         chess.addActionListener(ac);

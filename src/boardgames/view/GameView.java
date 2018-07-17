@@ -1,8 +1,11 @@
 package boardgames.view;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
+import java.awt.Font;
 import java.awt.Graphics;
+import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Insets;
 import java.awt.Toolkit;
@@ -81,11 +84,16 @@ public class GameView {
     private StopwatchImplThread stopwatchThread = new StopwatchImplThread();
 
     private final JFrame myFrame;
-    private ActionListener al;
+    /*
+     * A GridLayout is used to create a 8x8 JButton for the chessboard with two
+     * nested if-cycle
+     */
+
+    private final JPanel gridPanel = new JPanel(new GridLayout(NUM_BUTTONS, NUM_BUTTONS));
 
     private final Map<JButton, Box> buttons = new HashMap<>();
     private GameControllerImpl controller;
-    private BoardView board;
+    private BoardView boardView;
 
     /**
      * Class that set the main view of every games.
@@ -98,17 +106,26 @@ public class GameView {
     public GameView(final GameControllerImpl c, final BoardGame bg) {
 
         this.controller = c;
+        this.boardView = bg.equals(BoardGame.CHESS) ? new ChessBoardView(buttons, controller)
+                : new CheckersBoardView(buttons, controller);
+
+        this.initBoardGrid(gridPanel, bg);
+
+        this.boardView.arrangeInitPiecesIcon();
 
         this.myFrame = new JFrame(TITLE);
 
-        final JTextPane graveyardPlayer1 = new JTextPane();
-        graveyardPlayer1.setText(GRAVEYARD_P1);
-        graveyardPlayer1.setEditable(false);
+        //FACTORY DI JPANEL ?????
 
-        final JTextPane graveyardPlayer2 = new JTextPane();
-        graveyardPlayer2.setText(GRAVEYARD_P2);
-        graveyardPlayer2.setEditable(false);
-
+        final JPanel graveyardPlayer1 = new JPanel(new BorderLayout());
+        graveyardPlayer1.setBackground(Color.white);
+        graveyardPlayer1.add(new JLabel(GRAVEYARD_P1), BorderLayout.NORTH);
+        
+        final JPanel graveyardPlayer2 = new JPanel(new BorderLayout());
+        graveyardPlayer2.setBackground(Color.white);
+        graveyardPlayer2.add(new JLabel(GRAVEYARD_P2), BorderLayout.NORTH);
+        graveyardPlayer2.add(new JLabel(new ImageIcon(GameView.class.getResource("/images/BlackKing(Checkers).png"))),BorderLayout.AFTER_LAST_LINE);
+    
         /*
          * A bottom JScrollPane for the game console, where the status of the game will
          * be updated. It has a line-wrap method (="andata a capo automatica"), that
@@ -121,6 +138,7 @@ public class GameView {
         console.setWrapStyleWord(true);
 
         console.setText(" " + STARTGAME_STATEMENT1 + "\n");
+
 
         final JScrollPane consoleContainer = new JScrollPane(console);
         consoleContainer.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
@@ -167,18 +185,7 @@ public class GameView {
         stopwatchPanel.add(new JLabel(MATCH_TIME));
         stopwatchPanel.add(stopwatchArea);
 
-        /*
-         * A GridLayout is used to create a 8x8 JButton for the chessboard with two
-         * nested if-cycle
-         */
-        final JPanel gridPanel = new JPanel(new GridLayout(NUM_BUTTONS, NUM_BUTTONS));
-
-        this.board = bg.equals(BoardGame.CHESS) ? new ChessBoardView(buttons, controller)
-                : new CheckersBoardView(buttons, controller);
-
-        this.initBoardGrid(gridPanel, bg);
-
-        this.board.arrangeInitPiecesIcon();
+       
         /*
          * A central panel for all the game components (board, graveyards, console,
          * stopwatch and button(s). The panel uses a GroupLayout
@@ -224,7 +231,7 @@ public class GameView {
         this.myFrame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.myFrame.pack();
         this.myFrame.setVisible(true);
-        this.myFrame.setLocationRelativeTo(null); /* Sets the frame at the center of my desktop */
+        this.myFrame.setLocationRelativeTo(null); /* Sets the frame at the center of desktop */
         this.myFrame.setResizable(true);
 
         /*
@@ -247,13 +254,14 @@ public class GameView {
      * @param myPanel
      */
     private void initBoardGrid(final JPanel myPanel, final BoardGame bg) {
-
         for (int j = NUM_BUTTONS - 1; j >= 0; j--) {
             for (int i = 0; i < NUM_BUTTONS; i++) {
 
                 final JButton jb = new JButton(i + "," + j);
 
                 this.setBoxesBackground(i, j, jb);
+                
+                jb.addActionListener(e -> this.setMovement((JButton) e.getSource()));
 
                 this.buttons.put(jb, this.controller.getGameBoard().getBox(i, j));
 
@@ -263,10 +271,6 @@ public class GameView {
             }
 
         }
-        this.buttons.keySet().forEach(x -> x.addActionListener(e -> {
-            final JButton b = (JButton) e.getSource();
-            this.setMovement(b);
-        }));
     }
 
     /**
@@ -301,9 +305,9 @@ public class GameView {
      */
     private void setBoxesBackground(final int i, final int j, final JButton jb) {
         if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
-            this.board.setFirstBoxColor(jb);
+            this.boardView.setFirstBoxColor(jb);
         } else {
-            this.board.setSecondBoxColor(jb);
+            this.boardView.setSecondBoxColor(jb);
         }
     }
 
@@ -312,14 +316,14 @@ public class GameView {
      */
     private void setMovement(final JButton b) {
         // implementare try catch
-
+        //la casella su cui clicco deve essere contenuta in possible move
         if (!buttons.get(b).getPiece().equals(Optional.empty())
                 && !controller.getPieceToMove().equals(Optional.empty())) {
 
             System.out.println("mangio " + buttons.get(b).getPiece());
 
             controller.setPieceToEat(buttons.get(b).getPiece());
-            controller.movePieceTo(buttons.get(b), this);
+            controller.movePieceTo(buttons.get(b));
 
         } else if (!buttons.get(b).getPiece().equals(Optional.empty())) {
             controller.setPieceToMove(buttons.get(b).getPiece());
@@ -329,7 +333,7 @@ public class GameView {
             // System.out.println("Prima di muovere il pezzo, la casella selezionata
             // contiene il pezzo empty: "
             // + buttons.get(b).getPiece() + " box dove muovere: " + buttons.get(b));
-            controller.movePieceTo(buttons.get(b), this);
+            controller.movePieceTo(buttons.get(b));
 
         }
     }

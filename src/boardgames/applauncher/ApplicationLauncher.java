@@ -2,6 +2,7 @@
 package boardgames.applauncher;
 
 import boardgames.controller.GameControllerImpl;
+import boardgames.view.GameView;
 import boardgames.view.MenuView;
 import boardgames.view.MenuViewImpl;
 

@@ -26,16 +26,11 @@ public interface GameController {
      * @param game 
      * @param isTimed 
      */
-    void selectGame(BoardGame game, boolean isTimed);
-
-    /**
-     * method that actually start which game has been selected.
-     */
-    void startGame();
+    void setGameConfiguration(BoardGame game, boolean isTimed);
     
     public List<Piece> getGamePieces();
     
-    void movePieceTo(Box b,GameView gv);
+    void movePieceTo(Box b);
 
     Board getGameBoard();
     
@@ -46,6 +41,8 @@ public interface GameController {
     Optional<Piece> getPieceToEat();
     
     boolean isRightTurn();
+    
+  
 
     /**Method that sets the start point and the arrival point before moves the piece.
      * @param p 

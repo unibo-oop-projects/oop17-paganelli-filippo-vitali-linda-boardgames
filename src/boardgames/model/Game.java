@@ -69,7 +69,7 @@ public abstract class Game {
         
         // il pezzo affamato si sposta sul pezzo avversario mangiandolo
         hungry.setBox(pieceEaten.getBox());
-//        // aggiorno il box
+        // aggiorno il box
         pieceEaten.getBox().setPiece(Optional.of(hungry));
         // elimino il pezzo mangiato
         this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);

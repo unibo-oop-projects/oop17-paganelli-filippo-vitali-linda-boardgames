@@ -35,12 +35,8 @@ public final class GameControllerImpl implements GameController {
 
     private GameControllerImpl() {
         this.turn = Colour.White;
-        this.model = null;
-        this.board = null;
-        this.view = null;
         this.selectedPiece = Optional.empty();
         this.pieceToEat = Optional.empty();
-        this.gameType = null;
     }
 
     public static GameControllerImpl getGameControllerImpl() {
@@ -48,9 +44,12 @@ public final class GameControllerImpl implements GameController {
     }
 
     @Override
-    public final void startGame() {
+    public void setGameConfiguration(final BoardGame game, final boolean isTimed) {
+        this.gameType = game;
+        this.isTimed = isTimed;
         this.model = this.gameType.equals(BoardGame.CHESS) ? new ChessGame(false) : new CheckersGame();
         this.board = model.getBoard();
+        this.view = new GameView(this, gameType); 
     }
 
     @Override
@@ -67,11 +66,6 @@ public final class GameControllerImpl implements GameController {
 
     }
 
-    @Override
-    public final void selectGame(final BoardGame game, final boolean isTimed) {
-        this.gameType = game;
-        this.isTimed = isTimed;
-    }
 
     @Override
     public List<Box> getPossibleMoves(final Optional<Piece> p) {
@@ -87,14 +81,13 @@ public final class GameControllerImpl implements GameController {
         this.selectedPiece = p;
 
     }
-    
 
     @Override
     public void setPieceToEat(final Optional<Piece> p) {
         this.pieceToEat = p;
-        
+
     }
-    
+
     @Override
     public Optional<Piece> getPieceToEat() {
         return this.pieceToEat;
@@ -111,16 +104,15 @@ public final class GameControllerImpl implements GameController {
     }
 
     @Override
-    public void movePieceTo(final Box b, final GameView gv) {
+    public void movePieceTo(final Box b) {
         if (this.isRightTurn()) {
-        view = gv;
 
 //        System.out.println("selectedPiece impostato in precedenza è nel box: " + selectedPiece.get().getBox());
 //        System.out.println("Posizione passata da view in cui spostare il pezzo: " + b);
 
             if (model.move(turn, selectedPiece.get(), b)) {
                 view.drawMove(selectedPiece.get().getBox(), b, model.isEated());
-               
+
                 model.updateMove(selectedPiece.get(), b);
                 this.changeTurn();
                 setPieceToMove(Optional.empty());
@@ -151,6 +143,8 @@ public final class GameControllerImpl implements GameController {
         // TODO Auto-generated method stub
 
     }
+
+
 
 
 }
