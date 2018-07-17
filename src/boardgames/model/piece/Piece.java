@@ -80,8 +80,15 @@ public abstract class Piece {
         }
     }
 
+    public boolean checkOpponent(final int x, final int y, final Colour c, final Board b) {
+       if (!b.getBox(x, y).isEmpty()) {
+           return b.getBox(x, y).getPiece().get().getColour() != c;
+       }
+       return true;
+    }
+    
     // elimina dalle mosse possibili i box contenenti pezzi dello stesso colore di chi sta muovendo
-    public void checkBoxMoves(final Piece p, final List<Box> moves, final Board b){        
+    public void checkBoxMoves(final Piece p, final List<Box> moves, final Board b) {        
         for (int i = 0; i < moves.size(); i++) {
             final Box a = b.getBox(moves.get(i).getX(), moves.get(i).getY());
             

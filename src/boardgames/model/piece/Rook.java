@@ -54,7 +54,7 @@ public class Rook extends Piece {
                 }
         }
         /*movimento est*/
-        for (int i = x+1; i <= BOARD_SIZE; i++) {
+        for (int i = x + 1; i <= BOARD_SIZE; i++) {
                 /*controllo se pezzo sopra è occupato*/
                 if (!b.getBox(i, y).isEmpty()) {
                     /*se il box è occupato da un pezzo avversario posso mangiarlo*/
@@ -71,7 +71,7 @@ public class Rook extends Piece {
                 }
         }     
         /*movimento ovest*/
-        for (int i = x-1; i >= 0; i--) {
+        for (int i = x - 1; i >= 0; i--) {
                 /*controllo se pezzo sopra è occupato*/
                 if (!b.getBox(i, y).isEmpty()) {
                     /*se il box è occupato da un pezzo avversario posso mangiarlo*/
