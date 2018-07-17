@@ -5,6 +5,7 @@ import java.util.Optional;
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
+import boardgames.utility.AllChessPieces;
 import boardgames.utility.Colour;
 import boardgames.view.GameView;
 
@@ -36,6 +37,7 @@ public abstract class Game {
                 //se è presente un pezzo avversario lo mangia e si sposta
                 if ((!newPosition.isEmpty()) && (newPosition.getPiece().get().getColour() != pieceToMove.getColour())) {
                     this.eat(pieceToMove, newPosition.getPiece().get());
+                    this.notifyEat();
                     //aggiorno il box precedente del pezzo spostato
                     currentPosition.setPiece(Optional.empty());
                     return true;
@@ -54,9 +56,16 @@ public abstract class Game {
     public void updateMove(final Piece pieceToMove, final Box newPosition) {
         pieceToMove.setBox(newPosition);
         board.getBox(newPosition.getX(), newPosition.getY()).setPiece(Optional.of(pieceToMove));
+        this.checkPromotion(pieceToMove, newPosition);
     }
 
-    public void eat(final Piece hungry, final Piece pieceEaten) { 
+    private void checkPromotion(final Piece pieceToMove, final Box newPosition) {
+        if (pieceToMove.getName().equals(AllChessPieces.Pawn.toString())) {
+            this.notifyPromotion();
+        }
+    }
+
+    private void eat(final Piece hungry, final Piece pieceEaten) { 
         if (pieceEaten.getColour() == Colour.Black) {
             //se il pezzo da mangiare è nero va aggiunto nel cimitero bianco
             this.whiteGraveyard.add(pieceEaten.getName());
@@ -65,6 +74,7 @@ public abstract class Game {
         }
         this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
         this.eated = true;
+        
     }
 
     public void notifyEat() {
