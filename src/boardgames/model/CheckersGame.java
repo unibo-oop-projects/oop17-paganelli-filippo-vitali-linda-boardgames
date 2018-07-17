@@ -82,14 +82,6 @@ public class CheckersGame extends Game {
         return true;
     }
 
-
-    @Override
-    public void eat(Piece hungry, Piece pieceEaten) {
-        // TODO Auto-generated method stub
-        
-    }
-
-
     @Override
     public boolean isWinner(Colour player) {
         // TODO Auto-generated method stub

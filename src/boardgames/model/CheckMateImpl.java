@@ -18,7 +18,7 @@ public class CheckMateImpl implements CheckMate {
     private final Player opponents;
     private boolean simpleCheck = false;
     private List<GameView> observers;
-    private Box liberty;
+    private List<Box> liberty;
     
     public CheckMateImpl(final Game cg, final Piece king, final Player player) {
         this.cg = (ChessGame) cg;
@@ -27,20 +27,20 @@ public class CheckMateImpl implements CheckMate {
         this.player = player;
         this.opponents = this.getOpponents(player);
         this.observers = new LinkedList<>();
+        this.liberty = new LinkedList<>();
     }
 
     public boolean isCheck() {      
         return this.simpleCheck;
     }
 
-    public Box movement() {
+    public List<Box> movement() {
         return this.liberty;
     }
 
     public King getKing() {
         return this.king;
-    }
-    
+    }  
 
     public boolean isCheckMate() {
         final List<Box> allMovesPossible = new LinkedList<>();      
@@ -52,21 +52,24 @@ public class CheckMateImpl implements CheckMate {
         //     - se sono contenute tutte vuol dire che è scacco matto
         //     - basta una mossa non contenuta per indicare che il re non è sotto scacco (tale mossa verrà inserita 
         //       nella lista delle mosse possibili per liberarsi dallo scacco semplice)
-        for(int i = 0; i < kingPossibilities.size(); i++) {           
-            for(int j = 0; j < allMovesPossible.size(); j++) {
-                if(!allMovesPossible.get(j).equals(kingPossibilities.get(i))) {
-                    this.simpleCheck = true;
-                    this.liberty = kingPossibilities.get(i);
-                    return false;
-                }
+        for (Box a : allMovesPossible) {
+            if (!kingPossibilities.contains(a)) {
+                this.simpleCheck = true;
+                this.liberty.add(a);
             }
         }
-        this.simpleCheck = false;
-        return true;
+        if (!liberty.isEmpty()) {
+            this.notifyCheck();
+            return false;
+        } else {
+            this.simpleCheck = false;
+            this.notifyCheckMate();
+            return true;
+        }
     }
 
     private Player getOpponents(final Player player) {
-        if(player.getColour() == Colour.White) {
+        if (player.getColour() == Colour.White) {
             return cg.getPlayer(Colour.Black);
         } else {
             return cg.getPlayer(Colour.White);
@@ -87,7 +90,4 @@ public class CheckMateImpl implements CheckMate {
     public void notifyCheck() {
         this.observers.forEach(a -> a.updateCheckStatus());
     }
-    
-    
-    
 }

@@ -1,5 +1,7 @@
 package boardgames.model;
 
+import java.util.List;
+
 import boardgames.model.board.Box;
 import boardgames.model.piece.King;
 import boardgames.view.GameView;
@@ -14,8 +16,8 @@ public interface CheckMate {
     // avversario ha vinto. Altrimenti false
     public boolean isCheckMate();
     
-    // ritorna la mossa che il re deve fare per liberarsi dallo scacco
-    public Box movement();
+    // ritorna le mosse che il re può fare per liberarsi dallo scacco
+    public List<Box> movement();
     
     // ritorna il re su cui si sta controllando la situazione di scacco
     public King getKing();
