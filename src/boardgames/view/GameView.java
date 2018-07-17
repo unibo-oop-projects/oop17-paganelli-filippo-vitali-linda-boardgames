@@ -316,10 +316,9 @@ public class GameView {
      */
     private void setMovement(final JButton b) {
         // implementare try catch
-        //la casella su cui clicco deve essere contenuta in possible move
-        if (!buttons.get(b).getPiece().equals(Optional.empty())
-                && !controller.getPieceToMove().equals(Optional.empty())) {
-
+        if (!buttons.get(b).getPiece().equals(Optional.empty()) && !controller.getPieceToMove().equals(Optional.empty())
+                && controller
+                .getPossibleMoves(controller.getPieceToMove()).contains(buttons.get(b).getPiece().get().getBox())) {
             System.out.println("mangio " + buttons.get(b).getPiece());
 
             controller.setPieceToEat(buttons.get(b).getPiece());
