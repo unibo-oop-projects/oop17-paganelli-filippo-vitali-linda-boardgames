@@ -115,17 +115,18 @@ public class GameView {
 
         this.myFrame = new JFrame(TITLE);
 
-        //FACTORY DI JPANEL ?????
+        // FACTORY DI JPANEL ?????
 
         final JPanel graveyardPlayer1 = new JPanel(new BorderLayout());
         graveyardPlayer1.setBackground(Color.white);
         graveyardPlayer1.add(new JLabel(GRAVEYARD_P1), BorderLayout.NORTH);
-        
+
         final JPanel graveyardPlayer2 = new JPanel(new BorderLayout());
         graveyardPlayer2.setBackground(Color.white);
         graveyardPlayer2.add(new JLabel(GRAVEYARD_P2), BorderLayout.NORTH);
-        graveyardPlayer2.add(new JLabel(new ImageIcon(GameView.class.getResource("/images/BlackKing(Checkers).png"))),BorderLayout.AFTER_LAST_LINE);
-    
+        graveyardPlayer2.add(new JLabel(new ImageIcon(GameView.class.getResource("/images/BlackKing(Checkers).png"))),
+                BorderLayout.AFTER_LAST_LINE);
+
         /*
          * A bottom JScrollPane for the game console, where the status of the game will
          * be updated. It has a line-wrap method (="andata a capo automatica"), that
@@ -138,7 +139,6 @@ public class GameView {
         console.setWrapStyleWord(true);
 
         console.setText(" " + STARTGAME_STATEMENT1 + "\n");
-
 
         final JScrollPane consoleContainer = new JScrollPane(console);
         consoleContainer.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
@@ -157,21 +157,21 @@ public class GameView {
          */
         final JButton exitButton = new JButton(EXIT_BUTTON);
 
-
         exitButton.addActionListener(jb -> {
-//            final int isQuitting = JOptionPane.showConfirmDialog(this.myFrame, "Do you really want to quit the match?",
-//                    "Quitting...", JOptionPane.YES_NO_OPTION);
-//            if (isQuitting == JOptionPane.YES_OPTION) {
-//                stopwatchThread.setCounterOff();
-//                stopwatchThread = new StopwatchImplThread();
-//                this.myFrame.dispose();
+            // final int isQuitting = JOptionPane.showConfirmDialog(this.myFrame, "Do you
+            // really want to quit the match?",
+            // "Quitting...", JOptionPane.YES_NO_OPTION);
+            // if (isQuitting == JOptionPane.YES_OPTION) {
+            // stopwatchThread.setCounterOff();
+            // stopwatchThread = new StopwatchImplThread();
+            // this.myFrame.dispose();
 
-//                final GameControllerImpl controller = GameControllerImpl.getGameControllerImpl();
-//                final MenuView v = new MenuViewImpl(controller);
-//                v.showMenu();
+            // final GameControllerImpl controller =
+            // GameControllerImpl.getGameControllerImpl();
+            // final MenuView v = new MenuViewImpl(controller);
+            // v.showMenu();
 
-
-//            }
+            // }
             System.exit(0);
         });
 
@@ -185,7 +185,6 @@ public class GameView {
         stopwatchPanel.add(new JLabel(MATCH_TIME));
         stopwatchPanel.add(stopwatchArea);
 
-       
         /*
          * A central panel for all the game components (board, graveyards, console,
          * stopwatch and button(s). The panel uses a GroupLayout
@@ -260,7 +259,7 @@ public class GameView {
                 final JButton jb = new JButton(i + "," + j);
 
                 this.setBoxesBackground(i, j, jb);
-                
+
                 jb.addActionListener(e -> this.setMovement((JButton) e.getSource()));
 
                 this.buttons.put(jb, this.controller.getGameBoard().getBox(i, j));
@@ -274,14 +273,14 @@ public class GameView {
     }
 
     /**
-     * @param from 
-     * @param to 
-     * @param isEated 
+     * @param from
+     * @param to
+     * @param isEated
      */
     public void drawMove(final Box from, final Box to, final boolean isEated) {
-//        System.out.println("Metodo drawMoves: ");
-//        System.out.println("From: " + from);
-//        System.out.println("To: " + to);
+        // System.out.println("Metodo drawMoves: ");
+        // System.out.println("From: " + from);
+        // System.out.println("To: " + to);
 
         for (final JButton arrivalButton : buttons.keySet()) {
             if (buttons.get(arrivalButton).equals(to)) {
@@ -298,10 +297,15 @@ public class GameView {
         this.repaint();
     }
 
-    /** Set the colors of the board that are inverse for checkers and chess.
-     * @param i first coordinate
-     * @param j second coordinate
-     * @param jb button to color
+    /**
+     * Set the colors of the board that are inverse for checkers and chess.
+     * 
+     * @param i
+     *            first coordinate
+     * @param j
+     *            second coordinate
+     * @param jb
+     *            button to color
      */
     private void setBoxesBackground(final int i, final int j, final JButton jb) {
         if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
@@ -317,8 +321,8 @@ public class GameView {
     private void setMovement(final JButton b) {
         // implementare try catch
         if (!buttons.get(b).getPiece().equals(Optional.empty()) && !controller.getPieceToMove().equals(Optional.empty())
-                && controller
-                .getPossibleMoves(controller.getPieceToMove()).contains(buttons.get(b).getPiece().get().getBox())) {
+                && controller.getPossibleMoves(controller.getPieceToMove())
+                        .contains(buttons.get(b).getPiece().get().getBox())) {
             System.out.println("mangio " + buttons.get(b).getPiece());
 
             controller.setPieceToEat(buttons.get(b).getPiece());
@@ -353,14 +357,14 @@ public class GameView {
                     j.setBorderPainted(true);
                 });
 
-//      for (final Box box : moves) {
-//      for (final JButton bj : this.buttons.keySet()) {
-//          if (box.getPair().equals(buttons.get(bj).getPair())) {
-//              bj.setBackground(Color.cyan);
-//              bj.setBorderPainted(true);
-//          }
-//      }
-//  }
+        // for (final Box box : moves) {
+        // for (final JButton bj : this.buttons.keySet()) {
+        // if (box.getPair().equals(buttons.get(bj).getPair())) {
+        // bj.setBackground(Color.cyan);
+        // bj.setBorderPainted(true);
+        // }
+        // }
+        // }
 
     }
 
@@ -378,29 +382,27 @@ public class GameView {
      * This method updates the view of the Stopwatch, using the information taken
      * from the model. It has been made static to become thread-safe.
      * 
-     * @param stopwatchTime 
+     * @param stopwatchTime
      */
     public static void updateGUI(final String stopwatchTime) {
         stopwatchArea.setText(stopwatchTime);
     }
 
-
     public void updatePieceStatus() {
-        //inserire il pezzo mangiato nel cimitero
-    }
-    
-    public void updateCheckStatus() {
-        
-    }
-    
-    public void updateCheckMateStatus() {
-        //popUp fine gioco
-    }
-    
-    public void updatePromotionStatus() {
-        //popUp con scelta pezzi
+        // inserire il pezzo mangiato nel cimitero
     }
 
+    public void updateCheckStatus() {
+
+    }
+
+    public void updateCheckMateStatus() {
+        // popUp fine gioco
+    }
+
+    public void updatePromotionStatus() {
+        // popUp con scelta pezzi
+    }
 
     /**
      * This method updates the console below the chessboard grid, with different
