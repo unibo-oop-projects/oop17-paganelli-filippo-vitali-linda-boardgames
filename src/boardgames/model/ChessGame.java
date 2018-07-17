@@ -15,6 +15,7 @@ public class ChessGame extends Game {
 
     public ChessGame(final boolean isTimed) {
         this.board = new ChessBoard();
+        this.observers = new LinkedList<>();
         this.timed = isTimed;
         this.board.reset();
         this.whiteGraveyard = new LinkedList<>();

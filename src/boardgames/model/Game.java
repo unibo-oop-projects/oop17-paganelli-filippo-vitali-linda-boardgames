@@ -6,12 +6,14 @@ import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
 import boardgames.utility.Colour;
+import boardgames.view.GameView;
 
 public abstract class Game {
 
     protected Board board;
     protected Player whitePlayer;
     protected Player blackPlayer;
+    protected List<GameView> observers;
     protected List<String> whiteGraveyard;
     protected List<String> blackGraveyard;
     protected boolean timed;
@@ -23,7 +25,7 @@ public abstract class Game {
     public Board getBoard() {
         return this.board;
     }
-
+    
     public boolean move(final Colour player, final Piece pieceToMove, final Box newPosition) {
         final Box currentPosition = pieceToMove.getBox();
         //controllo se il giocatore possiede il pezzo passato
@@ -38,10 +40,6 @@ public abstract class Game {
                     currentPosition.setPiece(Optional.empty());
                     return true;
                 } else {
-                    //se no si sposta
-                   // pieceToMove.setBox(newPosition);
-                   // board.getBox(newPosition.getX(), newPosition.getY()).setPiece(Optional.of(pieceToMove));
-                    //aggiorno il box precedente del pezzo spostato
                     currentPosition.setPiece(Optional.empty());
                     this.eated = false;
                     return true;
@@ -65,16 +63,18 @@ public abstract class Game {
         } else {
             this.blackGraveyard.add(pieceEaten.getName());
         }
-        
-        // il pezzo affamato si sposta sul pezzo avversario mangiandolo
-        hungry.setBox(pieceEaten.getBox());
-        // aggiorno il box
-        pieceEaten.getBox().setPiece(Optional.of(hungry));
-        // elimino il pezzo mangiato
         this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
         this.eated = true;
     }
+
+    public void notifyEat() {
+        this.observers.forEach(a -> a.updatePieceStatus());
+    }
     
+    public void notifyPromotion() {
+        this.observers.forEach(a -> a.updatePromotionStatus());
+    }
+
     public Player getPlayer(final Colour colourOfPlayer) {
         if (colourOfPlayer == Colour.Black) {
             return this.blackPlayer;
@@ -82,9 +82,8 @@ public abstract class Game {
             return this.whitePlayer;
         }
     }
-    
-    public boolean promotion(final Colour player, final Piece toUpgrade, final Piece upgraded) {
-        
+
+    public boolean promotion(final Colour player, final Piece toUpgrade, final Piece upgraded) {      
         // se tutte due i pezzi indicati hanno lo stesso colore del giocatore effettuo la promozione
         if (toUpgrade.getColour() == player && upgraded.getColour() == player) {
             toUpgrade.getBox().setPiece(Optional.of(upgraded));
@@ -110,5 +109,9 @@ public abstract class Game {
     
     public List<String> getBlackGraveyard() {
         return this.blackGraveyard;
+    }
+    
+    public void attach(final GameView gv) {
+        this.observers.add(gv);
     }
 }

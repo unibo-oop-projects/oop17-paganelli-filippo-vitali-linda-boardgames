@@ -7,6 +7,7 @@ import boardgames.model.board.ChessBoard;
 import boardgames.model.piece.King;
 import boardgames.model.piece.Piece;
 import boardgames.utility.Colour;
+import boardgames.view.GameView;
 
 public class CheckMateImpl implements CheckMate {
 
@@ -16,6 +17,7 @@ public class CheckMateImpl implements CheckMate {
     private final Player player;
     private final Player opponents;
     private boolean simpleCheck = false;
+    private List<GameView> observers;
     private Box liberty;
     
     public CheckMateImpl(final Game cg, final Piece king, final Player player) {
@@ -24,6 +26,7 @@ public class CheckMateImpl implements CheckMate {
         this.king = (King) king;
         this.player = player;
         this.opponents = this.getOpponents(player);
+        this.observers = new LinkedList<>();
     }
 
     public boolean isCheck() {      
@@ -69,5 +72,22 @@ public class CheckMateImpl implements CheckMate {
             return cg.getPlayer(Colour.White);
         }
     }
+
+    @Override
+    public void attach(final GameView gv) {
+        this.observers.add(gv);
+    }
+
+    @Override
+    public void notifyCheckMate() {
+       this.observers.forEach(a -> a.updateCheckMateStatus);
+    }
+
+    @Override
+    public void notifyCheck() {
+        this.observers.forEach(a -> a.updateCheckStatus);
+    }
+    
+    
     
 }

@@ -2,9 +2,13 @@ package boardgames.model.board;
 
 import java.util.LinkedList;
 import java.util.Optional;
-import boardgames.model.piece.*;
+import boardgames.model.piece.Bishop;
+import boardgames.model.piece.King;
+import boardgames.model.piece.Knight;
+import boardgames.model.piece.Pawn;
+import boardgames.model.piece.Queen;
+import boardgames.model.piece.Rook;
 import boardgames.utility.Colour;
-
 
 public class ChessBoard extends Board {
  
@@ -63,10 +67,10 @@ public class ChessBoard extends Board {
      
     public ChessBoard () {
         super();
-        for(int i = 0; i <= BOARD_SIZE; i++) {
+        for (int i = 0; i <= BOARD_SIZE; i++) {
             this.allPiecesOnBoard.add(new LinkedList<Box>());
-            for(int y = 0; y <= BOARD_SIZE;y++) {
-                this.allPiecesOnBoard.get(i).add(new Box(i,y,Optional.empty()));
+            for (int y = 0; y <= BOARD_SIZE; y++) {
+                this.allPiecesOnBoard.get(i).add(new Box(i, y, Optional.empty()));
             }
         }
     }
@@ -150,6 +154,4 @@ public class ChessBoard extends Board {
        this.addBlackStartPiece(k2B);
        this.allPiecesOnBoard.get(BLACK_2KNIGHT_X).get(BLACK_2KNIGHT_Y).setPiece(Optional.of(k2B));    
     }
-
-
 }

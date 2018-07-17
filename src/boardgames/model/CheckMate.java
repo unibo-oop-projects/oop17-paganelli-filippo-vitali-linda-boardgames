@@ -2,6 +2,7 @@ package boardgames.model;
 
 import boardgames.model.board.Box;
 import boardgames.model.piece.King;
+import boardgames.view.GameView;
 
 public interface CheckMate {
 
@@ -19,4 +20,9 @@ public interface CheckMate {
     // ritorna il re su cui si sta controllando la situazione di scacco
     public King getKing();
     
+    public void attach(final GameView gv);
+    
+    public void notifyCheckMate();
+    
+    public void notifyCheck();
 }
