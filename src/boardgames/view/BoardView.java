@@ -90,6 +90,7 @@ public abstract class BoardView {
                }));
 
     }
+
     /**
      * Set the colors of the board that are inverse for checkers and chess.
      * 
