@@ -1,5 +1,6 @@
 package boardgames.model;
 
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import boardgames.model.board.Board;
@@ -8,6 +9,7 @@ import boardgames.model.piece.Piece;
 import boardgames.utility.AllChessPieces;
 import boardgames.utility.Colour;
 import boardgames.view.GameView;
+import boardgames.view.GameViewImpl;
 
 public abstract class Game {
 

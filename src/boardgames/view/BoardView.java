@@ -39,14 +39,16 @@ public abstract class BoardView {
     }
 
     /**
-     * This methods sets the JButtons in the grid (with their colours) and the axis,
-     * with numbers and letters, used to define the coordinates for each button.
+     * This methods sets the JButtons in the grid (with their colors) and the axis,
+     * used to define the coordinates for each button.
      * 
-     * @param myPanel
+     * @param myPanel 
+     * @param numButtons 
+     * @param al 
      */
-    public void initBoardGrid(final JPanel myPanel,final int NUM_BUTTONS, final ActionListener al) {
-        for (int j = NUM_BUTTONS - 1; j >= 0; j--) {
-            for (int i = 0; i < NUM_BUTTONS; i++) {
+    public void initBoardGrid(final JPanel myPanel, final int numButtons, final ActionListener al) {
+        for (int j = numButtons - 1; j >= 0; j--) {
+            for (int i = 0; i < numButtons; i++) {
 
                 final JButton jb = new JButton(/*i + "," + j*/);
 
@@ -74,7 +76,6 @@ public abstract class BoardView {
 
     }
 
-
     /**
      * Place the images corresponding to the pieces on the board.
      */
@@ -101,18 +102,30 @@ public abstract class BoardView {
      */
     private void setBoxesBackground(final int i, final int j, final JButton jb) {
         if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
-            this.setFirstBoxColor(jb);
+            jb.setBackground(this.getFirstBoxColor());
         } else {
-            this.setSecondBoxColor(jb);
+            jb.setBackground(this.getSecondBoxColor());
         }
     }
-    
-  
+
+    /**
+     * @return the string piece of the icon name that specifies the name and its extension
+     */
     abstract String nameIconExtension();
 
-    abstract void setFirstBoxColor(JButton jb);
+    
+    /**
+     * @return the first color that will be put as a background on the button,
+     * since the checkersboard and chessboard colors are reversed
+     */
+    abstract Color getFirstBoxColor();
 
-    abstract void setSecondBoxColor(JButton jb);
+   
+    /**
+     * @return the second color that will be put as a background on the button,
+     * since the checkerboard and chessboard colors are reversed
+     */
+    abstract Color getSecondBoxColor();
 
 
     /**

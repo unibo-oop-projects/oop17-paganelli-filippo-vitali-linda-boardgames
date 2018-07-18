@@ -7,7 +7,7 @@ import boardgames.model.board.ChessBoard;
 import boardgames.model.piece.King;
 import boardgames.model.piece.Piece;
 import boardgames.utility.Colour;
-import boardgames.view.GameView;
+import boardgames.view.GameViewImpl;
 
 public class CheckMateImpl implements CheckMate {
 
@@ -17,7 +17,7 @@ public class CheckMateImpl implements CheckMate {
     private final Player player;
     private final Player opponents;
     private boolean simpleCheck = false;
-    private List<GameView> observers;
+    private List<GameViewImpl> observers;
     private List<Box> liberty;
     
     public CheckMateImpl(final Game cg, final Piece king, final Player player) {
@@ -77,7 +77,7 @@ public class CheckMateImpl implements CheckMate {
     }
 
     @Override
-    public void attach(final GameView gv) {
+    public void attach(final GameViewImpl gv) {
         this.observers.add(gv);
     }
 
