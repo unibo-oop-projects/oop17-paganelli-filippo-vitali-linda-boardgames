@@ -16,6 +16,7 @@ public class ChessGame extends Game {
     private final CheckMateImpl kingB; 
 
     public ChessGame(final boolean isTimed) {
+        super();
         this.board = new ChessBoard();
         this.timed = isTimed;
         this.board.reset();
