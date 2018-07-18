@@ -48,7 +48,7 @@ public class King extends Piece {
             moves.add(b.getBox(x + 1, y - 1));
         }
         if (this.checkRange(x - 1, y + 1)
-                && this.checkOpponent(x - 2, y + 1, this.getColour(), b)) {
+                && this.checkOpponent(x - 1, y + 1, this.getColour(), b)) {
             moves.add(b.getBox(x - 1, y + 1));
         }
         return moves;
