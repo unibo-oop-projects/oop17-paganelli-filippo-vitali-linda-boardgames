@@ -1,7 +1,9 @@
 package boardgames.model;
 
-import java.util.LinkedList;
+import boardgames.model.board.Box;
 import boardgames.model.board.ChessBoard;
+import boardgames.model.piece.Piece;
+import boardgames.utility.AllChessPieces;
 import boardgames.utility.Colour;
 
 public class ChessGame extends Game {
@@ -14,18 +16,29 @@ public class ChessGame extends Game {
     private final CheckMateImpl kingB; 
 
     public ChessGame(final boolean isTimed) {
+        super();
         this.board = new ChessBoard();
-        this.observers = new LinkedList<>();
         this.timed = isTimed;
         this.board.reset();
-        this.whiteGraveyard = new LinkedList<>();
-        this.blackGraveyard = new LinkedList<>();
         this.whitePlayer = new PlayerImpl(Colour.White, board);
         this.blackPlayer = new PlayerImpl(Colour.Black, board);
         this.kingW = new CheckMateImpl(this, this.board.getBox(WHITE_KING_X, WHITE_KING_Y).getPiece().get(), this.whitePlayer);
         this.kingB = new CheckMateImpl(this, this.board.getBox(BLACK_KING_X, BLACK_KING_Y).getPiece().get(), this.blackPlayer);
     }
 
+    public void checkPromotion(final Piece pieceToMove, final Box newPosition) {
+        // controllo se il pezzo passato è un pedone
+        if (pieceToMove.getName().equals(AllChessPieces.Pawn.toString())) {
+            // se il pedone è bianco per essere promosso deve arrivare in un qualsiasi box dell'
+            // ultima riga, quindi verifico solo la Y
+            if(pieceToMove.getColour() == Colour.White && newPosition.getY() == UPPER_BOUND) {
+                this.notifyPromotion();
+            } else if (pieceToMove.getColour() == Colour.Black && newPosition.getY() == LOWER_BOUND) {
+                this.notifyPromotion();
+            }           
+        }
+    }
+    
     @Override
     public boolean isWinner(final Colour player) {
         if (player == Colour.White) {

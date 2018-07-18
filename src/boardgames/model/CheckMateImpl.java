@@ -7,6 +7,7 @@ import boardgames.model.board.ChessBoard;
 import boardgames.model.piece.King;
 import boardgames.model.piece.Piece;
 import boardgames.utility.Colour;
+import boardgames.view.GameView;
 import boardgames.view.GameViewImpl;
 
 public class CheckMateImpl implements CheckMate {
@@ -16,8 +17,9 @@ public class CheckMateImpl implements CheckMate {
     private final King king;
     private final Player player;
     private final Player opponents;
+
     private boolean simpleCheck = false;
-    private List<GameViewImpl> observers;
+    private List<GameView> observers;
     private List<Box> liberty;
     
     public CheckMateImpl(final Game cg, final Piece king, final Player player) {
@@ -30,11 +32,7 @@ public class CheckMateImpl implements CheckMate {
         this.liberty = new LinkedList<>();
     }
 
-    public boolean isCheck() {      
-        return this.simpleCheck;
-    }
-
-    public List<Box> movement() {
+    public List<Box> getMustMovements() {
         return this.liberty;
     }
 
@@ -46,15 +44,13 @@ public class CheckMateImpl implements CheckMate {
         final List<Box> allMovesPossible = new LinkedList<>();      
         final List<Box> kingPossibilities = this.king.possibleMoves(board);     
         // inserisco nella lista tutte le mosse possibili dei pezzi dell'avversario
-        this.opponents.getPlayerPieces().stream().forEach(a -> allMovesPossible.addAll(a.possibleMoves(board)));
-        
+        this.opponents.getPlayerPieces().stream().forEach(a -> allMovesPossible.addAll(a.possibleMoves(board)));      
         // per ogni mossa possibile del re controllo se è contenuta in allMovesPossible:
         //     - se sono contenute tutte vuol dire che è scacco matto
         //     - basta una mossa non contenuta per indicare che il re non è sotto scacco (tale mossa verrà inserita 
         //       nella lista delle mosse possibili per liberarsi dallo scacco semplice)
         for (Box a : allMovesPossible) {
             if (!kingPossibilities.contains(a)) {
-                this.simpleCheck = true;
                 this.liberty.add(a);
             }
         }
@@ -62,7 +58,6 @@ public class CheckMateImpl implements CheckMate {
             this.notifyCheck();
             return false;
         } else {
-            this.simpleCheck = false;
             this.notifyCheckMate();
             return true;
         }

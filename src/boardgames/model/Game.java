@@ -6,21 +6,25 @@ import java.util.Optional;
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
-import boardgames.utility.AllChessPieces;
 import boardgames.utility.Colour;
 import boardgames.view.GameView;
 import boardgames.view.GameViewImpl;
 
 public abstract class Game {
 
+    protected final static int UPPER_BOUND = 7;
+    protected final static int LOWER_BOUND = 0;
     protected Board board;
     protected Player whitePlayer;
     protected Player blackPlayer;
-    protected List<GameView> observers;
-    protected List<String> whiteGraveyard;
-    protected List<String> blackGraveyard;
-    protected boolean timed;
-    protected boolean eated;
+    private final List<GameView> observers;
+    private Piece lastPieceEated;
+    protected boolean timed = false;
+    private boolean eated = false;
+    
+    public Game() {
+        this.observers = new LinkedList<>();
+    }
     
     /**
      * @return initialised board of selected game.
@@ -41,6 +45,7 @@ public abstract class Game {
                     this.notifyEat();
                     //aggiorno il box precedente del pezzo spostato
                     currentPosition.setPiece(Optional.empty());
+                    this.eated = true;
                     return true;
                 } else {
                     currentPosition.setPiece(Optional.empty());
@@ -48,9 +53,11 @@ public abstract class Game {
                     return true;
                 }
             } else {
+                this.eated = false;
                 return false;
             }
-        }       
+        }
+        this.eated = false;
         return false;
     }
     
@@ -60,22 +67,15 @@ public abstract class Game {
         this.checkPromotion(pieceToMove, newPosition);
     }
 
-    private void checkPromotion(final Piece pieceToMove, final Box newPosition) {
-        if (pieceToMove.getName().equals(AllChessPieces.Pawn.toString())) {
-            this.notifyPromotion();
-        }
-    }
+    public abstract void checkPromotion(final Piece pieceToMove, final Box newPosition);
 
     private void eat(final Piece hungry, final Piece pieceEaten) { 
-        if (pieceEaten.getColour() == Colour.Black) {
-            //se il pezzo da mangiare è nero va aggiunto nel cimitero bianco
-            this.whiteGraveyard.add(pieceEaten.getName());
-        } else {
-            this.blackGraveyard.add(pieceEaten.getName());
-        }
-        this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
-        this.eated = true;
-        
+        this.lastPieceEated = pieceEaten;
+        this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);       
+    }
+    
+    public boolean isEated () {
+        return this.eated;
     }
 
     public void notifyEat() {
@@ -109,17 +109,9 @@ public abstract class Game {
 
     // ritorna true se il giocatore passato ha vinto, altrimenti false
     public abstract boolean isWinner(final Colour player);
-    
-    public boolean isEated() {
-        return this.eated;
-    }
 
-    public List<String> getWhiteGraveyard() {
-        return this.whiteGraveyard;
-    }
-    
-    public List<String> getBlackGraveyard() {
-        return this.blackGraveyard;
+    public Piece getLastPieceEated() {
+        return this.lastPieceEated;
     }
     
     public void attach(final GameView gv) {

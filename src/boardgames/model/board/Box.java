@@ -40,12 +40,11 @@ public class Box extends Pair<Integer, Integer> {
         return this.pieceInBox;
     }
 
-    @Override
     public String toString() {
         if (this.isEmpty()) {
-            return "Box: x=" + this.getX() + ", y=" + this.getY();
+            return super.toString();
         } else {
-            return "Box: x=" + this.getX() + ", y=" + this.getY() + " " + this.getPiece().get().getName();
+            return super.toString() + " " + this.getPiece().get().getName();
         }
     }
 
