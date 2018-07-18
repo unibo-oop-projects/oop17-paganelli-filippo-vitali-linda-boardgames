@@ -21,5 +21,4 @@ public interface Player {
     public void addPiece(final Piece p);
     
     public Colour getColour();
-
 }

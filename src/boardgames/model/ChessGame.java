@@ -26,7 +26,10 @@ public class ChessGame extends Game {
     }
 
     public void checkPromotion(final Piece pieceToMove, final Box newPosition) {
+        // controllo se il pezzo passato è un pedone
         if (pieceToMove.getName().equals(AllChessPieces.Pawn.toString())) {
+            // se il pedone è bianco per essere promosso deve arrivare in un qualsiasi box dell'
+            // ultima riga, quindi verifico solo la Y
             if(pieceToMove.getColour() == Colour.White && newPosition.getY() == UPPER_BOUND) {
                 this.notifyPromotion();
             } else if (pieceToMove.getColour() == Colour.Black && newPosition.getY() == LOWER_BOUND) {
