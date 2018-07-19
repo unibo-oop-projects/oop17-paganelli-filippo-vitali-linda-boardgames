@@ -5,52 +5,54 @@ import java.util.List;
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
+import boardgames.utility.PieceUtils;
 
-public class Knight extends Piece {
+public class Knight implements PieceType {
 
-    public Knight(final Box piecePosition, final Colour pieceColour) {
-        super(piecePosition, pieceColour);
-        this.setName("Knight");
-    }
-    
-    @Override
-    public List<Box> possibleMoves(final Board b) {
-        final int x = this.getBox().getX();
-        final int y = this.getBox().getY();
+    private final PieceUtils pu = new PieceUtils();
+    private final static String name = "Knight";
+
+    public List<Box> possibleMoves(final Board b, final Box current, final Colour colour) {
+        final int x = current.getX();
+        final int y = current.getY();
         final List<Box> moves = new LinkedList<>();
         
-        if (this.checkRange(x + 2, y - 1) 
-                && this.checkOpponent(x + 2, y - 1, this.getColour(), b))  {
+        if (this.pu.checkRange(x + 2, y - 1) 
+                && this.pu.checkOpponent(x + 2, y - 1, colour, b))  {
             moves.add(b.getBox(x + 2, y - 1));
         }
-        if (this.checkRange(x + 2, y + 1)
-                && this.checkOpponent(x + 2, y + 1, this.getColour(), b)) {
+        if (this.pu.checkRange(x + 2, y + 1)
+                && this.pu.checkOpponent(x + 2, y + 1, colour, b)) {
             moves.add(b.getBox(x + 2, y + 1));
         }
-        if (this.checkRange(x + 1, y + 2)
-                && this.checkOpponent(x + 1, y + 2, this.getColour(), b)) {
+        if (this.pu.checkRange(x + 1, y + 2)
+                && this.pu.checkOpponent(x + 1, y + 2, colour, b)) {
             moves.add(b.getBox(x + 1, y + 2));
         }
-        if (this.checkRange(x - 1, y + 2)
-                && this.checkOpponent(x - 1, y + 2, this.getColour(), b)) {
+        if (this.pu.checkRange(x - 1, y + 2)
+                && this.pu.checkOpponent(x - 1, y + 2, colour, b)) {
             moves.add(b.getBox(x - 1, y + 2));
         }
-        if (this.checkRange(x - 2, y + 1)
-                && this.checkOpponent(x - 2, y + 1, this.getColour(), b)) {
+        if (this.pu.checkRange(x - 2, y + 1)
+                && this.pu.checkOpponent(x - 2, y + 1, colour, b)) {
             moves.add(b.getBox(x - 2, y + 1));
         }
-        if (this.checkRange(x - 2, y - 1)
-                && this.checkOpponent(x - 2, y - 1, this.getColour(), b)) {
+        if (this.pu.checkRange(x - 2, y - 1)
+                && this.pu.checkOpponent(x - 2, y - 1, colour, b)) {
             moves.add(b.getBox(x - 2, y - 1));
         }
-        if (this.checkRange(x + 1, y - 2)
-                && this.checkOpponent(x + 1, y - 2, this.getColour(), b)) {
+        if (this.pu.checkRange(x + 1, y - 2)
+                && this.pu.checkOpponent(x + 1, y - 2, colour, b)) {
             moves.add(b.getBox(x + 1, y - 2));
         }
-        if (this.checkRange(x - 1, y - 2)
-                && this.checkOpponent(x - 1, y - 2, this.getColour(), b)) {
+        if (this.pu.checkRange(x - 1, y - 2)
+                && this.pu.checkOpponent(x - 1, y - 2, colour, b)) {
             moves.add(b.getBox(x - 1, y - 2));
         }
         return moves;
-    }	
+    }
+    
+    public String getName() {
+        return name;
+    }
 }

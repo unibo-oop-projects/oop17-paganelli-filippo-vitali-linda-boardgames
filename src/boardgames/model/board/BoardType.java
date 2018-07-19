@@ -6,7 +6,7 @@ import boardgames.model.piece.Piece;
 
 public interface BoardType {
 
-    public void reset(final List<List<Box>> allPiecesOnBoard);
+    public List<List<Box>> reset();
 
     public List<Piece> getWhiteStartPieces();
     

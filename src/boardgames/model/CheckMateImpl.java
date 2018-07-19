@@ -5,7 +5,6 @@ import java.util.List;
 
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
-import boardgames.model.piece.King;
 import boardgames.model.piece.Piece;
 import boardgames.utility.Colour;
 import boardgames.view.GameView;
@@ -15,7 +14,7 @@ public class CheckMateImpl implements CheckMate {
 
     private final Board board;
     private final ChessGame cg;
-    private final King king;
+    private final Piece king;
     private final Player player;
     private final Player opponents;
 
@@ -26,7 +25,7 @@ public class CheckMateImpl implements CheckMate {
     public CheckMateImpl(final Game cg, final Piece king, final Player player) {
         this.cg = (ChessGame) cg;
         this.board = cg.getBoard();
-        this.king = (King) king;
+        this.king = king;
         this.player = player;
         this.opponents = this.getOpponents(player);
         this.observers = new LinkedList<>();
@@ -37,7 +36,7 @@ public class CheckMateImpl implements CheckMate {
         return this.liberty;
     }
 
-    public King getKing() {
+    public Piece getKing() {
         return this.king;
     }  
 

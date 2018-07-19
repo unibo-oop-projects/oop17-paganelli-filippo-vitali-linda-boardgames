@@ -87,6 +87,7 @@ public abstract class BoardView {
                    this.buttons.get(bj).setPiece(Optional.of(gamePiece));
                    bj.setIcon(new ImageIcon(CheckersBoardView.class.getResource(
                            "/images/" + gamePiece.getColour().toString() + gamePiece.getName() + this.nameIconExtension())));
+                   
                }));
 
     }

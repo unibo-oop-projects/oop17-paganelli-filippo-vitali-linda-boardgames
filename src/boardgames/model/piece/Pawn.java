@@ -2,40 +2,39 @@ package boardgames.model.piece;
 
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Optional;
-
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
+import boardgames.utility.PieceUtils;
 
-public class Pawn extends Piece {
+public class Pawn implements PieceType {
 
     private boolean isFirstMove = true;
     private Box initial;
-    public Pawn(final Box piecePosition, final Colour pieceColour) {
-        super(piecePosition, pieceColour);
-        this.initial = this.getBox();
-        this.setName("Pawn");
+    private final PieceUtils pu = new PieceUtils();
+    private final static String name = "Pawn";
+    
+    public Pawn(final Box piecePosition) {
+        this.initial = piecePosition;
     }
 
-    @Override
-    public List<Box> possibleMoves(final Board b) {
-        final int x = this.getBox().getX();
-        final int y = this.getBox().getY();
+    public List<Box> possibleMoves(final Board b, final Box current, final Colour colour) {
+        final int x = current.getX();
+        final int y =  current.getY();
         final List<Box> moves = new LinkedList<>();
         
-        if (this.initial != this.getBox()) {
+        if (this.initial != current) {
             this.isFirstMove = false;
         }
         
-        if (this.getColour() == Colour.White) {
+        if (colour == Colour.White) {
             if (isFirstMove) {
                 if (b.getBox(x, y + 2).isEmpty() && b.getBox(x, y + 1).isEmpty()) {
                     moves.add(b.getBox(x, y + 2));
                 }
             }
 
-            if (this.checkRange(x, y + 1)) {
+            if (this.pu.checkRange(x, y + 1)) {
                 if (b.getBox(x, y + 1).isEmpty()) {
                     moves.add(b.getBox(x, y + 1));
                 }
@@ -43,9 +42,9 @@ public class Pawn extends Piece {
             /*  check if there is a piece of the opponent in the 
              *  box north-east of the piece
              */
-            if (this.checkRange(x + 1, y + 1)) {
+            if (this.pu.checkRange(x + 1, y + 1)) {
                 if (!b.getBox(x + 1, y + 1).isEmpty()) {
-                    if (b.getBox(x + 1, y + 1).getPiece().get().getColour() != this.getColour()) {
+                    if (b.getBox(x + 1, y + 1).getPiece().get().getColour() != colour) {
                         moves.add(b.getBox(x + 1, y + 1));
                     }
                 }
@@ -53,9 +52,9 @@ public class Pawn extends Piece {
             /*  check if there is a piece of the opponent in the 
              *  box north-west of the piece
              */ 
-            if (this.checkRange(x - 1, y + 1)) {
+            if (this.pu.checkRange(x - 1, y + 1)) {
                 if (!b.getBox(x - 1, y + 1).isEmpty()) {
-                    if (b.getBox(x - 1, y + 1).getPiece().get().getColour() != this.getColour()) {
+                    if (b.getBox(x - 1, y + 1).getPiece().get().getColour() != colour) {
                         moves.add(b.getBox(x - 1, y + 1));
                     }
                 }
@@ -67,7 +66,7 @@ public class Pawn extends Piece {
                 }
             }
 
-            if (this.checkRange(x, y - 1)) {
+            if (this.pu.checkRange(x, y - 1)) {
                  if (b.getBox(x, y - 1).isEmpty()) {
                      moves.add(b.getBox(x, y - 1));
                  }
@@ -75,9 +74,9 @@ public class Pawn extends Piece {
             /*  check if there is a piece of the opponent in the 
              *  box south-east of the piece
              */
-            if (this.checkRange(x + 1, y - 1)) {
+            if (this.pu.checkRange(x + 1, y - 1)) {
                 if (!b.getBox(x + 1, y - 1).isEmpty()) {
-                    if (b.getBox(x + 1, y - 1).getPiece().get().getColour() != this.getColour()) {
+                    if (b.getBox(x + 1, y - 1).getPiece().get().getColour() != colour) {
                         moves.add(b.getBox(x + 1, y - 1));
                     }
                 }
@@ -85,15 +84,19 @@ public class Pawn extends Piece {
             /*  check if there is a piece of the opponent in the 
              *  box south-west of the piece
              */ 
-            if (this.checkRange(x - 1, y - 1)) {
+            if (this.pu.checkRange(x - 1, y - 1)) {
                 if (!b.getBox(x - 1, y - 1).isEmpty()) {
-                    if (b.getBox(x - 1, y - 1).getPiece().get().getColour() != this.getColour()) {
+                    if (b.getBox(x - 1, y - 1).getPiece().get().getColour() != colour) {
                         moves.add(b.getBox(x - 1, y - 1));
                     }
                 }
             }
         }
-        this.checkBoxMoves(this, moves, b);
+        this.pu.checkBoxMoves(colour, moves, b);
         return moves;  
+    }
+    
+    public String getName() {
+        return name;
     }
 }

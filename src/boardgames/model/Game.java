@@ -46,12 +46,12 @@ public abstract class Game {
                     //aggiorno il box precedente del pezzo spostato
                     currentPosition.setPiece(Optional.empty());
                     this.eated = true;
-                    this.checkWinner(player);
+                    //this.checkWinner(player);
                     return true;
                 } else {
                     currentPosition.setPiece(Optional.empty());
                     this.eated = false;
-                    this.checkWinner(player);
+                   // this.checkWinner(player);
                     return true;
                 }
             } else {
