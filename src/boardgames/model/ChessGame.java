@@ -17,7 +17,7 @@ public class ChessGame extends Game {
 
     public ChessGame(final boolean isTimed) {
         super();
-        this.board = new ChessBoard();
+        this.board.setBoardType(new ChessBoard());
         this.timed = isTimed;
         this.board.reset();
         this.whitePlayer = new PlayerImpl(Colour.White, board);

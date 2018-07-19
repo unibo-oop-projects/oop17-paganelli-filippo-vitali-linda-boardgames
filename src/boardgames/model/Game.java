@@ -23,6 +23,7 @@ public abstract class Game {
     
     public Game() {
         this.observers = new LinkedList<>();
+        this.board = new Board();
     }
     
     /**
