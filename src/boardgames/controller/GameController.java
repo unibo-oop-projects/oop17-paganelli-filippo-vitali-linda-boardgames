@@ -3,7 +3,7 @@ package boardgames.controller;
 
 import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
-import boardgames.view.GameView;
+import boardgames.view.GameViewImpl;
 
 import java.util.List;
 import java.util.Optional;

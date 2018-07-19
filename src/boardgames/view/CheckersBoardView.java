@@ -21,18 +21,18 @@ public class CheckersBoardView extends BoardView{
     }
 
     @Override
-    void setFirstBoxColor(final JButton jb) {
-        jb.setBackground(new Color(BoardView.getRgb2()));
+    Color getFirstBoxColor() {
+        return new Color(BoardView.getRgb2());
 
     }
     @Override
-    void setSecondBoxColor(final JButton jb) {
-        jb.setBackground(new Color(BoardView.getRgb1()));
+    Color getSecondBoxColor() {
+        return new Color(BoardView.getRgb1());
 
     }
 
     @Override
-    String nameIconExtension() {
+    final String nameIconExtension() {
         return "(Checkers).png";
     }
     

@@ -8,6 +8,7 @@ import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
 import boardgames.utility.Colour;
 import boardgames.view.GameView;
+import boardgames.view.GameViewImpl;
 
 public abstract class Game {
 
@@ -38,7 +39,6 @@ public abstract class Game {
         //controllo se il giocatore possiede il pezzo passato
         if (this.getPlayer(player).getPlayerPieces().contains(pieceToMove)) {
             //controllo se il pezzo può spostarsi nella nuova posizione indicata
-            System.out.println(pieceToMove.possibleMoves(board));
             if (pieceToMove.possibleMoves(board).contains(newPosition)) {
                 //se è presente un pezzo avversario lo mangia e si sposta
                 if ((!newPosition.isEmpty()) && (newPosition.getPiece().get().getColour() != pieceToMove.getColour())) {

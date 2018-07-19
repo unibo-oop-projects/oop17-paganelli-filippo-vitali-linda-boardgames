@@ -3,7 +3,7 @@ package boardgames.model;
 import java.util.List;
 import boardgames.model.board.Box;
 import boardgames.model.piece.King;
-import boardgames.view.GameView;
+import boardgames.view.GameViewImpl;
 
 public interface CheckMate {
 
@@ -17,7 +17,7 @@ public interface CheckMate {
     // ritorna il re su cui si sta controllando la situazione di scacco
     public King getKing();
     
-    public void attach(final GameView gv);
+    public void attach(final GameViewImpl gv);
     
     public void notifyCheckMate();
     
