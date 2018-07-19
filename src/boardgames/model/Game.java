@@ -8,7 +8,6 @@ import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
 import boardgames.utility.Colour;
 import boardgames.view.GameView;
-import boardgames.view.GameViewImpl;
 
 public abstract class Game {
 
@@ -47,10 +46,12 @@ public abstract class Game {
                     //aggiorno il box precedente del pezzo spostato
                     currentPosition.setPiece(Optional.empty());
                     this.eated = true;
+                    this.checkWinner(player);
                     return true;
                 } else {
                     currentPosition.setPiece(Optional.empty());
                     this.eated = false;
+                    this.checkWinner(player);
                     return true;
                 }
             } else {
@@ -109,7 +110,7 @@ public abstract class Game {
     }
 
     // ritorna true se il giocatore passato ha vinto, altrimenti false
-    public abstract boolean isWinner(final Colour player);
+    public abstract void checkWinner(final Colour player);
 
     public Piece getLastPieceEated() {
         return this.lastPieceEated;

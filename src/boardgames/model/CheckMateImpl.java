@@ -50,18 +50,21 @@ public class CheckMateImpl implements CheckMate {
         //     - se sono contenute tutte vuol dire che è scacco matto
         //     - basta una mossa non contenuta per indicare che il re non è sotto scacco (tale mossa verrà inserita 
         //       nella lista delle mosse possibili per liberarsi dallo scacco semplice)
-        for (Box a : allMovesPossible) {
-            if (!kingPossibilities.contains(a)) {
+        for (Box a : kingPossibilities) {
+            if (!allMovesPossible.contains(a)) {
                 this.liberty.add(a);
             }
         }
-        if (!liberty.isEmpty()) {
-            this.notifyCheck();
-            return false;
-        } else {
-            this.notifyCheckMate();
-            return true;
-        }
+        if (this.checkEat(allMovesPossible)) {
+            if (!liberty.isEmpty()) {
+                this.notifyCheck();
+                return false;
+            } else {
+                this.notifyCheckMate();
+                return true;
+            }
+        } 
+        return false;
     }
 
     private Player getOpponents(final Player player) {
@@ -85,5 +88,16 @@ public class CheckMateImpl implements CheckMate {
     @Override
     public void notifyCheck() {
         this.observers.forEach(a -> a.updateCheckStatus());
+    }
+    
+    // ritorna true se fra le mosse possibili di tutti i pezzi dell
+    // avversario ci sono mosse che possono mangiare il re
+    private boolean checkEat(final List<Box> moves) {
+        for (Box a : moves) {
+            if ((!a.isEmpty() && a.getPiece().get().equals(this.king)) || this.king.possibleMoves(board).contains(a)) {
+                return true;
+            }
+        }
+        return false;
     }
 }
