@@ -16,54 +16,17 @@ import boardgames.utility.Colour;
  *
  */
 public class CheckersGame extends Game {
-    private boolean timed;
-//    private BoardImpl board;
-    private final Player whitePlayer;
-    private final Player blackPlayer;
-    private Colour turn; // true se è il turno del white player
-    private final Board cb;
-    private String playerwinner;
-    private final List<String> wgraveyard;
-    private final List<String> bgraveyard;
     /**
      * Constructor of the class.
      *
      */
     public CheckersGame() {
-        this.cb = new CheckersBoard();
-        this.timed = timed;
-        cb.reset();
-        this.whitePlayer = new PlayerImpl(Colour.White, cb);
-        this.blackPlayer = new PlayerImpl(Colour.Black, cb);
-        this.turn = Colour.White;
-        this.wgraveyard = new LinkedList<>();
-        this.bgraveyard = new LinkedList<>();
+        super();
+        this.board.setBoardType(new CheckersBoard());
+        this.board.reset();
+        this.whitePlayer = new PlayerImpl(Colour.White, board);
+        this.blackPlayer = new PlayerImpl(Colour.Black, board);
     }
-
-
-    public Board getBoard() {
-        return this.cb;
-    }
-
-    public Colour getGameTurn() {
-        return this.turn;
-    }
-
-
-    public void setGameTurn(final Colour turn) {
-        if(this.turn != turn) {
-            this.turn = turn;
-        }
-    }
-
-    public Player getPlayer(final Colour colourOfPlayer) {
-            if(colourOfPlayer == Colour.Black) {
-                return this.blackPlayer;
-            } else {
-                return this.whitePlayer;
-            }
-    }
-
     /*
      * esegue la promozione del pezzo passato, che dovrà essere un pedone, schacchi
      * : tramite view viene indicato il nuovo pezzo che prenderà il suo posto fra
@@ -71,23 +34,16 @@ public class CheckersGame extends Game {
      * dama: il pedone diventa automaticamente un damone
      */
     @Override
-    public boolean promotion(final Colour player,final Piece toUpgrade,final Piece upgraded) {
-        return true;
-    }
+    public void checkPromotion(Piece pieceToMove, Box newPosition) {
         // TODO Auto-generated method stub
         
-    @Override
-    public boolean move(Colour player, Piece pieceToMove, Box newPosition) {
-        // TODO Auto-generated method stub
-        return true;
     }
-
     @Override
-    public boolean isWinner(Colour player) {
-        // TODO Auto-generated method stub
-        return false;
+    public void checkWinner(Colour player) {
+        
     }
-
+  
+    
 
    
 }
