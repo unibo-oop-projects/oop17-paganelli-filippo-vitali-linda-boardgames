@@ -331,7 +331,9 @@ public class GameViewImpl implements GameView {
         stopwatchArea.setText(stopwatchTime);
     }
 
-    // fare un popUp builder, e separare game view
+    // e separare game view in classe astratta in modo che chess e checkers implementino diversamente
+    //il popup promotion secondo template method
+    
     @Override
     public void updatePieceStatus() {
         // inserire il pezzo mangiato nel cimitero
