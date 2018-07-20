@@ -13,6 +13,8 @@ import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.Insets;
 import java.awt.LayoutManager;
+import java.awt.MenuItem;
+import java.awt.PopupMenu;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -46,6 +48,7 @@ import javax.swing.JTextArea;
 import javax.swing.JTextPane;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.border.Border;
+import javax.swing.border.TitledBorder;
 
 import boardgames.applauncher.ApplicationLauncher;
 import boardgames.controller.GameControllerImpl;
@@ -59,9 +62,7 @@ import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
 import boardgames.utility.Pair;
 
-
 //SPOSTO QUEI METODI DI MOSSA ECC IN BOARDVIEW ?
-
 
 /**
  * This class creates a simple GUI to settle the BoardGames environment. Common
@@ -77,9 +78,11 @@ public class GameViewImpl implements GameView {
             * PERC_RESIZE_CONSOLE_WIDTH;
     private static final double CONSOLE_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight()
             * PERC_RESIZE_CONSOLE_HEIGHT;
+    private static final int GRAVEYARD_DIM = (int)(Toolkit.getDefaultToolkit().getScreenSize().getHeight()*0.13);
     private static final int NUM_BUTTONS = 8;
     private static final double CHESSBOARD_SIDE = Toolkit.getDefaultToolkit().getScreenSize().getHeight()
             * PERC_RESIZE_CHESSBOARD_SIDE;
+   
 
     private static final String TITLE = "BoardsGames";
 
@@ -95,28 +98,30 @@ public class GameViewImpl implements GameView {
     private StopwatchImplThread stopwatchThread = new StopwatchImplThread();
 
     private final JFrame myFrame = new JFrame(TITLE);
-//    private final JFrame popUpFrame = new JFrame();
+    final JPanel graveyardBlack = new JPanel();
+    final JPanel graveyardWhite = new JPanel();
+    
+    // private final JFrame popUpFrame = new JFrame();
     /*
      * A GridLayout is used to create a 8x8 JButton for the chessboard with two
      * nested if-cycle
      */
-//    private final JPanel gridPanel = new JPanel(new GridLayout(NUM_BUTTONS, NUM_BUTTONS));
+    // private final JPanel gridPanel = new JPanel(new GridLayout(NUM_BUTTONS,
+    // NUM_BUTTONS));
 
-    
     private GameControllerImpl controller;
     private BoardView boardView;
     final ActionListener al;
 
-   
     /**
-     * @param c 
-     * @param bv 
+     * @param c
+     * @param bv
      */
     public GameViewImpl(final GameControllerImpl c, final BoardView bv) {
 
         this.controller = c;
-        this.boardView = bv; 
-     
+        this.boardView = bv;
+
         al = new ActionListener() {
 
             @Override
@@ -128,25 +133,19 @@ public class GameViewImpl implements GameView {
 
     @Override
     public final void drawGraphics() {
-       // !!!SWING PLUGIN!!!
+        this.updateCheckMateStatus();
+        // !!!SWING PLUGIN!!!
         this.boardView.initBoardGrid(al);
 
-        final JPanel graveyardPlayer1 = new JPanel(new BorderLayout());
-        graveyardPlayer1.setBackground(Color.white);
-        graveyardPlayer1.add(new JLabel(GRAVEYARD_P1), BorderLayout.NORTH);
+        graveyardWhite.setBorder(new TitledBorder(GRAVEYARD_P1));
 
-        final JPanel graveyardPlayer2 = new JPanel(new BorderLayout());
-        graveyardPlayer2.setBackground(Color.white);
-        graveyardPlayer2.add(new JLabel(GRAVEYARD_P2), BorderLayout.NORTH);
+//        graveyardWhite.setBackground(Color.white);
 
-        ImageIcon ia = new ImageIcon(GameViewImpl.class.getResource("/images/WhiteKing(Checkers).png"));
+       
+        graveyardBlack.setBorder(new TitledBorder(GRAVEYARD_P2));
+//        graveyardBlack.setBackground(Color.white);
 
-        graveyardPlayer2.add(new JLabel(ia), BorderLayout.SOUTH);
-
-//        graveyardPlayer2.add(
-//                new JLabel(new ImageIcon(GameViewImpl.class.getResource("/images/WhiteKing(Checkers).png"))),
-//                BorderLayout.AFTER_LAST_LINE);
-
+        
         /*
          * A bottom JScrollPane for the game console, where the status of the game will
          * be updated. It has a line-wrap method (="andata a capo automatica"), that
@@ -174,7 +173,8 @@ public class GameViewImpl implements GameView {
          * when it'll be open again, a new thread will be available to start. Otherwise,
          * the thread will be marked as "STOPPED" or "INTERRUPTED" and an
          * IllegalStateException will be thrown.
-         */
+         */    
+
         final JButton exitButton = new JButton(EXIT_BUTTON);
 
         exitButton.addActionListener(jb -> System.exit(0));
@@ -210,23 +210,31 @@ public class GameViewImpl implements GameView {
          */
         centralPanelLayout.setHorizontalGroup(centralPanelLayout.createSequentialGroup()
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
-                        .addComponent(graveyardPlayer1)
+                        .addComponent(graveyardWhite, GroupLayout.PREFERRED_SIZE, GRAVEYARD_DIM, GroupLayout.PREFERRED_SIZE)
                         .addComponent(stopwatchPanel, 0, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addComponent(this.boardView.getGridPanel(), 0, (int) CHESSBOARD_SIDE, Short.MAX_VALUE)
                         .addComponent(consoleContainer))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
-                        .addComponent(graveyardPlayer2).addComponent(exitButton)));
-
-        centralPanelLayout.setVerticalGroup(centralPanelLayout.createSequentialGroup().addGroup(centralPanelLayout
-                .createParallelGroup(GroupLayout.Alignment.LEADING).addComponent(graveyardPlayer1)
-                .addComponent(this.boardView.getGridPanel(), 0, (int) CHESSBOARD_SIDE, Short.MAX_VALUE).addComponent(graveyardPlayer2))
-                .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
-                        .addGroup(centralPanelLayout.createSequentialGroup()
-                                .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.TRAILING)
-                                        .addComponent(consoleContainer)))
-                        .addComponent(stopwatchPanel, 0, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE)
+                        .addComponent(graveyardBlack,GroupLayout.PREFERRED_SIZE, GRAVEYARD_DIM, GroupLayout.PREFERRED_SIZE)
                         .addComponent(exitButton)));
+
+        centralPanelLayout
+                .setVerticalGroup(
+                        centralPanelLayout.createSequentialGroup()
+                                .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
+                                        .addComponent(graveyardWhite)
+                                        .addComponent(this.boardView.getGridPanel(), 0, (int) CHESSBOARD_SIDE,
+                                                Short.MAX_VALUE)
+                                        .addComponent(graveyardBlack))
+                                .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
+                                        .addGroup(centralPanelLayout.createSequentialGroup()
+                                                .addGroup(centralPanelLayout
+                                                        .createParallelGroup(GroupLayout.Alignment.TRAILING)
+                                                        .addComponent(consoleContainer)))
+                                        .addComponent(stopwatchPanel, 0, GroupLayout.PREFERRED_SIZE,
+                                                GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(exitButton)));
 
         /* The main frame for both games */
         this.myFrame.getContentPane().add(centralPanel);
@@ -269,12 +277,13 @@ public class GameViewImpl implements GameView {
                     if (boardView.getButtons().get(startButton).equals(from)) {
                         arrivalButton.setIcon(startButton.getIcon());
                         startButton.setIcon(null);
+                        
                     }
                 }
 
             }
         }
-
+       
         this.boardView.repaintBoard();
     }
 
@@ -284,7 +293,8 @@ public class GameViewImpl implements GameView {
     @Override
     public void setMovement(final JButton b) {
         // implementare try catch
-        if (!boardView.getButtons().get(b).getPiece().equals(Optional.empty()) && !controller.getPieceToMove().equals(Optional.empty())
+        if (!boardView.getButtons().get(b).getPiece().equals(Optional.empty())
+                && !controller.getPieceToMove().equals(Optional.empty())
                 && controller.getPossibleMoves(controller.getPieceToMove())
                         .contains(boardView.getButtons().get(b).getPiece().get().getBox())) {
 
@@ -314,7 +324,8 @@ public class GameViewImpl implements GameView {
         this.boardView.repaintBoard();
 
         boardView.getButtons().keySet().stream()
-                .filter(button -> moves.stream().anyMatch(box -> box.getPair().equals(boardView.getButtons().get(button).getPair())))
+                .filter(button -> moves.stream()
+                        .anyMatch(box -> box.getPair().equals(boardView.getButtons().get(button).getPair())))
                 .forEach(j -> {
                     j.setBackground(Color.cyan);
                     j.setBorderPainted(true);
@@ -325,24 +336,47 @@ public class GameViewImpl implements GameView {
      * This method updates the view of the Stopwatch, using the information taken
      * from the model. It has been made static to become thread-safe.
      * 
-     * @param stopwatchTime 
+     * @param stopwatchTime
      */
     public static void updateGUI(final String stopwatchTime) {
         stopwatchArea.setText(stopwatchTime);
     }
 
-    // e separare game view in classe astratta in modo che chess e checkers implementino diversamente
-    //il popup promotion secondo template method
-    
+    // e separare game view in classe astratta in modo che chess e checkers
+    // implementino diversamente
+    // il popup promotion secondo template method
+
     @Override
     public void updatePieceStatus() {
+        if(controller.getEatedPiece()!=null) {
+            
+        ImageIcon iia = new ImageIcon(GameViewImpl.class.getResource("/images/"+controller.getEatedPiece().get().getColour().toString() +
+                controller.getEatedPiece().get().getName() +"(Chess).png"));
+
+        Image resizableImagee = iia.getImage();
+        ImageIcon iim = new ImageIcon(resizableImagee.getScaledInstance(35,
+                35, Image.SCALE_SMOOTH));
+        if(controller.getTurn().equals(Colour.Black)) {
+
+            graveyardWhite.add(new JLabel(iim));
+        }else {
+            graveyardBlack.add(new JLabel(iim));
+        }
+        }
+        
         // inserire il pezzo mangiato nel cimitero
-//        controller->model.geteatedPiece
+        // controller->model.geteatedPiece
+        
     }
+
+    // mettere i pop up in una classe comune e chiamarli ognuno il suo senza crearli
+    // ogni volta ?
+    // fare nella factory un metodo per il gridbaglayout anche se noon sarebbe
+    // factory?
 
     @Override
     public void updateCheckStatus() {
-        final PopUpFactory  factory = new SimplePopUpFactory();
+        final PopUpFactory factory = new SimplePopUpFactory();
         final JFrame frame = factory.createFrame("King under check");
         final JPanel panel = factory.cratePanel("King " + "color " + " is under check");
         final GridBagConstraints cnst = new GridBagConstraints();
@@ -351,48 +385,50 @@ public class GameViewImpl implements GameView {
         frame.add(panel);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
-        
-        //popup re sotto scacco
-        //deve fare per forza quella mossa
+
+        // popup re sotto scacco
+        // deve fare per forza quella mossa
     }
-    
+
     @Override
     public void updateCheckMateStatus() {
-        final PopUpFactory  factory = new SimplePopUpFactory();
+        final PopUpFactory factory = new SimplePopUpFactory();
         final JFrame frame = factory.createFrame("The match is over");
         final JPanel panel = factory.cratePanel("The winner is: ");
-        
+
         final GridBagConstraints cnst = new GridBagConstraints();
         cnst.gridy = 0;
-        panel.add(factory.createJLabel("Player white "));
+        panel.add(factory.createJLabel("PLAYER " + "COLOR "), cnst);
         cnst.gridy++;
-        panel.add(factory.createButton(e -> System.exit(0), "Terminate"));
+        panel.add(factory.createButton(e -> System.exit(0), "Terminate"), cnst);
+        
         frame.add(panel);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
         // popUp fine gioco
-       //dico chi ha vinto e si chiude il gioco
+        // dico chi ha vinto e si chiude il gioco
     }
 
     @Override
     public void updatePromotionStatus() {
-         final PopUpFactory  factory = new SimplePopUpFactory();
-         final JFrame frame = factory.createFrame("Select Piece");
-         final JPanel panel = factory.cratePanel("Please select the piece to replace with");
-         
-         final GridBagConstraints cnst = new GridBagConstraints();
-         cnst.gridy = 0;
-         panel.add(factory.createButton(e -> frame.dispose(), "Queen"), cnst);
-         cnst.gridy++;
-         panel.add(panel.add(factory.createButton(e -> frame.dispose(), "Rook")), cnst);
-         cnst.gridy++;
-         panel.add(factory.createButton(e -> frame.dispose(), "Bishop"));
-         cnst.gridy++;
-         panel.add(factory.createButton(e -> frame.dispose(), "Knight"));
+        final PopUpFactory factory = new SimplePopUpFactory();
+        final JFrame frame = factory.createFrame("Select Piece");
+        final JPanel panel = factory.cratePanel("Please select the piece to replace with");
 
-         frame.add(panel);
-         frame.setLocationRelativeTo(null);
-         frame.setVisible(true);
+        final GridBagConstraints cnst = new GridBagConstraints();
+        cnst.fill = GridBagConstraints.HORIZONTAL;
+        cnst.gridy = 0;
+        panel.add(factory.createButton(e -> frame.dispose(), "Queen"), cnst);
+        cnst.gridy++;
+        panel.add(factory.createButton(e -> frame.dispose(), "Rook"), cnst);
+        cnst.gridy++;
+        panel.add(factory.createButton(e -> frame.dispose(), "Bishop"),cnst);
+        cnst.gridy++;
+        panel.add(factory.createButton(e -> frame.dispose(), "Knight"),cnst);
+
+        frame.add(panel);
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
 
         // popUp con scelta pezzi da mettere nella posizione del pezzo che ci è arrivato
     }
@@ -404,8 +440,5 @@ public class GameViewImpl implements GameView {
     public static void updateConsoleLog() {
     }
 
-    
-    //mettere qui la classe con il thread ?
-    
-    
+
 }

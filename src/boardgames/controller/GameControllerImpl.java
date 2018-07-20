@@ -102,7 +102,12 @@ public final class GameControllerImpl implements GameController {
 
     @Override
     public Optional<Piece> getEatedPiece() {
-        return Optional.of(model.getLastPieceEated());
+        if(model.getLastPieceEated()!=null) {
+        
+        return  Optional.of(model.getLastPieceEated());
+        }
+        return null;
+        
     }
 
     @Override
@@ -129,6 +134,7 @@ public final class GameControllerImpl implements GameController {
                 this.changeTurn();
                 setPieceToMove(Optional.empty());
                 setPieceToEat(Optional.empty());
+                gView.updatePieceStatus();
             }
         }
     }

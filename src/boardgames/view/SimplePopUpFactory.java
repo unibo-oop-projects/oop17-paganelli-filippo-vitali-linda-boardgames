@@ -20,9 +20,11 @@ import javax.swing.border.TitledBorder;
 
 public class SimplePopUpFactory implements PopUpFactory{
     
+    //un factory non simple è quello che specifica le dimensioni anche del panel
+    
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
-    private static final double PERC_RESIZE_MENU = 0.159;
+    private static final double PERC_RESIZE_MENU = 0.170;
 
     @Override
     public JFrame createFrame(String title) {

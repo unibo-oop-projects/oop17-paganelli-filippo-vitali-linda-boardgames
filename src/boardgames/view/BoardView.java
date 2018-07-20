@@ -104,7 +104,6 @@ public abstract class BoardView {
                    bj.setIcon(this.resizeIcon(ia));
 
                }));
-
     }
 
     /**
@@ -133,7 +132,7 @@ public abstract class BoardView {
         return im;
 
     }
-    
+
     /**
      * @return the string piece of the icon name that specifies the name and its extension
      */
@@ -146,7 +145,7 @@ public abstract class BoardView {
      */
     abstract Color getFirstBoxColor();
 
-   
+
     /**
      * @return the second color that will be put as a background on the button,
      * since the checkerboard and chessboard colors are reversed
