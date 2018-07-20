@@ -5,31 +5,29 @@ import java.util.List;
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
+import boardgames.utility.PieceUtils;
 
-public class Queen extends Piece {
+public class Queen implements PieceType {
     
-    public Queen(final Box piecePosition, final Colour pieceColour) {
-        super(piecePosition, pieceColour);
-        this.setName("Queen");
-    }
-  
-    @Override
-    public List<Box> possibleMoves(final Board b) {
-        final int x = this.getBox().getX();
-        final int y = this.getBox().getY();
+    private final PieceUtils pu = new PieceUtils();
+    private final static String name = "Queen";
+
+    public List<Box> possibleMoves(final Board b, final Box current, final Colour colour) {
+        final int x = current.getX();
+        final int y = current.getY();
         final List<Box> moves = new LinkedList<>();
       
         /*movimento nord*/
-        for (int i = y + 1; i <= BOARD_SIZE; i++) {
+        for (int i = y + 1; i <= PieceUtils.BOARD_SIZE; i++) {
                 /*controllo se pezzo sopra è occupato*/
                 if (!b.getBox(x, i).isEmpty()) {
                     /*se il box è occupato da un pezzo avversario posso mangiarlo*/
-                    if (b.getBox(x, i).getPiece().get().getColour() != this.getColour()) {
+                    if (b.getBox(x, i).getPiece().get().getColour() != colour) {
                         moves.add(b.getBox(x, i));
                         //non posso scavalcare i pezzi quindi esco dal ciclo for
-                        i = BOARD_SIZE;
+                        i = PieceUtils.BOARD_SIZE;
                     } else {
-                        i = BOARD_SIZE;
+                        i = PieceUtils.BOARD_SIZE;
                     }            
                 } else {
                     /*il box è libero e quindi posso andarci sopra*/
@@ -41,7 +39,7 @@ public class Queen extends Piece {
                 /*controllo se pezzo sopra è occupato*/
                 if (!b.getBox(x, i).isEmpty()) {
                     /*se il box è occupato da un pezzo avversario posso mangiarlo*/
-                    if (b.getBox(x, i).getPiece().get().getColour() != this.getColour()) {
+                    if (b.getBox(x, i).getPiece().get().getColour() != colour) {
                         moves.add(b.getBox(x, i));
                         //non posso scavalcare i pezzi quindi esco dal ciclo for
                         i = 0;
@@ -54,16 +52,16 @@ public class Queen extends Piece {
                 }
         }       
         /*movimento est*/
-        for (int i = x + 1; i <= BOARD_SIZE; i++) {
+        for (int i = x + 1; i <= PieceUtils.BOARD_SIZE; i++) {
             /*controllo se pezzo sopra è occupato*/
             if (!b.getBox(i, y).isEmpty()) {
                     /*se il box è occupato da un pezzo avversario posso mangiarlo*/
-                    if (b.getBox(i, y).getPiece().get().getColour() != this.getColour()) {
+                    if (b.getBox(i, y).getPiece().get().getColour() != colour) {
                         moves.add(b.getBox(i, y));
                         //non posso scavalcare i pezzi quindi esco dal ciclo for
-                        i = BOARD_SIZE;
+                        i = PieceUtils.BOARD_SIZE;
                     } else {
-                        i = BOARD_SIZE;
+                        i = PieceUtils.BOARD_SIZE;
                     }
                 } else {
                     /*il box è libero e quindi posso andarci sopra*/
@@ -75,7 +73,7 @@ public class Queen extends Piece {
                 /*controllo se pezzo sopra è occupato*/
                 if (!b.getBox(i, y).isEmpty()) {
                     /*se il box è occupato da un pezzo avversario posso mangiarlo*/
-                    if (b.getBox(i, y).getPiece().get().getColour() != this.getColour()) {
+                    if (b.getBox(i, y).getPiece().get().getColour() != colour) {
                         moves.add(b.getBox(i, y));
                         //non posso scavalcare i pezzi quindi esco dal ciclo for
                         i = 0;
@@ -88,16 +86,16 @@ public class Queen extends Piece {
                 }
         } 
         /*movimento nord-ovest*/
-        for (int i = y + 1, x1 = x - 1; (i <= BOARD_SIZE) && (x1 >= 0); i++, x1--) {
+        for (int i = y + 1, x1 = x - 1; (i <= PieceUtils.BOARD_SIZE) && (x1 >= 0); i++, x1--) {
                 /*controllo se pezzo sopra è occupato*/
                 if (!b.getBox(x1, i).isEmpty()) {
                     /*se il box è occupato da un pezzo avversario posso fare solo la mossa su di lui
                      * cioè lo mangio*/
-                    if (b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
+                    if (b.getBox(x1, i).getPiece().get().getColour() != colour) {
                         moves.add(b.getBox(x1, i));
-                        i = BOARD_SIZE;
+                        i = PieceUtils.BOARD_SIZE;
                     } else {
-                        i = BOARD_SIZE;
+                        i = PieceUtils.BOARD_SIZE;
                     }          
                 } else {
                     /*il box è libero e quindi posso andarci sopra*/
@@ -109,7 +107,7 @@ public class Queen extends Piece {
                 /*controllo se pezzo sopra è occupato*/
                 if (!b.getBox(x1, i).isEmpty()) {
                     /*se il box è occupato da un pezzo avversario posso mangiarlo*/
-                    if (b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
+                    if (b.getBox(x1, i).getPiece().get().getColour() != colour) {
                         moves.add(b.getBox(x1, i));
                         //non posso scavalcare i pezzi quindi esco dal ciclo for
                         i = 0;
@@ -122,16 +120,16 @@ public class Queen extends Piece {
                   }
         }        
         /*movimento nord-est*/
-        for (int i = y + 1, x1 = x + 1; (i <= BOARD_SIZE) && (x1 <= BOARD_SIZE); i++, x1++) {
+        for (int i = y + 1, x1 = x + 1; (i <= PieceUtils.BOARD_SIZE) && (x1 <= PieceUtils.BOARD_SIZE); i++, x1++) {
                 /*controllo se pezzo sopra è occupato*/
                 if (!b.getBox(x1, i).isEmpty()) {
                     /*se il box è occupato da un pezzo avversario posso mangiarlo*/
-                    if (b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
+                    if (b.getBox(x1, i).getPiece().get().getColour() != colour) {
                         moves.add(b.getBox(x1, i));
                         //non posso scavalcare i pezzi quindi esco dal ciclo for
-                        i = BOARD_SIZE;
+                        i = PieceUtils.BOARD_SIZE;
                     } else {
-                        i = BOARD_SIZE;
+                        i = PieceUtils.BOARD_SIZE;
                     }
                 } else {
                     /*il box è libero e quindi posso andarci sopra*/
@@ -139,11 +137,11 @@ public class Queen extends Piece {
                 }
         }
         /*movimento sud-est*/
-        for (int i = y - 1, x1 = x + 1; (i >= 0) && (x1 <= BOARD_SIZE); i--, x1++) {
+        for (int i = y - 1, x1 = x + 1; (i >= 0) && (x1 <= PieceUtils.BOARD_SIZE); i--, x1++) {
                     /*controllo se pezzo sopra è occupato*/
                     if (!b.getBox(x1, i).isEmpty()) {
                         /*se il box è occupato da un pezzo avversario posso mangiarlo*/
-                        if (b.getBox(x1, i).getPiece().get().getColour() != this.getColour()) {
+                        if (b.getBox(x1, i).getPiece().get().getColour() != colour) {
                             moves.add(b.getBox(x1, i));
                             //non posso scavalcare i pezzi quindi esco dal ciclo for
                             i = 0;
@@ -155,8 +153,12 @@ public class Queen extends Piece {
                         moves.add(b.getBox(x1, i));
                     }
         }
-        this.checkRangeMoves(moves);
-        this.checkBoxMoves(this, moves, b);
+        this.pu.checkRangeMoves(moves);
+        this.pu.checkBoxMoves(colour, moves, b);
         return moves;
+    }
+    
+    public String getName() {
+        return name;
     }
 }

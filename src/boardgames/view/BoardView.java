@@ -98,6 +98,7 @@ public abstract class BoardView {
                .filter(bj -> this.buttons.get(bj).getPair().equals(gamePiece.getBox().getPair()))
                .forEach(bj -> {
                    this.buttons.get(bj).setPiece(Optional.of(gamePiece));
+
                    ImageIcon ia = new ImageIcon(BoardView.class.getResource(
                            "/images/" + gamePiece.getColour().toString() + gamePiece.getName() + this.nameIconExtension()));
                    bj.setIcon(this.resizeIcon(ia));

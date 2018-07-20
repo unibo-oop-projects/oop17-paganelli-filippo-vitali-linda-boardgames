@@ -2,9 +2,9 @@ package boardgames.model;
 
 import java.util.LinkedList;
 import java.util.List;
+
+import boardgames.model.board.Board;
 import boardgames.model.board.Box;
-import boardgames.model.board.ChessBoard;
-import boardgames.model.piece.King;
 import boardgames.model.piece.Piece;
 import boardgames.utility.Colour;
 import boardgames.view.GameView;
@@ -12,9 +12,9 @@ import boardgames.view.GameViewImpl;
 
 public class CheckMateImpl implements CheckMate {
 
-    private final ChessBoard board;
+    private final Board board;
     private final ChessGame cg;
-    private final King king;
+    private final Piece king;
     private final Player player;
     private final Player opponents;
 
@@ -24,8 +24,8 @@ public class CheckMateImpl implements CheckMate {
     
     public CheckMateImpl(final Game cg, final Piece king, final Player player) {
         this.cg = (ChessGame) cg;
-        this.board = (ChessBoard) cg.getBoard();
-        this.king = (King) king;
+        this.board = cg.getBoard();
+        this.king = king;
         this.player = player;
         this.opponents = this.getOpponents(player);
         this.observers = new LinkedList<>();
@@ -36,7 +36,7 @@ public class CheckMateImpl implements CheckMate {
         return this.liberty;
     }
 
-    public King getKing() {
+    public Piece getKing() {
         return this.king;
     }  
 
@@ -49,18 +49,21 @@ public class CheckMateImpl implements CheckMate {
         //     - se sono contenute tutte vuol dire che è scacco matto
         //     - basta una mossa non contenuta per indicare che il re non è sotto scacco (tale mossa verrà inserita 
         //       nella lista delle mosse possibili per liberarsi dallo scacco semplice)
-        for (Box a : allMovesPossible) {
-            if (!kingPossibilities.contains(a)) {
+        for (Box a : kingPossibilities) {
+            if (!allMovesPossible.contains(a)) {
                 this.liberty.add(a);
             }
         }
-        if (!liberty.isEmpty()) {
-            this.notifyCheck();
-            return false;
-        } else {
-            this.notifyCheckMate();
-            return true;
-        }
+        if (this.checkEat(allMovesPossible)) {
+            if (!liberty.isEmpty()) {
+                this.notifyCheck();
+                return false;
+            } else {
+                this.notifyCheckMate();
+                return true;
+            }
+        } 
+        return false;
     }
 
     private Player getOpponents(final Player player) {
@@ -84,5 +87,16 @@ public class CheckMateImpl implements CheckMate {
     @Override
     public void notifyCheck() {
         this.observers.forEach(a -> a.updateCheckStatus());
+    }
+    
+    // ritorna true se fra le mosse possibili di tutti i pezzi dell
+    // avversario ci sono mosse che possono mangiare il re
+    private boolean checkEat(final List<Box> moves) {
+        for (Box a : moves) {
+            if ((!a.isEmpty() && a.getPiece().get().equals(this.king)) || this.king.possibleMoves(board).contains(a)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

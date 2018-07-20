@@ -17,7 +17,7 @@ public class ChessGame extends Game {
 
     public ChessGame(final boolean isTimed) {
         super();
-        this.board = new ChessBoard();
+        this.board.setBoardType(new ChessBoard());
         this.timed = isTimed;
         this.board.reset();
         this.whitePlayer = new PlayerImpl(Colour.White, board);
@@ -40,11 +40,11 @@ public class ChessGame extends Game {
     }
     
     @Override
-    public boolean isWinner(final Colour player) {
+    public void checkWinner(final Colour player) {
         if (player == Colour.White) {
-            return this.kingB.isCheckMate();
+            this.kingB.isCheckMate();
         } else {
-            return this.kingW.isCheckMate();
+            this.kingW.isCheckMate();
         }
     }
 }

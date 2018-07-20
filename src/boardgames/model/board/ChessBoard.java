@@ -1,7 +1,9 @@
 package boardgames.model.board;
 
 import java.util.LinkedList;
+import java.util.List;
 import java.util.Optional;
+import boardgames.model.piece.Piece;
 import boardgames.model.piece.Bishop;
 import boardgames.model.piece.King;
 import boardgames.model.piece.Knight;
@@ -9,8 +11,9 @@ import boardgames.model.piece.Pawn;
 import boardgames.model.piece.Queen;
 import boardgames.model.piece.Rook;
 import boardgames.utility.Colour;
+import boardgames.utility.PieceUtils;
 
-public class ChessBoard extends Board {
+public class ChessBoard implements BoardType {
  
     private final static int PLAYER_PAWNS = 8;
     
@@ -64,94 +67,138 @@ public class ChessBoard extends Board {
     
     private final static int BLACK_2KNIGHT_X = 6;
     private final static int BLACK_2KNIGHT_Y = 7;
-     
-    public ChessBoard () {
-        super();
-        for (int i = 0; i <= BOARD_SIZE; i++) {
+
+    private final List<Piece> whitePieces;
+    private final List<Piece> blackPieces;
+    private List<List<Box>> allPiecesOnBoard;
+    
+    public ChessBoard() {
+        this.whitePieces = new LinkedList<>();
+        this.blackPieces = new LinkedList<>();
+        this.allPiecesOnBoard = new LinkedList<>();
+        
+        for (int i = 0; i <= PieceUtils.BOARD_SIZE; i++) {
             this.allPiecesOnBoard.add(new LinkedList<Box>());
-            for (int y = 0; y <= BOARD_SIZE; y++) {
+            for (int y = 0; y <= PieceUtils.BOARD_SIZE; y++) {
                 this.allPiecesOnBoard.get(i).add(new Box(i, y, Optional.empty()));
             }
         }
     }
     
-    public void reset() {
+    public List<List<Box>> reset() {
        for (int i = 0; i < PLAYER_PAWNS; i++) {
            /*   Initialization of white player's pawns
             */
-           final Pawn pW = new Pawn(this.allPiecesOnBoard.get(i).get(PLAYER_WHITE_PAWNS_ROW), Colour.White);
-           this.addWhiteStartPiece(pW);
-           this.allPiecesOnBoard.get(i).get(PLAYER_WHITE_PAWNS_ROW).setPiece(Optional.of(pW));
+
+           final Piece pW = new Piece(allPiecesOnBoard.get(i).get(PLAYER_WHITE_PAWNS_ROW), Colour.White);
+           pW.setPieceType(new Pawn(allPiecesOnBoard.get(i).get(PLAYER_WHITE_PAWNS_ROW)));
+           this.addWhitePiece(pW);
+           allPiecesOnBoard.get(i).get(PLAYER_WHITE_PAWNS_ROW).setPiece(Optional.of(pW));
            
            /*   Initialization of black player's pawns
             */
-           final Pawn pB = new Pawn(this.allPiecesOnBoard.get(i).get(PLAYER_BLACK_PAWNS_ROW), Colour.Black);
-           this.addBlackStartPiece(pB);
-           this.allPiecesOnBoard.get(i).get(PLAYER_BLACK_PAWNS_ROW).setPiece(Optional.of(pB));
+           final Piece pB = new Piece(allPiecesOnBoard.get(i).get(PLAYER_BLACK_PAWNS_ROW), Colour.Black);
+           pB.setPieceType(new Pawn(allPiecesOnBoard.get(i).get(PLAYER_BLACK_PAWNS_ROW)));
+           this.addBlackPiece(pB);
+           allPiecesOnBoard.get(i).get(PLAYER_BLACK_PAWNS_ROW).setPiece(Optional.of(pB));
        }
        
-       final King kW = new King(this.allPiecesOnBoard.get(WHITE_KING_X).get(WHITE_KING_Y), Colour.White);
-       this.addWhiteStartPiece(kW);
-       this.allPiecesOnBoard.get(WHITE_KING_X).get(WHITE_KING_Y).setPiece(Optional.of(kW));
+       final Piece kW = new Piece(allPiecesOnBoard.get(WHITE_KING_X).get(WHITE_KING_Y), Colour.White);
+       kW.setPieceType(new King());
+       this.addWhitePiece(kW);
+       allPiecesOnBoard.get(WHITE_KING_X).get(WHITE_KING_Y).setPiece(Optional.of(kW));
        
-       final King kB = new King(this.allPiecesOnBoard.get(BLACK_KING_X).get(BLACK_KING_Y), Colour.Black);
-       this.addBlackStartPiece(kB);
-       this.allPiecesOnBoard.get(BLACK_KING_X).get(BLACK_KING_Y).setPiece(Optional.of(kB));
+       final Piece kB = new Piece(allPiecesOnBoard.get(BLACK_KING_X).get(BLACK_KING_Y), Colour.Black);
+       kB.setPieceType(new King());
+       this.addBlackPiece(kB);
+       allPiecesOnBoard.get(BLACK_KING_X).get(BLACK_KING_Y).setPiece(Optional.of(kB));
        
-       final Queen qW = new Queen(this.allPiecesOnBoard.get(WHITE_QUEEN_X).get(WHITE_QUEEN_Y), Colour.White);
-       this.addWhiteStartPiece(qW);
-       this.allPiecesOnBoard.get(WHITE_QUEEN_X).get(WHITE_QUEEN_Y).setPiece(Optional.of(qW));
+       final Piece qW = new Piece(allPiecesOnBoard.get(WHITE_QUEEN_X).get(WHITE_QUEEN_Y), Colour.White);
+       qW.setPieceType(new Queen());
+       this.addWhitePiece(qW);
+       allPiecesOnBoard.get(WHITE_QUEEN_X).get(WHITE_QUEEN_Y).setPiece(Optional.of(qW));
        
-       final Queen qB = new Queen(this.allPiecesOnBoard.get(BLACK_QUEEN_X).get(BLACK_QUEEN_Y), Colour.Black);
-       this.addBlackStartPiece(qB);
-       this.allPiecesOnBoard.get(BLACK_QUEEN_X).get(BLACK_QUEEN_Y).setPiece(Optional.of(qB));
+       final Piece qB = new Piece(allPiecesOnBoard.get(BLACK_QUEEN_X).get(BLACK_QUEEN_Y), Colour.Black);
+       qB.setPieceType(new Queen());
+       this.addBlackPiece(qB);
+       allPiecesOnBoard.get(BLACK_QUEEN_X).get(BLACK_QUEEN_Y).setPiece(Optional.of(qB));
        
-       final Rook r1W = new Rook(this.allPiecesOnBoard.get(WHITE_1ROOK_X).get(WHITE_1ROOK_Y), Colour.White);
-       this.addWhiteStartPiece(r1W);
-       this.allPiecesOnBoard.get(WHITE_1ROOK_X).get(WHITE_1ROOK_Y).setPiece(Optional.of(r1W));
+       final Piece r1W = new Piece(allPiecesOnBoard.get(WHITE_1ROOK_X).get(WHITE_1ROOK_Y), Colour.White);
+       r1W.setPieceType(new Rook());
+       this.addWhitePiece(r1W);
+       allPiecesOnBoard.get(WHITE_1ROOK_X).get(WHITE_1ROOK_Y).setPiece(Optional.of(r1W));
 
-       final Rook r2W = new Rook(this.allPiecesOnBoard.get(WHITE_2ROOK_X).get(WHITE_2ROOK_Y), Colour.White);
-       this.addWhiteStartPiece(r2W);
-       this.allPiecesOnBoard.get(WHITE_2ROOK_X).get(WHITE_2ROOK_Y).setPiece(Optional.of(r2W));
+       final Piece r2W = new Piece(allPiecesOnBoard.get(WHITE_2ROOK_X).get(WHITE_2ROOK_Y), Colour.White);
+       r2W.setPieceType(new Rook());
+       this.addWhitePiece(r2W);
+       allPiecesOnBoard.get(WHITE_2ROOK_X).get(WHITE_2ROOK_Y).setPiece(Optional.of(r2W));
        
-       final Rook r1B = new Rook(this.allPiecesOnBoard.get(BLACK_1ROOK_X).get(BLACK_1ROOK_Y), Colour.Black);
-       this.addBlackStartPiece(r1B);
-       this.allPiecesOnBoard.get(BLACK_1ROOK_X).get(BLACK_1ROOK_Y).setPiece(Optional.of(r1B));
+       final Piece r1B = new Piece(allPiecesOnBoard.get(BLACK_1ROOK_X).get(BLACK_1ROOK_Y), Colour.Black);
+       r1B.setPieceType(new Rook());
+       this.addBlackPiece(r1B);
+       allPiecesOnBoard.get(BLACK_1ROOK_X).get(BLACK_1ROOK_Y).setPiece(Optional.of(r1B));
        
-       final Rook r2B = new Rook(this.allPiecesOnBoard.get(BLACK_2ROOK_X).get(BLACK_2ROOK_Y), Colour.Black);
-       this.addBlackStartPiece(r2B);
-       this.allPiecesOnBoard.get(BLACK_2ROOK_X).get(BLACK_2ROOK_Y).setPiece(Optional.of(r2B));
+       final Piece r2B = new Piece(allPiecesOnBoard.get(BLACK_2ROOK_X).get(BLACK_2ROOK_Y), Colour.Black);
+       r2B.setPieceType(new Rook());
+       this.addBlackPiece(r2B);
+       allPiecesOnBoard.get(BLACK_2ROOK_X).get(BLACK_2ROOK_Y).setPiece(Optional.of(r2B));
        
-       final Bishop b1W = new Bishop(this.allPiecesOnBoard.get(WHITE_1BISHOP_X).get(WHITE_1BISHOP_Y), Colour.White);
-       this.addWhiteStartPiece(b1W);
-       this.allPiecesOnBoard.get(WHITE_1BISHOP_X).get(WHITE_1BISHOP_Y).setPiece(Optional.of(b1W));
+       final Piece b1W = new Piece(allPiecesOnBoard.get(WHITE_1BISHOP_X).get(WHITE_1BISHOP_Y), Colour.White);
+       b1W.setPieceType(new Bishop());
+       this.addWhitePiece(b1W);
+       allPiecesOnBoard.get(WHITE_1BISHOP_X).get(WHITE_1BISHOP_Y).setPiece(Optional.of(b1W));
 
-       final Bishop b2W = new Bishop(this.allPiecesOnBoard.get(WHITE_2BISHOP_X).get(WHITE_2BISHOP_Y), Colour.White);
-       this.addWhiteStartPiece(b2W);
-       this.allPiecesOnBoard.get(WHITE_2BISHOP_X).get(WHITE_2BISHOP_Y).setPiece(Optional.of(b2W));
+       final Piece b2W = new Piece(allPiecesOnBoard.get(WHITE_2BISHOP_X).get(WHITE_2BISHOP_Y), Colour.White);
+       b2W.setPieceType(new Bishop());
+       this.addWhitePiece(b2W);
+       allPiecesOnBoard.get(WHITE_2BISHOP_X).get(WHITE_2BISHOP_Y).setPiece(Optional.of(b2W));
        
-       final Bishop b1B = new Bishop(this.allPiecesOnBoard.get(BLACK_1BISHOP_X).get(BLACK_1BISHOP_Y), Colour.Black);
-       this.addBlackStartPiece(b1B);
-       this.allPiecesOnBoard.get(BLACK_1BISHOP_X).get(BLACK_1BISHOP_Y).setPiece(Optional.of(b1B));
+       final Piece b1B = new Piece(allPiecesOnBoard.get(BLACK_1BISHOP_X).get(BLACK_1BISHOP_Y), Colour.Black);
+       b1B.setPieceType(new Bishop());
+       this.addBlackPiece(b1B);
+       allPiecesOnBoard.get(BLACK_1BISHOP_X).get(BLACK_1BISHOP_Y).setPiece(Optional.of(b1B));
        
-       final Bishop b2B = new Bishop(this.allPiecesOnBoard.get(BLACK_2BISHOP_X).get(BLACK_2BISHOP_Y), Colour.Black);
-       this.addBlackStartPiece(b2B);
-       this.allPiecesOnBoard.get(BLACK_2BISHOP_X).get(BLACK_2BISHOP_Y).setPiece(Optional.of(b2B));
+       final Piece b2B = new Piece(allPiecesOnBoard.get(BLACK_2BISHOP_X).get(BLACK_2BISHOP_Y), Colour.Black);
+       b2B.setPieceType(new Bishop());
+       this.addBlackPiece(b2B);
+       allPiecesOnBoard.get(BLACK_2BISHOP_X).get(BLACK_2BISHOP_Y).setPiece(Optional.of(b2B));
        
-       final Knight k1W = new Knight(this.allPiecesOnBoard.get(WHITE_1KNIGHT_X).get(WHITE_1KNIGHT_Y), Colour.White);
-       this.addWhiteStartPiece(k1W);
-       this.allPiecesOnBoard.get(WHITE_1KNIGHT_X).get(WHITE_1KNIGHT_Y).setPiece(Optional.of(k1W));
+       final Piece k1W = new Piece(allPiecesOnBoard.get(WHITE_1KNIGHT_X).get(WHITE_1KNIGHT_Y), Colour.White);
+       k1W.setPieceType(new Knight());
+       this.addWhitePiece(k1W);
+       allPiecesOnBoard.get(WHITE_1KNIGHT_X).get(WHITE_1KNIGHT_Y).setPiece(Optional.of(k1W));
 
-       final Knight k2W = new Knight(this.allPiecesOnBoard.get(WHITE_2KNIGHT_X).get(WHITE_2KNIGHT_Y), Colour.White);
-       this.addWhiteStartPiece(k2W);
-       this.allPiecesOnBoard.get(WHITE_2KNIGHT_X).get(WHITE_2KNIGHT_Y).setPiece(Optional.of(k2W));
+       final Piece k2W = new Piece(allPiecesOnBoard.get(WHITE_2KNIGHT_X).get(WHITE_2KNIGHT_Y), Colour.White);
+       k2W.setPieceType(new Knight());
+       this.addWhitePiece(k2W);
+       allPiecesOnBoard.get(WHITE_2KNIGHT_X).get(WHITE_2KNIGHT_Y).setPiece(Optional.of(k2W));
        
-       final Knight k1B = new Knight(this.allPiecesOnBoard.get(BLACK_1KNIGHT_X).get(BLACK_1KNIGHT_Y), Colour.Black);
-       this.addBlackStartPiece(k1B);
-       this.allPiecesOnBoard.get(BLACK_1KNIGHT_X).get(BLACK_1KNIGHT_Y).setPiece(Optional.of(k1B));
+       final Piece k1B = new Piece(allPiecesOnBoard.get(BLACK_1KNIGHT_X).get(BLACK_1KNIGHT_Y), Colour.Black);
+       k1B.setPieceType(new Knight());
+       this.addBlackPiece(k1B);
+       allPiecesOnBoard.get(BLACK_1KNIGHT_X).get(BLACK_1KNIGHT_Y).setPiece(Optional.of(k1B));
        
-       final Knight k2B = new Knight(this.allPiecesOnBoard.get(BLACK_2KNIGHT_X).get(BLACK_2KNIGHT_Y), Colour.Black);
-       this.addBlackStartPiece(k2B);
-       this.allPiecesOnBoard.get(BLACK_2KNIGHT_X).get(BLACK_2KNIGHT_Y).setPiece(Optional.of(k2B));    
+       final Piece k2B = new Piece(allPiecesOnBoard.get(BLACK_2KNIGHT_X).get(BLACK_2KNIGHT_Y), Colour.Black);
+       k2B.setPieceType(new Knight());
+       this.addBlackPiece(k2B);
+       allPiecesOnBoard.get(BLACK_2KNIGHT_X).get(BLACK_2KNIGHT_Y).setPiece(Optional.of(k2B));   
+       
+       return this.allPiecesOnBoard;
+    }
+
+    private void addWhitePiece(final Piece pw) {
+        this.whitePieces.add(pw);
+    }
+
+    private void addBlackPiece(final Piece pb) {
+        this.blackPieces.add(pb);
+    }
+
+    public List<Piece> getWhiteStartPieces() {
+        return this.whitePieces;
+    }
+
+    public List<Piece> getBlackStartPieces() {
+        return this.blackPieces;
     }
 }
