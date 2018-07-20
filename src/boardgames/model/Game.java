@@ -81,7 +81,7 @@ public abstract class Game {
     }
 
     public void notifyEat() {
-        this.observers.forEach(a -> a.updatePieceStatus());
+        this.observers.forEach(a -> a.sendPieceToGraveyard());
     }
     
     public void notifyPromotion() {

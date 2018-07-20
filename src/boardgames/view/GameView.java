@@ -39,7 +39,7 @@ public interface GameView {
     /**
      * 
      */
-    void updatePieceStatus();
+    void sendPieceToGraveyard();
 
     /**
      * 

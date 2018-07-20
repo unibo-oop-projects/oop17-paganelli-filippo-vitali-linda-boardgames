@@ -24,6 +24,7 @@ public abstract class BoardView {
     private static final Integer RGB1 = 11435303;
     private static final Integer RGB2 = 13483421;
     private static final int NUM_BUTTONS = 8;
+    private static final double PERC_RESIZE_ICON = 0.8;
     private final JPanel gridPanel;
     private final Map<JButton, Box> buttons;
     final GameControllerImpl controller;
@@ -99,9 +100,7 @@ public abstract class BoardView {
                .forEach(bj -> {
                    this.buttons.get(bj).setPiece(Optional.of(gamePiece));
 
-                   ImageIcon ia = new ImageIcon(BoardView.class.getResource(
-                           "/images/" + gamePiece.getColour().toString() + gamePiece.getName() + this.nameIconExtension()));
-                   bj.setIcon(this.resizeIcon(ia));
+                   bj.setIcon(this.resizeIcon(gamePiece.getColour().toString(),gamePiece.getName(), PERC_RESIZE_ICON));
 
                }));
     }
@@ -124,11 +123,12 @@ public abstract class BoardView {
         }
     }
 
-    private ImageIcon resizeIcon(ImageIcon ii) {
+    public ImageIcon resizeIcon(String color, String name, double perc) {
+        ImageIcon ia = new ImageIcon(BoardView.class.getResource("/images/" + color + name + this.nameIconExtension()));
         JButton bj = buttons.keySet().stream().findFirst().get();
-        Image resizableImage = ii.getImage();
-        ImageIcon im = new ImageIcon(resizableImage.getScaledInstance((int) (bj.getSize().getWidth() * 0.8),
-                (int) (bj.getSize().getHeight() * 0.8), Image.SCALE_SMOOTH));
+        Image resizableImage = ia.getImage();
+        ImageIcon im = new ImageIcon(resizableImage.getScaledInstance((int) (bj.getSize().getWidth() * perc),
+                (int) (bj.getSize().getHeight() * perc), Image.SCALE_SMOOTH));
         return im;
 
     }
