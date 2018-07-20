@@ -17,7 +17,7 @@ public abstract class Game {
     protected Player whitePlayer;
     protected Player blackPlayer;
     private final List<GameView> observers;
-    private Piece lastPieceEated;
+    private Optional<Piece> lastPieceEated;
     protected boolean timed = false;
     private boolean eated = false;
     
@@ -72,7 +72,7 @@ public abstract class Game {
     public abstract void checkPromotion(final Piece pieceToMove, final Box newPosition);
 
     private void eat(final Piece hungry, final Piece pieceEaten) { 
-        this.lastPieceEated = pieceEaten;
+        this.lastPieceEated = Optional.of(pieceEaten);
         this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);       
     }
     
@@ -113,7 +113,7 @@ public abstract class Game {
     public abstract void checkWinner(final Colour player);
 
     public Piece getLastPieceEated() {
-        return this.lastPieceEated;
+        return this.lastPieceEated.get();
     }
     
     public void attach(final GameView gv) {
