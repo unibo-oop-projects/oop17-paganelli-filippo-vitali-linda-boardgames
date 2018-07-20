@@ -1,12 +1,17 @@
 package boardgames.view;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.GridLayout;
+import java.awt.Image;
 import java.awt.event.ActionListener;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 import boardgames.controller.GameControllerImpl;
@@ -18,11 +23,10 @@ public abstract class BoardView {
 
     private static final Integer RGB1 = 11435303;
     private static final Integer RGB2 = 13483421;
-
+    private static final int NUM_BUTTONS = 8;
+    private final JPanel gridPanel;
     private final Map<JButton, Box> buttons;
-
-    private final GameControllerImpl controller;
-
+    final GameControllerImpl controller;
 
     /* GUARDARE ABRSTRACT METHOD E TEMPLATE METHOD */
     
@@ -33,9 +37,18 @@ public abstract class BoardView {
      * portando di qua le cose non c'è bisogno di passare l'action listener di qua ma posso implementarlo
      * semplicemente come è ora: jb.addActionListener(e -> this.setMovement((JButton) e.getSource()));*/
 
-    public BoardView(Map<JButton, Box> buttons, GameControllerImpl controller) {
-        this.buttons = buttons;
+    public BoardView(GameControllerImpl controller) {
+        this.gridPanel = new JPanel(new GridLayout(NUM_BUTTONS, NUM_BUTTONS));
+        this.buttons = new HashMap<>();
         this.controller = controller;
+    }
+
+    public Map<JButton, Box> getButtons() {
+        return buttons;
+    }
+
+    public JPanel getGridPanel() {
+        return gridPanel;
     }
 
     /**
@@ -46,9 +59,10 @@ public abstract class BoardView {
      * @param numButtons 
      * @param al 
      */
-    public void initBoardGrid(final JPanel myPanel, final int numButtons, final ActionListener al) {
-        for (int j = numButtons - 1; j >= 0; j--) {
-            for (int i = 0; i < numButtons; i++) {
+    public void initBoardGrid(final ActionListener al) {
+        //farlo con gli stream
+        for (int j = NUM_BUTTONS - 1; j >= 0; j--) {
+            for (int i = 0; i < NUM_BUTTONS; i++) {
 
                 final JButton jb = new JButton(/*i + "," + j*/);
 
@@ -60,11 +74,10 @@ public abstract class BoardView {
 
                 jb.setBorderPainted(false);
 
-                myPanel.add(jb);
+                this.gridPanel.add(jb);
             }
 
         }
-        this.arrangeInitPiecesIcon();
     }
     /**
      * Method that repaint the board's color after every move.
@@ -79,14 +92,16 @@ public abstract class BoardView {
     /**
      * Place the images corresponding to the pieces on the board.
      */
-    private void arrangeInitPiecesIcon() {
+    public void arrangeInitPiecesIcon() {
 
        controller.getGamePieces().forEach(gamePiece -> this.buttons.keySet().stream()
                .filter(bj -> this.buttons.get(bj).getPair().equals(gamePiece.getBox().getPair()))
                .forEach(bj -> {
                    this.buttons.get(bj).setPiece(Optional.of(gamePiece));
-                   bj.setIcon(new ImageIcon(CheckersBoardView.class.getResource(
-                           "/images/" + gamePiece.getColour().toString() + gamePiece.getName() + this.nameIconExtension())));
+                   ImageIcon ia = new ImageIcon(BoardView.class.getResource(
+                           "/images/" + gamePiece.getColour().toString() + gamePiece.getName() + this.nameIconExtension()));
+                   bj.setIcon(this.resizeIcon(ia));
+
                }));
 
     }
@@ -109,12 +124,21 @@ public abstract class BoardView {
         }
     }
 
+    private ImageIcon resizeIcon(ImageIcon ii) {
+        JButton bj = buttons.keySet().stream().findFirst().get();
+        Image resizableImage = ii.getImage();
+        ImageIcon im = new ImageIcon(resizableImage.getScaledInstance((int) (bj.getSize().getWidth() * 0.8),
+                (int) (bj.getSize().getHeight() * 0.8), Image.SCALE_SMOOTH));
+        return im;
+
+    }
+    
     /**
      * @return the string piece of the icon name that specifies the name and its extension
      */
     abstract String nameIconExtension();
 
-    
+
     /**
      * @return the first color that will be put as a background on the button,
      * since the checkersboard and chessboard colors are reversed

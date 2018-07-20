@@ -16,8 +16,8 @@ public class CheckersBoardView extends BoardView{
     private static final URL BLACKKINGCHECKERS = CheckersBoardView.class.getResource("/images/BlackKing(Checkers).png");
     private static final URL WHITEKINGCHECKERS = CheckersBoardView.class.getResource("/images/WhiteKing(Checkers).png");
    
-    public CheckersBoardView(final Map<JButton, Box> bts, final GameControllerImpl ctr) {
-        super(bts, ctr); 
+    public CheckersBoardView(final GameControllerImpl ctr) {
+        super(ctr); 
     }
 
     @Override

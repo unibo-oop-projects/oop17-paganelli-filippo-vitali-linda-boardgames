@@ -38,7 +38,8 @@ public interface GameController {
     void setPieceToEat(Optional<Piece> p);
     
     Optional<Piece> getPieceToMove();
-    Optional<Piece> getPieceToEat();
+    
+    Optional<Piece> getEatedPiece();
     
     boolean isRightTurn();
     

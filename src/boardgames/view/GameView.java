@@ -1,5 +1,7 @@
 package boardgames.view;
 
+import java.util.Map;
+
 import javax.swing.JButton;
 
 import boardgames.model.board.Box;
@@ -26,6 +28,8 @@ public interface GameView {
      * @param b 
      */
     void setMovement(JButton b);
+    
+
 
     /**
      * @param jb 

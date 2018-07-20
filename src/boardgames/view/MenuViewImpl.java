@@ -32,8 +32,10 @@ import boardgames.utility.BoardGame;
  **/
 public final class MenuViewImpl implements MenuView {
 
+    private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+
     private static final double PERC_RESIZE_MENU = 0.3;
-    
+
     private static final int DIM_FONT = (int) (Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 0.08);
 
     private static final String GAME_NAME = "Board Games";
@@ -43,7 +45,7 @@ public final class MenuViewImpl implements MenuView {
     private static final String STATISTICS = "Statistics";
     private static final String EXIT = "Exit";
 
-    private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+
     private final JFrame frame = new JFrame(GAME_NAME);
     private final JPanel panel = new JPanel();
     private final JLabel label = new JLabel(GAME_NAME);
@@ -52,12 +54,13 @@ public final class MenuViewImpl implements MenuView {
     private GameControllerImpl controller;
     private BoardGame gameType;
 
+
     /**
-     * Constructor of the class.
+     * @param c 
      */
     public MenuViewImpl(final GameControllerImpl c) {
         this.controller = c;
-        
+
         final JButton chess = new JButton(CHESS);
         final JButton checkers = new JButton(CHECKERS);
         final JButton stats = new JButton(STATISTICS);
@@ -107,9 +110,9 @@ public final class MenuViewImpl implements MenuView {
 
         final ActionListener ac = e -> {
             final JButton jb = (JButton) e.getSource();
-            this.frame.dispose();
             this.gameType = jb.getText().equals("Chess") ? BoardGame.CHESS : BoardGame.CHECKERS;
             this.controller.setGameConfiguration(gameType, this.playWithTime());
+            this.frame.dispose();
         };
 
         chess.addActionListener(ac);

@@ -15,7 +15,9 @@ import boardgames.model.piece.Piece;
 import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
 import boardgames.view.BoardView;
+import boardgames.view.CheckersBoardView;
 import boardgames.view.ChessBoardView;
+import boardgames.view.GameView;
 import boardgames.view.GameViewImpl;
 
 /**
@@ -29,10 +31,11 @@ public final class GameControllerImpl implements GameController {
     private BoardGame gameType;
     private boolean isTimed;
     private Game model;
-    private GameViewImpl gView;
+    private GameView gView;
     private Optional<Piece> selectedPiece;
     private Optional<Piece> pieceToEat;
     private Board modelBoard;
+    private BoardView boardView;
     private Colour turn;
 
     private GameControllerImpl() {
@@ -49,11 +52,17 @@ public final class GameControllerImpl implements GameController {
     public void setGameConfiguration(final BoardGame game, final boolean isTimed) {
         this.gameType = game;
         this.isTimed = isTimed;
-        this.model = this.gameType.equals(BoardGame.CHESS) ? new ChessGame(false) : new CheckersGame();
+        if (this.gameType.equals(BoardGame.CHESS)) {
+            this.model = new ChessGame(false);
+            this.boardView = new ChessBoardView(this);
+        } else {
+            this.model = new CheckersGame();
+            this.boardView = new CheckersBoardView(this);
+        }
         this.modelBoard = model.getBoard();
-        this.gView = new GameViewImpl(this, gameType); 
+        this.gView = new GameViewImpl(this, this.boardView);
         this.gView.drawGraphics();
-        this.model.attach(gView);
+       
     }
 
     @Override
@@ -92,8 +101,8 @@ public final class GameControllerImpl implements GameController {
     }
 
     @Override
-    public Optional<Piece> getPieceToEat() {
-        return this.pieceToEat;
+    public Optional<Piece> getEatedPiece() {
+        return Optional.of(model.getLastPieceEated());
     }
 
     @Override

@@ -14,8 +14,8 @@ import boardgames.model.board.Box;
 public class ChessBoardView extends BoardView {
 
 
-    public ChessBoardView(Map<JButton, Box> bts, GameControllerImpl ctr) {
-        super(bts, ctr);
+    public ChessBoardView(GameControllerImpl ctr) {
+        super(ctr);
     }
 
 
