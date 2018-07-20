@@ -133,7 +133,7 @@ public class GameViewImpl implements GameView {
 
     @Override
     public final void drawGraphics() {
-        this.updateCheckMateStatus();
+   
         // !!!SWING PLUGIN!!!
         this.boardView.initBoardGrid(al);
 
@@ -348,8 +348,7 @@ public class GameViewImpl implements GameView {
 
     @Override
     public void updatePieceStatus() {
-        if(controller.getEatedPiece()!=null) {
-            
+
         ImageIcon iia = new ImageIcon(GameViewImpl.class.getResource("/images/"+controller.getEatedPiece().get().getColour().toString() +
                 controller.getEatedPiece().get().getName() +"(Chess).png"));
 
@@ -357,12 +356,13 @@ public class GameViewImpl implements GameView {
         ImageIcon iim = new ImageIcon(resizableImagee.getScaledInstance(35,
                 35, Image.SCALE_SMOOTH));
         if(controller.getTurn().equals(Colour.Black)) {
-
             graveyardWhite.add(new JLabel(iim));
+           
         }else {
             graveyardBlack.add(new JLabel(iim));
+           
         }
-        }
+        
         
         // inserire il pezzo mangiato nel cimitero
         // controller->model.geteatedPiece

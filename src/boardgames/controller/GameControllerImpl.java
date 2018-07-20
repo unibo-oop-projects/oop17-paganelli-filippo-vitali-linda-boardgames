@@ -61,7 +61,9 @@ public final class GameControllerImpl implements GameController {
         }
         this.modelBoard = model.getBoard();
         this.gView = new GameViewImpl(this, this.boardView);
+    
         this.gView.drawGraphics();
+        this.model.attach(this.gView);
        
     }
 
@@ -102,11 +104,8 @@ public final class GameControllerImpl implements GameController {
 
     @Override
     public Optional<Piece> getEatedPiece() {
-        if(model.getLastPieceEated()!=null) {
+        return Optional.of(model.getLastPieceEated());
         
-        return  Optional.of(model.getLastPieceEated());
-        }
-        return null;
         
     }
 
@@ -134,7 +133,7 @@ public final class GameControllerImpl implements GameController {
                 this.changeTurn();
                 setPieceToMove(Optional.empty());
                 setPieceToEat(Optional.empty());
-                gView.updatePieceStatus();
+             
             }
         }
     }
