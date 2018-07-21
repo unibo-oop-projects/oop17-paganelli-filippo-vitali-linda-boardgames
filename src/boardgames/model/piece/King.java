@@ -9,11 +9,10 @@ import boardgames.utility.PieceUtils;
 
 public class King implements PieceType {
 
-    private PieceUtils pu = new PieceUtils();
+    private final PieceUtils pu = new PieceUtils();
     private final static String name = "King";
 
-    public List<Box> possibleMoves(final Board b, final Box current, final Colour colour) {
-        
+    public List<Box> possibleMoves(final Board b, final Box current, final Colour colour) {        
         final int x = current.getX();
         final int y = current.getY();
         final List<Box> moves = new LinkedList<>();
@@ -52,7 +51,7 @@ public class King implements PieceType {
         }
         return moves;
     }
-
+    
     public String getName() {
         return name;
     }

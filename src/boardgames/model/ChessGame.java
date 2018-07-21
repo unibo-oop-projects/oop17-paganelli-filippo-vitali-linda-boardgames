@@ -42,9 +42,9 @@ public class ChessGame extends Game {
     @Override
     public void checkWinner(final Colour player) {
         if (player == Colour.White) {
-            this.kingB.isCheckMate();
+            this.kingB.isCheckMate(this.getLastPieceMoved());
         } else {
-            this.kingW.isCheckMate();
+            this.kingW.isCheckMate(this.getLastPieceMoved());
         }
     }
 }

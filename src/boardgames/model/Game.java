@@ -18,6 +18,7 @@ public abstract class Game {
     protected Player blackPlayer;
     private final List<GameView> observers;
     private Optional<Piece> lastPieceEated;
+    private Optional<Piece> lastPieceMoved;
     protected boolean timed = false;
     private boolean eated = false;
     
@@ -46,12 +47,10 @@ public abstract class Game {
                     //aggiorno il box precedente del pezzo spostato
                     currentPosition.setPiece(Optional.empty());
                     this.eated = true;
-                    //this.checkWinner(player);
                     return true;
                 } else {
                     currentPosition.setPiece(Optional.empty());
                     this.eated = false;
-                   // this.checkWinner(player);
                     return true;
                 }
             } else {
@@ -66,6 +65,8 @@ public abstract class Game {
     public void updateMove(final Piece pieceToMove, final Box newPosition) {
         pieceToMove.setBox(newPosition);
         board.getBox(newPosition.getX(), newPosition.getY()).setPiece(Optional.of(pieceToMove));
+        this.lastPieceMoved = Optional.of(pieceToMove);
+        this.checkWinner(pieceToMove.getColour());
         this.checkPromotion(pieceToMove, newPosition);
     }
 
@@ -114,6 +115,10 @@ public abstract class Game {
 
     public Piece getLastPieceEated() {
         return this.lastPieceEated.get();
+    }
+    
+    public Piece getLastPieceMoved() {
+        return this.lastPieceMoved.get();
     }
     
     public void attach(final GameView gv) {

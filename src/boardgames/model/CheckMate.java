@@ -9,7 +9,7 @@ public interface CheckMate {
 
     // ritorna true se il re è in scacco matto, quindi il giocatore 
     // avversario ha vinto. Altrimenti false
-    public boolean isCheckMate();
+    public boolean isCheckMate(final Piece lastPieceMoved);
     
     // ritorna le mosse che il re può fare per liberarsi dallo scacco
     public List<Box> getMustMovements();

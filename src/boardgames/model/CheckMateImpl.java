@@ -2,7 +2,6 @@ package boardgames.model;
 
 import java.util.LinkedList;
 import java.util.List;
-
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
@@ -17,8 +16,6 @@ public class CheckMateImpl implements CheckMate {
     private final Piece king;
     private final Player player;
     private final Player opponents;
-
-    private boolean simpleCheck = false;
     private List<GameView> observers;
     private List<Box> liberty;
     
@@ -38,31 +35,44 @@ public class CheckMateImpl implements CheckMate {
 
     public Piece getKing() {
         return this.king;
-    }  
+    }
 
-    public boolean isCheckMate() {
-        final List<Box> allMovesPossible = new LinkedList<>();      
-        final List<Box> kingPossibilities = this.king.possibleMoves(board);     
-        // inserisco nella lista tutte le mosse possibili dei pezzi dell'avversario
-        this.opponents.getPlayerPieces().stream().forEach(a -> allMovesPossible.addAll(a.possibleMoves(board)));      
-        // per ogni mossa possibile del re controllo se è contenuta in allMovesPossible:
-        //     - se sono contenute tutte vuol dire che è scacco matto
-        //     - basta una mossa non contenuta per indicare che il re non è sotto scacco (tale mossa verrà inserita 
-        //       nella lista delle mosse possibili per liberarsi dallo scacco semplice)
-        for (Box a : kingPossibilities) {
-            if (!allMovesPossible.contains(a)) {
-                this.liberty.add(a);
-            }
-        }
-        if (this.checkEat(allMovesPossible)) {
-            if (!liberty.isEmpty()) {
-                this.notifyCheck();
-                return false;
-            } else {
+    public boolean isCheckMate(final Piece lastPieceMoved) {
+        final List<Box> allPossibleMoves = new LinkedList<>();    
+        final List<Box> kingPM = this.king.possibleMoves(board);    
+        // inserisco in allMovesPossible tutte le mosse possibili dei pezzi dell'avversario
+        this.opponents.getPlayerPieces().forEach(a -> allPossibleMoves.addAll(a.possibleMoves(board)));       
+        //controllo se il pezzo appena mosso mette il re sotto scacco
+        if (lastPieceMoved.possibleMoves(board).contains(this.king.getBox())) {
+         // se tutte le mosse del re sono contenute in allPossibleMoves significa che
+         // il re è in scacco matto
+            if (allPossibleMoves.containsAll(kingPM)) {
                 this.notifyCheckMate();
                 return true;
+            } else {
+                Box initial = this.king.getBox();
+                for (Box e : kingPM) {
+                    
+                }
+                // altrimenti le mosse non contenute significano che il re è in scacco semplice ed è
+                // obbligato a fare quelle mosse per liberarsi
+                for (Box b : kingPM) {
+                    if (!allPossibleMoves.contains(b)) {
+                        this.liberty.add(b);
+                    }
+                }
             }
-        } 
+            if (this.liberty.isEmpty()) {
+                this.notifyCheckMate();
+                System.out.println("ciaone");
+                return true;
+            } else {
+                this.notifyCheck();
+                System.out.println("ciao");
+                this.liberty.forEach(a -> System.out.println(a.toString()));
+                return false;
+            }                   
+        }
         return false;
     }
 
@@ -87,16 +97,5 @@ public class CheckMateImpl implements CheckMate {
     @Override
     public void notifyCheck() {
         this.observers.forEach(a -> a.updateCheckStatus());
-    }
-    
-    // ritorna true se fra le mosse possibili di tutti i pezzi dell
-    // avversario ci sono mosse che possono mangiare il re
-    private boolean checkEat(final List<Box> moves) {
-        for (Box a : moves) {
-            if ((!a.isEmpty() && a.getPiece().get().equals(this.king)) || this.king.possibleMoves(board).contains(a)) {
-                return true;
-            }
-        }
-        return false;
     }
 }
