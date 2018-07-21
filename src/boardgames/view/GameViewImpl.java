@@ -58,6 +58,8 @@ import boardgames.model.board.Box;
 import boardgames.model.board.ChessBoard;
 import boardgames.model.piece.King;
 import boardgames.model.piece.Piece;
+import boardgames.model.piece.PieceType;
+import boardgames.model.piece.Queen;
 import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
 import boardgames.utility.Pair;
@@ -70,14 +72,13 @@ import boardgames.utility.Pair;
  * without time).
  */
 public class GameViewImpl implements GameView {
-
-    private static final double PERC_RESIZE_CONSOLE_WIDTH = 0.005;
-    private static final double PERC_RESIZE_CONSOLE_HEIGHT = 0.001;
+    private static final double PERC_RESIZE_CONSOLE_WIDTH = 0.07;
+    private static final double PERC_RESIZE_CONSOLE_HEIGHT = 0.34;
+    
     private static final double PERC_RESIZE_CHESSBOARD_SIDE = 0.6;
-    private static final double CONSOLE_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth()
-            * PERC_RESIZE_CONSOLE_WIDTH;
-    private static final double CONSOLE_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight()
-            * PERC_RESIZE_CONSOLE_HEIGHT;
+    
+    private static final double CONSOLE_DIM = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
+
     private static final int GRAVEYARD_DIM = (int) (Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 0.13);
     private static final double CHESSBOARD_SIDE = Toolkit.getDefaultToolkit().getScreenSize().getHeight()
             * PERC_RESIZE_CHESSBOARD_SIDE;
@@ -99,14 +100,6 @@ public class GameViewImpl implements GameView {
     private final JFrame myFrame = new JFrame(TITLE);
     final JPanel graveyardBlack = new JPanel();
     final JPanel graveyardWhite = new JPanel();
-
-    // private final JFrame popUpFrame = new JFrame();
-    /*
-     * A GridLayout is used to create a 8x8 JButton for the chessboard with two
-     * nested if-cycle
-     */
-    // private final JPanel gridPanel = new JPanel(new GridLayout(NUM_BUTTONS,
-    // NUM_BUTTONS));
 
     private GameControllerImpl controller;
     private BoardView boardView;
@@ -133,78 +126,77 @@ public class GameViewImpl implements GameView {
     @Override
     public final void drawGraphics() {
 
-        // !!!SWING PLUGIN!!!
         this.boardView.initBoardGrid(al);
 
         graveyardWhite.setBorder(new TitledBorder(GRAVEYARD_P1));
 
-        // graveyardWhite.setBackground(Color.white);
-
         graveyardBlack.setBorder(new TitledBorder(GRAVEYARD_P2));
-        // graveyardBlack.setBackground(Color.white);
 
-        /*
-         * A bottom JScrollPane for the game console, where the status of the game will
-         * be updated. It has a line-wrap method (="andata a capo automatica"), that
-         * spilts the sentence if too long. A vertical scrollbar will appear, if
-         * necessary, but an horizontal one will NEVER due to the wrap method.
-         */
-        final JTextArea console = new JTextArea((int) CONSOLE_WIDTH, (int) CONSOLE_HEIGHT);
-        console.setEditable(false);
-        console.setLineWrap(true);
-        console.setWrapStyleWord(true);
+//
+//        final JPanel console = new JPanel(new GridBagLayout());
+//       
+//        
+//        console.setBorder(new TitledBorder(STARTGAME_STATEMENT1));
+//        console.setEditable(false);
+//        console.setLineWrap(true);
+//        console.setWrapStyleWord(true);
 
-        console.setText(" " + STARTGAME_STATEMENT1 + "\n");
+//        console.setText(" " + STARTGAME_STATEMENT1 + "\n");
 
-        final JScrollPane consoleContainer = new JScrollPane(console);
+        final JScrollPane consoleContainer = new JScrollPane(new JLabel("ciao"));
         consoleContainer.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
+        consoleContainer.setBackground(Color.white);
+        GridBagConstraints gbc_scrollPane = new GridBagConstraints();
+        gbc_scrollPane.anchor = GridBagConstraints.WEST;
+//        gbc_scrollPane.fill = GridBagConstraints.VERTICAL;
+        gbc_scrollPane.insets = new Insets(0, 0, 0, 5);
+        gbc_scrollPane.gridx = 2;
+        gbc_scrollPane.gridy = 1;
+        consoleContainer.add(new JLabel("ciao"));
+        gbc_scrollPane.insets = new Insets(0, 0, 0, 5);
+        gbc_scrollPane.gridx = 2;
+        gbc_scrollPane.gridy = 3;
+        consoleContainer.add(new JLabel("ciao"));
 
-        /*
-         * A down-right edge EXIT button, to exit the current game and a down-right edge
-         * CANCEL button, to erase the last move
-         * 
-         * The dispose() method is used to stop ONLY the execution of the current
-         * JFrame. That won't shut all the GUI up, but the selected frame only. The
-         * method will also clean the OS and set all the closed frame's resources free.
-         * A new thread is instatiated below, each time the JFrame closes. That means,
-         * when it'll be open again, a new thread will be available to start. Otherwise,
-         * the thread will be marked as "STOPPED" or "INTERRUPTED" and an
-         * IllegalStateException will be thrown.
-         */
+//        console.setBackground(Color.white);
+//        final GridBagConstraints cnsst = new GridBagConstraints();
+//        cnsst.insets = new Insets(30, 20,40 , 60);
+//        cnsst.gridy = 0;
+//        cnsst.gridx = 0;
+//        JTextPane jtp = new JTextPane();
+//        jtp.setEditable(false);
+//        jtp.setBackground(null);
+//        jtp.setText("ciao");
+//        console.add(jtp);
+////        cnsst.gridy++;
+//        cnsst.gridx++;
+//        console.add(new JLabel("ciaoee"));
+////        cnsst.gridy++;
+//        cnsst.gridx++;
+//        console.add(new JLabel("ciaeo"));
+////        cnsst.gridy++;
+//        cnsst.gridx++;
+//        console.add(new JLabel("ciaeo"));
+//    
 
         final JButton exitButton = new JButton(EXIT_BUTTON);
 
         exitButton.addActionListener(jb -> System.exit(0));
 
-        /*
-         * A JPanel used for the game stopwatch (=cronometro). It contains a JLabel and
-         * a JTextArea in which the stopwatch thread is displayed
-         */
+  
         final JPanel stopwatchPanel = new JPanel(new GridLayout(2, 1));
         stopwatchArea.setOpaque(false); /* Set to make the background area invisible */
         stopwatchArea.setEditable(false);
         stopwatchPanel.add(new JLabel(MATCH_TIME));
         stopwatchPanel.add(stopwatchArea);
 
-        /*
-         * A central panel for all the game components (board, graveyards, console,
-         * stopwatch and button(s). The panel uses a GroupLayout
-         */
         final JPanel centralPanel = new JPanel();
         final GroupLayout centralPanelLayout = new GroupLayout(centralPanel);
         centralPanel.setLayout(centralPanelLayout);
         centralPanelLayout.setAutoCreateGaps(true); /* Gaps are auto-created between components */
         centralPanelLayout.setAutoCreateContainerGaps(true);
 
-        /*
-         * The layout uses two axis: the SequentialGroup places the object on an
-         * horizontal-parallel axis; the ParallelGroup places them on a vertical-
-         * parallel axis. The GroupLayout.Alignment it's used to align components with
-         * different dimensions. Each component has three size in the layout: the
-         * minimum, the preferred one and the maximum. Most of the components will be
-         * automatically resized. The Short.MAX_VALUE is used to make the component
-         * resize up to an infinite value. 0 means there's no minimum.
-         */
+  
         centralPanelLayout.setHorizontalGroup(centralPanelLayout.createSequentialGroup()
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addComponent(graveyardWhite, GroupLayout.PREFERRED_SIZE, GRAVEYARD_DIM,
@@ -212,7 +204,8 @@ public class GameViewImpl implements GameView {
                         .addComponent(stopwatchPanel, 0, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addComponent(this.boardView.getGridPanel(), 0, (int) CHESSBOARD_SIDE, Short.MAX_VALUE)
-                        .addComponent(consoleContainer))
+                        .addComponent(consoleContainer,GroupLayout.PREFERRED_SIZE,(int)(CONSOLE_DIM*PERC_RESIZE_CONSOLE_HEIGHT),
+                                GroupLayout.PREFERRED_SIZE))
                 .addGroup(centralPanelLayout
                         .createParallelGroup(GroupLayout.Alignment.CENTER).addComponent(graveyardBlack,
                                 GroupLayout.PREFERRED_SIZE, GRAVEYARD_DIM, GroupLayout.PREFERRED_SIZE)
@@ -230,7 +223,8 @@ public class GameViewImpl implements GameView {
                                         .addGroup(centralPanelLayout.createSequentialGroup()
                                                 .addGroup(centralPanelLayout
                                                         .createParallelGroup(GroupLayout.Alignment.TRAILING)
-                                                        .addComponent(consoleContainer)))
+                                                        .addComponent(consoleContainer,GroupLayout.PREFERRED_SIZE,(int)(CONSOLE_DIM*PERC_RESIZE_CONSOLE_WIDTH),
+                                                                GroupLayout.PREFERRED_SIZE)))
                                         .addComponent(stopwatchPanel, 0, GroupLayout.PREFERRED_SIZE,
                                                 GroupLayout.PREFERRED_SIZE)
                                         .addComponent(exitButton)));
@@ -247,16 +241,7 @@ public class GameViewImpl implements GameView {
 
         this.myFrame.setLocationRelativeTo(null); /* Sets the frame at the center of desktop */
 
-        /*
-         * Starts the stopwatch thread. Start() method is used because, otherwise, with
-         * run() method we won't create a new thread to use for the stopwatch; instead
-         * we will work on the main one (EDT). That means overlap: the application will
-         * likely cause an error. As I will "EXTENDS THREAD" the run() function will
-         * describe how the thread should work, but is start() that will make it
-         * actually works. This method creates a new control-flow: EDT can make each
-         * component work on its own, while I'm using a new thread to handle the
-         * stopwatch functions.
-         */
+
         stopwatchThread.start();
 
     }
@@ -317,11 +302,8 @@ public class GameViewImpl implements GameView {
      */
     @Override
     public void lightUpPossibleMoves(final JButton jb) {
-
         final List<Box> moves = controller.getPossibleMoves(boardView.getButtons().get(jb).getPiece());
-
         this.boardView.repaintBoard();
-
         boardView.getButtons().keySet().stream()
                 .filter(button -> moves.stream()
                         .anyMatch(box -> box.getPair().equals(boardView.getButtons().get(button).getPair())))
@@ -408,19 +390,34 @@ public class GameViewImpl implements GameView {
         final GridBagConstraints cnst = new GridBagConstraints();
         cnst.fill = GridBagConstraints.HORIZONTAL;
         cnst.gridy = 0;
-        panel.add(factory.createButton(e -> frame.dispose(), "Queen"), cnst);
+        panel.add(factory.createButton(e -> this.replaceAction(frame, "Queen"), "Queen"), cnst);
         cnst.gridy++;
-        panel.add(factory.createButton(e -> frame.dispose(), "Rook"), cnst);
+        panel.add(factory.createButton(e -> this.replaceAction(frame, "Rook"), "Rook"), cnst);
         cnst.gridy++;
-        panel.add(factory.createButton(e -> frame.dispose(), "Bishop"), cnst);
+        panel.add(factory.createButton(e -> this.replaceAction(frame, "Bishop"), "Bishop"), cnst);
         cnst.gridy++;
-        panel.add(factory.createButton(e -> frame.dispose(), "Knight"), cnst);
+        panel.add(factory.createButton(e -> this.replaceAction(frame,"Knight"), "Knight"), cnst);
 
         frame.add(panel);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
 
         // popUp con scelta pezzi da mettere nella posizione del pezzo che ci è arrivato
+    }
+    
+    private void replaceAction(final JFrame frame, String name) {
+//      controller.doPiecePromotion((Piece)queen);
+      this.replacePromotedPieceIcon(controller.pieceMovedTo().getPiece(), name );
+      frame.dispose();
+    }
+    
+    
+    private void replacePromotedPieceIcon(Optional<Piece> piece,String name) {
+        boardView.getButtons().keySet().stream()
+        .filter(jb-> boardView.getButtons().get(jb).equals(controller.pieceMovedTo()))
+        .findFirst().get()
+        .setIcon(boardView.resizeIcon(piece.get().getColour().toString(),name, 0.8));
+
     }
 
     /**

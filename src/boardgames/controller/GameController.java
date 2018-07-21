@@ -12,6 +12,7 @@ import boardgames.model.Player;
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
+import boardgames.model.piece.PieceType;
 
 /**
  * This interface model the controller responsible of the game that will be
@@ -33,6 +34,7 @@ public interface GameController {
     void movePieceTo(Box b);
 
     Board getGameBoard();
+    void doPiecePromotion(Piece upgraded);
     
     void setPieceToMove(Optional<Piece> p);
     void setPieceToEat(Optional<Piece> p);
@@ -66,14 +68,6 @@ public interface GameController {
      */
     public void changeTurn();
 
-    /*
-     * ritorna il giocatore indicato tramite il colore
-     * 
-     */
-    public Player getPlayer(Colour p);
-
-
-    public void setPlayer(Player p);
 
 }
 

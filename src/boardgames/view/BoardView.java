@@ -5,9 +5,13 @@ import java.awt.Color;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.event.ActionListener;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.IntStream;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -60,25 +64,16 @@ public abstract class BoardView {
      * @param numButtons 
      * @param al 
      */
-    public void initBoardGrid(final ActionListener al) {
-        //farlo con gli stream
-        for (int j = NUM_BUTTONS - 1; j >= 0; j--) {
-            for (int i = 0; i < NUM_BUTTONS; i++) {
-
-                final JButton jb = new JButton(/*i + "," + j*/);
-
-                this.setBoxesBackground(i, j, jb);
-
-                jb.addActionListener(al);
-
-                this.buttons.put(jb, this.controller.getGameBoard().getBox(i, j));
-
-                jb.setBorderPainted(false);
-
-                this.gridPanel.add(jb);
-            }
-
-        }
+    public void initBoardGrid(final ActionListener al) { 
+        IntStream.range(0, NUM_BUTTONS).boxed().sorted(Comparator.reverseOrder())
+        .forEach(i -> IntStream.range(0, NUM_BUTTONS).forEach(j -> {
+            final JButton jb = new JButton(/*j + "," + i*/);
+            this.setBoxesBackground(j, i, jb);
+            jb.addActionListener(al);
+            this.buttons.put(jb, this.controller.getGameBoard().getBox(j, i));
+            jb.setBorderPainted(false);
+            this.gridPanel.add(jb);
+        }));
     }
     /**
      * Method that repaint the board's color after every move.
@@ -100,7 +95,7 @@ public abstract class BoardView {
                .forEach(bj -> {
                    this.buttons.get(bj).setPiece(Optional.of(gamePiece));
 
-                   bj.setIcon(this.resizeIcon(gamePiece.getColour().toString(),gamePiece.getName(), PERC_RESIZE_ICON));
+                   bj.setIcon(this.resizeIcon(gamePiece.getColour().toString(), gamePiece.getName(), PERC_RESIZE_ICON));
 
                }));
     }
