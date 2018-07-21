@@ -1,4 +1,4 @@
-package boardgames.view;
+package boardgames.view.game;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -63,6 +63,9 @@ import boardgames.model.piece.Queen;
 import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
 import boardgames.utility.Pair;
+import boardgames.view.GameFrameFactory;
+import boardgames.view.PopUpFactory;
+import boardgames.view.board.BoardView;
 
 //SPOSTO QUEI METODI DI MOSSA ECC IN BOARDVIEW ?
 
@@ -74,9 +77,9 @@ import boardgames.utility.Pair;
 public class GameViewImpl implements GameView {
     private static final double PERC_RESIZE_CONSOLE_WIDTH = 0.07;
     private static final double PERC_RESIZE_CONSOLE_HEIGHT = 0.34;
-    
+
     private static final double PERC_RESIZE_CHESSBOARD_SIDE = 0.6;
-    
+
     private static final double CONSOLE_DIM = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
 
     private static final int GRAVEYARD_DIM = (int) (Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 0.13);
@@ -98,16 +101,16 @@ public class GameViewImpl implements GameView {
     private StopwatchImplThread stopwatchThread = new StopwatchImplThread();
 
     private final JFrame myFrame = new JFrame(TITLE);
-    final JPanel graveyardBlack = new JPanel();
-    final JPanel graveyardWhite = new JPanel();
+    private final JPanel graveyardBlack = new JPanel();
+    private final JPanel graveyardWhite = new JPanel();
 
     private GameControllerImpl controller;
     private BoardView boardView;
-    final ActionListener al;
+    private final ActionListener al;
 
     /**
-     * @param c
-     * @param bv
+     * @param c 
+     * @param bv 
      */
     public GameViewImpl(final GameControllerImpl c, final BoardView bv) {
 
@@ -132,23 +135,23 @@ public class GameViewImpl implements GameView {
 
         graveyardBlack.setBorder(new TitledBorder(GRAVEYARD_P2));
 
-//
-//        final JPanel console = new JPanel(new GridBagLayout());
-//       
-//        
-//        console.setBorder(new TitledBorder(STARTGAME_STATEMENT1));
-//        console.setEditable(false);
-//        console.setLineWrap(true);
-//        console.setWrapStyleWord(true);
+        //
+        // final JPanel console = new JPanel(new GridBagLayout());
+        //
+        //
+        // console.setBorder(new TitledBorder(STARTGAME_STATEMENT1));
+        // console.setEditable(false);
+        // console.setLineWrap(true);
+        // console.setWrapStyleWord(true);
 
-//        console.setText(" " + STARTGAME_STATEMENT1 + "\n");
+        // console.setText(" " + STARTGAME_STATEMENT1 + "\n");
 
         final JScrollPane consoleContainer = new JScrollPane(new JLabel("ciao"));
         consoleContainer.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
         consoleContainer.setBackground(Color.white);
         GridBagConstraints gbc_scrollPane = new GridBagConstraints();
         gbc_scrollPane.anchor = GridBagConstraints.WEST;
-//        gbc_scrollPane.fill = GridBagConstraints.VERTICAL;
+        // gbc_scrollPane.fill = GridBagConstraints.VERTICAL;
         gbc_scrollPane.insets = new Insets(0, 0, 0, 5);
         gbc_scrollPane.gridx = 2;
         gbc_scrollPane.gridy = 1;
@@ -158,32 +161,10 @@ public class GameViewImpl implements GameView {
         gbc_scrollPane.gridy = 3;
         consoleContainer.add(new JLabel("ciao"));
 
-//        console.setBackground(Color.white);
-//        final GridBagConstraints cnsst = new GridBagConstraints();
-//        cnsst.insets = new Insets(30, 20,40 , 60);
-//        cnsst.gridy = 0;
-//        cnsst.gridx = 0;
-//        JTextPane jtp = new JTextPane();
-//        jtp.setEditable(false);
-//        jtp.setBackground(null);
-//        jtp.setText("ciao");
-//        console.add(jtp);
-////        cnsst.gridy++;
-//        cnsst.gridx++;
-//        console.add(new JLabel("ciaoee"));
-////        cnsst.gridy++;
-//        cnsst.gridx++;
-//        console.add(new JLabel("ciaeo"));
-////        cnsst.gridy++;
-//        cnsst.gridx++;
-//        console.add(new JLabel("ciaeo"));
-//    
-
         final JButton exitButton = new JButton(EXIT_BUTTON);
 
         exitButton.addActionListener(jb -> System.exit(0));
 
-  
         final JPanel stopwatchPanel = new JPanel(new GridLayout(2, 1));
         stopwatchArea.setOpaque(false); /* Set to make the background area invisible */
         stopwatchArea.setEditable(false);
@@ -196,7 +177,6 @@ public class GameViewImpl implements GameView {
         centralPanelLayout.setAutoCreateGaps(true); /* Gaps are auto-created between components */
         centralPanelLayout.setAutoCreateContainerGaps(true);
 
-  
         centralPanelLayout.setHorizontalGroup(centralPanelLayout.createSequentialGroup()
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addComponent(graveyardWhite, GroupLayout.PREFERRED_SIZE, GRAVEYARD_DIM,
@@ -204,30 +184,26 @@ public class GameViewImpl implements GameView {
                         .addComponent(stopwatchPanel, 0, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addComponent(this.boardView.getGridPanel(), 0, (int) CHESSBOARD_SIDE, Short.MAX_VALUE)
-                        .addComponent(consoleContainer,GroupLayout.PREFERRED_SIZE,(int)(CONSOLE_DIM*PERC_RESIZE_CONSOLE_HEIGHT),
-                                GroupLayout.PREFERRED_SIZE))
+                        .addComponent(consoleContainer, GroupLayout.PREFERRED_SIZE,
+                                (int) (CONSOLE_DIM * PERC_RESIZE_CONSOLE_HEIGHT), GroupLayout.PREFERRED_SIZE))
                 .addGroup(centralPanelLayout
                         .createParallelGroup(GroupLayout.Alignment.CENTER).addComponent(graveyardBlack,
                                 GroupLayout.PREFERRED_SIZE, GRAVEYARD_DIM, GroupLayout.PREFERRED_SIZE)
                         .addComponent(exitButton)));
 
-        centralPanelLayout
-                .setVerticalGroup(
-                        centralPanelLayout.createSequentialGroup()
-                                .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
-                                        .addComponent(graveyardWhite)
-                                        .addComponent(this.boardView.getGridPanel(), 0, (int) CHESSBOARD_SIDE,
-                                                Short.MAX_VALUE)
-                                        .addComponent(graveyardBlack))
-                                .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
-                                        .addGroup(centralPanelLayout.createSequentialGroup()
-                                                .addGroup(centralPanelLayout
-                                                        .createParallelGroup(GroupLayout.Alignment.TRAILING)
-                                                        .addComponent(consoleContainer,GroupLayout.PREFERRED_SIZE,(int)(CONSOLE_DIM*PERC_RESIZE_CONSOLE_WIDTH),
-                                                                GroupLayout.PREFERRED_SIZE)))
-                                        .addComponent(stopwatchPanel, 0, GroupLayout.PREFERRED_SIZE,
-                                                GroupLayout.PREFERRED_SIZE)
-                                        .addComponent(exitButton)));
+        centralPanelLayout.setVerticalGroup(centralPanelLayout.createSequentialGroup()
+                .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
+                        .addComponent(graveyardWhite)
+                        .addComponent(this.boardView.getGridPanel(), 0, (int) CHESSBOARD_SIDE, Short.MAX_VALUE)
+                        .addComponent(graveyardBlack))
+                .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
+                        .addGroup(centralPanelLayout.createSequentialGroup()
+                                .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.TRAILING)
+                                        .addComponent(consoleContainer, GroupLayout.PREFERRED_SIZE,
+                                                (int) (CONSOLE_DIM * PERC_RESIZE_CONSOLE_WIDTH),
+                                                GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(stopwatchPanel, 0, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE)
+                        .addComponent(exitButton)));
 
         /* The main frame for both games */
         this.myFrame.getContentPane().add(centralPanel);
@@ -240,7 +216,6 @@ public class GameViewImpl implements GameView {
         this.boardView.arrangeInitPiecesIcon();
 
         this.myFrame.setLocationRelativeTo(null); /* Sets the frame at the center of desktop */
-
 
         stopwatchThread.start();
 
@@ -317,7 +292,7 @@ public class GameViewImpl implements GameView {
      * This method updates the view of the Stopwatch, using the information taken
      * from the model. It has been made static to become thread-safe.
      * 
-     * @param stopwatchTime
+     * @param stopwatchTime 
      */
     public static void updateGUI(final String stopwatchTime) {
         stopwatchArea.setText(stopwatchTime);
@@ -348,7 +323,7 @@ public class GameViewImpl implements GameView {
 
     @Override
     public void updateCheckStatus() {
-        final PopUpFactory factory = new SimplePopUpFactory();
+        final GameFrameFactory factory = new PopUpFactory();
         final JFrame frame = factory.createFrame("King under check");
         final JPanel panel = factory.cratePanel("King " + "color " + " is under check");
         final GridBagConstraints cnst = new GridBagConstraints();
@@ -364,7 +339,7 @@ public class GameViewImpl implements GameView {
 
     @Override
     public void updateCheckMateStatus() {
-        final PopUpFactory factory = new SimplePopUpFactory();
+        final GameFrameFactory factory = new PopUpFactory();
         final JFrame frame = factory.createFrame("The match is over");
         final JPanel panel = factory.cratePanel("The winner is: ");
 
@@ -383,7 +358,7 @@ public class GameViewImpl implements GameView {
 
     @Override
     public void updatePromotionStatus() {
-        final PopUpFactory factory = new SimplePopUpFactory();
+        final GameFrameFactory factory = new PopUpFactory();
         final JFrame frame = factory.createFrame("Select Piece");
         final JPanel panel = factory.cratePanel("Please select the piece to replace with");
 
@@ -396,7 +371,7 @@ public class GameViewImpl implements GameView {
         cnst.gridy++;
         panel.add(factory.createButton(e -> this.replaceAction(frame, "Bishop"), "Bishop"), cnst);
         cnst.gridy++;
-        panel.add(factory.createButton(e -> this.replaceAction(frame,"Knight"), "Knight"), cnst);
+        panel.add(factory.createButton(e -> this.replaceAction(frame, "Knight"), "Knight"), cnst);
 
         frame.add(panel);
         frame.setLocationRelativeTo(null);
@@ -404,19 +379,17 @@ public class GameViewImpl implements GameView {
 
         // popUp con scelta pezzi da mettere nella posizione del pezzo che ci è arrivato
     }
-    
-    private void replaceAction(final JFrame frame, String name) {
-//      controller.doPiecePromotion((Piece)queen);
-      this.replacePromotedPieceIcon(controller.pieceMovedTo().getPiece(), name );
-      frame.dispose();
+
+    private void replaceAction(final JFrame frame, final String name) {
+        // controller.doPiecePromotion((Piece)queen);
+        this.replacePromotedPieceIcon(controller.pieceMovedTo().getPiece(), name);
+        frame.dispose();
     }
-    
-    
-    private void replacePromotedPieceIcon(Optional<Piece> piece,String name) {
+
+    private void replacePromotedPieceIcon(final Optional<Piece> piece, final String name) {
         boardView.getButtons().keySet().stream()
-        .filter(jb-> boardView.getButtons().get(jb).equals(controller.pieceMovedTo()))
-        .findFirst().get()
-        .setIcon(boardView.resizeIcon(piece.get().getColour().toString(),name, 0.8));
+                .filter(jb -> boardView.getButtons().get(jb).equals(controller.pieceMovedTo())).findFirst().get()
+                .setIcon(boardView.resizeIcon(piece.get().getColour().toString(), name, 0.8));
 
     }
 

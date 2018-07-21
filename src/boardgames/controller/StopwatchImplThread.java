@@ -4,7 +4,7 @@ import javax.swing.SwingUtilities;
 
 import boardgames.model.stopwatch.MatchTimeImpl;
 import boardgames.model.stopwatch.StopwatchImpl;
-import boardgames.view.GameViewImpl;
+import boardgames.view.game.GameViewImpl;
 
 public class StopwatchImplThread extends Thread {
     

@@ -15,11 +15,11 @@ import boardgames.model.piece.Piece;
 import boardgames.model.piece.PieceType;
 import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
-import boardgames.view.BoardView;
-import boardgames.view.CheckersBoardView;
-import boardgames.view.ChessBoardView;
-import boardgames.view.GameView;
-import boardgames.view.GameViewImpl;
+import boardgames.view.board.BoardView;
+import boardgames.view.board.CheckersBoardView;
+import boardgames.view.board.ChessBoardView;
+import boardgames.view.game.GameView;
+import boardgames.view.game.GameViewImpl;
 
 /**
  * This class implement the controller responsible of the game that will be

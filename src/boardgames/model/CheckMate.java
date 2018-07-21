@@ -3,7 +3,7 @@ package boardgames.model;
 import java.util.List;
 import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
-import boardgames.view.GameViewImpl;
+import boardgames.view.game.GameViewImpl;
 
 public interface CheckMate {
 

@@ -7,7 +7,7 @@ import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
 import boardgames.utility.Colour;
-import boardgames.view.GameView;
+import boardgames.view.game.GameView;
 
 public abstract class Game {
 

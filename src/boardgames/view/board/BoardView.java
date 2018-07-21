@@ -1,4 +1,4 @@
-package boardgames.view;
+package boardgames.view.board;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -103,12 +103,9 @@ public abstract class BoardView {
     /**
      * Set the colors of the board that are inverse for checkers and chess.
      * 
-     * @param i
-     *            first coordinate
-     * @param j
-     *            second coordinate
-     * @param jb
-     *            button to color
+     * @param i  first coordinate
+     * @param j  second coordinate
+     * @param jb button to color
      */
     private void setBoxesBackground(final int i, final int j, final JButton jb) {
         if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {

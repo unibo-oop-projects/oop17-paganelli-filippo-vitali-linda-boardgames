@@ -1,4 +1,4 @@
-package boardgames.view;
+package boardgames.view.game;
 
 import java.util.Map;
 
