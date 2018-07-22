@@ -34,7 +34,7 @@ public interface GameController {
     void movePieceTo(Box b);
 
     Board getGameBoard();
-    void doPiecePromotion(Piece upgraded);
+    void doPiecePromotion(String upgraded);
     
     void setPieceToMove(Optional<Piece> p);
     void setPieceToEat(Optional<Piece> p);

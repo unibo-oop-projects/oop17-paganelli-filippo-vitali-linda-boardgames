@@ -152,7 +152,7 @@ public final class GameControllerImpl implements GameController {
     }
 
     @Override
-    public void doPiecePromotion(Piece upgraded) {//optional
+    public void doPiecePromotion(String upgraded) {
         model.promotion(turn, selectedPiece.get(), upgraded);
     }
 

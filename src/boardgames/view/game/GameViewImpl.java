@@ -381,7 +381,7 @@ public class GameViewImpl implements GameView {
     }
 
     private void replaceAction(final JFrame frame, final String name) {
-        // controller.doPiecePromotion((Piece)queen);
+        controller.doPiecePromotion(name);
         this.replacePromotedPieceIcon(controller.pieceMovedTo().getPiece(), name);
         frame.dispose();
     }
