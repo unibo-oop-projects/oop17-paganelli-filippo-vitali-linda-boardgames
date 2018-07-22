@@ -56,4 +56,5 @@ public interface GameView {
      */
     void updatePromotionStatus();
 
+
 }

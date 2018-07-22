@@ -37,7 +37,10 @@ public final class GameControllerImpl implements GameController {
     private Box pieceMovedTo;
     private Board modelBoard;
     private BoardView boardView;
+    private GameStopwatch gTime;
     private Colour turn;
+//    private GameTime gameTime = new GameTime();
+
 
     private GameControllerImpl() {
         this.turn = Colour.White;
@@ -65,6 +68,11 @@ public final class GameControllerImpl implements GameController {
 
         this.gView.drawGraphics();
         this.model.attach(this.gView);
+        this.gTime = new GameStopwatch();
+        this.gTime.start();
+        
+//        gView.showTimer
+//        gameTime.start();
 
     }
 
