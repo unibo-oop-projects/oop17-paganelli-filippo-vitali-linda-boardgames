@@ -5,6 +5,7 @@ import boardgames.model.board.ChessBoard;
 import boardgames.model.piece.Piece;
 import boardgames.utility.AllChessPieces;
 import boardgames.utility.Colour;
+import boardgames.view.game.GameView;
 
 public class ChessGame extends Game {
 
@@ -24,6 +25,10 @@ public class ChessGame extends Game {
         this.blackPlayer = new PlayerImpl(Colour.Black, board);
         this.kingW = new CheckMateImpl(this, this.board.getBox(WHITE_KING_X, WHITE_KING_Y).getPiece().get(), this.whitePlayer);
         this.kingB = new CheckMateImpl(this, this.board.getBox(BLACK_KING_X, BLACK_KING_Y).getPiece().get(), this.blackPlayer);
+        for (GameView gv : this.getObservers()) {
+            this.kingB.attach(gv);
+            this.kingW.attach(gv);
+        }
     }
 
     public void checkPromotion(final Piece pieceToMove, final Box newPosition) {

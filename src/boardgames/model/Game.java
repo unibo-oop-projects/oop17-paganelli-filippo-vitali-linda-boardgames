@@ -134,4 +134,8 @@ public abstract class Game {
     public void attach(final GameView gv) {
         this.observers.add(gv);
     }
+    
+    protected List<GameView> getObservers() {
+        return this.observers;
+    }
 }
