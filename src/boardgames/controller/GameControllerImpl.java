@@ -135,7 +135,7 @@ public final class GameControllerImpl implements GameController {
                 this.pieceMovedTo = b;
                 setPieceToMove(Optional.empty());
                 setPieceToEat(Optional.empty());
-                
+
             }
         }
     }
@@ -153,7 +153,8 @@ public final class GameControllerImpl implements GameController {
 
     @Override
     public void doPiecePromotion(String upgraded) {
-        model.promotion(turn, selectedPiece.get(), upgraded);
+
+        model.promotion(pieceMovedTo.getPiece().get().getColour(), pieceMovedTo.getPiece().get(), upgraded);
     }
 
 public Box pieceMovedTo() {
