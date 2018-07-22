@@ -88,6 +88,7 @@ public class GameViewImpl implements GameView {
     private static final double PERC_RESIZE_GRAVEYARD_ICON = 0.4;
 
     private static final String TITLE = "BoardsGames";
+    private final static String newline = "\n";
 
     private static final String EXIT_BUTTON = "Exit";
     private static final String GRAVEYARD_P1 = "White Graveyard";
@@ -103,6 +104,7 @@ public class GameViewImpl implements GameView {
     private final JFrame myFrame = new JFrame(TITLE);
     private final JPanel graveyardBlack = new JPanel();
     private final JPanel graveyardWhite = new JPanel();
+    final JTextArea console = new JTextArea();
 
     private GameControllerImpl controller;
     private BoardView boardView;
@@ -135,31 +137,13 @@ public class GameViewImpl implements GameView {
 
         graveyardBlack.setBorder(new TitledBorder(GRAVEYARD_P2));
 
-        //
-        // final JPanel console = new JPanel(new GridBagLayout());
-        //
-        //
-        // console.setBorder(new TitledBorder(STARTGAME_STATEMENT1));
-        // console.setEditable(false);
-        // console.setLineWrap(true);
-        // console.setWrapStyleWord(true);
 
-        // console.setText(" " + STARTGAME_STATEMENT1 + "\n");
+        console.setEditable(false);
+        final JScrollPane consoleContainer = new JScrollPane(console);
+//        consoleContainer.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
+        console.setBorder(new TitledBorder(STARTGAME_STATEMENT1));
+        
 
-        final JScrollPane consoleContainer = new JScrollPane(new JLabel("ciao"));
-        consoleContainer.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
-        consoleContainer.setBackground(Color.white);
-        GridBagConstraints gbc_scrollPane = new GridBagConstraints();
-        gbc_scrollPane.anchor = GridBagConstraints.WEST;
-        // gbc_scrollPane.fill = GridBagConstraints.VERTICAL;
-        gbc_scrollPane.insets = new Insets(0, 0, 0, 5);
-        gbc_scrollPane.gridx = 2;
-        gbc_scrollPane.gridy = 1;
-        consoleContainer.add(new JLabel("ciao"));
-        gbc_scrollPane.insets = new Insets(0, 0, 0, 5);
-        gbc_scrollPane.gridx = 2;
-        gbc_scrollPane.gridy = 3;
-        consoleContainer.add(new JLabel("ciao"));
 
         final JButton exitButton = new JButton(EXIT_BUTTON);
 
@@ -228,7 +212,8 @@ public class GameViewImpl implements GameView {
      */
     @Override
     public void drawMove(final Box from, final Box to, final boolean isEated) {
-        System.out.println("drawMoves: " + " From: " + from + " To: " + to);
+//        System.out.println("drawMoves: " + " From: " + from + " To: " + to);
+        console.append("drawMoves: " + " From: " + from + " To: " + to + newline);
 
         for (final JButton arrivalButton : boardView.getButtons().keySet()) {
             if (boardView.getButtons().get(arrivalButton).equals(to)) {
@@ -257,7 +242,8 @@ public class GameViewImpl implements GameView {
                 && controller.getPossibleMoves(controller.getPieceToMove())
                         .contains(boardView.getButtons().get(b).getPiece().get().getBox())) {
 
-            System.out.println(controller.getPieceToMove() + " mangia " + boardView.getButtons().get(b).getPiece());
+//            System.out.println(controller.getPieceToMove() + " mangia " + boardView.getButtons().get(b).getPiece());
+            console.append(controller.getPieceToMove() + " mangia " + boardView.getButtons().get(b).getPiece() + newline);
 
             controller.setPieceToEat(boardView.getButtons().get(b).getPiece());
             controller.movePieceTo(boardView.getButtons().get(b));

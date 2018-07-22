@@ -15,7 +15,7 @@ public class ChessGame extends Game {
     private final static int BLACK_KING_Y = 7;  
     private final CheckMateImpl kingW;
     private final CheckMateImpl kingB;
-    
+
     public ChessGame(final boolean isTimed) {
         super();
         this.board.setBoardType(new ChessBoard());
