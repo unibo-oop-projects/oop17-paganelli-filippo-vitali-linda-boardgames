@@ -20,7 +20,7 @@ public abstract class Game {
     protected Board board;
     protected Player whitePlayer;
     protected Player blackPlayer;
-    private final List<GameView> observers;
+    protected final List<GameView> observers;
     private Optional<Piece> lastPieceEated;
     private Optional<Piece> lastPieceMoved;
     protected boolean timed = false;
