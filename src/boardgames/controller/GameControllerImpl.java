@@ -12,13 +12,14 @@ import boardgames.model.Player;
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
+import boardgames.model.piece.PieceType;
 import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
-import boardgames.view.BoardView;
-import boardgames.view.CheckersBoardView;
-import boardgames.view.ChessBoardView;
-import boardgames.view.GameView;
-import boardgames.view.GameViewImpl;
+import boardgames.view.board.BoardView;
+import boardgames.view.board.CheckersBoardView;
+import boardgames.view.board.ChessBoardView;
+import boardgames.view.game.GameView;
+import boardgames.view.game.GameViewImpl;
 
 /**
  * This class implement the controller responsible of the game that will be
@@ -33,7 +34,7 @@ public final class GameControllerImpl implements GameController {
     private Game model;
     private GameView gView;
     private Optional<Piece> selectedPiece;
-    private Optional<Piece> pieceToEat;
+    private Box pieceMovedTo;
     private Board modelBoard;
     private BoardView boardView;
     private Colour turn;
@@ -41,7 +42,7 @@ public final class GameControllerImpl implements GameController {
     private GameControllerImpl() {
         this.turn = Colour.White;
         this.selectedPiece = Optional.empty();
-        this.pieceToEat = Optional.empty();
+        this.pieceMovedTo = null;
     }
 
     public static GameControllerImpl getGameControllerImpl() {
@@ -61,7 +62,9 @@ public final class GameControllerImpl implements GameController {
         }
         this.modelBoard = model.getBoard();
         this.gView = new GameViewImpl(this, this.boardView);
+    
         this.gView.drawGraphics();
+        this.model.attach(this.gView);
        
     }
 
@@ -96,13 +99,15 @@ public final class GameControllerImpl implements GameController {
 
     @Override
     public void setPieceToEat(final Optional<Piece> p) {
-        this.pieceToEat = p;
+//        this.pieceMovedTo = p;
 
     }
 
     @Override
     public Optional<Piece> getEatedPiece() {
         return Optional.of(model.getLastPieceEated());
+        
+        
     }
 
     @Override
@@ -127,8 +132,10 @@ public final class GameControllerImpl implements GameController {
 
                 model.updateMove(selectedPiece.get(), b);
                 this.changeTurn();
+                this.pieceMovedTo = b;
                 setPieceToMove(Optional.empty());
                 setPieceToEat(Optional.empty());
+                
             }
         }
     }
@@ -145,18 +152,13 @@ public final class GameControllerImpl implements GameController {
     }
 
     @Override
-    public Player getPlayer(final Colour p) {
-        // TODO Auto-generated method stub
-        return null;
+    public void doPiecePromotion(Piece upgraded) {//optional
+        model.promotion(turn, selectedPiece.get(), upgraded);
     }
 
-    @Override
-    public void setPlayer(final Player p) {
-        // TODO Auto-generated method stub
-
-    }
-
-
+public Box pieceMovedTo() {
+    return this.pieceMovedTo;
+}
 
 
 }

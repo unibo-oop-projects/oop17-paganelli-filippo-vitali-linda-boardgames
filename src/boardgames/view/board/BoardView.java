@@ -1,13 +1,17 @@
-package boardgames.view;
+package boardgames.view.board;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.event.ActionListener;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.IntStream;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -24,6 +28,7 @@ public abstract class BoardView {
     private static final Integer RGB1 = 11435303;
     private static final Integer RGB2 = 13483421;
     private static final int NUM_BUTTONS = 8;
+    private static final double PERC_RESIZE_ICON = 0.8;
     private final JPanel gridPanel;
     private final Map<JButton, Box> buttons;
     final GameControllerImpl controller;
@@ -59,25 +64,16 @@ public abstract class BoardView {
      * @param numButtons 
      * @param al 
      */
-    public void initBoardGrid(final ActionListener al) {
-        //farlo con gli stream
-        for (int j = NUM_BUTTONS - 1; j >= 0; j--) {
-            for (int i = 0; i < NUM_BUTTONS; i++) {
-
-                final JButton jb = new JButton(/*i + "," + j*/);
-
-                this.setBoxesBackground(i, j, jb);
-
-                jb.addActionListener(al);
-
-                this.buttons.put(jb, this.controller.getGameBoard().getBox(i, j));
-
-                jb.setBorderPainted(false);
-
-                this.gridPanel.add(jb);
-            }
-
-        }
+    public void initBoardGrid(final ActionListener al) { 
+        IntStream.range(0, NUM_BUTTONS).boxed().sorted(Comparator.reverseOrder())
+        .forEach(i -> IntStream.range(0, NUM_BUTTONS).forEach(j -> {
+            final JButton jb = new JButton(/*j + "," + i*/);
+            this.setBoxesBackground(j, i, jb);
+            jb.addActionListener(al);
+            this.buttons.put(jb, this.controller.getGameBoard().getBox(j, i));
+            jb.setBorderPainted(false);
+            this.gridPanel.add(jb);
+        }));
     }
     /**
      * Method that repaint the board's color after every move.
@@ -99,23 +95,17 @@ public abstract class BoardView {
                .forEach(bj -> {
                    this.buttons.get(bj).setPiece(Optional.of(gamePiece));
 
-                   ImageIcon ia = new ImageIcon(BoardView.class.getResource(
-                           "/images/" + gamePiece.getColour().toString() + gamePiece.getName() + this.nameIconExtension()));
-                   bj.setIcon(this.resizeIcon(ia));
+                   bj.setIcon(this.resizeIcon(gamePiece.getColour().toString(), gamePiece.getName(), PERC_RESIZE_ICON));
 
                }));
-
     }
 
     /**
      * Set the colors of the board that are inverse for checkers and chess.
      * 
-     * @param i
-     *            first coordinate
-     * @param j
-     *            second coordinate
-     * @param jb
-     *            button to color
+     * @param i  first coordinate
+     * @param j  second coordinate
+     * @param jb button to color
      */
     private void setBoxesBackground(final int i, final int j, final JButton jb) {
         if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
@@ -125,15 +115,16 @@ public abstract class BoardView {
         }
     }
 
-    private ImageIcon resizeIcon(ImageIcon ii) {
+    public ImageIcon resizeIcon(String color, String name, double perc) {
+        ImageIcon ia = new ImageIcon(BoardView.class.getResource("/images/" + color + name + this.nameIconExtension()));
         JButton bj = buttons.keySet().stream().findFirst().get();
-        Image resizableImage = ii.getImage();
-        ImageIcon im = new ImageIcon(resizableImage.getScaledInstance((int) (bj.getSize().getWidth() * 0.8),
-                (int) (bj.getSize().getHeight() * 0.8), Image.SCALE_SMOOTH));
+        Image resizableImage = ia.getImage();
+        ImageIcon im = new ImageIcon(resizableImage.getScaledInstance((int) (bj.getSize().getWidth() * perc),
+                (int) (bj.getSize().getHeight() * perc), Image.SCALE_SMOOTH));
         return im;
 
     }
-    
+
     /**
      * @return the string piece of the icon name that specifies the name and its extension
      */
@@ -146,7 +137,7 @@ public abstract class BoardView {
      */
     abstract Color getFirstBoxColor();
 
-   
+
     /**
      * @return the second color that will be put as a background on the button,
      * since the checkerboard and chessboard colors are reversed

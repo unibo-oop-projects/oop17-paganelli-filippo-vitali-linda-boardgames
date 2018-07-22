@@ -2,9 +2,9 @@
 package boardgames.applauncher;
 
 import boardgames.controller.GameControllerImpl;
-import boardgames.view.GameViewImpl;
 import boardgames.view.MenuView;
 import boardgames.view.MenuViewImpl;
+import boardgames.view.game.GameViewImpl;
 
 /**
  * Class that starts the game.

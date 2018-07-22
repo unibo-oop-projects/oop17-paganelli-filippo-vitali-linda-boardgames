@@ -1,4 +1,4 @@
-package boardgames.view;
+package boardgames.view.board;
 
 import java.awt.Color;
 import java.net.URL;
