@@ -55,6 +55,7 @@ public interface GameView {
      * 
      */
     void updatePromotionStatus();
-
+    
+    public void setTimerPanelVisible();
 
 }

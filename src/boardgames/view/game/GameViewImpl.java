@@ -104,6 +104,7 @@ public class GameViewImpl implements GameView {
     private final JPanel graveyardBlack = new JPanel();
     private final JPanel graveyardWhite = new JPanel();
     private final JTextArea console = new JTextArea();
+    final JPanel stopwatchPanel = new JPanel();
 
     private GameControllerImpl controller;
     private BoardView boardView;
@@ -145,11 +146,12 @@ public class GameViewImpl implements GameView {
 
         exitButton.addActionListener(jb -> System.exit(0));
 
-        final JPanel stopwatchPanel = new JPanel();
+ 
         timerArea.setOpaque(false); /* Set to make the background area invisible */
         timerArea.setEditable(false);
         stopwatchPanel.add(new JLabel(MATCH_TIME));
         stopwatchPanel.add(timerArea);
+        stopwatchPanel.setVisible(false);
 
         
         final JPanel centralPanel = new JPanel();
@@ -390,8 +392,8 @@ public class GameViewImpl implements GameView {
 
 
    
-    public static void increaseTimer() {
-        
+    public void setTimerPanelVisible() {
+        this.stopwatchPanel.setVisible(true);
     }
 
 }

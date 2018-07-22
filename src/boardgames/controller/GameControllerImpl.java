@@ -39,7 +39,7 @@ public final class GameControllerImpl implements GameController {
     private BoardView boardView;
     private GameStopwatch gTime;
     private Colour turn;
-//    private GameTime gameTime = new GameTime();
+
 
 
     private GameControllerImpl() {
@@ -56,6 +56,7 @@ public final class GameControllerImpl implements GameController {
     public void setGameConfiguration(final BoardGame game, final boolean isTimed) {
         this.gameType = game;
         this.isTimed = isTimed;
+        
         if (this.gameType.equals(BoardGame.CHESS)) {
             this.model = new ChessGame(false);
             this.boardView = new ChessBoardView(this);
@@ -63,16 +64,18 @@ public final class GameControllerImpl implements GameController {
             this.model = new CheckersGame();
             this.boardView = new CheckersBoardView(this);
         }
+        
         this.modelBoard = model.getBoard();
         this.gView = new GameViewImpl(this, this.boardView);
-
         this.gView.drawGraphics();
         this.model.attach(this.gView);
-        this.gTime = new GameStopwatch();
-        this.gTime.start();
         
-//        gView.showTimer
-//        gameTime.start();
+        if (isTimed) {
+            this.gTime = new GameStopwatch();
+            this.gTime.start();
+            this.gView.setTimerPanelVisible();
+            
+        }
 
     }
 
