@@ -62,10 +62,10 @@ public final class GameControllerImpl implements GameController {
         }
         this.modelBoard = model.getBoard();
         this.gView = new GameViewImpl(this, this.boardView);
-    
+
         this.gView.drawGraphics();
         this.model.attach(this.gView);
-       
+
     }
 
     @Override
