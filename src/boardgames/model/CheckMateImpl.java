@@ -39,21 +39,19 @@ public class CheckMateImpl implements CheckMate {
 
     public boolean isCheckMate(final Piece lastPieceMoved) {
         final List<Box> allPossibleMoves = new LinkedList<>();    
-        final List<Box> kingPM = this.king.possibleMoves(board);    
+        final List<Box> kingPM = this.king.possibleMoves(board);
+        kingPM.forEach(a -> System.out.println(a.toString()));
         // inserisco in allMovesPossible tutte le mosse possibili dei pezzi dell'avversario
         this.opponents.getPlayerPieces().forEach(a -> allPossibleMoves.addAll(a.possibleMoves(board)));       
         //controllo se il pezzo appena mosso mette il re sotto scacco
         if (lastPieceMoved.possibleMoves(board).contains(this.king.getBox())) {
          // se tutte le mosse del re sono contenute in allPossibleMoves significa che
          // il re è in scacco matto
-            if (allPossibleMoves.containsAll(kingPM)) {
+            if (allPossibleMoves.containsAll(kingPM)) {                 //MANCA CHECK SU MOSSA DEL RE NEL CASO MANGI
                 this.notifyCheckMate();
+                System.out.println("ciaone");
                 return true;
             } else {
-                Box initial = this.king.getBox();
-                for (Box e : kingPM) {
-                    
-                }
                 // altrimenti le mosse non contenute significano che il re è in scacco semplice ed è
                 // obbligato a fare quelle mosse per liberarsi
                 for (Box b : kingPM) {
@@ -61,17 +59,11 @@ public class CheckMateImpl implements CheckMate {
                         this.liberty.add(b);
                     }
                 }
-            }
-            if (this.liberty.isEmpty()) {
-                this.notifyCheckMate();
-                System.out.println("ciaone");
-                return true;
-            } else {
                 this.notifyCheck();
                 System.out.println("ciao");
                 this.liberty.forEach(a -> System.out.println(a.toString()));
                 return false;
-            }                   
+            }             
         }
         return false;
     }
