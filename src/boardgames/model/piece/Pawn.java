@@ -12,7 +12,7 @@ public class Pawn implements PieceType {
     private boolean isFirstMove = true;
     private Box initial;
     private final PieceUtils pu = new PieceUtils();
-    private final static String name = "Pawn";
+    private final static String NAME = "Pawn";
     
     public Pawn(final Box piecePosition) {
         this.initial = piecePosition;
@@ -38,7 +38,7 @@ public class Pawn implements PieceType {
                 if (b.getBox(x, y + 1).isEmpty()) {
                     moves.add(b.getBox(x, y + 1));
                 }
-            }       
+            } 
             /*  check if there is a piece of the opponent in the 
              *  box north-east of the piece
              */
@@ -97,6 +97,6 @@ public class Pawn implements PieceType {
     }
     
     public String getName() {
-        return name;
+        return NAME;
     }
 }
