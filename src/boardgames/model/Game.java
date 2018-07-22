@@ -5,7 +5,11 @@ import java.util.List;
 import java.util.Optional;
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
+import boardgames.model.piece.Bishop;
+import boardgames.model.piece.Knight;
 import boardgames.model.piece.Piece;
+import boardgames.model.piece.Queen;
+import boardgames.model.piece.Rook;
 import boardgames.utility.Colour;
 import boardgames.view.game.GameView;
 
@@ -61,7 +65,7 @@ public abstract class Game {
         this.eated = false;
         return false;
     }
-    
+
     public void updateMove(final Piece pieceToMove, final Box newPosition) {
         pieceToMove.setBox(newPosition);
         board.getBox(newPosition.getX(), newPosition.getY()).setPiece(Optional.of(pieceToMove));
@@ -97,17 +101,17 @@ public abstract class Game {
         }
     }
 
-    public boolean promotion(final Colour player, final Piece toUpgrade, final Piece upgraded) {      
-        // se tutte due i pezzi indicati hanno lo stesso colore del giocatore effettuo la promozione
-        if (toUpgrade.getColour() == player && upgraded.getColour() == player) {
-            toUpgrade.getBox().setPiece(Optional.of(upgraded));
-            upgraded.setBox(toUpgrade.getBox());
-            this.getPlayer(player).getPlayerPieces().remove(toUpgrade);
-            this.getPlayer(player).getPlayerPieces().add(upgraded);
-            return true;
-        }  else {
-            return false;
+    public void promotion(final Colour player, final Piece toUpgrade, final String pieceUpgraded) {
+        final Piece upgraded= new Piece(toUpgrade.getBox(), player);
+        toUpgrade.getBox().setPiece(Optional.of(upgraded));
+        switch (pieceUpgraded) {
+            case "Queen" : upgraded.setPieceType(new Queen());
+            case "Rook"  : upgraded.setPieceType(new Rook());
+            case "Knight": upgraded.setPieceType(new Knight());
+            case "Bishop": upgraded.setPieceType(new Bishop());      
         }
+        this.getPlayer(player).getPlayerPieces().remove(toUpgrade);
+        this.getPlayer(player).getPlayerPieces().add(upgraded);
     }
 
     // ritorna true se il giocatore passato ha vinto, altrimenti false

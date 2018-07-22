@@ -2,6 +2,8 @@ package boardgames.model;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
+
 import boardgames.model.board.Board;
 import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
@@ -40,30 +42,53 @@ public class CheckMateImpl implements CheckMate {
     public boolean isCheckMate(final Piece lastPieceMoved) {
         final List<Box> allPossibleMoves = new LinkedList<>();    
         final List<Box> kingPM = this.king.possibleMoves(board);
+        Piece temp;
         kingPM.forEach(a -> System.out.println(a.toString()));
         // inserisco in allMovesPossible tutte le mosse possibili dei pezzi dell'avversario
-        this.opponents.getPlayerPieces().forEach(a -> allPossibleMoves.addAll(a.possibleMoves(board)));       
+        this.opponents.getPlayerPieces().forEach(a -> allPossibleMoves.addAll(a.possibleMoves(board)));
+        
         //controllo se il pezzo appena mosso mette il re sotto scacco
         if (lastPieceMoved.possibleMoves(board).contains(this.king.getBox())) {
-         // se tutte le mosse del re sono contenute in allPossibleMoves significa che
-         // il re è in scacco matto
-            if (allPossibleMoves.containsAll(kingPM)) {                 //MANCA CHECK SU MOSSA DEL RE NEL CASO MANGI
+            // se tutte le mosse del re dove non mangia (isEmpty) sono contenute in allPossibleMoves significa che
+            // il re è in scacco matto           
+            for (Box c : kingPM) {
+                if (!c.isEmpty()) {
+                    // memorizzo il pezzo che il re può mangiare
+                    temp = c.getPiece().get();
+                    // simulo che il re lo abbia mangiato
+                    this.board.getBox(c.getX(), c.getY()).setPiece(Optional.empty());
+                    allPossibleMoves.clear();
+                    // ricalcolo le possibili mosse
+                    this.opponents.getPlayerPieces().forEach(a -> allPossibleMoves.addAll(a.possibleMoves(board)));
+                    // se il box in cui il re ha mangiato non è contenuto nella lista allora significa che può muoversi 
+                    // li per uscire dallo scacco
+                    if (!allPossibleMoves.contains(c)) {
+                        this.liberty.add(c);
+                    }
+                    allPossibleMoves.clear();
+                    // rimetto a posto il pezzo temporaneamente mangiato
+                    this.board.getBox(c.getX(), c.getY()).setPiece(Optional.of(temp));
+                    // ricalcolo le mosse possibili
+                    this.opponents.getPlayerPieces().forEach(a -> allPossibleMoves.addAll(a.possibleMoves(board)));
+                } else {
+                    if (!allPossibleMoves.contains(c)) {
+                        this.liberty.add(c);
+                    }
+                }
+            }
+            
+            // se liberty è vuota significa che scacco matto
+            if (liberty.isEmpty()) {
                 this.notifyCheckMate();
+                this.liberty.forEach(a -> System.out.println(a.toString()));
                 System.out.println("ciaone");
                 return true;
             } else {
-                // altrimenti le mosse non contenute significano che il re è in scacco semplice ed è
-                // obbligato a fare quelle mosse per liberarsi
-                for (Box b : kingPM) {
-                    if (!allPossibleMoves.contains(b)) {
-                        this.liberty.add(b);
-                    }
-                }
                 this.notifyCheck();
                 System.out.println("ciao");
                 this.liberty.forEach(a -> System.out.println(a.toString()));
                 return false;
-            }             
+            }     
         }
         return false;
     }

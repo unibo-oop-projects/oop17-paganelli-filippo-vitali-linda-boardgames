@@ -10,7 +10,7 @@ import boardgames.utility.PieceUtils;
 public class Queen implements PieceType {
     
     private final PieceUtils pu = new PieceUtils();
-    private final static String name = "Queen";
+    private final static String NAME = "Queen";
 
     public List<Box> possibleMoves(final Board b, final Box current, final Colour colour) {
         final int x = current.getX();
@@ -159,6 +159,6 @@ public class Queen implements PieceType {
     }
     
     public String getName() {
-        return name;
+        return NAME;
     }
 }

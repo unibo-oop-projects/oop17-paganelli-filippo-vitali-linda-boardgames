@@ -35,10 +35,10 @@ public class ChessGame extends Game {
                 this.notifyPromotion();
             } else if (pieceToMove.getColour() == Colour.Black && newPosition.getY() == LOWER_BOUND) {
                 this.notifyPromotion();
-            }           
+            }
         }
     }
-    
+
     @Override
     public void checkWinner(final Colour player) {
         if (player == Colour.White) {
