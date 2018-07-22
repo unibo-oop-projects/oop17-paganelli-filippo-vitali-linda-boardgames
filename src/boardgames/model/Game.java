@@ -101,17 +101,23 @@ public abstract class Game {
         }
     }
 
-    public void promotion(final Colour player, final Piece toUpgrade, final String pieceUpgraded) {
-        final Piece upgraded= new Piece(toUpgrade.getBox(), player);
-        toUpgrade.getBox().setPiece(Optional.of(upgraded));
+    public void promotion(final Colour player, final String pieceUpgraded) {
+        final Box boxU = this.lastPieceMoved.get().getBox();
+        final Piece upgraded = new Piece(boxU, player);
+        boxU.setPiece(Optional.of(upgraded));     
         switch (pieceUpgraded) {
             case "Queen" : upgraded.setPieceType(new Queen());
+                           break;
             case "Rook"  : upgraded.setPieceType(new Rook());
+                           break;
             case "Knight": upgraded.setPieceType(new Knight());
+                           break;
             case "Bishop": upgraded.setPieceType(new Bishop());      
-        }
-        this.getPlayer(player).getPlayerPieces().remove(toUpgrade);
+                           break;
+        }       
+        this.getPlayer(player).getPlayerPieces().remove(this.lastPieceMoved.get());
         this.getPlayer(player).getPlayerPieces().add(upgraded);
+        System.out.println(boxU.getPiece().get().toString());
     }
 
     // ritorna true se il giocatore passato ha vinto, altrimenti false
