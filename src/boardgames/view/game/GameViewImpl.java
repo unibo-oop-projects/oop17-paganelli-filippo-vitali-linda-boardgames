@@ -104,7 +104,7 @@ public class GameViewImpl implements GameView {
     private final JPanel graveyardBlack = new JPanel();
     private final JPanel graveyardWhite = new JPanel();
     private final JTextArea console = new JTextArea();
-    final JPanel stopwatchPanel = new JPanel();
+    private final JPanel stopwatchPanel = new JPanel();
 
     private GameControllerImpl controller;
     private BoardView boardView;
@@ -129,8 +129,7 @@ public class GameViewImpl implements GameView {
 
     @Override
     public final void drawGraphics() {
-        this.updateCheckMateStatus();
-        this.updateCheckStatus();
+      
         this.boardView.initBoardGrid(al);
 
         graveyardWhite.setBorder(new TitledBorder(GRAVEYARD_P1));
