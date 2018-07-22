@@ -14,8 +14,8 @@ public class ChessGame extends Game {
     private final static int BLACK_KING_X = 4;
     private final static int BLACK_KING_Y = 7;  
     private final CheckMateImpl kingW;
-    private final CheckMateImpl kingB; 
-
+    private final CheckMateImpl kingB;
+    
     public ChessGame(final boolean isTimed) {
         super();
         this.board.setBoardType(new ChessBoard());
@@ -25,7 +25,7 @@ public class ChessGame extends Game {
         this.blackPlayer = new PlayerImpl(Colour.Black, board);
         this.kingW = new CheckMateImpl(this, this.board.getBox(WHITE_KING_X, WHITE_KING_Y).getPiece().get(), this.whitePlayer);
         this.kingB = new CheckMateImpl(this, this.board.getBox(BLACK_KING_X, BLACK_KING_Y).getPiece().get(), this.blackPlayer);
-        for (GameView gv : this.getObservers()) {
+        for (GameView gv : this.observers) {
             this.kingB.attach(gv);
             this.kingW.attach(gv);
         }

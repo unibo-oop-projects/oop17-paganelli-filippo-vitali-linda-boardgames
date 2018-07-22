@@ -20,7 +20,7 @@ public abstract class Game {
     protected Board board;
     protected Player whitePlayer;
     protected Player blackPlayer;
-    private final List<GameView> observers;
+    protected final List<GameView> observers;
     private Optional<Piece> lastPieceEated;
     private Optional<Piece> lastPieceMoved;
     protected boolean timed = false;
@@ -67,7 +67,7 @@ public abstract class Game {
     }
 
     public void updateMove(final Piece pieceToMove, final Box newPosition) {
-        pieceToMove.setBox(newPosition);
+        pieceToMove.setBox(Optional.of(newPosition));
         board.getBox(newPosition.getX(), newPosition.getY()).setPiece(Optional.of(pieceToMove));
         this.lastPieceMoved = Optional.of(pieceToMove);
         this.checkWinner(pieceToMove.getColour());
@@ -84,7 +84,11 @@ public abstract class Game {
     public boolean isEated () {
         return this.eated;
     }
-
+   
+    public void attach(final GameView gv) {
+        this.observers.add(gv);
+    }
+    
     public void notifyEat() {
         this.observers.forEach(a -> a.sendPieceToGraveyard());
     }
@@ -117,7 +121,6 @@ public abstract class Game {
         }       
         this.getPlayer(player).getPlayerPieces().remove(this.lastPieceMoved.get());
         this.getPlayer(player).getPlayerPieces().add(upgraded);
-        System.out.println(boxU.getPiece().get().toString());
     }
 
     // ritorna true se il giocatore passato ha vinto, altrimenti false
@@ -129,13 +132,5 @@ public abstract class Game {
     
     public Piece getLastPieceMoved() {
         return this.lastPieceMoved.get();
-    }
-    
-    public void attach(final GameView gv) {
-        this.observers.add(gv);
-    }
-    
-    protected List<GameView> getObservers() {
-        return this.observers;
     }
 }
