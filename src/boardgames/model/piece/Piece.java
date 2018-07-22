@@ -30,8 +30,8 @@ public class Piece {
         return this.piecePosition.get();
     }
 
-    public void setBox(final Box piecePosition) {
-        this.piecePosition = Optional.of(piecePosition);
+    public void setBox(final Optional<Box> piecePosition) {
+        this.piecePosition =piecePosition;
     }
 
     public Colour getColour() {

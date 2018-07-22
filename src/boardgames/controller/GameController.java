@@ -29,22 +29,49 @@ public interface GameController {
      */
     void setGameConfiguration(BoardGame game, boolean isTimed);
     
+    /**
+     * @return
+     */
     public List<Piece> getGamePieces();
     
+    /**
+     * @param b
+     */
     void movePieceTo(Box b);
 
+    /**
+     * @return
+     */
     Board getGameBoard();
     
+    /**
+     * @param upgraded
+     */
     void doPiecePromotion(String upgraded);
     
+    /**
+     * @param p
+     */
     void setPieceToMove(Optional<Piece> p);
 
+    /**
+     * @param p
+     */
     void setPieceToEat(Optional<Piece> p);
    
+    /**
+     * @return
+     */
     Optional<Piece> getPieceToMove();
     
+    /**
+     * @return
+     */
     Optional<Piece> getEatedPiece();
     
+    /**
+     * @return
+     */
     boolean isRightTurn();
     
   
@@ -53,6 +80,7 @@ public interface GameController {
      * @param p 
      * @return list of possible moves of a piece, which the player needs to decide the move
      */
+  
     List<Box> getPossibleMoves(Optional<Piece> p);
 
     /*
@@ -60,6 +88,9 @@ public interface GameController {
      * black sempre giocatore 2
      */
 
+    /**
+     * @return
+     */
     Colour getTurn();
     
 
@@ -67,6 +98,9 @@ public interface GameController {
     /*
      * imposta il turno del giocatore tramite il colore, sapendo che white sempre
      * giocatore 1 e black sempre giocatore 2
+     */
+    /**
+     * 
      */
     public void changeTurn();
 
