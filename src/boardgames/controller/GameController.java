@@ -38,8 +38,9 @@ public interface GameController {
     void doPiecePromotion(String upgraded);
     
     void setPieceToMove(Optional<Piece> p);
+
     void setPieceToEat(Optional<Piece> p);
-    
+   
     Optional<Piece> getPieceToMove();
     
     Optional<Piece> getEatedPiece();
