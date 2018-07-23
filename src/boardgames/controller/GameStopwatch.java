@@ -1,7 +1,6 @@
 package boardgames.controller;
 
 import javax.swing.Timer;
-import org.slf4j.*;
 import org.apache.commons.lang3.time.StopWatch;
 
 import java.text.SimpleDateFormat;
