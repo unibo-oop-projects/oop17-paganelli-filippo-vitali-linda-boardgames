@@ -4,7 +4,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 
-import boardgames.model.board.Board;
+import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
 import boardgames.utility.Colour;
@@ -12,7 +12,7 @@ import boardgames.view.game.GameView;
 
 public class CheckMateImpl implements CheckMate {
 
-    private final Board board;
+    private final BoardImpl board;
     private final ChessGame cg;
     private final Piece king;
     private final Player player;
@@ -58,7 +58,7 @@ public class CheckMateImpl implements CheckMate {
                     // simulazione del re che mangia uno dei possibili pezzi mangiabili
                     temp = c.getPiece().get();         
                     current = this.king.getBox();
-                    temp.setBox(null);
+                    temp.setBox(Optional.empty());
                     current.setPiece(Optional.empty());
                     this.king.setBox(Optional.of(c));
                     c.setPiece(Optional.of(this.king));
@@ -94,23 +94,85 @@ public class CheckMateImpl implements CheckMate {
                     c.setPiece(Optional.empty());
                     current.setPiece(Optional.of(this.king));
                 }
-            }
+            }    
             // se liberty è vuota significa che scacco matto
             if (liberty.isEmpty()) {
-                this.notifyCheckMate();
-                this.liberty.forEach(a -> System.out.println(a.toString()));
-                System.out.println("ciaone");
-                return true;
+                // se un pezzo dello stesso colore del re può muoversi per togliere il re dallo scacco matto,
+                // allora viene segnalato solo lo scacco semplice
+                if (this.helpCall()) {
+                    this.notifyCheck();
+                    this.liberty.forEach(a -> System.out.println(a.toString()));
+                    System.out.println("ciao");
+                    return false;
+                } else {
+                    this.notifyCheckMate();
+                    this.liberty.forEach(a -> System.out.println(a.toString()));
+                    System.out.println("ciaone");
+                    return true;
+                }
             } else {
                 this.notifyCheck();
                 System.out.println("ciao");
                 this.liberty.forEach(a -> System.out.println(a.toString()));
                 return false;
-            }     
+            }   
         }
         return false;
     }
 
+    private boolean helpCall() {
+        final List<Box> allPossibleMoves = new LinkedList<>();
+        final List<Piece> myPieces = new LinkedList<>(this.player.getPlayerPieces());
+        final Box kingPos = this.king.getBox();
+        
+        for (Piece a : myPieces) {
+            List<Box> pieceMoves = a.possibleMoves(board);
+            Box current = a.getBox();
+            Piece temp;
+            for (Box b : pieceMoves) {
+                if (!b.isEmpty()) {
+                    // simulo mangiata
+                    temp = b.getPiece().get();
+                    a.setBox(Optional.of(b));
+                    b.setPiece(Optional.of(a));
+                    current.setPiece(Optional.empty());
+                    this.opponents.getPlayerPieces().remove(temp);
+                    // calcolo mosse possibili dell avversario
+                    this.opponents.getPlayerPieces().forEach(c -> allPossibleMoves.addAll(c.possibleMoves(board)));
+                    // se la combinazione di mosse contiene il re significa che non può essere aiutato dalla
+                    // mossa effettuata dal pezzo amico
+                    if (!allPossibleMoves.contains(kingPos)) {
+                        this.liberty.add(b);
+                        System.out.println(temp.getName());
+                        return true;
+                    }
+                    this.opponents.getPlayerPieces().add(temp);
+                    allPossibleMoves.clear();
+                    current.setPiece(Optional.of(a));
+                    a.setBox(Optional.of(current));
+                    temp.setBox(Optional.of(b));
+                    b.setPiece(Optional.of(temp));
+                } else {
+                    // simulo mossa
+                    b.setPiece(Optional.of(a));
+                    a.setBox(Optional.of(b));
+                    current.setPiece(Optional.empty());
+                    this.opponents.getPlayerPieces().forEach(c -> allPossibleMoves.addAll(c.possibleMoves(board)));
+                    if (!allPossibleMoves.contains(kingPos)) {
+                        this.liberty.add(b);
+                        System.out.println(a.getName());
+                        return true;
+                    }
+                    allPossibleMoves.clear();
+                    b.setPiece(Optional.empty());
+                    a.setBox(Optional.of(current));
+                    current.setPiece(Optional.of(a));
+                }
+            }
+        }
+        return false;
+    }
+    
     private Player getOpponents(final Player player) {
         if (player.getColour() == Colour.White) {
             return cg.getPlayer(Colour.Black);

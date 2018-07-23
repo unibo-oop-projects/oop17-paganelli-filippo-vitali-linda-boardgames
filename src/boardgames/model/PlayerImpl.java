@@ -1,7 +1,7 @@
 package boardgames.model;
 
 import java.util.List;
-import boardgames.model.board.Board;
+import boardgames.model.board.BoardImpl;
 import boardgames.model.piece.Piece;
 import boardgames.utility.Colour;
 
@@ -9,9 +9,9 @@ public class PlayerImpl implements Player {
 
     private final List<Piece> playerPieces;
     private final Colour player;
-    private final Board board;
+    private final BoardImpl board;
 
-    public PlayerImpl(final Colour player, final Board board) {
+    public PlayerImpl(final Colour player, final BoardImpl board) {
         this.player = player;
         this.board = board;
         if (player == Colour.Black) {

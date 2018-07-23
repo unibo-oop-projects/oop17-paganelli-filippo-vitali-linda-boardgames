@@ -3,7 +3,7 @@ package boardgames.model;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
-import boardgames.model.board.Board;
+import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.Bishop;
 import boardgames.model.piece.Knight;
@@ -17,7 +17,7 @@ public abstract class Game {
 
     protected final static int UPPER_BOUND = 7;
     protected final static int LOWER_BOUND = 0;
-    protected Board board;
+    protected BoardImpl board;
     protected Player whitePlayer;
     protected Player blackPlayer;
     protected final List<GameView> observers;
@@ -28,13 +28,13 @@ public abstract class Game {
     
     public Game() {
         this.observers = new LinkedList<>();
-        this.board = new Board();
+        this.board = new BoardImpl();
     }
     
     /**
      * @return initialised board of selected game.
      */
-    public Board getBoard() {
+    public BoardImpl getBoard() {
         return this.board;
     }
     

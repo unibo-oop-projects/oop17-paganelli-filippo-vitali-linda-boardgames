@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Optional;
 
 import boardgames.model.Player;
-import boardgames.model.board.Board;
+import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
 import boardgames.model.piece.PieceType;
@@ -42,7 +42,7 @@ public interface GameController {
     /**
      * @return
      */
-    Board getGameBoard();
+    BoardImpl getGameBoard();
     
     /**
      * @param upgraded
