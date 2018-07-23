@@ -22,6 +22,7 @@ import java.awt.event.MouseListener;
 import java.awt.image.ImageObserver;
 import java.awt.image.ImageProducer;
 import java.net.URL;
+import java.security.acl.Group;
 import java.security.cert.PKIXRevocationChecker.Option;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -93,18 +94,20 @@ public class GameViewImpl implements GameView {
     private static final String EXIT_BUTTON = "Terminate";
     private static final String GRAVEYARD_P1 = "White Graveyard";
     private static final String GRAVEYARD_P2 = "Black Graveyard";
-    private static final String MATCH_TIME = "Match Time:";
+    private static final String MATCH_TIME = "timer";
 
     private static final String STARTGAME_STATEMENT1 = "Welcome to BoardGames! A new match begins, ready?"
             + " White player moves first";
 
-    private static JTextArea timerArea = new JTextArea();
+    private static JTextArea whiteTimerArea = new JTextArea("00:00");
+    private static JTextArea blackTimerArea = new JTextArea("00:00");
 
     private final JFrame myFrame = new JFrame(TITLE);
     private final JPanel graveyardBlack = new JPanel();
     private final JPanel graveyardWhite = new JPanel();
     private final JTextArea console = new JTextArea();
-    private final JPanel stopwatchPanel = new JPanel();
+    private final JPanel stopwatchWhitePanel = new JPanel();
+    private final JPanel stopwatchBlackPanel = new JPanel();
 
     private GameControllerImpl controller;
     private BoardView boardView;
@@ -146,11 +149,19 @@ public class GameViewImpl implements GameView {
         exitButton.addActionListener(jb -> System.exit(0));
 
  
-        timerArea.setOpaque(false); /* Set to make the background area invisible */
-        timerArea.setEditable(false);
-        stopwatchPanel.add(new JLabel(MATCH_TIME));
-        stopwatchPanel.add(timerArea);
-        stopwatchPanel.setVisible(false);
+        whiteTimerArea.setOpaque(false); /* Set to make the background area invisible */
+        whiteTimerArea.setEditable(false);
+        stopwatchWhitePanel.add(new JLabel("White " + MATCH_TIME + ": "));
+        stopwatchWhitePanel.add(whiteTimerArea);
+        stopwatchWhitePanel.setVisible(false);
+        
+        blackTimerArea.setOpaque(false); /* Set to make the background area invisible */
+        blackTimerArea.setEditable(false);
+      
+        stopwatchBlackPanel.add(new JLabel("Black " + MATCH_TIME + ": "));
+        stopwatchBlackPanel.add(blackTimerArea);
+        stopwatchBlackPanel.setVisible(false);
+       
 
         
         final JPanel centralPanel = new JPanel();
@@ -163,7 +174,8 @@ public class GameViewImpl implements GameView {
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addComponent(graveyardWhite, GroupLayout.PREFERRED_SIZE, GRAVEYARD_DIM,
                                 GroupLayout.PREFERRED_SIZE)
-                        .addComponent(stopwatchPanel, 0, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE))
+                        .addComponent(stopwatchWhitePanel, 0, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE)
+                        .addComponent(stopwatchBlackPanel,0, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addComponent(this.boardView.getGridPanel(), 0, (int) CHESSBOARD_SIDE, Short.MAX_VALUE)
                         .addComponent(consoleContainer, GroupLayout.PREFERRED_SIZE,
@@ -184,7 +196,8 @@ public class GameViewImpl implements GameView {
                                         .addComponent(consoleContainer, GroupLayout.PREFERRED_SIZE,
                                                 (int) (CONSOLE_DIM * PERC_RESIZE_CONSOLE_WIDTH),
                                                 GroupLayout.PREFERRED_SIZE)))
-                        .addComponent(stopwatchPanel, 0, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE)
+                        .addComponent(stopwatchBlackPanel,60, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE)
+                        .addComponent(stopwatchWhitePanel, 0, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE)
                         .addComponent(exitButton)));
 
         /* The main frame for both games */
@@ -283,6 +296,7 @@ public class GameViewImpl implements GameView {
                     j.setBackground(Color.cyan);
                     j.setBorderPainted(true);
                 });
+        
     }
 
     /**
@@ -291,10 +305,14 @@ public class GameViewImpl implements GameView {
      * 
      * @param timer 
      */
-    public static void updateTimer(final String timer) {
-        timerArea.setText(timer);
-    }
+    public static void updateWhiteTimer(final String timer) {
+        whiteTimerArea.setText(timer);
 
+    }
+    public static void updateBlackTimer(final String timer) {
+        blackTimerArea.setText(timer);
+    }
+    
     // e separare game view in classe astratta in modo che chess e checkers
     // implementino diversamente
     // il popup promotion
@@ -322,16 +340,13 @@ public class GameViewImpl implements GameView {
     public void updateCheckStatus() {
         final GameFrameFactory factory = new PopUpFactory();
         final JFrame frame = factory.createFrame("King under check");
-        final JPanel panel = factory.cratePanel(controller.getTurn() + " king " + " is under check");
+        final JPanel panel = factory.cratePanel(controller.getTurn() + " king " + "is under check");
         final GridBagConstraints cnst = new GridBagConstraints();
         cnst.gridy = 0;
         panel.add(factory.createButton(e -> frame.dispose(), "Ok"));
         frame.add(panel);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
-
-        // popup re sotto scacco
-        // deve fare per forza quella mossa
     }
 
     @Override
@@ -390,9 +405,10 @@ public class GameViewImpl implements GameView {
     }
 
 
-   
     public void setTimerPanelVisible() {
-        this.stopwatchPanel.setVisible(true);
+        this.stopwatchWhitePanel.setVisible(true);
+        this.stopwatchBlackPanel.setVisible(true);
+        this.console.append("This is a timed match, win before your time is up !" + NEWLINE);
     }
 
 }
