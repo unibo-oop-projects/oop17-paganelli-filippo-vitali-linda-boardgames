@@ -53,7 +53,7 @@ import javax.swing.border.TitledBorder;
 import boardgames.applauncher.ApplicationLauncher;
 import boardgames.controller.GameControllerImpl;
 
-import boardgames.controller.StopwatchImplThread;
+import boardgames.controller.GameStopwatch;
 import boardgames.model.board.Box;
 import boardgames.model.board.ChessBoard;
 import boardgames.model.piece.King;
@@ -88,9 +88,9 @@ public class GameViewImpl implements GameView {
     private static final double PERC_RESIZE_GRAVEYARD_ICON = 0.4;
 
     private static final String TITLE = "BoardsGames";
-    private final static String newline = "\n";
+    private static final String NEWLINE = "\n";
 
-    private static final String EXIT_BUTTON = "Exit";
+    private static final String EXIT_BUTTON = "Terminate";
     private static final String GRAVEYARD_P1 = "White Graveyard";
     private static final String GRAVEYARD_P2 = "Black Graveyard";
     private static final String MATCH_TIME = "Match Time:";
@@ -98,13 +98,13 @@ public class GameViewImpl implements GameView {
     private static final String STARTGAME_STATEMENT1 = "Welcome to BoardGames! A new match begins, ready?"
             + " White player moves first";
 
-    private static JTextArea stopwatchArea = new JTextArea("00:00:00");
-    private StopwatchImplThread stopwatchThread = new StopwatchImplThread();
+    private static JTextArea timerArea = new JTextArea();
 
     private final JFrame myFrame = new JFrame(TITLE);
     private final JPanel graveyardBlack = new JPanel();
     private final JPanel graveyardWhite = new JPanel();
-    final JTextArea console = new JTextArea();
+    private final JTextArea console = new JTextArea();
+    private final JPanel stopwatchPanel = new JPanel();
 
     private GameControllerImpl controller;
     private BoardView boardView;
@@ -115,7 +115,6 @@ public class GameViewImpl implements GameView {
      * @param bv 
      */
     public GameViewImpl(final GameControllerImpl c, final BoardView bv) {
-
         this.controller = c;
         this.boardView = bv;
 
@@ -130,7 +129,7 @@ public class GameViewImpl implements GameView {
 
     @Override
     public final void drawGraphics() {
-
+      
         this.boardView.initBoardGrid(al);
 
         graveyardWhite.setBorder(new TitledBorder(GRAVEYARD_P1));
@@ -138,23 +137,22 @@ public class GameViewImpl implements GameView {
         graveyardBlack.setBorder(new TitledBorder(GRAVEYARD_P2));
 
 
-        console.setEditable(false);
         final JScrollPane consoleContainer = new JScrollPane(console);
-//        consoleContainer.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
         console.setBorder(new TitledBorder(STARTGAME_STATEMENT1));
-        
-
+        console.setEditable(false);
 
         final JButton exitButton = new JButton(EXIT_BUTTON);
 
         exitButton.addActionListener(jb -> System.exit(0));
 
-        final JPanel stopwatchPanel = new JPanel(new GridLayout(2, 1));
-        stopwatchArea.setOpaque(false); /* Set to make the background area invisible */
-        stopwatchArea.setEditable(false);
+ 
+        timerArea.setOpaque(false); /* Set to make the background area invisible */
+        timerArea.setEditable(false);
         stopwatchPanel.add(new JLabel(MATCH_TIME));
-        stopwatchPanel.add(stopwatchArea);
+        stopwatchPanel.add(timerArea);
+        stopwatchPanel.setVisible(false);
 
+        
         final JPanel centralPanel = new JPanel();
         final GroupLayout centralPanelLayout = new GroupLayout(centralPanel);
         centralPanel.setLayout(centralPanelLayout);
@@ -201,7 +199,7 @@ public class GameViewImpl implements GameView {
 
         this.myFrame.setLocationRelativeTo(null); /* Sets the frame at the center of desktop */
 
-        stopwatchThread.start();
+     
 
     }
 
@@ -213,20 +211,33 @@ public class GameViewImpl implements GameView {
     @Override
     public void drawMove(final Box from, final Box to, final boolean isEated) {
 //        System.out.println("drawMoves: " + " From: " + from + " To: " + to);
-        console.append("drawMoves: " + " From: " + from + " To: " + to + newline);
+        console.append("drawMoves: " + " From: " + from + " To: " + to + NEWLINE);
 
-        for (final JButton arrivalButton : boardView.getButtons().keySet()) {
-            if (boardView.getButtons().get(arrivalButton).equals(to)) {
-                for (final JButton startButton : boardView.getButtons().keySet()) {
-                    if (boardView.getButtons().get(startButton).equals(from)) {
-                        arrivalButton.setIcon(startButton.getIcon());
-                        startButton.setIcon(null);
-
-                    }
+        //rifare con stream      
+        boardView.getButtons().keySet().forEach(arrivalButton->{
+            if(boardView.getButtons().get(arrivalButton).equals(to)) {
+            boardView.getButtons().keySet().forEach(startButton->{
+                if (boardView.getButtons().get(startButton).equals(from)) {
+                    arrivalButton.setIcon(startButton.getIcon());
+                    startButton.setIcon(null);
                 }
-
+            });
             }
-        }
+        });
+
+        
+//        for (final JButton arrivalButton : boardView.getButtons().keySet()) {
+//            if (boardView.getButtons().get(arrivalButton).equals(to)) {
+//                for (final JButton startButton : boardView.getButtons().keySet()) {
+//                    if (boardView.getButtons().get(startButton).equals(from)) {
+//                        arrivalButton.setIcon(startButton.getIcon());
+//                        startButton.setIcon(null);
+//
+//                    }
+//                }
+//
+//            }
+//        }
 
         this.boardView.repaintBoard();
     }
@@ -243,7 +254,7 @@ public class GameViewImpl implements GameView {
                         .contains(boardView.getButtons().get(b).getPiece().get().getBox())) {
 
 //            System.out.println(controller.getPieceToMove() + " mangia " + boardView.getButtons().get(b).getPiece());
-            console.append(controller.getPieceToMove() + " mangia " + boardView.getButtons().get(b).getPiece() + newline);
+            console.append(controller.getPieceToMove() + " mangia " + boardView.getButtons().get(b).getPiece() + NEWLINE);
 
             controller.setPieceToEat(boardView.getButtons().get(b).getPiece());
             controller.movePieceTo(boardView.getButtons().get(b));
@@ -278,10 +289,10 @@ public class GameViewImpl implements GameView {
      * This method updates the view of the Stopwatch, using the information taken
      * from the model. It has been made static to become thread-safe.
      * 
-     * @param stopwatchTime 
+     * @param timer 
      */
-    public static void updateGUI(final String stopwatchTime) {
-        stopwatchArea.setText(stopwatchTime);
+    public static void updateTimer(final String timer) {
+        timerArea.setText(timer);
     }
 
     // e separare game view in classe astratta in modo che chess e checkers
@@ -311,7 +322,7 @@ public class GameViewImpl implements GameView {
     public void updateCheckStatus() {
         final GameFrameFactory factory = new PopUpFactory();
         final JFrame frame = factory.createFrame("King under check");
-        final JPanel panel = factory.cratePanel("King " + "color " + " is under check");
+        final JPanel panel = factory.cratePanel(controller.getTurn() + " king " + " is under check");
         final GridBagConstraints cnst = new GridBagConstraints();
         cnst.gridy = 0;
         panel.add(factory.createButton(e -> frame.dispose(), "Ok"));
@@ -327,13 +338,13 @@ public class GameViewImpl implements GameView {
     public void updateCheckMateStatus() {
         final GameFrameFactory factory = new PopUpFactory();
         final JFrame frame = factory.createFrame("The match is over");
-        final JPanel panel = factory.cratePanel("The winner is: ");
+        final JPanel panel = factory.cratePanel(null);
 
         final GridBagConstraints cnst = new GridBagConstraints();
         cnst.gridy = 0;
-        panel.add(factory.createJLabel("PLAYER " + "COLOR "), cnst);
+        panel.add(factory.createJLabel(controller.getTurn() + " player won"), cnst);
         cnst.gridy++;
-        panel.add(factory.createButton(e -> System.exit(0), "Terminate"), cnst);
+        panel.add(factory.createButton(e -> System.exit(0), EXIT_BUTTON), cnst);
 
         frame.add(panel);
         frame.setLocationRelativeTo(null);
@@ -363,7 +374,6 @@ public class GameViewImpl implements GameView {
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
 
-        // popUp con scelta pezzi da mettere nella posizione del pezzo che ci è arrivato
     }
 
     private void replaceAction(final JFrame frame, final String name) {
@@ -379,11 +389,10 @@ public class GameViewImpl implements GameView {
 
     }
 
-    /**
-     * This method updates the console below the chessboard grid, with different
-     * statements, during the match.
-     */
-    public static void updateConsoleLog() {
+
+   
+    public void setTimerPanelVisible() {
+        this.stopwatchPanel.setVisible(true);
     }
 
 }
