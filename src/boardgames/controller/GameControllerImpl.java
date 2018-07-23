@@ -9,7 +9,7 @@ import boardgames.model.CheckersGame;
 import boardgames.model.ChessGame;
 import boardgames.model.Game;
 import boardgames.model.Player;
-import boardgames.model.board.Board;
+import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
 import boardgames.model.piece.PieceType;
@@ -35,7 +35,7 @@ public final class GameControllerImpl implements GameController {
     private GameView gView;
     private Optional<Piece> selectedPiece;
     private Box pieceMovedTo;
-    private Board modelBoard;
+    private BoardImpl modelBoard;
     private BoardView boardView;
     private GameStopwatch gTime;
     private Colour turn;
@@ -80,7 +80,7 @@ public final class GameControllerImpl implements GameController {
     }
 
     @Override
-    public Board getGameBoard() {
+    public BoardImpl getGameBoard() {
         return this.modelBoard;
     }
 

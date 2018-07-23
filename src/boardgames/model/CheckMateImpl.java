@@ -4,7 +4,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 
-import boardgames.model.board.Board;
+import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
 import boardgames.utility.Colour;
@@ -12,7 +12,7 @@ import boardgames.view.game.GameView;
 
 public class CheckMateImpl implements CheckMate {
 
-    private final Board board;
+    private final BoardImpl board;
     private final ChessGame cg;
     private final Piece king;
     private final Player player;

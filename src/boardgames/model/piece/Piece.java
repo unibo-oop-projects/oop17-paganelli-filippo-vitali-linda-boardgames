@@ -2,7 +2,7 @@ package boardgames.model.piece;
 
 import java.util.*;
 
-import boardgames.model.board.Board;
+import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
 
@@ -23,7 +23,7 @@ public class Piece {
     
     @Override
     public String toString() {
-        return piecePosition.get().toString()+", Colour = "+pieceColour.get();
+        return piecePosition.get().toString() + ", Colour = " + pieceColour.get();
     }
 
     public Box getBox() {
@@ -42,7 +42,7 @@ public class Piece {
         return this.type.getName();
     }
 
-    public List<Box> possibleMoves(Board b) {
+    public List<Box> possibleMoves(BoardImpl b) {
         return this.type.possibleMoves(b, this.getBox(), this.getColour());
     }
 }

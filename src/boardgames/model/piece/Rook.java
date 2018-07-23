@@ -2,7 +2,7 @@ package boardgames.model.piece;
 
 import java.util.LinkedList;
 import java.util.List;
-import boardgames.model.board.Board;
+import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
 import boardgames.utility.PieceUtils;
@@ -12,7 +12,7 @@ public class Rook implements PieceType {
     private final PieceUtils pu = new PieceUtils();
     private final static String NAME = "Rook";
 
-    public List<Box> possibleMoves(final Board b, final Box current, final Colour colour) {
+    public List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
         final int x = current.getX();
         final int y = current.getY();
         final List<Box> moves = new LinkedList<>();
@@ -35,7 +35,7 @@ public class Rook implements PieceType {
                 }
         }
         /*movimento sud*/
-        for (int i = y-1; i >= 0; i--) {
+        for (int i = y - 1; i >= 0; i--) {
                 /*controllo se pezzo sopra è occupato*/
                 if (!b.getBox(x, i).isEmpty()) {
                     /*se il box è occupato da un pezzo avversario posso mangiarlo*/

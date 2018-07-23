@@ -5,7 +5,7 @@ import java.util.List;
 
 import boardgames.controller.GameController;
 import boardgames.controller.GameControllerImpl;
-import boardgames.model.board.Board;
+import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.board.CheckersBoard;
 import boardgames.model.piece.Piece;

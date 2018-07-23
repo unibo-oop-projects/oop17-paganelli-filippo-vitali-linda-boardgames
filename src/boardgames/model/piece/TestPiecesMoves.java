@@ -2,7 +2,7 @@ package boardgames.model.piece;
 
 import boardgames.model.ChessGame;
 import boardgames.model.Game;
-import boardgames.model.board.Board;
+import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.board.ChessBoard;
 import boardgames.utility.Colour;

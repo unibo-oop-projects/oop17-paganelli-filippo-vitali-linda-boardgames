@@ -36,7 +36,7 @@ public class Box extends Pair<Integer, Integer> {
      * ritorna il pezzo che occupa il box
      * 
      */
-    public Optional <Piece> getPiece() {
+    public Optional<Piece> getPiece() {
         return this.pieceInBox;
     }
 

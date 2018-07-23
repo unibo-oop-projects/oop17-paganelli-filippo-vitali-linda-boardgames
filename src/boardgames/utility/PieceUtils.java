@@ -2,7 +2,7 @@ package boardgames.utility;
 
 import java.util.List;
 
-import boardgames.model.board.Board;
+import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.Piece;
 
@@ -24,7 +24,7 @@ public class PieceUtils {
         }
     }
 
-    public boolean checkOpponent(final int x, final int y, final Colour c, final Board b) {
+    public boolean checkOpponent(final int x, final int y, final Colour c, final BoardImpl b) {
        if (!b.getBox(x, y).isEmpty()) {
            return b.getBox(x, y).getPiece().get().getColour() != c;
        }
@@ -32,7 +32,7 @@ public class PieceUtils {
     }
     
     // elimina dalle mosse possibili i box contenenti pezzi dello stesso colore di chi sta muovendo
-    public void checkBoxMoves(final Colour colour, final List<Box> moves, final Board b) {        
+    public void checkBoxMoves(final Colour colour, final List<Box> moves, final BoardImpl b) {        
         for (int i = 0; i < moves.size(); i++) {
             final Box a = b.getBox(moves.get(i).getX(), moves.get(i).getY());
             
