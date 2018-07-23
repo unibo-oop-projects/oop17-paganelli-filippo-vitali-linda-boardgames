@@ -22,15 +22,13 @@ public class GameStopwatch {
     public GameStopwatch() {
         sdf = new SimpleDateFormat("mm:ss");
         stopwatch = new StopWatch();
-
         stopwatch.start();
-
     }
 
     public void start() {
 
         timer = new Timer(1000, e -> {
-            
+
             Long l = stopwatch.getTime();
 
             SwingUtilities.invokeLater(() -> GameViewImpl.updateTimer(sdf.format(l)));
@@ -40,8 +38,7 @@ public class GameStopwatch {
         timer.setInitialDelay(0);
         timer.start();
     }
-    
-    
+
     public void stopStopwatch()
     {
         stopwatch.stop();
