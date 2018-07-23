@@ -5,6 +5,7 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.Desktop.Action;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.GridBagConstraints;
@@ -15,6 +16,7 @@ import java.awt.Insets;
 import java.awt.LayoutManager;
 import java.awt.MenuItem;
 import java.awt.PopupMenu;
+import java.awt.Scrollbar;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -48,6 +50,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextPane;
 import javax.swing.ScrollPaneConstants;
+import javax.swing.ScrollPaneLayout;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 
@@ -103,11 +106,11 @@ public class GameViewImpl implements GameView {
     private static JTextArea blackTimerArea = new JTextArea("00:00");
 
     private final JFrame myFrame = new JFrame(TITLE);
-    private final JPanel graveyardBlack = new JPanel();
-    private final JPanel graveyardWhite = new JPanel();
+    private final JPanel graveyardBlack = new JPanel(new FlowLayout());
+    private final JPanel graveyardWhite = new JPanel(new FlowLayout());
     private final JTextArea console = new JTextArea();
-    private final JPanel stopwatchWhitePanel = new JPanel();
-    private final JPanel stopwatchBlackPanel = new JPanel();
+    private final JPanel stopwatchWhitePanel = new JPanel(new FlowLayout());
+    private final JPanel stopwatchBlackPanel = new JPanel(new FlowLayout());
 
     private GameControllerImpl controller;
     private BoardView boardView;
@@ -141,6 +144,7 @@ public class GameViewImpl implements GameView {
 
 
         final JScrollPane consoleContainer = new JScrollPane(console);
+        consoleContainer.setLayout(new ScrollPaneLayout());
         console.setBorder(new TitledBorder(STARTGAME_STATEMENT1));
         console.setEditable(false);
 
@@ -154,16 +158,14 @@ public class GameViewImpl implements GameView {
         stopwatchWhitePanel.add(new JLabel("White " + MATCH_TIME + ": "));
         stopwatchWhitePanel.add(whiteTimerArea);
         stopwatchWhitePanel.setVisible(false);
-        
+
         blackTimerArea.setOpaque(false); /* Set to make the background area invisible */
         blackTimerArea.setEditable(false);
-      
+
         stopwatchBlackPanel.add(new JLabel("Black " + MATCH_TIME + ": "));
         stopwatchBlackPanel.add(blackTimerArea);
         stopwatchBlackPanel.setVisible(false);
-       
 
-        
         final JPanel centralPanel = new JPanel();
         final GroupLayout centralPanelLayout = new GroupLayout(centralPanel);
         centralPanel.setLayout(centralPanelLayout);
@@ -175,7 +177,7 @@ public class GameViewImpl implements GameView {
                         .addComponent(graveyardWhite, GroupLayout.PREFERRED_SIZE, GRAVEYARD_DIM,
                                 GroupLayout.PREFERRED_SIZE)
                         .addComponent(stopwatchWhitePanel, 0, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE)
-                        .addComponent(stopwatchBlackPanel,0, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE))
+                        .addComponent(stopwatchBlackPanel, 0, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE))
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addComponent(this.boardView.getGridPanel(), 0, (int) CHESSBOARD_SIDE, Short.MAX_VALUE)
                         .addComponent(consoleContainer, GroupLayout.PREFERRED_SIZE,
