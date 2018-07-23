@@ -1,48 +1,50 @@
 package boardgames.model.piece;
 
-import java.util.*;
-
+import java.util.List;
+import java.util.Optional;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
 
-public class Piece {
-
-    private Optional<Box> piecePosition = Optional.empty();
-    private Optional<Colour> pieceColour = Optional.empty();
-    private PieceType type;
+public interface Piece {
     
-    public Piece(final Box piecePosition, final Colour pieceColour) {
-        this.piecePosition = Optional.of(piecePosition);
-        this.pieceColour = Optional.of(pieceColour);
-    }
+    /**
+     * Set the type of Piece
+     * @param type type of Piece
+     */
+    void setPieceType(PieceType type);
+
+    /**
+     * 
+     * @return the String representation of the Piece: Box and Colour
+     */
+    String toString();
     
-    public void setPieceType(final PieceType type) {
-        this.type = type;
-    }
+    /**
+     * @return the Box containing the Piece
+     */
+    public Box getBox();
     
-    @Override
-    public String toString() {
-        return piecePosition.get().toString() + ", Colour = " + pieceColour.get();
-    }
+    /**
+     * Set the new Piece position
+     * @param piecePosition Box indicating the new position of the piece
+     */
+    void setBox(Optional<Box> piecePosition);
+    
+    /**
+     * @return the Colour of the Piece
+     */
+    Colour getColour();
+    
+    /**
+     * @return the String representation of the Piece
+     */
+    String getName();
 
-    public Box getBox() {
-        return this.piecePosition.get();
-    }
-
-    public void setBox(final Optional<Box> piecePosition) {
-        this.piecePosition =piecePosition;
-    }
-
-    public Colour getColour() {
-        return this.pieceColour.get();
-    }
-
-    public String getName() {
-        return this.type.getName();
-    }
-
-    public List<Box> possibleMoves(BoardImpl b) {
-        return this.type.possibleMoves(b, this.getBox(), this.getColour());
-    }
+    /**
+     * @param b 
+     * @return a List containing the possible Box where the Piece can move
+     */
+    List<Box> possibleMoves(BoardImpl b);
 }
+

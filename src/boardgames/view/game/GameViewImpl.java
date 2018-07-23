@@ -58,7 +58,7 @@ import boardgames.controller.GameStopwatch;
 import boardgames.model.board.Box;
 import boardgames.model.board.ChessBoard;
 import boardgames.model.piece.King;
-import boardgames.model.piece.Piece;
+import boardgames.model.piece.PieceImpl;
 import boardgames.model.piece.PieceType;
 import boardgames.model.piece.Queen;
 import boardgames.utility.BoardGame;
@@ -397,7 +397,7 @@ public class GameViewImpl implements GameView {
         frame.dispose();
     }
 
-    private void replacePromotedPieceIcon(final Optional<Piece> piece, final String name) {
+    private void replacePromotedPieceIcon(final Optional<PieceImpl> piece, final String name) {
         boardView.getButtons().keySet().stream()
                 .filter(jb -> boardView.getButtons().get(jb).equals(controller.pieceMovedTo())).findFirst().get()
                 .setIcon(boardView.resizeIcon(piece.get().getColour().toString(), name, 0.8));

@@ -11,7 +11,7 @@ import java.util.Optional;
 import boardgames.model.Player;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
-import boardgames.model.piece.Piece;
+import boardgames.model.piece.PieceImpl;
 import boardgames.model.piece.PieceType;
 
 /**
@@ -32,7 +32,7 @@ public interface GameController {
     /**
      * @return
      */
-    public List<Piece> getGamePieces();
+    public List<PieceImpl> getGamePieces();
     
     /**
      * @param b
@@ -52,22 +52,22 @@ public interface GameController {
     /**
      * @param p
      */
-    void setPieceToMove(Optional<Piece> p);
+    void setPieceToMove(Optional<PieceImpl> p);
 
     /**
      * @param p
      */
-    void setPieceToEat(Optional<Piece> p);
+    void setPieceToEat(Optional<PieceImpl> p);
    
     /**
      * @return
      */
-    Optional<Piece> getPieceToMove();
+    Optional<PieceImpl> getPieceToMove();
     
     /**
      * @return
      */
-    Optional<Piece> getEatedPiece();
+    Optional<PieceImpl> getEatedPiece();
     
     /**
      * @return
@@ -81,7 +81,7 @@ public interface GameController {
      * @return list of possible moves of a piece, which the player needs to decide the move
      */
   
-    List<Box> getPossibleMoves(Optional<Piece> p);
+    List<Box> getPossibleMoves(Optional<PieceImpl> p);
 
     /*
      * ritorna il colore del giocatore a cui tocca giocare white sempre giocatore 1,

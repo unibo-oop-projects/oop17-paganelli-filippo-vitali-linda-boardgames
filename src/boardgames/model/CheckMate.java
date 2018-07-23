@@ -2,7 +2,7 @@ package boardgames.model;
 
 import java.util.List;
 import boardgames.model.board.Box;
-import boardgames.model.piece.Piece;
+import boardgames.model.piece.PieceImpl;
 import boardgames.view.game.GameView;
 
 public interface CheckMate {
@@ -11,7 +11,7 @@ public interface CheckMate {
      * @param lastPieceMoved is the last piece moved which put the king in check
      * @return true if the king is in checkmate, otherwise false.
      */
-    boolean isCheckMate(Piece lastPieceMoved);
+    boolean isCheckMate(PieceImpl lastPieceMoved);
     
     /**
      * @return the possible moves that the king can do in case of check, 
@@ -22,7 +22,7 @@ public interface CheckMate {
     /**
      * @return the king on which there is checking the check state
      */
-    Piece getKing();
+    PieceImpl getKing();
     
     /**
      * Inserts a GameView in the observer list.

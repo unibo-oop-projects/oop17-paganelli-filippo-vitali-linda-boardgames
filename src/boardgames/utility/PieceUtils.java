@@ -4,7 +4,7 @@ import java.util.List;
 
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
-import boardgames.model.piece.Piece;
+import boardgames.model.piece.PieceImpl;
 
 public class PieceUtils {
 

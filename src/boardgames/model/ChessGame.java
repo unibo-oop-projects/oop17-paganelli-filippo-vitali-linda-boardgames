@@ -1,9 +1,16 @@
 package boardgames.model;
 
+import java.util.Optional;
+
 import boardgames.model.board.Box;
 import boardgames.model.board.ChessBoard;
-import boardgames.model.piece.Piece;
+import boardgames.model.piece.Bishop;
+import boardgames.model.piece.Knight;
+import boardgames.model.piece.PieceImpl;
+import boardgames.model.piece.Queen;
+import boardgames.model.piece.Rook;
 import boardgames.utility.AllChessPieces;
+import boardgames.utility.ChessPromotion;
 import boardgames.utility.Colour;
 import boardgames.view.game.GameView;
 
@@ -27,7 +34,7 @@ public class ChessGame extends Game {
         this.kingB = new CheckMateImpl(this, this.board.getBox(BLACK_KING_X, BLACK_KING_Y).getPiece().get(), this.blackPlayer);
     }
 
-    public void checkPromotion(final Piece pieceToMove, final Box newPosition) {
+    public void checkPromotion(final PieceImpl pieceToMove, final Box newPosition) {
         // controllo se il pezzo passato è un pedone
         if (pieceToMove.getName().equals(AllChessPieces.Pawn.toString())) {
             // se il pedone è bianco per essere promosso deve arrivare in un qualsiasi box dell'
@@ -38,6 +45,25 @@ public class ChessGame extends Game {
                 this.notifyPromotion();
             }
         }
+    }
+    
+    public void promotion(final Colour player, final String pieceUpgraded) {
+        final Box boxU = this.getLastPieceMoved().getBox();
+        final PieceImpl upgraded = new PieceImpl(boxU, player);
+        boxU.setPiece(Optional.of(upgraded));     
+        switch (pieceUpgraded) {
+            case "Queen" : upgraded.setPieceType(new Queen());
+                           break;
+            case "Rook"  : upgraded.setPieceType(new Rook());
+                           break;
+            case "Knight": upgraded.setPieceType(new Knight());
+                           break;
+            case "Bishop": upgraded.setPieceType(new Bishop());      
+                           break;
+        }       
+        this.getPlayer(player).getPlayerPieces().remove(this.getLastPieceMoved());
+        this.getPlayer(player).getPlayerPieces().add(upgraded);
+        
     }
 
     @Override

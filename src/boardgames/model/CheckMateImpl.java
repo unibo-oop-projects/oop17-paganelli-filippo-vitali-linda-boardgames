@@ -6,7 +6,7 @@ import java.util.Optional;
 
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
-import boardgames.model.piece.Piece;
+import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Colour;
 import boardgames.view.game.GameView;
 
@@ -14,13 +14,13 @@ public class CheckMateImpl implements CheckMate {
 
     private final BoardImpl board;
     private final ChessGame cg;
-    private final Piece king;
+    private final PieceImpl king;
     private final Player player;
     private final Player opponents;
     private List<GameView> observers;
     private List<Box> liberty;
     
-    public CheckMateImpl(final Game cg, final Piece king, final Player player) {
+    public CheckMateImpl(final Game cg, final PieceImpl king, final Player player) {
         this.cg = (ChessGame) cg;
         this.board = cg.getBoard();
         this.king = king;
@@ -34,15 +34,15 @@ public class CheckMateImpl implements CheckMate {
         return this.liberty;
     }
 
-    public Piece getKing() {
+    public PieceImpl getKing() {
         return this.king;
     }
 
-    public boolean isCheckMate(final Piece lastPieceMoved) {
+    public boolean isCheckMate(final PieceImpl lastPieceMoved) {
         this.liberty.clear();
         final List<Box> allPossibleMoves = new LinkedList<>();    
         final List<Box> kingPM = this.king.possibleMoves(board);
-        Piece temp;
+        PieceImpl temp;
         Box current;
         kingPM.forEach(a -> System.out.println(a.toString()));
         // inserisco in allMovesPossible tutte le mosse possibili dei pezzi dell'avversario
@@ -122,13 +122,13 @@ public class CheckMateImpl implements CheckMate {
 
     private boolean helpCall() {
         final List<Box> allPossibleMoves = new LinkedList<>();
-        final List<Piece> myPieces = new LinkedList<>(this.player.getPlayerPieces());
+        final List<PieceImpl> myPieces = new LinkedList<>(this.player.getPlayerPieces());
         final Box kingPos = this.king.getBox();
         
-        for (Piece a : myPieces) {
+        for (PieceImpl a : myPieces) {
             List<Box> pieceMoves = a.possibleMoves(board);
             Box current = a.getBox();
-            Piece temp;
+            PieceImpl temp;
             for (Box b : pieceMoves) {
                 if (!b.isEmpty()) {
                     // simulo mangiata

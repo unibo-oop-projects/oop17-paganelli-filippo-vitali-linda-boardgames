@@ -2,13 +2,13 @@ package boardgames.model.board;
 
 import java.util.List;
 
-import boardgames.model.piece.Piece;
+import boardgames.model.piece.PieceImpl;
 
 public interface BoardType {
 
     public List<List<Box>> reset();
 
-    public List<Piece> getWhiteStartPieces();
+    public List<PieceImpl> getWhiteStartPieces();
     
-    public List<Piece> getBlackStartPieces();
+    public List<PieceImpl> getBlackStartPieces();
 }
