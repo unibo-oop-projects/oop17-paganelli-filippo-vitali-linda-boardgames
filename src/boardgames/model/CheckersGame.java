@@ -8,7 +8,7 @@ import boardgames.controller.GameControllerImpl;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.board.CheckersBoard;
-import boardgames.model.piece.Piece;
+import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Colour;
 
 /**
@@ -34,7 +34,7 @@ public class CheckersGame extends Game {
      * dama: il pedone diventa automaticamente un damone
      */
     @Override
-    public void checkPromotion(Piece pieceToMove, Box newPosition) {
+    public void checkPromotion(PieceImpl pieceToMove, Box newPosition) {
         // TODO Auto-generated method stub
         
     }

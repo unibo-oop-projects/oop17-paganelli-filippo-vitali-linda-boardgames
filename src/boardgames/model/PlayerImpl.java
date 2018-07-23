@@ -2,12 +2,12 @@ package boardgames.model;
 
 import java.util.List;
 import boardgames.model.board.BoardImpl;
-import boardgames.model.piece.Piece;
+import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Colour;
 
 public class PlayerImpl implements Player {
 
-    private final List<Piece> playerPieces;
+    private final List<PieceImpl> playerPieces;
     private final Colour player;
     private final BoardImpl board;
 
@@ -22,12 +22,12 @@ public class PlayerImpl implements Player {
     }
     
     @Override
-    public List<Piece> getPlayerPieces() {
+    public List<PieceImpl> getPlayerPieces() {
         return this.playerPieces;
     }
 
     @Override
-    public void removePiece(final Piece p) {
+    public void removePiece(final PieceImpl p) {
         if (this.playerPieces.contains(p)) {
             this.playerPieces.remove(p);      
         }
@@ -39,7 +39,7 @@ public class PlayerImpl implements Player {
     }
 
     @Override
-    public void addPiece(final Piece p) {
+    public void addPiece(final PieceImpl p) {
         this.playerPieces.add(p);
     }  
 }

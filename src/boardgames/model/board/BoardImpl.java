@@ -1,14 +1,14 @@
 package boardgames.model.board;
 
 import java.util.List;
-import boardgames.model.piece.Piece;
+import boardgames.model.piece.PieceImpl;
 import boardgames.utility.PieceUtils;
 
 public class BoardImpl implements Board {
 
     private List<List<Box>> allPiecesOnBoard;
-    private List<Piece> whiteStartPieces;
-    private List<Piece> blackStartPieces;
+    private List<PieceImpl> whiteStartPieces;
+    private List<PieceImpl> blackStartPieces;
     private BoardType type;
 
     public void setBoardType(final BoardType type) {
@@ -33,19 +33,19 @@ public class BoardImpl implements Board {
         return this.allPiecesOnBoard;
     }
 
-    public List<Piece> getWhiteStartPieces() {
+    public List<PieceImpl> getWhiteStartPieces() {
         return this.whiteStartPieces;
    }
     
-    public void addWhitePiece(final Piece pw) {
+    public void addWhitePiece(final PieceImpl pw) {
         this.whiteStartPieces.add(pw);
     }
 
-    public List<Piece> getBlackStartPieces() {
+    public List<PieceImpl> getBlackStartPieces() {
         return this.blackStartPieces;
     }
     
-    public void addBlackPiece(final Piece pb) {
+    public void addBlackPiece(final PieceImpl pb) {
         this.blackStartPieces.add(pb);
     }
 

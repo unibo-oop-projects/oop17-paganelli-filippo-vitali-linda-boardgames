@@ -5,11 +5,7 @@ import java.util.List;
 import java.util.Optional;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
-import boardgames.model.piece.Bishop;
-import boardgames.model.piece.Knight;
-import boardgames.model.piece.Piece;
-import boardgames.model.piece.Queen;
-import boardgames.model.piece.Rook;
+import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Colour;
 import boardgames.view.game.GameView;
 
@@ -21,8 +17,8 @@ public abstract class Game {
     protected Player whitePlayer;
     protected Player blackPlayer;
     protected final List<GameView> observers;
-    private Optional<Piece> lastPieceEated;
-    private Optional<Piece> lastPieceMoved;
+    private Optional<PieceImpl> lastPieceEated;
+    private Optional<PieceImpl> lastPieceMoved;
     protected boolean timed = false;
     private boolean eated = false;
     
@@ -38,7 +34,7 @@ public abstract class Game {
         return this.board;
     }
     
-    public boolean move(final Colour player, final Piece pieceToMove, final Box newPosition) {
+    public boolean move(final Colour player, final PieceImpl pieceToMove, final Box newPosition) {
         final Box currentPosition = pieceToMove.getBox();
         //controllo se il giocatore possiede il pezzo passato
         if (this.getPlayer(player).getPlayerPieces().contains(pieceToMove)) {
@@ -66,7 +62,7 @@ public abstract class Game {
         return false;
     }
 
-    public void updateMove(final Piece pieceToMove, final Box newPosition) {
+    public void updateMove(final PieceImpl pieceToMove, final Box newPosition) {
         pieceToMove.setBox(Optional.of(newPosition));
         board.getBox(newPosition.getX(), newPosition.getY()).setPiece(Optional.of(pieceToMove));
         this.lastPieceMoved = Optional.of(pieceToMove);
@@ -74,14 +70,14 @@ public abstract class Game {
         this.checkPromotion(pieceToMove, newPosition);
     }
 
-    public abstract void checkPromotion(final Piece pieceToMove, final Box newPosition);
+    public abstract void checkPromotion(PieceImpl pieceToMove, Box newPosition);
 
-    private void eat(final Piece hungry, final Piece pieceEaten) { 
+    private void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
         this.lastPieceEated = Optional.of(pieceEaten);
         this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);       
     }
     
-    public boolean isEated () {
+    public boolean isEated() {
         return this.eated;
     }
    
@@ -105,32 +101,16 @@ public abstract class Game {
         }
     }
 
-    public void promotion(final Colour player, final String pieceUpgraded) {
-        final Box boxU = this.lastPieceMoved.get().getBox();
-        final Piece upgraded = new Piece(boxU, player);
-        boxU.setPiece(Optional.of(upgraded));     
-        switch (pieceUpgraded) {
-            case "Queen" : upgraded.setPieceType(new Queen());
-                           break;
-            case "Rook"  : upgraded.setPieceType(new Rook());
-                           break;
-            case "Knight": upgraded.setPieceType(new Knight());
-                           break;
-            case "Bishop": upgraded.setPieceType(new Bishop());      
-                           break;
-        }       
-        this.getPlayer(player).getPlayerPieces().remove(this.lastPieceMoved.get());
-        this.getPlayer(player).getPlayerPieces().add(upgraded);
-    }
-
+    public abstract void promotion(Colour player, String pieceUpgraded);
+    
     // ritorna true se il giocatore passato ha vinto, altrimenti false
-    public abstract void checkWinner(final Colour player);
+    public abstract void checkWinner(Colour player);
 
-    public Piece getLastPieceEated() {
+    public PieceImpl getLastPieceEated() {
         return this.lastPieceEated.get();
     }
     
-    public Piece getLastPieceMoved() {
+    public PieceImpl getLastPieceMoved() {
         return this.lastPieceMoved.get();
     }
 }

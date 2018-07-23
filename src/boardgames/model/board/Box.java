@@ -2,13 +2,13 @@ package boardgames.model.board;
 
 
 import java.util.Optional;
-import boardgames.model.piece.Piece;
+import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Pair;
 
 public class Box extends Pair<Integer, Integer> {
 
-    private Optional<Piece> pieceInBox = Optional.empty();
-    public Box(final Integer x,final Integer y,final Optional<Piece> currentPiece) {
+    private Optional<PieceImpl> pieceInBox = Optional.empty();
+    public Box(final Integer x,final Integer y,final Optional<PieceImpl> currentPiece) {
         super(x, y);
         this.pieceInBox = currentPiece;
     }
@@ -24,7 +24,7 @@ public class Box extends Pair<Integer, Integer> {
      * imposta il pezzo passato nel box
      * 
      */
-    public void setPiece(final Optional<Piece> currentPiece) {
+    public void setPiece(final Optional<PieceImpl> currentPiece) {
         this.pieceInBox = currentPiece;
     }
 
@@ -36,7 +36,7 @@ public class Box extends Pair<Integer, Integer> {
      * ritorna il pezzo che occupa il box
      * 
      */
-    public Optional<Piece> getPiece() {
+    public Optional<PieceImpl> getPiece() {
         return this.pieceInBox;
     }
 

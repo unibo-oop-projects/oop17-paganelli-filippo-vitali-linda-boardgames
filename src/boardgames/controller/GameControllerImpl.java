@@ -11,7 +11,7 @@ import boardgames.model.Game;
 import boardgames.model.Player;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
-import boardgames.model.piece.Piece;
+import boardgames.model.piece.PieceImpl;
 import boardgames.model.piece.PieceType;
 import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
@@ -33,7 +33,7 @@ public final class GameControllerImpl implements GameController {
     private boolean isTimed;
     private Game model;
     private GameView gView;
-    private Optional<Piece> selectedPiece;
+    private Optional<PieceImpl> selectedPiece;
     private Box pieceMovedTo;
     private BoardImpl modelBoard;
     private BoardView boardView;
@@ -85,8 +85,8 @@ public final class GameControllerImpl implements GameController {
     }
 
     @Override
-    public List<Piece> getGamePieces() {
-        List<Piece> allPieces = new ArrayList<>();
+    public List<PieceImpl> getGamePieces() {
+        List<PieceImpl> allPieces = new ArrayList<>();
         allPieces.addAll(this.modelBoard.getBlackStartPieces());
         allPieces.addAll(this.modelBoard.getWhiteStartPieces());
         return allPieces;
@@ -94,7 +94,7 @@ public final class GameControllerImpl implements GameController {
     }
 
     @Override
-    public List<Box> getPossibleMoves(final Optional<Piece> p) {
+    public List<Box> getPossibleMoves(final Optional<PieceImpl> p) {
         if (this.isRightTurn()) {
             return p.get().possibleMoves(model.getBoard());
         } else {
@@ -103,25 +103,25 @@ public final class GameControllerImpl implements GameController {
     }
 
     @Override
-    public void setPieceToMove(final Optional<Piece> p) {
+    public void setPieceToMove(final Optional<PieceImpl> p) {
         this.selectedPiece = p;
 
     }
 
     @Override
-    public void setPieceToEat(final Optional<Piece> p) {
+    public void setPieceToEat(final Optional<PieceImpl> p) {
 //        this.pieceMovedTo = p;
 
     }
 
     @Override
-    public Optional<Piece> getEatedPiece() {
+    public Optional<PieceImpl> getEatedPiece() {
         return Optional.of(model.getLastPieceEated());
 
     }
 
     @Override
-    public Optional<Piece> getPieceToMove() {
+    public Optional<PieceImpl> getPieceToMove() {
         return this.selectedPiece;
     }
 

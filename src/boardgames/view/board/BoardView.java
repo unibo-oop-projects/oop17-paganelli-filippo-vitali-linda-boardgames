@@ -20,7 +20,7 @@ import javax.swing.JPanel;
 
 import boardgames.controller.GameControllerImpl;
 import boardgames.model.board.Box;
-import boardgames.model.piece.Piece;
+import boardgames.model.piece.PieceImpl;
 
 public abstract class BoardView {
 

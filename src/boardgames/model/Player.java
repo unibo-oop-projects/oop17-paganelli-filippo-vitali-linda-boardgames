@@ -1,24 +1,28 @@
 package boardgames.model;
 
 import java.util.List;
-import boardgames.model.piece.Piece;
+import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Colour;
 
 public interface Player {
 
-    /*
-     * ritorna la lista dei pezzi del giocatore
-     * 
+    /**
+     * @return the List containing the Player's Pieces
      */
-    public List<Piece> getPlayerPieces();
+    List<PieceImpl> getPlayerPieces();
 
-    /*
-     * rimuove il pezzo indicato dai pezzi del giocatore
-     * 
+    /**
+     * @param p Piece to be removed from the Player's Pieces
      */
-    public void removePiece(final Piece p);
+    void removePiece(PieceImpl p);
 
-    public void addPiece(final Piece p);
+    /**
+     * @param p Piece to be added to the Player's Pieces
+     */
+    void addPiece(PieceImpl p);
     
-    public Colour getColour();
+    /**
+     * @return the Colour of the Player
+     */
+    Colour getColour();
 }
