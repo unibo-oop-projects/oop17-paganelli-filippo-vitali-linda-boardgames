@@ -19,6 +19,7 @@ public class CheckMateImpl implements CheckMate {
     private final Player opponents;
     private List<GameView> observers;
     private List<Box> liberty;
+    private final static int HELP = 1;
     
     public CheckMateImpl(final Game cg, final Piece king, final Player player) {
         this.cg = (ChessGame) cg;
@@ -50,6 +51,17 @@ public class CheckMateImpl implements CheckMate {
         
         //controllo se il pezzo appena mosso può mangiare il re
         if (lastPieceMoved.possibleMoves(board).contains(this.king.getBox())) {
+            int i = 0;
+            for (Box e : allPossibleMoves) {
+                if (e.getPiece().get().equals(this.king)) {
+                    i++;
+                }
+            }
+            if (i == HELP) {
+                this.helpCall(allPossibleMoves);
+                return false;
+            }
+            
             // se tutte le mosse del re dove non mangia (isEmpty) e dove mangia sono contenute in allPossibleMoves 
             // significa che il re è in scacco matto           
             for (Box c : kingPM) {
@@ -94,7 +106,7 @@ public class CheckMateImpl implements CheckMate {
                     c.setPiece(Optional.empty());
                     current.setPiece(Optional.of(this.king));
                 }
-            }
+            }           
             // se liberty è vuota significa che scacco matto
             if (liberty.isEmpty()) {
                 this.notifyCheckMate();
@@ -110,7 +122,7 @@ public class CheckMateImpl implements CheckMate {
         }
         return false;
     }
-
+    
     private Player getOpponents(final Player player) {
         if (player.getColour() == Colour.White) {
             return cg.getPlayer(Colour.Black);
