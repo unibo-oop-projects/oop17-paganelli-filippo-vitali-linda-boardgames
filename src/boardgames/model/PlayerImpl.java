@@ -15,9 +15,9 @@ public class PlayerImpl implements Player {
         this.player = player;
         this.board = board;
         if (player == Colour.Black) {
-            this.playerPieces = this.board.getBlackStartPieces();
+            this.playerPieces = this.board.getBlackPieces();
         } else {
-            this.playerPieces = this.board.getWhiteStartPieces();
+            this.playerPieces = this.board.getWhitePieces();
         }
     }
     

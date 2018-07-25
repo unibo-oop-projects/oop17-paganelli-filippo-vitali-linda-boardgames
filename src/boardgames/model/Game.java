@@ -74,7 +74,12 @@ public abstract class Game {
 
     private void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
         this.lastPieceEated = Optional.of(pieceEaten);
-        this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);       
+        this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
+        if (pieceEaten.getColour().equals(Colour.Black)) {
+            this.board.removeBlackPiece(pieceEaten);
+        } else {
+            this.board.removeWhitePiece(pieceEaten);
+        }
     }
     
     public boolean isEated() {
@@ -104,7 +109,7 @@ public abstract class Game {
     public abstract void promotion(Colour player, String pieceUpgraded);
     
     // ritorna true se il giocatore passato ha vinto, altrimenti false
-    public abstract void checkWinner(Colour player);
+    public abstract boolean checkWinner(Colour player);
 
     public PieceImpl getLastPieceEated() {
         return this.lastPieceEated.get();

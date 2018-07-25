@@ -87,8 +87,8 @@ public final class GameControllerImpl implements GameController {
     @Override
     public List<PieceImpl> getGamePieces() {
         List<PieceImpl> allPieces = new ArrayList<>();
-        allPieces.addAll(this.modelBoard.getBlackStartPieces());
-        allPieces.addAll(this.modelBoard.getWhiteStartPieces());
+        allPieces.addAll(this.modelBoard.getBlackPieces());
+        allPieces.addAll(this.modelBoard.getWhitePieces());
         return allPieces;
 
     }
