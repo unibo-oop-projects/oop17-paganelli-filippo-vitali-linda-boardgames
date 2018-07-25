@@ -8,6 +8,7 @@ import boardgames.model.piece.Dama;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.AllCheckersPieces;
 import boardgames.utility.Colour;
+import boardgames.view.game.GameView;
 
 /**
  * Class that manages Checkers game.
@@ -57,6 +58,10 @@ public class CheckersGame extends Game {
         }
         this.getPlayer(player).getPlayerPieces().remove(this.getLastPieceMoved());
         this.getPlayer(player).getPlayerPieces().add(impl);
-
+    }
+    
+    @Override
+    public void attach(final GameView gv) {
+        this.observers.add(gv);
     }
 }
