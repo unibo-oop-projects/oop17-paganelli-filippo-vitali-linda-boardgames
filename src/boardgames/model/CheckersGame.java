@@ -45,8 +45,8 @@ public class CheckersGame extends Game {
     }
 
     @Override
-    public void checkWinner(final Colour player) {
-
+    public boolean checkWinner(final Colour player) {
+        return false;
     }
 
     public void promotion(final Colour player, final String pieceUpgraded) {

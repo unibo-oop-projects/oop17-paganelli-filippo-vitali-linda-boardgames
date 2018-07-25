@@ -32,20 +32,30 @@ public interface Board {
     /**
      * @return a List containing white's pieces
      */
-    List<PieceImpl> getWhiteStartPieces();
+    List<PieceImpl> getWhitePieces();
     
     /**
      * @param pw Piece to add to the white pieces
      */
     void addWhitePiece(PieceImpl pw);
-        
+      
+    /**
+     * @param pb the white piece to be removed from the list of white pieces
+     */
+    void removeWhitePiece(PieceImpl pb);
+
     /**
      * @return a List containing black's pieces
      */
-    List<PieceImpl> getBlackStartPieces();
+    List<PieceImpl> getBlackPieces();
     
     /**
      * @param pb Piece to add to the black pieces
      */
     void addBlackPiece(PieceImpl pb);
+    
+    /**
+     * @param pb the black piece to be removed from the list of black pieces
+     */
+    void removeBlackPiece(PieceImpl pb);
 }

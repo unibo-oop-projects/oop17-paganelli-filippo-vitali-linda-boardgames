@@ -7,8 +7,8 @@ import boardgames.utility.PieceUtils;
 public class BoardImpl implements Board {
 
     private List<List<Box>> allPiecesOnBoard;
-    private List<PieceImpl> whiteStartPieces;
-    private List<PieceImpl> blackStartPieces;
+    private List<PieceImpl> whitePieces;
+    private List<PieceImpl> blackPieces;
     private BoardType type;
 
     public void setBoardType(final BoardType type) {
@@ -17,8 +17,8 @@ public class BoardImpl implements Board {
     
     public void reset() {
         this.allPiecesOnBoard = this.type.reset();
-        this.whiteStartPieces = this.type.getWhiteStartPieces();
-        this.blackStartPieces = this.type.getBlackStartPieces();
+        this.whitePieces = this.type.getWhiteStartPieces();
+        this.blackPieces = this.type.getBlackStartPieces();
     }
     
     public Box getBox(final int x, final int y) {
@@ -33,21 +33,30 @@ public class BoardImpl implements Board {
         return this.allPiecesOnBoard;
     }
 
-    public List<PieceImpl> getWhiteStartPieces() {
-        return this.whiteStartPieces;
+    public List<PieceImpl> getWhitePieces() {
+        return this.whitePieces;
    }
     
     public void addWhitePiece(final PieceImpl pw) {
-        this.whiteStartPieces.add(pw);
+        this.whitePieces.add(pw);
+    }
+    
+    public void removeWhitePiece(final PieceImpl pb) {
+        this.whitePieces.remove(pb);
     }
 
-    public List<PieceImpl> getBlackStartPieces() {
-        return this.blackStartPieces;
+    public List<PieceImpl> getBlackPieces() {
+        return this.blackPieces;
     }
     
     public void addBlackPiece(final PieceImpl pb) {
-        this.blackStartPieces.add(pb);
+        this.blackPieces.add(pb);
     }
+    
+    public void removeBlackPiece(final PieceImpl pb) {
+        this.blackPieces.remove(pb);
+    }
+    
 
     private boolean checkBox(final int x, final int y) {
         return ((x >= 0) && (x <= PieceUtils.BOARD_SIZE)) && ((y >= 0) && (y <= PieceUtils.BOARD_SIZE));      
