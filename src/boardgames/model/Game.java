@@ -20,8 +20,7 @@ public abstract class Game {
     private Optional<PieceImpl> lastPieceEated;
     private Optional<PieceImpl> lastPieceMoved;
     protected boolean timed = false;
-    private boolean eated = false;
-    
+
     public Game() {
         this.observers = new LinkedList<>();
         this.board = new BoardImpl();
@@ -41,24 +40,19 @@ public abstract class Game {
             //controllo se il pezzo può spostarsi nella nuova posizione indicata
             if (pieceToMove.possibleMoves(board).contains(newPosition)) {
                 //se è presente un pezzo avversario lo mangia e si sposta
-                if ((!newPosition.isEmpty()) && (newPosition.getPiece().get().getColour() != pieceToMove.getColour())) {
-                    this.eat(pieceToMove, newPosition.getPiece().get());
+              if (this.checkEat(newPosition, pieceToMove)) {
                     this.notifyEat();
                     //aggiorno il box precedente del pezzo spostato
                     currentPosition.setPiece(Optional.empty());
-                    this.eated = true;
                     return true;
                 } else {
                     currentPosition.setPiece(Optional.empty());
-                    this.eated = false;
                     return true;
                 }
             } else {
-                this.eated = false;
                 return false;
             }
         }
-        this.eated = false;
         return false;
     }
 
@@ -72,7 +66,9 @@ public abstract class Game {
 
     public abstract void checkPromotion(PieceImpl pieceToMove, Box newPosition);
 
-    private void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
+    public abstract boolean checkEat(Box newPosition, PieceImpl pieceToMove);
+    
+    protected void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
         this.lastPieceEated = Optional.of(pieceEaten);
         this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
         if (pieceEaten.getColour().equals(Colour.Black)) {
@@ -81,11 +77,7 @@ public abstract class Game {
             this.board.removeWhitePiece(pieceEaten);
         }
     }
-    
-    public boolean isEated() {
-        return this.eated;
-    }
-   
+
     public void attach(final GameView gv) {
         this.observers.add(gv);
     }

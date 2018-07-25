@@ -46,6 +46,15 @@ public class ChessGame extends Game {
         }
     }
     
+    public boolean checkEat(Box newPosition, PieceImpl pieceToMove) {
+    if ((!newPosition.isEmpty()) && (newPosition.getPiece().get().getColour() != pieceToMove.getColour())) {
+        this.eat(pieceToMove, newPosition.getPiece().get());
+        return true;
+        } else {
+            return false;
+        }
+    }
+    
     public void promotion(final Colour player, final String pieceUpgraded) {
         final Box boxU = this.getLastPieceMoved().getBox();
         final PieceImpl upgraded = new PieceImpl(boxU, player);
