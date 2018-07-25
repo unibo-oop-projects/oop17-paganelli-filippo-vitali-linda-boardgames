@@ -3,7 +3,6 @@ package boardgames.model;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
-
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
@@ -94,7 +93,7 @@ public class CheckMateImpl implements CheckMate {
                     c.setPiece(Optional.empty());
                     current.setPiece(Optional.of(this.king));
                 }
-            }    
+            } 
             // se liberty è vuota significa che scacco matto
             if (liberty.isEmpty()) {
                 // se un pezzo dello stesso colore del re può muoversi per togliere il re dallo scacco matto,
@@ -115,7 +114,7 @@ public class CheckMateImpl implements CheckMate {
                 System.out.println("ciao");
                 this.liberty.forEach(a -> System.out.println(a.toString()));
                 return false;
-            }   
+            }
         }
         return false;
     }

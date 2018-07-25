@@ -19,35 +19,35 @@ public class King implements PieceType {
 
         if (this.pu.checkRange(x + 1, y)
                 && this.pu.checkOpponent(x + 1, y, colour, b)) {
-            moves.add(b.getBox(x + 1, y));
+                moves.add(b.getBox(x + 1, y));
         }
         if (this.pu.checkRange(x, y + 1)
                 && this.pu.checkOpponent(x, y + 1, colour, b)) {
-            moves.add(b.getBox(x, y + 1));
+                moves.add(b.getBox(x, y + 1));
         }
         if (this.pu.checkRange(x - 1, y)
                 && this.pu.checkOpponent(x - 1, y, colour, b)) {
-            moves.add(b.getBox(x - 1, y));
+                moves.add(b.getBox(x - 1, y));
         }
         if (this.pu.checkRange(x, y - 1)
                 && this.pu.checkOpponent(x, y - 1, colour, b)) {
-            moves.add(b.getBox(x, y - 1));
+                moves.add(b.getBox(x, y - 1));
         }
         if (this.pu.checkRange(x + 1, y + 1)
                 && this.pu.checkOpponent(x + 1, y + 1, colour, b)) {
-            moves.add(b.getBox(x + 1, y + 1));
+                moves.add(b.getBox(x + 1, y + 1));
         }
         if (this.pu.checkRange(x - 1, y - 1)
                 && this.pu.checkOpponent(x - 1, y - 1, colour, b)) {
-            moves.add(b.getBox(x - 1, y - 1));
+                moves.add(b.getBox(x - 1, y - 1));
         }
         if (this.pu.checkRange(x + 1, y - 1)
                 && this.pu.checkOpponent(x + 1, y - 1, colour, b)) {
-            moves.add(b.getBox(x + 1, y - 1));
+                moves.add(b.getBox(x + 1, y - 1));
         }
         if (this.pu.checkRange(x - 1, y + 1)
                 && this.pu.checkOpponent(x - 1, y + 1, colour, b)) {
-            moves.add(b.getBox(x - 1, y + 1));
+                moves.add(b.getBox(x - 1, y + 1));
         }
         return moves;
     }

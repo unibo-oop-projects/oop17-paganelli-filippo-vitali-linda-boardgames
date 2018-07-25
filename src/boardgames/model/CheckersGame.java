@@ -1,14 +1,12 @@
 package boardgames.model;
 
-import java.util.LinkedList;
-import java.util.List;
+import java.util.Optional;
 
-import boardgames.controller.GameController;
-import boardgames.controller.GameControllerImpl;
-import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.board.CheckersBoard;
+import boardgames.model.piece.Dama;
 import boardgames.model.piece.PieceImpl;
+import boardgames.utility.AllCheckersPieces;
 import boardgames.utility.Colour;
 
 /**
@@ -27,23 +25,38 @@ public class CheckersGame extends Game {
         this.whitePlayer = new PlayerImpl(Colour.White, board);
         this.blackPlayer = new PlayerImpl(Colour.Black, board);
     }
+
     /*
      * esegue la promozione del pezzo passato, che dovrà essere un pedone, schacchi
      * : tramite view viene indicato il nuovo pezzo che prenderà il suo posto fra
-     * regina, torre, alfiere, cavallo >> viene visualizzato menù nella view con le opzioni (checkbox)
-     * dama: il pedone diventa automaticamente un damone
+     * regina, torre, alfiere, cavallo >> viene visualizzato menù nella view con le
+     * opzioni (checkbox) dama: il pedone diventa automaticamente un damone
      */
-    @Override
-    public void checkPromotion(PieceImpl pieceToMove, Box newPosition) {
-        // TODO Auto-generated method stub
-        
-    }
-    @Override
-    public void checkWinner(Colour player) {
-        
-    }
-  
-    
 
-   
+    public void checkPromotion(final PieceImpl pieceToMove, final Box newPosition) {
+        if (pieceToMove.getName().equals(AllCheckersPieces.Men.toString())) {
+            if (pieceToMove.getColour() == Colour.Black && newPosition.getY() == LOWER_BOUND) {
+                this.notifyPromotion();
+            } else if (pieceToMove.getColour() == Colour.White && newPosition.getY() == UPPER_BOUND) {
+                this.notifyPromotion();
+            }
+        }
+    }
+
+    @Override
+    public boolean checkWinner(final Colour player) {
+        return false;
+    }
+
+    public void promotion(final Colour player, final String pieceUpgraded) {
+        final Box box = this.getLastPieceMoved().getBox();
+        final PieceImpl impl = new PieceImpl(box, player);
+        box.setPiece(Optional.of(impl));
+        if (pieceUpgraded == "Pawn") {
+            impl.setPieceType(new Dama());
+        }
+        this.getPlayer(player).getPlayerPieces().remove(this.getLastPieceMoved());
+        this.getPlayer(player).getPlayerPieces().add(impl);
+
+    }
 }

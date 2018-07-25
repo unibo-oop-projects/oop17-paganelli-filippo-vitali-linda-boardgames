@@ -9,7 +9,7 @@ public interface CheckMate {
 
     /**
      * @param lastPieceMoved is the last piece moved which put the king in check
-     * @return true if the king is in checkmate, otherwise false.
+     * @return true if the king is in checkmate or check, otherwise false.
      */
     boolean isCheckMate(PieceImpl lastPieceMoved);
     

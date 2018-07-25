@@ -10,7 +10,6 @@ import boardgames.model.piece.PieceImpl;
 import boardgames.model.piece.Queen;
 import boardgames.model.piece.Rook;
 import boardgames.utility.AllChessPieces;
-import boardgames.utility.ChessPromotion;
 import boardgames.utility.Colour;
 import boardgames.view.game.GameView;
 
@@ -47,6 +46,15 @@ public class ChessGame extends Game {
         }
     }
     
+    public boolean checkEat(Box newPosition, PieceImpl pieceToMove) {
+    if ((!newPosition.isEmpty()) && (newPosition.getPiece().get().getColour() != pieceToMove.getColour())) {
+        this.eat(pieceToMove, newPosition.getPiece().get());
+        return true;
+        } else {
+            return false;
+        }
+    }
+    
     public void promotion(final Colour player, final String pieceUpgraded) {
         final Box boxU = this.getLastPieceMoved().getBox();
         final PieceImpl upgraded = new PieceImpl(boxU, player);
@@ -63,16 +71,27 @@ public class ChessGame extends Game {
         }       
         this.getPlayer(player).getPlayerPieces().remove(this.getLastPieceMoved());
         this.getPlayer(player).getPlayerPieces().add(upgraded);
-        
+        if (player.equals(Colour.Black)) {
+            this.board.removeBlackPiece(this.getLastPieceMoved());
+            this.board.addBlackPiece(this.getLastPieceMoved());
+        } else {
+            this.board.removeWhitePiece(this.getLastPieceMoved());
+            this.board.addWhitePiece(this.getLastPieceMoved());
+        }
     }
 
     @Override
-    public void checkWinner(final Colour player) {
+    public boolean checkWinner(final Colour player) {
         if (player == Colour.White) {
-            this.kingB.isCheckMate(this.getLastPieceMoved());
+            if (this.kingB.isCheckMate(this.getLastPieceMoved())) {
+                return true;
+            }
         } else {
-            this.kingW.isCheckMate(this.getLastPieceMoved());
+            if (this.kingW.isCheckMate(this.getLastPieceMoved())) {
+                return true;
+            }
         }
+        return false;
     }
     
     @Override
