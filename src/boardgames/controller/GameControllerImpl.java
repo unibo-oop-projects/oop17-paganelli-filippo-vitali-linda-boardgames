@@ -10,18 +10,17 @@ import java.util.Optional;
 import boardgames.model.CheckersGame;
 import boardgames.model.ChessGame;
 import boardgames.model.Game;
-import boardgames.model.Player;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
-import boardgames.model.piece.PieceType;
 import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
 import boardgames.view.board.BoardView;
 import boardgames.view.board.CheckersBoardView;
 import boardgames.view.board.ChessBoardView;
+import boardgames.view.game.CheckersView;
+import boardgames.view.game.ChessView;
 import boardgames.view.game.GameView;
-import boardgames.view.game.GameViewImpl;
 
 /**
  * This class implement the controller responsible of the game that will be
@@ -33,6 +32,7 @@ public final class GameControllerImpl implements GameController {
     private static final GameControllerImpl SINGLETON = new GameControllerImpl();
     private BoardGame gameType;
     private boolean isTimed;
+    private boolean isFirstMove;
     private Game model;
     private GameView gView;
     private Optional<PieceImpl> selectedPiece;
@@ -50,6 +50,7 @@ public final class GameControllerImpl implements GameController {
         this.turn = Colour.White;
         this.selectedPiece = Optional.empty();
         this.pieceMovedTo = null;
+        this.isFirstMove = true;
     }
 
     public static GameControllerImpl getGameControllerImpl() {
@@ -59,17 +60,20 @@ public final class GameControllerImpl implements GameController {
     @Override
     public void setGameConfiguration(final BoardGame game, final boolean isTimed) {
         this.gameType = game;
-        
+        this.isTimed = isTimed;
+
         if (this.gameType.equals(BoardGame.CHESS)) {
             this.model = new ChessGame(false);
             this.boardView = new ChessBoardView(this);
+            this.gView = new ChessView(this, this.boardView);
         } else {
             this.model = new CheckersGame();
             this.boardView = new CheckersBoardView(this);
+            this.gView = new CheckersView(this, this.boardView);
         }
 
         this.modelBoard = model.getBoard();
-        this.gView = new GameViewImpl(this, this.boardView);
+      
         this.gView.drawGraphics();
         this.model.attach(this.gView);
 
@@ -143,16 +147,15 @@ public final class GameControllerImpl implements GameController {
 //        System.out.println("Posizione passata da view in cui spostare il pezzo: " + b);
 
             if (model.move(turn, selectedPiece.get(), b)) {
-                
+
                 gView.drawMove(selectedPiece.get().getBox(), b, model.isEated());
 
                 model.updateMove(selectedPiece.get(), b);
-         
+
                 this.changeTurn();
                 this.pieceMovedTo = b;
                 setPieceToMove(Optional.empty());
                 setPieceToEat(Optional.empty());
-                
 
             }
         }
@@ -165,12 +168,20 @@ public final class GameControllerImpl implements GameController {
 
     @Override
     public void changeTurn() {
-        if (turn.equals(Colour.White)) {
-            wTime.getWstopwatch().suspend();
-            bTime.getBstopwatch().resume();
-        } else if (turn.equals(Colour.Black)) {
-            wTime.getWstopwatch().resume();
-            bTime.getBstopwatch().suspend();
+        if (isTimed) {
+            if (isFirstMove) {
+                bTime.bStart();
+                wTime.getWstopwatch().suspend();
+                isFirstMove = false;
+            } else {
+                if (turn.equals(Colour.White)) {
+                    wTime.getWstopwatch().suspend();
+                    bTime.getBstopwatch().resume();
+                } else if (turn.equals(Colour.Black)) {
+                    wTime.getWstopwatch().resume();
+                    bTime.getBstopwatch().suspend();
+                }
+            }
         }
         this.turn = turn.equals(Colour.Black) ? Colour.White : Colour.Black;
 

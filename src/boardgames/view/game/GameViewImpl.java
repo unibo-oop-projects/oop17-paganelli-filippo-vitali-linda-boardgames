@@ -78,7 +78,7 @@ import boardgames.view.board.BoardView;
  * features are used for both a Chess and a Checkers match (either with or
  * without time).
  */
-public class GameViewImpl implements GameView {
+public abstract class GameViewImpl implements GameView {
     private static final double PERC_RESIZE_CONSOLE_WIDTH = 0.07;
     private static final double PERC_RESIZE_CONSOLE_HEIGHT = 0.34;
 
@@ -132,7 +132,7 @@ public class GameViewImpl implements GameView {
             }
         };
     }
-
+//frame tempo totale di gioco 
     @Override
     public final void drawGraphics() {
       
@@ -151,7 +151,6 @@ public class GameViewImpl implements GameView {
         final JButton exitButton = new JButton(EXIT_BUTTON);
 
         exitButton.addActionListener(jb -> System.exit(0));
-
  
         whiteTimerArea.setOpaque(false); /* Set to make the background area invisible */
         whiteTimerArea.setEditable(false);
@@ -169,7 +168,7 @@ public class GameViewImpl implements GameView {
         final JPanel centralPanel = new JPanel();
         final GroupLayout centralPanelLayout = new GroupLayout(centralPanel);
         centralPanel.setLayout(centralPanelLayout);
-        centralPanelLayout.setAutoCreateGaps(true); /* Gaps are auto-created between components */
+        centralPanelLayout.setAutoCreateGaps(true);
         centralPanelLayout.setAutoCreateContainerGaps(true);
 
         centralPanelLayout.setHorizontalGroup(centralPanelLayout.createSequentialGroup()
@@ -198,7 +197,7 @@ public class GameViewImpl implements GameView {
                                         .addComponent(consoleContainer, GroupLayout.PREFERRED_SIZE,
                                                 (int) (CONSOLE_DIM * PERC_RESIZE_CONSOLE_WIDTH),
                                                 GroupLayout.PREFERRED_SIZE)))
-                        .addComponent(stopwatchBlackPanel,60, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE)
+                        .addComponent(stopwatchBlackPanel, 60, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE)
                         .addComponent(stopwatchWhitePanel, 0, GroupLayout.PREFERRED_SIZE, GroupLayout.PREFERRED_SIZE)
                         .addComponent(exitButton)));
 
@@ -214,7 +213,6 @@ public class GameViewImpl implements GameView {
 
         this.myFrame.setLocationRelativeTo(null); /* Sets the frame at the center of desktop */
 
-     
 
     }
 
@@ -268,8 +266,10 @@ public class GameViewImpl implements GameView {
                 && controller.getPossibleMoves(controller.getPieceToMove())
                         .contains(boardView.getButtons().get(b).getPiece().get().getBox())) {
 
-//            System.out.println(controller.getPieceToMove() + " mangia " + boardView.getButtons().get(b).getPiece());
-            console.append(controller.getPieceToMove() + " mangia " + boardView.getButtons().get(b).getPiece() + NEWLINE);
+            // System.out.println(controller.getPieceToMove() + " mangia " +
+            // boardView.getButtons().get(b).getPiece());
+            console.append(
+                    controller.getPieceToMove() + " mangia " + boardView.getButtons().get(b).getPiece() + NEWLINE);
 
             controller.setPieceToEat(boardView.getButtons().get(b).getPiece());
             controller.movePieceTo(boardView.getButtons().get(b));
@@ -341,11 +341,11 @@ public class GameViewImpl implements GameView {
     @Override
     public void updateCheckStatus() {
         final GameFrameFactory factory = new PopUpFactory();
-        final JFrame frame = factory.createFrame("King under check");
-        final JPanel panel = factory.cratePanel(controller.getTurn() + " king " + "is under check");
+        final JFrame frame = factory.createFrame(Optional.of("King under check"));
+        final JPanel panel = factory.cratePanel(Optional.of("Color " + " king " + "is under check"));
         final GridBagConstraints cnst = new GridBagConstraints();
         cnst.gridy = 0;
-        panel.add(factory.createButton(e -> frame.dispose(), "Ok"));
+        panel.add(factory.createButton(Optional.of(e -> frame.dispose()), Optional.of("Ok")));
         frame.add(panel);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
@@ -354,14 +354,14 @@ public class GameViewImpl implements GameView {
     @Override
     public void updateCheckMateStatus() {
         final GameFrameFactory factory = new PopUpFactory();
-        final JFrame frame = factory.createFrame("The match is over");
+        final JFrame frame = factory.createFrame(Optional.of("The match is over"));
         final JPanel panel = factory.cratePanel(null);
 
         final GridBagConstraints cnst = new GridBagConstraints();
         cnst.gridy = 0;
-        panel.add(factory.createJLabel(controller.getTurn() + " player won"), cnst);
+        panel.add(factory.createJLabel(Optional.of("Color " + " player won")), cnst);
         cnst.gridy++;
-        panel.add(factory.createButton(e -> System.exit(0), EXIT_BUTTON), cnst);
+        panel.add(factory.createButton(Optional.of(e -> System.exit(0)), Optional.of(EXIT_BUTTON)), cnst);
 
         frame.add(panel);
         frame.setLocationRelativeTo(null);
@@ -373,29 +373,20 @@ public class GameViewImpl implements GameView {
     @Override
     public void updatePromotionStatus() {
         final GameFrameFactory factory = new PopUpFactory();
-        final JFrame frame = factory.createFrame("Select Piece");
-        final JPanel panel = factory.cratePanel("Please select the piece to replace with");
-
-        final GridBagConstraints cnst = new GridBagConstraints();
-        cnst.fill = GridBagConstraints.HORIZONTAL;
-        cnst.gridy = 0;
-        panel.add(factory.createButton(e -> this.replaceAction(frame, "Queen"), "Queen"), cnst);
-        cnst.gridy++;
-        panel.add(factory.createButton(e -> this.replaceAction(frame, "Rook"), "Rook"), cnst);
-        cnst.gridy++;
-        panel.add(factory.createButton(e -> this.replaceAction(frame, "Bishop"), "Bishop"), cnst);
-        cnst.gridy++;
-        panel.add(factory.createButton(e -> this.replaceAction(frame, "Knight"), "Knight"), cnst);
-
-        frame.add(panel);
+        final JFrame frame = factory.createFrame(Optional.of("Promotion pop-up"));
+        frame.add(this.promotionPanel(frame));
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
-
+        
     }
-
-    private void replaceAction(final JFrame frame, final String name) {
-        controller.doPiecePromotion(name);
-        this.replacePromotedPieceIcon(controller.pieceMovedTo().getPiece(), name);
+    
+    abstract JPanel promotionPanel(JFrame frame);
+    
+    
+    
+    protected void replaceAction(final JFrame frame, final String name) {
+//        controller.doPiecePromotion(name);
+//        this.replacePromotedPieceIcon(controller.pieceMovedTo().getPiece(), name);
         frame.dispose();
     }
 
@@ -410,7 +401,7 @@ public class GameViewImpl implements GameView {
     public void setTimerPanelVisible() {
         this.stopwatchWhitePanel.setVisible(true);
         this.stopwatchBlackPanel.setVisible(true);
-        this.console.append("This is a timed match, win before your time is up !" + NEWLINE);
+        this.console.append("This is a timed match, win by checkmate or by eating more piece before the time is up !" + NEWLINE);
     }
 
 }

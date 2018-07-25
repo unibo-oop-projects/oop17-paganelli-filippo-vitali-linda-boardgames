@@ -9,6 +9,7 @@ import java.awt.Toolkit;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 
 import javax.swing.JButton;
@@ -27,8 +28,8 @@ public class PopUpFactory implements GameFrameFactory{
     private static final double PERC_RESIZE_MENU = 0.170;
 
     @Override
-    public JFrame createFrame(String title) {
-        final JFrame jf = new JFrame(title);
+    public JFrame createFrame(Optional<String> title) {
+        final JFrame jf = new JFrame(title.get());
         jf.setSize((int) (this.screenSize.getWidth() * PERC_RESIZE_MENU),
                 (int) (this.screenSize.getHeight() * PERC_RESIZE_MENU));
         jf.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
@@ -37,23 +38,28 @@ public class PopUpFactory implements GameFrameFactory{
     }
 
     @Override
-    public JPanel cratePanel(String question) {
+    public JPanel cratePanel(Optional<String>  question) {
         final JPanel jp = new JPanel();
         jp.setLayout(new GridBagLayout());
-        jp.setBorder(new TitledBorder(question));
+        try{
+            jp.setBorder(new TitledBorder(question.get()));
+        }catch(NoSuchElementException e){
+            
+        }
+//        jp.setBorder(new TitledBorder(question.get()));
         return jp;
     }
 
     @Override
-    public JButton createButton(ActionListener al, String label) {
-        final JButton jb = new JButton(label);
-        jb.addActionListener(al);
+    public JButton createButton(Optional<ActionListener> al, Optional<String>  label) {
+        final JButton jb = new JButton(label.get());
+        jb.addActionListener(al.get());
         return jb;
     }
 
     @Override
-    public JLabel createJLabel(String s) {
-        final JLabel jl = new JLabel(s);
+    public JLabel createJLabel(Optional<String> s) {
+        final JLabel jl = new JLabel(s.get());
         return jl;
     }
 
