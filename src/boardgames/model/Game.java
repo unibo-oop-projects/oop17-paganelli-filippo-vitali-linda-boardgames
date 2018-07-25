@@ -68,7 +68,7 @@ public abstract class Game {
 
     public abstract boolean checkEat(Box newPosition, PieceImpl pieceToMove);
     
-    protected void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
+    public void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
         this.lastPieceEated = Optional.of(pieceEaten);
         this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
         if (pieceEaten.getColour().equals(Colour.Black)) {
