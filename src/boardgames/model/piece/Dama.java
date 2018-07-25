@@ -10,13 +10,9 @@ import boardgames.utility.PieceUtils;
 
 public class Dama implements PieceType {
 
-    private Box start;
     private final PieceUtils dm = new PieceUtils();
     private final String name = "Pawn";
 
-    public Dama(final Box piecePosition) {
-        this.start = piecePosition;
-    }
 
     public List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
         final int x = current.getX();
