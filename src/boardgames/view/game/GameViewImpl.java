@@ -222,7 +222,7 @@ public abstract class GameViewImpl implements GameView {
      * @param isEated
      */
     @Override
-    public void drawMove(final Box from, final Box to, final boolean isEated) {
+    public void drawMove(final Box from, final Box to) {
 //        System.out.println("drawMoves: " + " From: " + from + " To: " + to);
         console.append("drawMoves: " + " From: " + from + " To: " + to + NEWLINE);
 
