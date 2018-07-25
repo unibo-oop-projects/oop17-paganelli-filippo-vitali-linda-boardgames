@@ -27,7 +27,7 @@ import boardgames.controller.GameControllerImpl;
 import boardgames.utility.BoardGame;
 
 /**
- * Class that launch the boot menu.
+ * that draw the boot menù graphics and launch the game view according to the type of game chosen.
  *
  **/
 public final class MenuViewImpl implements MenuView {
@@ -51,7 +51,7 @@ public final class MenuViewImpl implements MenuView {
     private final JLabel label = new JLabel(GAME_NAME);
     private final JCheckBox checkBox = new JCheckBox(CHECKBOX_MESSAGE);
 
-    private GameControllerImpl controller;
+    private final GameControllerImpl controller;
     private BoardGame gameType;
 
 

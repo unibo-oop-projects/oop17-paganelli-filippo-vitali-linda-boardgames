@@ -93,6 +93,8 @@ public interface GameController {
      */
     Colour getTurn();
     
+    Colour getOppositePlayerColour();
+    
 
 
     /*

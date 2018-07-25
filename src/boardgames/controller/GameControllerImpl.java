@@ -1,5 +1,7 @@
 package boardgames.controller;
 
+
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -37,8 +39,10 @@ public final class GameControllerImpl implements GameController {
     private Box pieceMovedTo;
     private BoardImpl modelBoard;
     private BoardView boardView;
-    private GameStopwatch gTime;
+    private GameStopwatch wTime;
+    private GameStopwatch bTime;
     private Colour turn;
+    private static final Integer MAX_MINUTES = 15;
 
 
 
@@ -55,7 +59,6 @@ public final class GameControllerImpl implements GameController {
     @Override
     public void setGameConfiguration(final BoardGame game, final boolean isTimed) {
         this.gameType = game;
-        this.isTimed = isTimed;
         
         if (this.gameType.equals(BoardGame.CHESS)) {
             this.model = new ChessGame(false);
@@ -64,17 +67,19 @@ public final class GameControllerImpl implements GameController {
             this.model = new CheckersGame();
             this.boardView = new CheckersBoardView(this);
         }
-        
+
         this.modelBoard = model.getBoard();
         this.gView = new GameViewImpl(this, this.boardView);
         this.gView.drawGraphics();
         this.model.attach(this.gView);
-        
+
         if (isTimed) {
-            this.gTime = new GameStopwatch();
-            this.gTime.start();
+            this.wTime = new GameStopwatch(new SimpleDateFormat("mm:ss"), MAX_MINUTES);
+            this.bTime = new GameStopwatch(new SimpleDateFormat("mm:ss"), MAX_MINUTES);
+            bTime.bStart();
+            bTime.getBstopwatch().suspend();
+            this.wTime.wStart();
             this.gView.setTimerPanelVisible();
-            
         }
 
     }
@@ -138,13 +143,16 @@ public final class GameControllerImpl implements GameController {
 //        System.out.println("Posizione passata da view in cui spostare il pezzo: " + b);
 
             if (model.move(turn, selectedPiece.get(), b)) {
+                
                 gView.drawMove(selectedPiece.get().getBox(), b, model.isEated());
 
                 model.updateMove(selectedPiece.get(), b);
+         
                 this.changeTurn();
                 this.pieceMovedTo = b;
                 setPieceToMove(Optional.empty());
                 setPieceToEat(Optional.empty());
+                
 
             }
         }
@@ -157,6 +165,13 @@ public final class GameControllerImpl implements GameController {
 
     @Override
     public void changeTurn() {
+        if (turn.equals(Colour.White)) {
+            wTime.getWstopwatch().suspend();
+            bTime.getBstopwatch().resume();
+        } else if (turn.equals(Colour.Black)) {
+            wTime.getWstopwatch().resume();
+            bTime.getBstopwatch().suspend();
+        }
         this.turn = turn.equals(Colour.Black) ? Colour.White : Colour.Black;
 
     }
@@ -168,6 +183,11 @@ public final class GameControllerImpl implements GameController {
 
 public Box pieceMovedTo() {
     return this.pieceMovedTo;
+}
+
+@Override
+public Colour getOppositePlayerColour() {
+    return turn.equals(Colour.Black) ? Colour.White : Colour.Black;
 }
 
 
