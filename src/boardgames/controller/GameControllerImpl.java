@@ -1,4 +1,4 @@
-//package boardgames.controller;
+package boardgames.controller;
 
 
 import java.text.SimpleDateFormat;
@@ -9,12 +9,10 @@ import java.util.Optional;
 
 import boardgames.model.CheckersGame;
 import boardgames.model.ChessGame;
-<<<<<<< HEAD
-import boardgames.model.Game;
-=======
+
 import boardgames.model.GameImpl;
 import boardgames.model.Player;
->>>>>>> 69f2ec61dd6fc484add677eee320aa7d65a02624
+
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
