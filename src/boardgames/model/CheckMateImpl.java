@@ -17,8 +17,8 @@ public class CheckMateImpl implements CheckMate {
     private final PieceImpl king;
     private final Player player;
     private final Player opponents;
-    private List<GameView> observers;
-    private List<Box> liberty;
+    private final List<GameView> observers;
+    private final List<Box> liberty;
     
     public CheckMateImpl(final GameImpl cg, final PieceImpl king, final Player player) {
         this.cg = (ChessGame) cg;

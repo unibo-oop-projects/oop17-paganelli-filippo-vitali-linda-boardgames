@@ -22,10 +22,9 @@ public class ChessGame extends GameImpl {
     private final CheckMateImpl kingW;
     private final CheckMateImpl kingB;
 
-    public ChessGame(final boolean isTimed) {
+    public ChessGame() {
         super();
         this.board.setBoardType(new ChessBoard());
-        this.timed = isTimed;
         this.board.reset();
         this.whitePlayer = new PlayerImpl(Colour.White, board);
         this.blackPlayer = new PlayerImpl(Colour.Black, board);
@@ -96,9 +95,17 @@ public class ChessGame extends GameImpl {
     
     @Override
     public void attach(final GameView gv) {
-        this.observers.add(gv);
+        super.attach(gv);
         this.kingB.attach(gv);
         this.kingW.attach(gv);
+    }
+    
+    public CheckMateImpl getWhiteKingCheckMateController() {
+        return this.kingW;
+    }
+    
+    public CheckMateImpl getBlackKingCheckMateController() {
+        return this.kingB;
     }
 }
 
