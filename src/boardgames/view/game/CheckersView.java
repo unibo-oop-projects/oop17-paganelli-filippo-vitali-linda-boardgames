@@ -1,6 +1,7 @@
 package boardgames.view.game;
 
 import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.util.Optional;
 
 import javax.swing.JFrame;
@@ -20,11 +21,9 @@ public class CheckersView extends GameViewImpl{
     @Override
     public JPanel promotionPanel(final JFrame frame) {
         final GameFrameFactory factory = new PopUpFactory();
-        final JPanel panel = factory.cratePanel(Optional.of("Color " + "king"));
-        final GridBagConstraints cnst = new GridBagConstraints();
-        cnst.fill = GridBagConstraints.HORIZONTAL;
-        cnst.gridy = 0;
-        panel.add(factory.createButton(Optional.of(e -> this.replaceAction(frame, "King")), Optional.of("King")), cnst);
+        final JPanel panel = factory.cratePanel(Optional.of("Color " + "king"), new GridBagLayout());
+        final GridBagConstraints gbc = factory.createGridBagConstraints();
+        panel.add(factory.createButton(Optional.of(e -> this.replaceAction(frame, "King")), Optional.of("King")), gbc);
 
         return panel;
     }

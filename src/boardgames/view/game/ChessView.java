@@ -1,6 +1,7 @@
 package boardgames.view.game;
 
 import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.util.Optional;
 
 import javax.swing.JFrame;
@@ -20,20 +21,16 @@ public class ChessView extends GameViewImpl{
     @Override
     public JPanel promotionPanel(final JFrame frame) {
         final GameFrameFactory factory = new PopUpFactory();
-        final JPanel panel = factory.cratePanel(Optional.of("Please select the piece to replace with"));
-        
-        final GridBagConstraints cnst = new GridBagConstraints();
-        cnst.fill = GridBagConstraints.HORIZONTAL;
-        cnst.gridy = 0;
-        panel.add(factory.createButton(Optional.of(e -> this.replaceAction(frame, "Queen")), Optional.of("Queen")), cnst);
-        cnst.gridy++;
-        panel.add(factory.createButton(Optional.of(e -> this.replaceAction(frame, "Rook")), Optional.of("Rook")), cnst);
-        cnst.gridy++;
-        panel.add(factory.createButton(Optional.of(e -> this.replaceAction(frame, "Bishop")), Optional.of("Bishop")), cnst);
-        cnst.gridy++;
-        panel.add(factory.createButton(Optional.of(e -> this.replaceAction(frame, "Knight")), Optional.of("Knight")), cnst);
+        final JPanel panel = factory.cratePanel(Optional.of("Please select the piece to replace with"), new GridBagLayout());
+        final GridBagConstraints gbc = factory.createGridBagConstraints();
+        panel.add(factory.createButton(Optional.of(e -> this.replaceAction(frame, "Queen")), Optional.of("Queen")), gbc);
+        gbc.gridy++;
+        panel.add(factory.createButton(Optional.of(e -> this.replaceAction(frame, "Rook")), Optional.of("Rook")), gbc);
+        gbc.gridy++;
+        panel.add(factory.createButton(Optional.of(e -> this.replaceAction(frame, "Bishop")), Optional.of("Bishop")), gbc);
+        gbc.gridy++;
+        panel.add(factory.createButton(Optional.of(e -> this.replaceAction(frame, "Knight")), Optional.of("Knight")), gbc);
         return panel;
-
 
     }
 
