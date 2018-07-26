@@ -1,4 +1,4 @@
-package boardgames.controller;
+//package boardgames.controller;
 
 
 import java.text.SimpleDateFormat;
@@ -9,7 +9,12 @@ import java.util.Optional;
 
 import boardgames.model.CheckersGame;
 import boardgames.model.ChessGame;
+<<<<<<< HEAD
 import boardgames.model.Game;
+=======
+import boardgames.model.GameImpl;
+import boardgames.model.Player;
+>>>>>>> 69f2ec61dd6fc484add677eee320aa7d65a02624
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
@@ -32,8 +37,9 @@ public final class GameControllerImpl implements GameController {
     private static final GameControllerImpl SINGLETON = new GameControllerImpl();
     private BoardGame gameType;
     private boolean isTimed;
+
     private boolean isFirstMove;
-    private Game model;
+    private GameImpl model;
     private GameView gView;
     private Optional<PieceImpl> selectedPiece;
     private Box pieceMovedTo;
@@ -63,7 +69,7 @@ public final class GameControllerImpl implements GameController {
         this.isTimed = isTimed;
 
         if (this.gameType.equals(BoardGame.CHESS)) {
-            this.model = new ChessGame(false);
+            this.model = new ChessGame();
             this.boardView = new ChessBoardView(this);
             this.gView = new ChessView(this, this.boardView);
         } else {
@@ -149,6 +155,7 @@ public final class GameControllerImpl implements GameController {
             if (model.move(turn, selectedPiece.get(), b)) {
 
                 gView.drawMove(selectedPiece.get().getBox(), b);
+
 
                 model.updateMove(selectedPiece.get(), b);
 
