@@ -15,6 +15,11 @@ public interface Piece {
     void setPieceType(PieceType type);
 
     /**
+     * @return the type of the Piece
+     */
+    PieceType getPieceType();
+    
+    /**
      * 
      * @return the String representation of the Piece: Box and Colour
      */

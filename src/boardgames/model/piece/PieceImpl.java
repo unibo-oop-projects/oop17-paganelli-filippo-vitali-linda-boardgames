@@ -21,6 +21,10 @@ public class PieceImpl implements Piece {
         this.type = type;
     }
     
+    public PieceType getPieceType() {
+        return this.type;
+    }
+    
     @Override
     public String toString() {
         return piecePosition.get().toString() + ", Colour = " + pieceColour.get();

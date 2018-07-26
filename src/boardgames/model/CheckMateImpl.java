@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Optional;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
+import boardgames.model.piece.King;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Colour;
 import boardgames.view.game.GameView;
@@ -39,14 +40,14 @@ public class CheckMateImpl implements CheckMate {
 
     public boolean isCheckMate(final PieceImpl lastPieceMoved) {
         this.liberty.clear();
-        final List<Box> allPossibleMoves = new LinkedList<>();    
+        final List<Box> allPossibleMoves = new LinkedList<>();
+        King k = (King) this.king.getPieceType();
         final List<Box> kingPM = this.king.possibleMoves(board);
         PieceImpl temp;
         Box current;
         kingPM.forEach(a -> System.out.println(a.toString()));
         // inserisco in allMovesPossible tutte le mosse possibili dei pezzi dell'avversario
-        this.opponents.getPlayerPieces().forEach(a -> allPossibleMoves.addAll(a.possibleMoves(board)));
-        
+        this.opponents.getPlayerPieces().forEach(a -> allPossibleMoves.addAll(a.possibleMoves(board)));       
         //controllo se il pezzo appena mosso può mangiare il re
         if (lastPieceMoved.possibleMoves(board).contains(this.king.getBox())) {
             // se tutte le mosse del re dove non mangia (isEmpty) e dove mangia sono contenute in allPossibleMoves 
@@ -63,7 +64,9 @@ public class CheckMateImpl implements CheckMate {
                     c.setPiece(Optional.of(this.king));
                     this.opponents.getPlayerPieces().remove(temp);
                     // ricalcolo le possibili mosse
-                    this.opponents.getPlayerPieces().forEach(a -> allPossibleMoves.addAll(a.possibleMoves(board)));
+                    this.opponents.getPlayerPieces().forEach(a -> {
+                        allPossibleMoves.addAll(a.possibleMoves(board));
+                    });
                     // se il box in cui il re ha mangiato non è contenuto nella lista allora significa che può muoversi 
                     // li per uscire dallo scacco
                     if (!allPossibleMoves.contains(c)) {
@@ -82,7 +85,9 @@ public class CheckMateImpl implements CheckMate {
                     this.king.setBox(Optional.of(c));
                     c.setPiece(Optional.of(this.king));
                     // ricalcolo le possibili mosse
-                    this.opponents.getPlayerPieces().forEach(a -> allPossibleMoves.addAll(a.possibleMoves(board)));
+                    this.opponents.getPlayerPieces().forEach(a -> {
+                        allPossibleMoves.addAll(a.possibleMoves(board));
+                    });
                     // se il box in cui il re si è mosso non è contenuto nella lista allora significa che può muoversi 
                     // li per uscire dallo scacco
                     if (!allPossibleMoves.contains(c)) {
@@ -125,7 +130,8 @@ public class CheckMateImpl implements CheckMate {
         final Box kingPos = this.king.getBox();
         
         for (PieceImpl a : myPieces) {
-            List<Box> pieceMoves = a.possibleMoves(board);
+            List<Box> pieceMoves = new LinkedList<>();
+            allPossibleMoves.addAll(a.possibleMoves(board));
             Box current = a.getBox();
             PieceImpl temp;
             for (Box b : pieceMoves) {
@@ -137,7 +143,9 @@ public class CheckMateImpl implements CheckMate {
                     current.setPiece(Optional.empty());
                     this.opponents.getPlayerPieces().remove(temp);
                     // calcolo mosse possibili dell avversario
-                    this.opponents.getPlayerPieces().forEach(c -> allPossibleMoves.addAll(c.possibleMoves(board)));
+                    this.opponents.getPlayerPieces().forEach(d -> {
+                        allPossibleMoves.addAll(d.possibleMoves(board));
+                    });
                     // se la combinazione di mosse contiene il re significa che non può essere aiutato dalla
                     // mossa effettuata dal pezzo amico
                     if (!allPossibleMoves.contains(kingPos)) {
@@ -156,7 +164,9 @@ public class CheckMateImpl implements CheckMate {
                     b.setPiece(Optional.of(a));
                     a.setBox(Optional.of(b));
                     current.setPiece(Optional.empty());
-                    this.opponents.getPlayerPieces().forEach(c -> allPossibleMoves.addAll(c.possibleMoves(board)));
+                    this.opponents.getPlayerPieces().forEach(d -> {
+                        allPossibleMoves.addAll(d.possibleMoves(board));
+                    });
                     if (!allPossibleMoves.contains(kingPos)) {
                         this.liberty.add(b);
                         System.out.println(a.getName());
