@@ -20,7 +20,7 @@ public class CheckMateImpl implements CheckMate {
     private List<GameView> observers;
     private List<Box> liberty;
     
-    public CheckMateImpl(final Game cg, final PieceImpl king, final Player player) {
+    public CheckMateImpl(final GameImpl cg, final PieceImpl king, final Player player) {
         this.cg = (ChessGame) cg;
         this.board = cg.getBoard();
         this.king = king;

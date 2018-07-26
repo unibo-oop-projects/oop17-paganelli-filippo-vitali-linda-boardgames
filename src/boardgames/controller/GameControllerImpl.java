@@ -9,7 +9,7 @@ import java.util.Optional;
 
 import boardgames.model.CheckersGame;
 import boardgames.model.ChessGame;
-import boardgames.model.Game;
+import boardgames.model.GameImpl;
 import boardgames.model.Player;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
@@ -33,7 +33,7 @@ public final class GameControllerImpl implements GameController {
     private static final GameControllerImpl SINGLETON = new GameControllerImpl();
     private BoardGame gameType;
     private boolean isTimed;
-    private Game model;
+    private GameImpl model;
     private GameView gView;
     private Optional<PieceImpl> selectedPiece;
     private Box pieceMovedTo;
@@ -144,7 +144,7 @@ public final class GameControllerImpl implements GameController {
 
             if (model.move(turn, selectedPiece.get(), b)) {
                 
-                gView.drawMove(selectedPiece.get().getBox(), b, model.isEated);
+                gView.drawMove(selectedPiece.get().getBox(), b, false);//model.isEated);
 
                 model.updateMove(selectedPiece.get(), b);
          
