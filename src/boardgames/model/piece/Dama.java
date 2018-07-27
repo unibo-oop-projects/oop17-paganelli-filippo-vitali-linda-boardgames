@@ -11,7 +11,7 @@ import boardgames.utility.PieceUtils;
 public class Dama implements PieceType {
 
     private final PieceUtils dm = new PieceUtils();
-    private final String name = "Pawn";
+    private final String name = "King";
 
 
     public List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
