@@ -17,14 +17,11 @@ import boardgames.view.game.GameViewImpl;
 
 public class GameStopwatch {
 
-    /**
-     * 
-     */
     private Timer timer;
     private final SimpleDateFormat timeFormat;
     private StopWatch wStopwatch;
     private StopWatch bStopwatch;
-    private Integer maxMinutes;
+    private final Integer maxMinutes;
 
     /**
      * @param sdf the format of the stopwatch that will be displayed on the gui
@@ -45,8 +42,8 @@ public class GameStopwatch {
         timer = new Timer(1000, e -> {
 
             if (this.isTimeFinished(wStopwatch)) {
-
                 timer.stop();
+                //frame che dice chi ha vinto
             }
             SwingUtilities.invokeLater(() -> GameViewImpl.updateWhiteTimer(timeFormat.format(wStopwatch.getTime())));
         });
@@ -66,6 +63,7 @@ public class GameStopwatch {
 
             if (this.isTimeFinished(bStopwatch)) {
                 timer.stop();
+                //frame che dice chi ha vinto
             }
             SwingUtilities.invokeLater(() -> GameViewImpl.updateBlackTimer(timeFormat.format(bStopwatch.getTime())));
         });

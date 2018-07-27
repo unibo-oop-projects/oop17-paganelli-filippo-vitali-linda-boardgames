@@ -22,7 +22,7 @@ public interface GameView {
      * @param to 
      * @param isEated 
      */
-    void drawMove(Box from, Box to, boolean isEated);
+    void drawMove(Box from, Box to);
 
     /**
      * @param b 

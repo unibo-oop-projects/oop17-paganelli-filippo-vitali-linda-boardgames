@@ -1,6 +1,5 @@
 package boardgames.model.board;
 
-
 import java.util.Optional;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Pair;

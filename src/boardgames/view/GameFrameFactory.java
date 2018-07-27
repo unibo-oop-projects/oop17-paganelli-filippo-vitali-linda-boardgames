@@ -1,11 +1,18 @@
 package boardgames.view;
 
+import java.awt.Component;
+import java.awt.GridBagConstraints;
+import java.awt.LayoutManager;
 import java.awt.event.ActionListener;
+import java.util.Optional;
 
+import javax.swing.GroupLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTextArea;
 
 //abstract factory
 /**
@@ -19,26 +26,31 @@ public interface GameFrameFactory {
      *            the name of frame
      * @return a new Frame with specified dimensions
      */
-    JFrame createFrame(String title);
+    JFrame createFrame(Optional<String> title);
 
     /**
      * @param title 
      *            the name of panel
      * @return  new Panel with specified components
      */
-    JPanel cratePanel(String title);
+    JPanel cratePanel(Optional<String>  title, LayoutManager lm);
 
     /**
      * @param al 
      * @param label 
      * @return new JButton with specified text and actionListener added
      */
-    JButton createButton(ActionListener al, String label);
+    JButton createButton(Optional<ActionListener> al, Optional<String>  label);
 
     /**
      * @param s 
      * @return a new JLabel with the specified look
      */
-    JLabel createJLabel(String s);
-
+    JLabel createJLabel(Optional<String> s);
+    
+    
+    GridBagConstraints createGridBagConstraints();
+    GroupLayout createGroupLayout(JPanel panel);
+    JTextArea createJTextArea(String title);
+    JScrollPane createJScrollPane(Component c, LayoutManager l);
 }

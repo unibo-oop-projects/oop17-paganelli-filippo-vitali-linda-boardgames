@@ -15,7 +15,7 @@ import boardgames.view.game.GameView;
  * Class that manages Checkers game.
  *
  */
-public class CheckersGame extends Game {
+public class CheckersGame extends GameImpl {
     /**
      * Constructor of the class.
      *

@@ -13,7 +13,7 @@ import boardgames.utility.AllChessPieces;
 import boardgames.utility.Colour;
 import boardgames.view.game.GameView;
 
-public class ChessGame extends Game {
+public class ChessGame extends GameImpl {
 
     private final static int WHITE_KING_X = 4;
     private final static int WHITE_KING_Y = 0; 
@@ -22,10 +22,9 @@ public class ChessGame extends Game {
     private final CheckMateImpl kingW;
     private final CheckMateImpl kingB;
 
-    public ChessGame(final boolean isTimed) {
+    public ChessGame() {
         super();
         this.board.setBoardType(new ChessBoard());
-        this.timed = isTimed;
         this.board.reset();
         this.whitePlayer = new PlayerImpl(Colour.White, board);
         this.blackPlayer = new PlayerImpl(Colour.Black, board);
@@ -38,7 +37,7 @@ public class ChessGame extends Game {
         if (pieceToMove.getName().equals(AllChessPieces.Pawn.toString())) {
             // se il pedone è bianco per essere promosso deve arrivare in un qualsiasi box dell'
             // ultima riga, quindi verifico solo la Y
-            if(pieceToMove.getColour() == Colour.White && newPosition.getY() == UPPER_BOUND) {
+            if (pieceToMove.getColour() == Colour.White && newPosition.getY() == UPPER_BOUND) {
                 this.notifyPromotion();
             } else if (pieceToMove.getColour() == Colour.Black && newPosition.getY() == LOWER_BOUND) {
                 this.notifyPromotion();
@@ -96,9 +95,17 @@ public class ChessGame extends Game {
     
     @Override
     public void attach(final GameView gv) {
-        this.observers.add(gv);
+        super.attach(gv);
         this.kingB.attach(gv);
         this.kingW.attach(gv);
+    }
+    
+    public CheckMateImpl getWhiteKingCheckMateController() {
+        return this.kingW;
+    }
+    
+    public CheckMateImpl getBlackKingCheckMateController() {
+        return this.kingB;
     }
 }
 
