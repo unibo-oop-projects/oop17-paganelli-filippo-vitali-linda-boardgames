@@ -72,11 +72,14 @@ public class ChessGame extends GameImpl {
         this.getPlayer(player).getPlayerPieces().add(upgraded);
         if (player.equals(Colour.Black)) {
             this.board.removeBlackPiece(this.getLastPieceMoved());
-            this.board.addBlackPiece(this.getLastPieceMoved());
+            this.board.addBlackPiece(upgraded);
+            this.setLastPieceMoved(Optional.of(upgraded));
         } else {
             this.board.removeWhitePiece(this.getLastPieceMoved());
-            this.board.addWhitePiece(this.getLastPieceMoved());
+            this.board.addWhitePiece(upgraded);
+            this.setLastPieceMoved(Optional.of(upgraded));
         }
+        this.checkWinner(player);
     }
 
     @Override

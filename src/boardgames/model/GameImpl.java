@@ -125,4 +125,12 @@ public abstract class GameImpl implements Game {
     public PieceImpl getLastPieceMoved() {
         return this.lastPieceMoved.get();
     }
+    
+    public void setLastPieceEated(final Optional<PieceImpl> lastPieceEated) {
+        this.lastPieceEated = lastPieceEated;
+    }
+    
+    public void setLastPieceMoved(final Optional<PieceImpl> lastPieceMoved) {
+        this.lastPieceMoved = lastPieceMoved;
+    }
 }

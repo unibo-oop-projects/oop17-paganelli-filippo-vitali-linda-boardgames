@@ -1,5 +1,7 @@
 package boardgames.model;
 
+import java.util.Optional;
+
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
@@ -67,5 +69,9 @@ public interface Game {
      * @return the last piece moved
      */
     PieceImpl getLastPieceMoved();
+    
+    void setLastPieceEated(Optional<PieceImpl> lastPieceEated);
+    
+    void setLastPieceMoved(Optional<PieceImpl> lastPieceMoved);
 }
 
