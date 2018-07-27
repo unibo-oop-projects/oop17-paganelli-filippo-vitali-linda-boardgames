@@ -2,12 +2,14 @@ package boardgames.model;
 
 import java.util.Optional;
 
+import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.board.CheckersBoard;
 import boardgames.model.piece.Dama;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.AllCheckersPieces;
 import boardgames.utility.Colour;
+import boardgames.view.game.GameView;
 
 /**
  * Class that manages Checkers game.
@@ -34,7 +36,7 @@ public class CheckersGame extends GameImpl {
      */
 
     public void checkPromotion(final PieceImpl pieceToMove, final Box newPosition) {
-        if (pieceToMove.getName().equals(AllCheckersPieces.Men.toString())) {
+        if (pieceToMove.getName().equals(AllCheckersPieces.Pawn.toString())) {
             if (pieceToMove.getColour() == Colour.Black && newPosition.getY() == LOWER_BOUND) {
                 this.notifyPromotion();
             } else if (pieceToMove.getColour() == Colour.White && newPosition.getY() == UPPER_BOUND) {
@@ -57,6 +59,33 @@ public class CheckersGame extends GameImpl {
         }
         this.getPlayer(player).getPlayerPieces().remove(this.getLastPieceMoved());
         this.getPlayer(player).getPlayerPieces().add(impl);
+        
+        if(player.equals(Colour.White)) {
+            this.board.removeWhitePiece(this.getLastPieceMoved());
+            this.board.addWhitePiece(this.getLastPieceMoved());
+        } else {
+            this.board.removeBlackPiece(this.getLastPieceMoved());
+            this.board.addBlackPiece(this.getLastPieceMoved());
+        }
+    }
 
+    @Override
+    public void attach(final GameView gv) {
+        this.observers.add(gv);
+    }
+
+    @Override
+    public boolean checkEat(final Box newPosition, final PieceImpl pieceToMove) {
+        final BoardImpl bi = new BoardImpl();
+        final int x = newPosition.getX();
+        final int y = newPosition.getY();
+
+        if ((!newPosition.isEmpty())
+                && (newPosition.getPiece().get().getColour() != pieceToMove.getColour())) {
+            this.eat(pieceToMove, newPosition.getPiece().get());
+            return true;
+        } else {
+            return false;
+        }
     }
 }

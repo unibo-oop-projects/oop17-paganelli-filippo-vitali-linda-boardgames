@@ -10,7 +10,6 @@ import boardgames.utility.Colour;
 import boardgames.view.game.GameView;
 
 public abstract class GameImpl implements Game {
-
     protected final static int UPPER_BOUND = 7;
     protected final static int LOWER_BOUND = 0;
     protected BoardImpl board;
@@ -61,8 +60,19 @@ public abstract class GameImpl implements Game {
         this.checkPromotion(pieceToMove, newPosition);
     }
 
+    /**
+     * Establishes and verifies the conditions for the promotion
+     * @param pieceToMove the Piece that has to be promoted
+     * @param newPosition the Box indicating the move of pieceToMove
+     */
     public abstract void checkPromotion(PieceImpl pieceToMove, Box newPosition);
 
+    /**
+     * Establishes and verifies the conditions for eat pieces
+     * @param newPosition the Box indicating the move of pieceToMove
+     * @param pieceToMove the Piece that has to be moved in newPosition
+     * @return true if pieceToMove must eat a Piece, otherwise false
+     */
     public abstract boolean checkEat(Box newPosition, PieceImpl pieceToMove);
     
     public void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
@@ -95,9 +105,17 @@ public abstract class GameImpl implements Game {
         }
     }
 
+    /**
+     * Update the last Piece moved in the piece indicated by pieceUpgraded
+     * @param player the Colour of the Player that has to do promotion
+     * @param pieceUpgraded the name of the new Piece upgraded
+     */
     public abstract void promotion(Colour player, String pieceUpgraded);
-    
-    // ritorna true se il giocatore passato ha vinto, altrimenti false
+
+    /**
+     * @param player the Color of the Player on which we are controlling the winnings
+     * @return true if the indicated player is the winner, otherwise false
+     */
     public abstract boolean checkWinner(Colour player);
 
     public PieceImpl getLastPieceEated() {

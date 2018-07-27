@@ -55,8 +55,7 @@ public class BoardImpl implements Board {
     
     public void removeBlackPiece(final PieceImpl pb) {
         this.blackPieces.remove(pb);
-    }
-    
+    }   
 
     private boolean checkBox(final int x, final int y) {
         return ((x >= 0) && (x <= PieceUtils.BOARD_SIZE)) && ((y >= 0) && (y <= PieceUtils.BOARD_SIZE));      
