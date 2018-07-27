@@ -11,8 +11,6 @@ import boardgames.model.CheckersGame;
 import boardgames.model.ChessGame;
 
 import boardgames.model.GameImpl;
-import boardgames.model.Player;
-
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
