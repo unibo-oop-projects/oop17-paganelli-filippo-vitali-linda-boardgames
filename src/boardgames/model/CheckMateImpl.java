@@ -7,6 +7,7 @@ import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.King;
 import boardgames.model.piece.PieceImpl;
+import boardgames.utility.AllChessPieces;
 import boardgames.utility.Colour;
 import boardgames.view.game.GameView;
 
@@ -42,7 +43,7 @@ public class CheckMateImpl implements CheckMate {
         this.liberty.clear();
         final List<Box> allPossibleMoves = new LinkedList<>();
         King k = (King) this.king.getPieceType();
-        final List<Box> kingPM = this.king.possibleMoves(board);
+        final List<Box> kingPM = this.king.possibleMoves(board);//k.calcMoves(board, this.king.getBox(), this.king.getColour());
         PieceImpl temp;
         Box current;
         kingPM.forEach(a -> System.out.println(a.toString()));
@@ -128,10 +129,12 @@ public class CheckMateImpl implements CheckMate {
         final List<Box> allPossibleMoves = new LinkedList<>();
         final List<PieceImpl> myPieces = new LinkedList<>(this.player.getPlayerPieces());
         final Box kingPos = this.king.getBox();
-        
+        List<Box> pieceMoves = new LinkedList<>();
         for (PieceImpl a : myPieces) {
-            List<Box> pieceMoves = new LinkedList<>();
-            allPossibleMoves.addAll(a.possibleMoves(board));
+            pieceMoves.clear();
+            if (!a.getName().equals(AllChessPieces.King.toString())) {
+                pieceMoves.addAll(a.possibleMoves(board));
+            }
             Box current = a.getBox();
             PieceImpl temp;
             for (Box b : pieceMoves) {
@@ -149,6 +152,12 @@ public class CheckMateImpl implements CheckMate {
                     // se la combinazione di mosse contiene il re significa che non può essere aiutato dalla
                     // mossa effettuata dal pezzo amico
                     if (!allPossibleMoves.contains(kingPos)) {
+                        this.opponents.getPlayerPieces().add(temp);
+                        allPossibleMoves.clear();
+                        current.setPiece(Optional.of(a));
+                        a.setBox(Optional.of(current));
+                        temp.setBox(Optional.of(b));
+                        b.setPiece(Optional.of(temp));
                         this.liberty.add(b);
                         System.out.println(temp.getName());
                         return true;
@@ -168,6 +177,10 @@ public class CheckMateImpl implements CheckMate {
                         allPossibleMoves.addAll(d.possibleMoves(board));
                     });
                     if (!allPossibleMoves.contains(kingPos)) {
+                        allPossibleMoves.clear();
+                        b.setPiece(Optional.empty());
+                        a.setBox(Optional.of(current));
+                        current.setPiece(Optional.of(a));
                         this.liberty.add(b);
                         System.out.println(a.getName());
                         return true;
