@@ -1,25 +1,25 @@
-package boardgames.model.piece;
-
-import boardgames.model.ChessGame;
-import boardgames.model.GameImpl;
-import boardgames.model.board.BoardImpl;
-import boardgames.model.board.Box;
-import boardgames.model.board.ChessBoard;
-import boardgames.utility.Colour;
-
-public class TestPiecesMoves {
-
-    public static void main(String[] args) {
-   
+//package boardgames.model.piece;
+//
+//import boardgames.model.ChessGame;
+//import boardgames.model.GameImpl;
+//import boardgames.model.board.BoardImpl;
+//import boardgames.model.board.Box;
+//import boardgames.model.board.ChessBoard;
+//import boardgames.utility.Colour;
+//
+//public class TestPiecesMoves {
+//
+//    public static void main(String[] args) {
+//   
 //        for (int i = 0; i < 8; i++) {
 //        b.getAllBoxes().get(i).get(1).getPiece().possibleMoves(b).forEach(a -> System.out.println(a.toString()));
 //        System.out.println(b.getAllBoxes().get(i).get(1).getPiece().toString());
 //        System.out.println(b.getAllBoxes().get(i).get(1).getPiece().possibleMoves(b).size());
-//       /* b.whiteStartPieces().forEach(a -> System.out.println(a.getBox().toString()));*/
+//        b.whiteStartPieces().forEach(a -> System.out.println(a.getBox().toString()));
 //        }
-      
-        
-//        ChessGame cb = new ChessGame(false);
+//      
+//        
+//        ChessGame cb = new ChessGame();
 //        
 //        for(int i=0; i < 16; i++) {
 //            System.out.println(cb.getPlayer(Colour.Black).getPlayerPieces().get(i).getName());
@@ -38,10 +38,10 @@ public class TestPiecesMoves {
 //            System.out.println(cb.getPlayer(Colour.Black).getPlayerPieces().get(i).getName());
 //        }
 //        
-//        System.out.println(cb.getBoard().getBox(1, 2).getPiece().getName());
+//       System.out.println(cb.getBoard().getBox(1, 2).getPiece().getName());
 //        System.out.println(cb.getBoard().getBox(0, 1).getPiece().getName());
-        
-//        ChessGame cg = new ChessGame(false);
+//        
+//        ChessGame cg = new ChessGame();
 //        
 //        System.out.println(cg.getBoard().getBox(0, 4).getPiece().get().getName());
 //        
@@ -49,11 +49,11 @@ public class TestPiecesMoves {
 //        
 //        System.out.println(cg.getWinner());
 //     
-        
-//        //check mossa possibile pedone dopo aver fatto la prima mossa
+//        
+////        check mossa possibile pedone dopo aver fatto la prima mossa
 //        ChessGame cb = new ChessGame(false);
-//        //cb.getBoard().getWhiteStartPieces().forEach(e -> System.out.println(e.toString()));
-//        //cb.getBoard().getBlackStartPieces().forEach(e -> System.out.println(e.toString()));
+//        cb.getBoard().getWhiteStartPieces().forEach(e -> System.out.println(e.toString()));
+//        cb.getBoard().getBlackStartPieces().forEach(e -> System.out.println(e.toString()));
 //        
 //        Pawn a = (Pawn) cb.getBoard().getBox(1, 1).getPiece().get();
 //        
@@ -67,7 +67,7 @@ public class TestPiecesMoves {
 //        a.possibleMoves(cb.getBoard()).forEach(b -> System.out.println(b.toString()));
 //        System.out.println(a.possibleMoves(cb.getBoard()).size());
 //        
-//        // check mosse possibili pedone con pezzi avversari mangiabili
+////         check mosse possibili pedone con pezzi avversari mangiabili
 //        cb.move(Colour.White, a, cb.getBoard().getBox(1, 4));
 //        cb.move(Colour.White, a, cb.getBoard().getBox(1, 5));
 //        a.possibleMoves(cb.getBoard()).forEach(b -> System.out.println(b.toString()));
@@ -92,5 +92,5 @@ public class TestPiecesMoves {
 //        cb.move(Colour.White, r, cb.getBoard().getBox(3, 3));
 //        r.possibleMoves(cb.getBoard()).forEach(b -> System.out.println(b.toString()));
 //        System.out.println(r.possibleMoves(cb.getBoard()).size());
-    }
-}
+//    }
+//}

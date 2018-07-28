@@ -71,7 +71,7 @@ public abstract class BoardView {
     public void initBoardGrid(final ActionListener al) { 
         IntStream.range(0, NUM_BUTTONS).boxed().sorted(Comparator.reverseOrder())
         .forEach(i -> IntStream.range(0, NUM_BUTTONS).forEach(j -> {
-            final JButton jb = factory.createButton(Optional.of(al), Optional.empty());
+            final JButton jb = factory.createButton(Optional.of(al), Optional.of(j+", "+i));
             this.setBoxesBackground(j, i, jb);
             this.buttons.put(jb, this.controller.getGameBoard().getBox(j, i));
             jb.setBorderPainted(false);
