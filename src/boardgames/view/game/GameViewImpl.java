@@ -23,6 +23,7 @@ import javax.swing.LayoutStyle.ComponentPlacement;
 import javax.swing.ScrollPaneLayout;
 import javax.swing.border.TitledBorder;
 import boardgames.controller.GameControllerImpl;
+import boardgames.controller.GameStopwatch;
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Colour;
@@ -60,6 +61,7 @@ public abstract class GameViewImpl implements GameView {
 
     private static JTextArea whiteTimerArea;
     private static JTextArea blackTimerArea;
+    private static JTextArea playTimeArea;
 
     private final JFrame myFrame;
     private final JPanel graveyardBlack;
@@ -71,6 +73,7 @@ public abstract class GameViewImpl implements GameView {
 
     private final JPanel stopwatchWhitePanel;
     private final JPanel stopwatchBlackPanel;
+    private final JPanel playTimePanel;
 
     private GameControllerImpl controller;
     private BoardView boardView;
@@ -95,14 +98,19 @@ public abstract class GameViewImpl implements GameView {
         this.centralPanel.setLayout(centralPanelLayout);
         GameViewImpl.whiteTimerArea = factory.createJTextArea(Optional.empty(), false, false);
         GameViewImpl.blackTimerArea = factory.createJTextArea(Optional.empty(), false, false);
+        GameViewImpl.playTimeArea = factory.createJTextArea(Optional.empty(), false, false);
 
         this.stopwatchWhitePanel = factory.cratePanel(Optional.empty(), new FlowLayout(), false);
         this.stopwatchBlackPanel = factory.cratePanel(Optional.empty(), new FlowLayout(), false);
+        this.playTimePanel = factory.cratePanel(Optional.empty(), new FlowLayout(), true);
 
         stopwatchWhitePanel.add(factory.createJLabel(Optional.of("White " + MATCH_TIME + ": ")));
         stopwatchBlackPanel.add(factory.createJLabel(Optional.of("Black " + MATCH_TIME + ": ")));
+        playTimePanel.add(factory.createJLabel(Optional.of("Play time: ")));
+
         stopwatchWhitePanel.add(whiteTimerArea);
         stopwatchBlackPanel.add(blackTimerArea);
+        playTimePanel.add(playTimeArea);
 
     }
 
@@ -113,11 +121,10 @@ public abstract class GameViewImpl implements GameView {
         
         this.boardView.initBoardGrid(e -> setMovement((JButton) e.getSource()));
 
-
         centralPanelLayout.setHorizontalGroup(centralPanelLayout.createSequentialGroup()
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
                         .addComponent(graveyardWhite, 0, GRAVEYARD_PREF_SIZE, Short.MAX_VALUE)
-
+                        .addComponent(playTimePanel)
                         .addComponent(stopwatchWhitePanel, 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE))
 
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
@@ -126,10 +133,8 @@ public abstract class GameViewImpl implements GameView {
                 .addGroup(centralPanelLayout.createSequentialGroup())
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addComponent(graveyardBlack, 0, GRAVEYARD_PREF_SIZE, Short.MAX_VALUE)
-
                         .addComponent(stopwatchBlackPanel, 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
-
-        )
+                               )
 
         );
 
@@ -143,10 +148,12 @@ public abstract class GameViewImpl implements GameView {
 
                         .addGroup(centralPanelLayout.createSequentialGroup()
                                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
-                                        .addComponent(consoleContainer, 0, CONSOLE_PREF_SIZE, Short.MAX_VALUE)))
+                                        .addComponent(consoleContainer, 0, CONSOLE_PREF_SIZE, Short.MAX_VALUE))
+                                )
+                        .addComponent(playTimePanel)
                         .addComponent(stopwatchWhitePanel, 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
-
                         .addComponent(stopwatchBlackPanel, 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
+                       
 
         ));
 
@@ -256,6 +263,10 @@ public abstract class GameViewImpl implements GameView {
     public static void updateBlackTimer(final String timer) {
         blackTimerArea.setText(timer);
     }
+    
+    public static void updatePlayTime(final String timer) {
+        playTimeArea.setText(timer);
+    }
 
     @Override
     public void sendPieceToGraveyard() {
@@ -271,9 +282,6 @@ public abstract class GameViewImpl implements GameView {
         }
     }
 
-    // mettere i pop up in una classe comune e chiamarli ognuno il suo senza crearli
-    // ogni volta ?
-
     @Override
     public void updateCheckStatus() {
         final GameFrameFactory factory = new PopUpFactory();
@@ -284,18 +292,22 @@ public abstract class GameViewImpl implements GameView {
         frame.add(panel);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
+   
     }
 
     @Override
     public void updateWinStatus() {
         final GameFrameFactory factory = new PopUpFactory();
         final JFrame frame = factory.createFrame(Optional.of("The match is over"));
-        final JPanel panel = factory.cratePanel(Optional.of("Winning panel"), new GridBagLayout(),true);
-
+        final JPanel panel = factory.cratePanel(Optional.of("Winning panel"), new GridBagLayout(), true);
         final GridBagConstraints gbc = factory.createGridBagConstraints();
         panel.add(factory.createJLabel(Optional.of(controller.getTurn() + " player won")), gbc);
         gbc.gridy++;
         panel.add(factory.createButton(Optional.of(e -> System.exit(0)), Optional.of(EXIT_BUTTON)), gbc);
+        if (!controller.isTimed()) {
+            GameStopwatch.stopPlayTime();
+            System.out.println(GameStopwatch.getPlayTime());
+        }
         frame.add(panel);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
@@ -350,6 +362,7 @@ public abstract class GameViewImpl implements GameView {
     public void setTimerPanelVisible() {
         this.stopwatchWhitePanel.setVisible(true);
         this.stopwatchBlackPanel.setVisible(true);
+        this.playTimePanel.setVisible(false);
         this.console.append("This is a timed match," + NEWLINE
                 + "win by checkmate or by eating more pieces then your opponent before the time is up !" + NEWLINE);
     }

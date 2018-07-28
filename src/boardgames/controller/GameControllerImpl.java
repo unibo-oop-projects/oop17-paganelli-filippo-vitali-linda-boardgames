@@ -7,6 +7,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+import org.apache.commons.lang3.time.StopWatch;
+
 import boardgames.model.CheckTimedWinner;
 import boardgames.model.CheckTimedWinnerImpl;
 import boardgames.model.CheckersGame;
@@ -43,8 +45,7 @@ public final class GameControllerImpl implements GameController {
     private Box pieceMovedTo;
     private BoardImpl modelBoard;
     private BoardView boardView;
-    private GameStopwatch wTime;
-    private GameStopwatch bTime;
+    private GameStopwatch time;
     private Colour turn;
     private CheckTimedWinner ctw;
     private static final Integer MAX_MINUTES = 1;
@@ -76,18 +77,19 @@ public final class GameControllerImpl implements GameController {
             this.boardView = new CheckersBoardView(this);
             this.gView = new CheckersView(this, this.boardView);
         }
-
+        
         this.modelBoard = model.getBoard();
         
         this.gView.drawGraphics();
         this.model.attach(this.gView);
+        this.time = new GameStopwatch(new SimpleDateFormat("mm:ss"), MAX_MINUTES, this.gView);
 
         if (isTimed) {
             this.gView.setTimerPanelVisible();
-            this.wTime = new GameStopwatch(new SimpleDateFormat("mm:ss"), MAX_MINUTES, this.gView);
-            this.bTime = new GameStopwatch(new SimpleDateFormat("mm:ss"), MAX_MINUTES, this.gView);
-            this.wTime.wStart();
+            GameStopwatch.wStart();
             this.ctw = new CheckTimedWinnerImpl(this.model);
+        } else {
+            GameStopwatch.playTimeStart();
         }
 
     }
@@ -171,16 +173,16 @@ public final class GameControllerImpl implements GameController {
     public void changeTurn() {
         if (isTimed) {
             if (isFirstMove) {
-                bTime.bStart();
-                wTime.getWstopwatch().suspend();
+                GameStopwatch.bStart();
+                GameStopwatch.getWstopwatch().suspend();
                 isFirstMove = false;
             } else {
                 if (turn.equals(Colour.White)) {
-                    wTime.getWstopwatch().suspend();
-                    bTime.getBstopwatch().resume();
+                    GameStopwatch.getWstopwatch().suspend();
+                    GameStopwatch.getBstopwatch().resume();
                 } else if (turn.equals(Colour.Black)) {
-                    wTime.getWstopwatch().resume();
-                    bTime.getBstopwatch().suspend();
+                    GameStopwatch.getWstopwatch().resume();
+                    GameStopwatch.getBstopwatch().suspend();
                 }
             }
         }
@@ -199,7 +201,6 @@ public Box pieceMovedTo() {
 
 @Override
 public Colour getOppositePlayerColour() {
-    
     return turn.equals(Colour.Black) ? Colour.White : Colour.Black;
 }
 
@@ -207,6 +208,12 @@ public Colour getOppositePlayerColour() {
 public Optional<Colour> getTimedWinner() {
     return this.ctw.checkPieceNumber();
 }
+
+public boolean isTimed() {
+    return isTimed;
+}
+
+
 
 
 }

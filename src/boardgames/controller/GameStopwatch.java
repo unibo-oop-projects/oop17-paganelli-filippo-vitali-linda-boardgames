@@ -22,94 +22,105 @@ import boardgames.view.game.GameViewImpl;
 
 public class GameStopwatch {
 
-    private Timer timer1;
-    private Timer timer2;
-    private final SimpleDateFormat timeFormat;
-    private StopWatch wStopwatch;
-    private StopWatch bStopwatch;
-    private final Integer maxMinutes;
-    private GameView gvi;
+    private static Timer timerW;
+    private static Timer timerB;
+    private static Timer timerP;
+    private static SimpleDateFormat timeFormat;
+    private static StopWatch wStopwatch;
+    private static StopWatch bStopwatch;
+    private static StopWatch playTime;
+    private static Integer maxMinutes;
+    private static GameView gvi;
 
     /**
      * @param sdf the format of the stopwatch that will be displayed on the gui
      * @param minutes the maximum number of minutes available to a player
      */
     public GameStopwatch(final SimpleDateFormat sdf, final Integer minutes, final GameView game) {
-        this.timeFormat = sdf;
-        this.maxMinutes = minutes;
-        this.gvi = game;
+        GameStopwatch.timeFormat = sdf;
+        GameStopwatch.maxMinutes = minutes;
+        gvi = game;
     }
 
     /**
      * Method that create black stopwatch and execute it every second in a new thread with a Timer
      * that starts itself.
      */
-    public void wStart() {
+    public static void wStart() {
 
         wStopwatch = StopWatch.createStarted();
-        timer1 = new Timer(1000, e -> {
+        timerW = new Timer(1000, e -> {
 
-            if (this.isTimeFinished(wStopwatch)) {
-                timer1.stop();
+            if (isTimeFinished(wStopwatch)) {
+                timerW.stop();
                 gvi.timedVictoryPanel();
-
             }
-
             SwingUtilities.invokeLater(() -> GameViewImpl.updateWhiteTimer(timeFormat.format(wStopwatch.getTime())));
         });
 
-        timer1.setInitialDelay(0);
-        timer1.start();
+        timerW.setInitialDelay(0);
+        timerW.start();
     }
 
     /**
      * Method that create black stopwatch and execute it every second in a new thread with a Timer
      * that starts itself.
      */
-    public void bStart() {
+    public static void bStart() {
 
         bStopwatch = StopWatch.createStarted();
-        timer2 = new Timer(1000, e -> {
+        timerB = new Timer(1000, e -> {
 
-            if (this.isTimeFinished(bStopwatch)) {
-                timer2.stop();
+            if (isTimeFinished(bStopwatch)) {
+                timerB.stop();
                 gvi.timedVictoryPanel();
             }
             SwingUtilities.invokeLater(() -> GameViewImpl.updateBlackTimer(timeFormat.format(bStopwatch.getTime())));
         });
 
-        timer2.setInitialDelay(0);
-        timer2.start();
+        timerB.setInitialDelay(0);
+        timerB.start();
+    }
+
+    public static void playTimeStart() {
+
+        playTime = StopWatch.createStarted();
+        timerP = new Timer(1000, e -> {
+            SwingUtilities.invokeLater(() -> GameViewImpl.updatePlayTime(timeFormat.format(playTime.getTime())));
+        });
+
+        timerP.setInitialDelay(0);
+        timerP.start();
     }
 
     /**
      * @return the white player stopwatch
      */
-    public StopWatch getWstopwatch() {
-        return this.wStopwatch;
+    public static StopWatch getWstopwatch() {
+        return wStopwatch;
     }
 
     /**
      * @return the black player stopwatch
      */
-    public StopWatch getBstopwatch() {
-        return this.bStopwatch;
+    public static StopWatch getBstopwatch() {
+        return bStopwatch;
     }
     
-    public Timer getTimer1() {
-        return this.timer1;
+    public static StopWatch getPlayTime() {
+        return playTime;
     }
     
-    public Timer getTimer2() {
-        return this.timer2;
+    public static void stopPlayTime() {
+        timerP.stop();
     }
 
     /**
      * @param s the stopwatch from which to evaluate the time
      * @return true if maxMinutes minutes have passed
      */
-    private boolean isTimeFinished(final StopWatch s) {
-        return s.getTime(TimeUnit.MINUTES) == this.maxMinutes;
+    private static boolean isTimeFinished(final StopWatch s) {
+        return s.getTime(TimeUnit.MINUTES) == maxMinutes;
     }
 
 }
