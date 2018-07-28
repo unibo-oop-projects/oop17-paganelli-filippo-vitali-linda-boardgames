@@ -12,13 +12,12 @@ import boardgames.view.game.GameView;
 public abstract class GameImpl implements Game {
     protected final static int UPPER_BOUND = 7;
     protected final static int LOWER_BOUND = 0;
-    protected BoardImpl board;
+    private BoardImpl board;
     protected Player whitePlayer;
     protected Player blackPlayer;
     protected final List<GameView> observers;
     private Optional<PieceImpl> lastPieceEated;
     private Optional<PieceImpl> lastPieceMoved;
-    protected boolean timed = false;
 
     public GameImpl() {
         this.observers = new LinkedList<>();
@@ -35,6 +34,7 @@ public abstract class GameImpl implements Game {
         if (this.getPlayer(player).getPlayerPieces().contains(pieceToMove)) {
             //controllo se il pezzo può spostarsi nella nuova posizione indicata
             if (pieceToMove.possibleMoves(board).contains(newPosition)) {
+                System.out.println("culo");
                 //se è presente un pezzo avversario lo mangia e si sposta
               if (this.checkEat(newPosition, pieceToMove)) {
                     this.notifyEat();
@@ -98,7 +98,7 @@ public abstract class GameImpl implements Game {
     }
 
     public Player getPlayer(final Colour colourOfPlayer) {
-        if (colourOfPlayer == Colour.Black) {
+        if (colourOfPlayer.equals(Colour.Black)) {
             return this.blackPlayer;
         } else {
             return this.whitePlayer;

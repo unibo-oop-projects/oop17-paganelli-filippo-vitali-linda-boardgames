@@ -1,7 +1,6 @@
 package boardgames.model;
 
 import java.util.Optional;
-
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
@@ -53,7 +52,7 @@ public interface Game {
      * Notify all observers in case of a piece promotion
      */
     void notifyPromotion();
-    
+
     /**
      * @param colourOfPlayer the Colour of the Player
      * @return the Player that has the indicated Colour
@@ -70,8 +69,16 @@ public interface Game {
      */
     PieceImpl getLastPieceMoved();
     
+    /**
+     * Sets lastPieceEated as the last Piece eated
+     * @param lastPieceEated the last Piece eated
+     */
     void setLastPieceEated(Optional<PieceImpl> lastPieceEated);
     
+    /**
+     * Sets lastPieceMoved as the last Piece moved
+     * @param lastPieceMoved the last Piece moved
+     */
     void setLastPieceMoved(Optional<PieceImpl> lastPieceMoved);
 }
 

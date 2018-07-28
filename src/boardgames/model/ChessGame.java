@@ -1,7 +1,6 @@
 package boardgames.model;
 
 import java.util.Optional;
-
 import boardgames.model.board.Box;
 import boardgames.model.board.ChessBoard;
 import boardgames.model.piece.Bishop;
@@ -20,16 +19,16 @@ public class ChessGame extends GameImpl {
     private final static int BLACK_KING_X = 4;
     private final static int BLACK_KING_Y = 7;  
     private final CheckMateImpl kingW;
-    private final CheckMateImpl kingB;
+    private final CheckMateImpl kingB;    
 
     public ChessGame() {
         super();
-        this.board.setBoardType(new ChessBoard());
-        this.board.reset();
-        this.whitePlayer = new PlayerImpl(Colour.White, board);
-        this.blackPlayer = new PlayerImpl(Colour.Black, board);
-        this.kingW = new CheckMateImpl(this, this.board.getBox(WHITE_KING_X, WHITE_KING_Y).getPiece().get(), this.whitePlayer);
-        this.kingB = new CheckMateImpl(this, this.board.getBox(BLACK_KING_X, BLACK_KING_Y).getPiece().get(), this.blackPlayer);
+        this.getBoard().setBoardType(new ChessBoard());
+        this.getBoard().reset();
+        this.whitePlayer = new PlayerImpl(Colour.White, this.getBoard());
+        this.blackPlayer = new PlayerImpl(Colour.Black, this.getBoard());
+        this.kingW = new CheckMateImpl(this, this.getBoard().getBox(WHITE_KING_X, WHITE_KING_Y).getPiece().get(), this.whitePlayer);
+        this.kingB = new CheckMateImpl(this, this.getBoard().getBox(BLACK_KING_X, BLACK_KING_Y).getPiece().get(), this.blackPlayer);
     }
 
     public void checkPromotion(final PieceImpl pieceToMove, final Box newPosition) {
@@ -71,12 +70,12 @@ public class ChessGame extends GameImpl {
         this.getPlayer(player).getPlayerPieces().remove(this.getLastPieceMoved());
         this.getPlayer(player).getPlayerPieces().add(upgraded);
         if (player.equals(Colour.Black)) {
-            this.board.removeBlackPiece(this.getLastPieceMoved());
-            this.board.addBlackPiece(upgraded);
+            this.getBoard().removeBlackPiece(this.getLastPieceMoved());
+            this.getBoard().addBlackPiece(upgraded);
             this.setLastPieceMoved(Optional.of(upgraded));
         } else {
-            this.board.removeWhitePiece(this.getLastPieceMoved());
-            this.board.addWhitePiece(upgraded);
+            this.getBoard().removeWhitePiece(this.getLastPieceMoved());
+            this.getBoard().addWhitePiece(upgraded);
             this.setLastPieceMoved(Optional.of(upgraded));
         }
         this.checkWinner(player);

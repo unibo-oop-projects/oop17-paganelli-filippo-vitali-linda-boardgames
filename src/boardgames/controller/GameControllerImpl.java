@@ -152,7 +152,6 @@ public final class GameControllerImpl implements GameController {
 
             if (model.move(turn, selectedPiece.get(), b)) {
 
-
                 gView.drawMove(selectedPiece.get().getBox(), b);
 
 

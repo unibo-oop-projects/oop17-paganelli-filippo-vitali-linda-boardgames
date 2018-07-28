@@ -11,6 +11,7 @@ import boardgames.model.piece.Pawn;
 import boardgames.model.piece.Queen;
 import boardgames.model.piece.Rook;
 import boardgames.utility.Colour;
+import boardgames.utility.PairImpl;
 import boardgames.utility.PieceUtils;
 
 public class ChessBoard implements BoardType {
@@ -63,7 +64,7 @@ public class ChessBoard implements BoardType {
         for (int i = 0; i <= PieceUtils.BOARD_SIZE; i++) {
             this.allPiecesOnBoard.add(new LinkedList<Box>());
             for (int y = 0; y <= PieceUtils.BOARD_SIZE; y++) {
-                this.allPiecesOnBoard.get(i).add(new Box(i, y, Optional.empty()));
+                this.allPiecesOnBoard.get(i).add(new Box(new PairImpl<>(i,y), Optional.empty()));
             }
         }
     }
@@ -72,12 +73,10 @@ public class ChessBoard implements BoardType {
        for (int i = 0; i < PLAYER_PAWNS; i++) {
            /*   Initialization of white player's pawns
             */
-
            final PieceImpl pW = new PieceImpl(allPiecesOnBoard.get(i).get(PLAYER_WHITE_PAWNS_ROW), Colour.White);
            pW.setPieceType(new Pawn(allPiecesOnBoard.get(i).get(PLAYER_WHITE_PAWNS_ROW)));
            this.addWhitePiece(pW);
-           allPiecesOnBoard.get(i).get(PLAYER_WHITE_PAWNS_ROW).setPiece(Optional.of(pW));
-           
+           allPiecesOnBoard.get(i).get(PLAYER_WHITE_PAWNS_ROW).setPiece(Optional.of(pW));           
            /*   Initialization of black player's pawns
             */
            final PieceImpl pB = new PieceImpl(allPiecesOnBoard.get(i).get(PLAYER_BLACK_PAWNS_ROW), Colour.Black);

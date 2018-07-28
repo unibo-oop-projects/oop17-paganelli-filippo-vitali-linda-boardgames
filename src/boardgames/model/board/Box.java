@@ -2,38 +2,70 @@ package boardgames.model.board;
 
 import java.util.Optional;
 import boardgames.model.piece.PieceImpl;
-import boardgames.utility.Pair;
+import boardgames.utility.PairDecorator;
+import boardgames.utility.PairImpl;
 
-public class Box extends Pair<Integer, Integer> {
+public class Box extends PairDecorator<Integer, Integer> {
 
     private Optional<PieceImpl> pieceInBox = Optional.empty();
-    public Box(final Integer x,final Integer y,final Optional<PieceImpl> currentPiece) {
-        super(x, y);
+    public Box(final PairImpl<Integer,Integer> coordinate, final Optional<PieceImpl> currentPiece) {
+        super(coordinate);
         this.pieceInBox = currentPiece;
     }
     
-    /*
-     * ritorna true se il box è vuoto da un pezzo altrimenti false
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        Box other = (Box) obj;
+        if (this.getX() == null) {
+            if (other.getX() != null) {
+                return false;
+            }
+        } else if (!this.getX().equals(other.getX())) {
+            return false;
+        }
+        if (this.getY() == null) {
+            if (other.getY() != null) {
+                return false;
+            }
+        } else if (!this.getY().equals(other.getY())) {
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * @return true if the Box is empty, otherwise false.
      */
     public boolean isEmpty() {
         return !this.pieceInBox.isPresent();
     }
 
-    /*
-     * imposta il pezzo passato nel box
-     * 
+    /**
+     * Puts currentPiece in this Box
+     * @param currentPiece the Piece that have to be putted in this Box
      */
     public void setPiece(final Optional<PieceImpl> currentPiece) {
         this.pieceInBox = currentPiece;
     }
 
-    public Pair<Integer, Integer> getPair() {
-        return new Pair<>(this.getX(), this.getY());
+    /**
+     * @return a Pair representing the coordinate of this Box.
+     */
+    public PairImpl<Integer, Integer> getPair() {
+        return new PairImpl<>(this.getX(), this.getY());
     }
-    
-    /*
-     * ritorna il pezzo che occupa il box
-     * 
+
+    /**
+     * @return an Optional containing the Piece that is in this Box, otherwise an empty optional.
      */
     public Optional<PieceImpl> getPiece() {
         return this.pieceInBox;
