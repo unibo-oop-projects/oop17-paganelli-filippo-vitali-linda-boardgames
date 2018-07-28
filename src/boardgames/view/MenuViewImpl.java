@@ -1,5 +1,6 @@
 package boardgames.view;
 
+import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontFormatException;
@@ -11,8 +12,10 @@ import java.awt.Toolkit;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.awt.event.WindowListener;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Optional;
 
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
@@ -27,7 +30,8 @@ import boardgames.controller.GameControllerImpl;
 import boardgames.utility.BoardGame;
 
 /**
- * that draw the boot menù graphics and launch the game view according to the type of game chosen.
+ * that draw the boot menù graphics and launch the game view according to the
+ * type of game chosen.
  *
  **/
 public final class MenuViewImpl implements MenuView {
@@ -45,15 +49,13 @@ public final class MenuViewImpl implements MenuView {
     private static final String STATISTICS = "Statistics";
     private static final String EXIT = "Exit";
 
-
-    private final JFrame frame = new JFrame(GAME_NAME);
-    private final JPanel panel = new JPanel();
-    private final JLabel label = new JLabel(GAME_NAME);
-    private final JCheckBox checkBox = new JCheckBox(CHECKBOX_MESSAGE);
+    private final JFrame frame;
+    private final JPanel panel;
+    private final JLabel label;
+    private final JCheckBox checkBox;
 
     private final GameControllerImpl controller;
     private BoardGame gameType;
-
 
     /**
      * @param c 
@@ -61,10 +63,23 @@ public final class MenuViewImpl implements MenuView {
     public MenuViewImpl(final GameControllerImpl c) {
         this.controller = c;
 
-        final JButton chess = new JButton(CHESS);
-        final JButton checkers = new JButton(CHECKERS);
-        final JButton stats = new JButton(STATISTICS);
-        final JButton exit = new JButton(EXIT);
+        final GameFrameFactory factory = new MainFrameFactory();
+        this.frame = factory.createFrame(Optional.of(GAME_NAME));
+        this.panel = factory.cratePanel(Optional.empty(), new GridBagLayout(), true);
+        this.label = factory.createJLabel(Optional.of(GAME_NAME));
+        this.checkBox = factory.createCheckBox(Optional.of(CHECKBOX_MESSAGE));
+
+        final ActionListener ac = e -> {
+            final JButton jb = (JButton) e.getSource();
+            this.gameType = jb.getText().equals("Chess") ? BoardGame.CHESS : BoardGame.CHECKERS;
+            this.controller.setGameConfiguration(gameType, this.playWithTime());
+            this.frame.dispose();
+        };
+
+        final JButton chess = factory.createButton(Optional.of(ac), Optional.of(CHESS));
+        final JButton checkers = factory.createButton(Optional.of(ac), Optional.of(CHECKERS));
+        final JButton stats = factory.createButton(Optional.empty(), Optional.of(STATISTICS));
+        final JButton exit = factory.createButton(Optional.of(e -> System.exit(0)), Optional.of(EXIT));
 
         this.frame.setSize((int) (this.screenSize.getWidth() * PERC_RESIZE_MENU),
                 (int) (this.screenSize.getHeight() * PERC_RESIZE_MENU));
@@ -88,10 +103,8 @@ public final class MenuViewImpl implements MenuView {
 
         panel.setLayout(new GridBagLayout());
 
-        final GridBagConstraints cnst = new GridBagConstraints();
-        cnst.insets = new Insets(3, 3, 3, 3);
+        final GridBagConstraints cnst = factory.createGridBagConstraints();
 
-        cnst.gridy = 0;
         panel.add(label, cnst);
         cnst.gridy++;
         panel.add(checkBox, cnst);
@@ -107,19 +120,6 @@ public final class MenuViewImpl implements MenuView {
         panel.add(stats, cnst);
         cnst.gridy++;
         panel.add(exit, cnst);
-
-        final ActionListener ac = e -> {
-            final JButton jb = (JButton) e.getSource();
-            this.gameType = jb.getText().equals("Chess") ? BoardGame.CHESS : BoardGame.CHECKERS;
-            this.controller.setGameConfiguration(gameType, this.playWithTime());
-            this.frame.dispose();
-        };
-
-        chess.addActionListener(ac);
-
-        checkers.addActionListener(ac);
-
-        stats.addActionListener(e -> this.frame.setVisible(false));
 
         exit.addActionListener(e -> System.exit(0));
 
@@ -151,4 +151,3 @@ public final class MenuViewImpl implements MenuView {
     }
 
 }
-

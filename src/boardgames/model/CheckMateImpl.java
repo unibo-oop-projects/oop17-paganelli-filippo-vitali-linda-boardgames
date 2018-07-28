@@ -208,7 +208,7 @@ public class CheckMateImpl implements CheckMate {
     }
 
     public void notifyCheckMate() {
-       this.observers.forEach(a -> a.updateCheckMateStatus());
+       this.observers.forEach(a -> a.updateWinStatus());
     }
 
     public void notifyCheck() {

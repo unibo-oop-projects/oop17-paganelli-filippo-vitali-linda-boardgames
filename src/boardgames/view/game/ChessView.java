@@ -21,7 +21,7 @@ public class ChessView extends GameViewImpl{
     @Override
     public JPanel promotionPanel(final JFrame frame) {
         final GameFrameFactory factory = new PopUpFactory();
-        final JPanel panel = factory.cratePanel(Optional.of("Please select the piece to replace with"), new GridBagLayout());
+        final JPanel panel = factory.cratePanel(Optional.of("Please select the piece to replace with"), new GridBagLayout(),true);
         final GridBagConstraints gbc = factory.createGridBagConstraints();
         panel.add(factory.createButton(Optional.of(e -> this.replaceAction(frame, "Queen")), Optional.of("Queen")), gbc);
         gbc.gridy++;

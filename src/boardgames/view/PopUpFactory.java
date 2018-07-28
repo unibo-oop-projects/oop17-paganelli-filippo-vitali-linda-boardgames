@@ -1,6 +1,7 @@
 package boardgames.view;
 
 import java.awt.BorderLayout;
+import java.awt.Checkbox;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.GridBagConstraints;
@@ -15,6 +16,7 @@ import java.util.Optional;
 
 import javax.swing.GroupLayout;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -32,30 +34,36 @@ public class PopUpFactory implements GameFrameFactory{
     @Override
     public JFrame createFrame(final Optional<String> title) {
         final JFrame jf = new JFrame(title.get());
+        
         jf.setSize((int) (this.screenSize.getWidth() * PERC_RESIZE_MENU),
                 (int) (this.screenSize.getHeight() * PERC_RESIZE_MENU));
         jf.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
-
+        jf.setLayout(new BorderLayout());
         return jf;
     }
 
     @Override
-    public JPanel cratePanel(final Optional<String> question, final LayoutManager lm) {
+    public JPanel cratePanel(final Optional<String> question, final LayoutManager lm , boolean visible) {
         final JPanel jp = new JPanel();
         jp.setLayout(lm);
-        try {
+      if(!question.equals(Optional.empty())) {
             jp.setBorder(new TitledBorder(question.get()));
-        } catch (NoSuchElementException e) {
-
         }
-
+   
+        
+        jp.setVisible(visible);
         return jp;
     }
 
     @Override
     public JButton createButton(final Optional<ActionListener> al, final Optional<String>  label) {
-        final JButton jb = new JButton(label.get());
+        final JButton jb = new JButton();
+        if(!label.equals(Optional.empty())) {
+            jb.setText(label.get());
+        }
+        if(!al.equals(Optional.empty())) {
         jb.addActionListener(al.get());
+        }
         return jb;
     }
 
@@ -80,13 +88,19 @@ public class PopUpFactory implements GameFrameFactory{
     }
 
     @Override
-    public JTextArea createJTextArea(String title) {
+    public JTextArea createJTextArea(Optional<String> title,boolean opaque, boolean editable) {
         // TODO Auto-generated method stub
         return null;
     }
 
     @Override
     public JScrollPane createJScrollPane(Component c, LayoutManager l) {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public JCheckBox createCheckBox(Optional<String> title) {
         // TODO Auto-generated method stub
         return null;
     }

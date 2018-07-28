@@ -4,6 +4,7 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.util.Optional;
 
+import javax.sound.midi.ControllerEventListener;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
@@ -21,7 +22,7 @@ public class CheckersView extends GameViewImpl{
     @Override
     public JPanel promotionPanel(final JFrame frame) {
         final GameFrameFactory factory = new PopUpFactory();
-        final JPanel panel = factory.cratePanel(Optional.of("Color " + "king"), new GridBagLayout());
+        final JPanel panel = factory.cratePanel(Optional.of(getController().getTurn() + " king"), new GridBagLayout(),true);
         final GridBagConstraints gbc = factory.createGridBagConstraints();
         panel.add(factory.createButton(Optional.of(e -> this.replaceAction(frame, "King")), Optional.of("King")), gbc);
 

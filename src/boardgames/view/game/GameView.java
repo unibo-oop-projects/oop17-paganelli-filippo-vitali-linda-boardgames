@@ -49,7 +49,7 @@ public interface GameView {
     /**
      * 
      */
-    void updateCheckMateStatus();
+    void updateWinStatus();
 
     /**
      * 
@@ -57,5 +57,7 @@ public interface GameView {
     void updatePromotionStatus();
     
     public void setTimerPanelVisible();
+    
+    void timedVictoryPanel();
 
 }

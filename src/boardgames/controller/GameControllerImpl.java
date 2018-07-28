@@ -7,6 +7,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+import boardgames.model.CheckTimedWinner;
+import boardgames.model.CheckTimedWinnerImpl;
 import boardgames.model.CheckersGame;
 import boardgames.model.ChessGame;
 
@@ -44,7 +46,8 @@ public final class GameControllerImpl implements GameController {
     private GameStopwatch wTime;
     private GameStopwatch bTime;
     private Colour turn;
-    private static final Integer MAX_MINUTES = 15;
+    private CheckTimedWinner ctw;
+    private static final Integer MAX_MINUTES = 1;
 
 
 
@@ -75,17 +78,16 @@ public final class GameControllerImpl implements GameController {
         }
 
         this.modelBoard = model.getBoard();
-      
+        
         this.gView.drawGraphics();
         this.model.attach(this.gView);
 
         if (isTimed) {
-            this.wTime = new GameStopwatch(new SimpleDateFormat("mm:ss"), MAX_MINUTES);
-            this.bTime = new GameStopwatch(new SimpleDateFormat("mm:ss"), MAX_MINUTES);
-            bTime.bStart();
-            bTime.getBstopwatch().suspend();
-            this.wTime.wStart();
             this.gView.setTimerPanelVisible();
+            this.wTime = new GameStopwatch(new SimpleDateFormat("mm:ss"), MAX_MINUTES, this.gView);
+            this.bTime = new GameStopwatch(new SimpleDateFormat("mm:ss"), MAX_MINUTES, this.gView);
+            this.wTime.wStart();
+            this.ctw = new CheckTimedWinnerImpl(this.model);
         }
 
     }
@@ -149,13 +151,8 @@ public final class GameControllerImpl implements GameController {
 //        System.out.println("Posizione passata da view in cui spostare il pezzo: " + b);
 
             if (model.move(turn, selectedPiece.get(), b)) {
-
-
                 gView.drawMove(selectedPiece.get().getBox(), b);
-
-
                 model.updateMove(selectedPiece.get(), b);
-
                 this.changeTurn();
                 this.pieceMovedTo = b;
                 setPieceToMove(Optional.empty());
@@ -202,7 +199,13 @@ public Box pieceMovedTo() {
 
 @Override
 public Colour getOppositePlayerColour() {
+    
     return turn.equals(Colour.Black) ? Colour.White : Colour.Black;
+}
+
+@Override
+public Optional<Colour> getTimedWinner() {
+    return this.ctw.checkPieceNumber();
 }
 
 

@@ -21,6 +21,8 @@ import javax.swing.JPanel;
 import boardgames.controller.GameControllerImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
+import boardgames.view.GameFrameFactory;
+import boardgames.view.MainFrameFactory;
 
 public abstract class BoardView {
 
@@ -30,8 +32,9 @@ public abstract class BoardView {
     private static final int NUM_BUTTONS = 8;
     private static final double PERC_RESIZE_ICON = 0.8;
     private final JPanel gridPanel;
+    private final GameFrameFactory factory;
     private final Map<JButton, Box> buttons;
-    final GameControllerImpl controller;
+    private final GameControllerImpl controller;
 
     /* GUARDARE ABRSTRACT METHOD E TEMPLATE METHOD */
     
@@ -46,6 +49,7 @@ public abstract class BoardView {
         this.gridPanel = new JPanel(new GridLayout(NUM_BUTTONS, NUM_BUTTONS));
         this.buttons = new HashMap<>();
         this.controller = controller;
+        this.factory = new MainFrameFactory();
     }
 
     public Map<JButton, Box> getButtons() {
@@ -67,9 +71,8 @@ public abstract class BoardView {
     public void initBoardGrid(final ActionListener al) { 
         IntStream.range(0, NUM_BUTTONS).boxed().sorted(Comparator.reverseOrder())
         .forEach(i -> IntStream.range(0, NUM_BUTTONS).forEach(j -> {
-            final JButton jb = new JButton(/*j + "," + i*/);
+            final JButton jb = factory.createButton(Optional.of(al), Optional.empty());
             this.setBoxesBackground(j, i, jb);
-            jb.addActionListener(al);
             this.buttons.put(jb, this.controller.getGameBoard().getBox(j, i));
             jb.setBorderPainted(false);
             this.gridPanel.add(jb);
@@ -115,7 +118,7 @@ public abstract class BoardView {
         }
     }
 
-    public ImageIcon resizeIcon(String color, String name, double perc) {
+    public ImageIcon resizeIcon(final String color, final String name, final double perc) {
         ImageIcon ia = new ImageIcon(BoardView.class.getResource("/images/" + color + name + this.nameIconExtension()));
         JButton bj = buttons.keySet().stream().findFirst().get();
         Image resizableImage = ia.getImage();

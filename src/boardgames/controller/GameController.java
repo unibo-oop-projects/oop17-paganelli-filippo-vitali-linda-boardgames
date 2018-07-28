@@ -8,6 +8,7 @@ import boardgames.view.game.GameViewImpl;
 import java.util.List;
 import java.util.Optional;
 
+import boardgames.model.CheckTimedWinner;
 import boardgames.model.Player;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
@@ -92,9 +93,10 @@ public interface GameController {
      * @return
      */
     Colour getTurn();
-    
+
     Colour getOppositePlayerColour();
     
+    Optional<Colour> getTimedWinner();
 
 
     /*

@@ -6,8 +6,13 @@ import org.apache.commons.lang3.time.StopWatch;
 import java.text.SimpleDateFormat;
 import java.util.concurrent.TimeUnit;
 
+import javax.swing.JFrame;
+import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
+import boardgames.model.CheckTimedWinner;
+import boardgames.model.CheckTimedWinnerImpl;
+import boardgames.view.game.GameView;
 import boardgames.view.game.GameViewImpl;
 
 /**
@@ -17,19 +22,22 @@ import boardgames.view.game.GameViewImpl;
 
 public class GameStopwatch {
 
-    private Timer timer;
+    private Timer timer1;
+    private Timer timer2;
     private final SimpleDateFormat timeFormat;
     private StopWatch wStopwatch;
     private StopWatch bStopwatch;
     private final Integer maxMinutes;
+    private GameView gvi;
 
     /**
      * @param sdf the format of the stopwatch that will be displayed on the gui
      * @param minutes the maximum number of minutes available to a player
      */
-    public GameStopwatch(final SimpleDateFormat sdf, final Integer minutes) {
+    public GameStopwatch(final SimpleDateFormat sdf, final Integer minutes, final GameView game) {
         this.timeFormat = sdf;
         this.maxMinutes = minutes;
+        this.gvi = game;
     }
 
     /**
@@ -39,17 +47,19 @@ public class GameStopwatch {
     public void wStart() {
 
         wStopwatch = StopWatch.createStarted();
-        timer = new Timer(1000, e -> {
+        timer1 = new Timer(1000, e -> {
 
             if (this.isTimeFinished(wStopwatch)) {
-                timer.stop();
-                //frame che dice chi ha vinto
+                timer1.stop();
+                gvi.timedVictoryPanel();
+
             }
+
             SwingUtilities.invokeLater(() -> GameViewImpl.updateWhiteTimer(timeFormat.format(wStopwatch.getTime())));
         });
 
-        timer.setInitialDelay(0);
-        timer.start();
+        timer1.setInitialDelay(0);
+        timer1.start();
     }
 
     /**
@@ -59,17 +69,17 @@ public class GameStopwatch {
     public void bStart() {
 
         bStopwatch = StopWatch.createStarted();
-        timer = new Timer(1000, e -> {
+        timer2 = new Timer(1000, e -> {
 
             if (this.isTimeFinished(bStopwatch)) {
-                timer.stop();
-                //frame che dice chi ha vinto
+                timer2.stop();
+                gvi.timedVictoryPanel();
             }
             SwingUtilities.invokeLater(() -> GameViewImpl.updateBlackTimer(timeFormat.format(bStopwatch.getTime())));
         });
 
-        timer.setInitialDelay(0);
-        timer.start();
+        timer2.setInitialDelay(0);
+        timer2.start();
     }
 
     /**
@@ -84,6 +94,14 @@ public class GameStopwatch {
      */
     public StopWatch getBstopwatch() {
         return this.bStopwatch;
+    }
+    
+    public Timer getTimer1() {
+        return this.timer1;
+    }
+    
+    public Timer getTimer2() {
+        return this.timer2;
     }
 
     /**

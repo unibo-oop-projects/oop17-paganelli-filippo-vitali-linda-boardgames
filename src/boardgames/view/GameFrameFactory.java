@@ -1,5 +1,6 @@
 package boardgames.view;
 
+import java.awt.Checkbox;
 import java.awt.Component;
 import java.awt.GridBagConstraints;
 import java.awt.LayoutManager;
@@ -8,6 +9,7 @@ import java.util.Optional;
 
 import javax.swing.GroupLayout;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -33,7 +35,7 @@ public interface GameFrameFactory {
      *            the name of panel
      * @return  new Panel with specified components
      */
-    JPanel cratePanel(Optional<String>  title, LayoutManager lm);
+    JPanel cratePanel(Optional<String>  title, LayoutManager lm, boolean visible);
 
     /**
      * @param al 
@@ -50,7 +52,13 @@ public interface GameFrameFactory {
     
     
     GridBagConstraints createGridBagConstraints();
+    
     GroupLayout createGroupLayout(JPanel panel);
-    JTextArea createJTextArea(String title);
+    
+    JTextArea createJTextArea(Optional<String> title,boolean opaque, boolean editable);
+    
     JScrollPane createJScrollPane(Component c, LayoutManager l);
+    
+    
+    JCheckBox createCheckBox(Optional<String> title);
 }
