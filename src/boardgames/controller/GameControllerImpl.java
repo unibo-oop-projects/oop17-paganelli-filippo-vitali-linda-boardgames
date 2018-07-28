@@ -1,6 +1,5 @@
 package boardgames.controller;
 
-
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -50,8 +49,6 @@ public final class GameControllerImpl implements GameController {
     private CheckTimedWinner ctw;
     private static final Integer MAX_MINUTES = 1;
 
-
-
     private GameControllerImpl() {
         this.turn = Colour.White;
         this.selectedPiece = Optional.empty();
@@ -77,9 +74,9 @@ public final class GameControllerImpl implements GameController {
             this.boardView = new CheckersBoardView(this);
             this.gView = new CheckersView(this, this.boardView);
         }
-        
+
         this.modelBoard = model.getBoard();
-        
+
         this.gView.drawGraphics();
         this.model.attach(this.gView);
         this.time = new GameStopwatch(new SimpleDateFormat("mm:ss"), MAX_MINUTES, this.gView);
@@ -125,7 +122,7 @@ public final class GameControllerImpl implements GameController {
 
     @Override
     public void setPieceToEat(final Optional<PieceImpl> p) {
-//        this.pieceMovedTo = p;
+        // this.pieceMovedTo = p;
 
     }
 
@@ -149,8 +146,10 @@ public final class GameControllerImpl implements GameController {
     public void movePieceTo(final Box b) {
         if (this.isRightTurn()) {
 
-//        System.out.println("selectedPiece impostato in precedenza è nel box: " + selectedPiece.get().getBox());
-//        System.out.println("Posizione passata da view in cui spostare il pezzo: " + b);
+            // System.out.println("selectedPiece impostato in precedenza è nel box: " +
+            // selectedPiece.get().getBox());
+            // System.out.println("Posizione passata da view in cui spostare il pezzo: " +
+            // b);
 
             if (model.move(turn, selectedPiece.get(), b)) {
                 gView.drawMove(selectedPiece.get().getBox(), b);
@@ -195,25 +194,22 @@ public final class GameControllerImpl implements GameController {
         model.promotion(pieceMovedTo.getPiece().get().getColour(), upgraded);
     }
 
-public Box pieceMovedTo() {
-    return this.pieceMovedTo;
-}
+    public Box pieceMovedTo() {
+        return this.pieceMovedTo;
+    }
 
-@Override
-public Colour getOppositePlayerColour() {
-    return turn.equals(Colour.Black) ? Colour.White : Colour.Black;
-}
+    @Override
+    public Colour getOppositePlayerColour() {
+        return turn.equals(Colour.Black) ? Colour.White : Colour.Black;
+    }
 
-@Override
-public Optional<Colour> getTimedWinner() {
-    return this.ctw.checkPieceNumber();
-}
+    @Override
+    public Optional<Colour> getTimedWinner() {
+        return this.ctw.checkPieceNumber();
+    }
 
-public boolean isTimed() {
-    return isTimed;
-}
-
-
-
+    public boolean isTimed() {
+        return isTimed;
+    }
 
 }

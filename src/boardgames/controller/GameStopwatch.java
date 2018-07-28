@@ -111,7 +111,7 @@ public class GameStopwatch {
         return playTime;
     }
     
-    public static void stopPlayTime() {
+    public static void stopPlayTimer() {
         timerP.stop();
     }
 

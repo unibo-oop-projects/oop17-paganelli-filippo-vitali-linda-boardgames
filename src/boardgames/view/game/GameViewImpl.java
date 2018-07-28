@@ -305,7 +305,7 @@ public abstract class GameViewImpl implements GameView {
         gbc.gridy++;
         panel.add(factory.createButton(Optional.of(e -> System.exit(0)), Optional.of(EXIT_BUTTON)), gbc);
         if (!controller.isTimed()) {
-            GameStopwatch.stopPlayTime();
+            GameStopwatch.stopPlayTimer();
             System.out.println(GameStopwatch.getPlayTime());
         }
         frame.add(panel);
