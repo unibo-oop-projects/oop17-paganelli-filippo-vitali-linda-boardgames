@@ -117,8 +117,8 @@ public class CheckMateImpl implements CheckMate {
                 }
             } else {
                 this.notifyCheck();
-                System.out.println("ciao");
                 this.liberty.forEach(a -> System.out.println(a.toString()));
+                System.out.println("ciao");
                 return false;
             }
         }

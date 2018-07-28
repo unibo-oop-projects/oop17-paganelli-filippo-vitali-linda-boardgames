@@ -1,7 +1,6 @@
 package boardgames.model.piece;
 
 import java.util.List;
-
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
