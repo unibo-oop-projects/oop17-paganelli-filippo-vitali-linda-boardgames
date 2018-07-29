@@ -11,7 +11,7 @@ import boardgames.controller.GameControllerImpl;
 
 import boardgames.model.board.Box;
 
-public class ChessBoardView extends BoardView {
+public class ChessBoardView extends BoardView{
 
 
     public ChessBoardView(GameControllerImpl ctr) {

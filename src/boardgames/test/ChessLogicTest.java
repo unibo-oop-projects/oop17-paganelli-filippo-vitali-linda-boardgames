@@ -105,7 +105,6 @@ public class ChessLogicTest {
     public void chessPiecesAfterMovementPossibleMovesTest() {
         final Game game = new ChessGame();
         final BoardImpl b = new BoardImpl();
-        final GameControllerImpl c = GameControllerImpl.getGameControllerImpl();
         b.setBoardType(new ChessBoard());
         b.reset();
         
