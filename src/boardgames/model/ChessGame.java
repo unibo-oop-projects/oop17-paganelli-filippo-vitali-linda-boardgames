@@ -121,5 +121,6 @@ public class ChessGame extends GameImpl {
             return this.kingW.getMustMovements();
         }
     }
+
 }
 
