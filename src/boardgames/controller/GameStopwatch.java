@@ -14,7 +14,6 @@ import javax.swing.SwingUtilities;
 
 import boardgames.view.game.GameViewImpl;
 import boardgames.view.game.TimedGameView;
-import boardgames.view.game.TimedGameViewImpl;
 
 /**
  * Class that implements the stopwatches for 2 players. It used to determinate
@@ -35,7 +34,7 @@ public final class GameStopwatch {
     private static final String DATAPATTERN = "mm:ss";
     private static final Logger LOGGER = LogManager.getLogger(GameStopwatch.class.getName());
 
-    //utility class for stopwatch
+    // utility class for stopwatch
     private GameStopwatch() {
     }
 
@@ -47,9 +46,9 @@ public final class GameStopwatch {
      */
     public static void configTimer(final Integer minutes) {
         GameStopwatch.maxMinutes = minutes;
-       
+
     }
-    
+
     /**
      * Method that create white stopwatch and execute it every second in a new
      * thread with a Timer that starts itself.
@@ -95,8 +94,8 @@ public final class GameStopwatch {
     }
 
     /**
-     *  Method that create the play time stopwatch and execute it every second in a new
-     * thread with a Timer that starts itself.
+     * Method that create the play time stopwatch and execute it every second in a
+     * new thread with a Timer that starts itself.
      */
     public static void playTimeStart() {
 
@@ -147,9 +146,11 @@ public final class GameStopwatch {
     private static boolean isTimeFinished(final StopWatch s) {
         return s.getTime(TimeUnit.MINUTES) == maxMinutes;
     }
-    
-    
-    public static void setTgv(TimedGameView t ) {
+
+    /**This method sets the view that will run the timed victory popUp.
+     * @param t the view
+     */
+    public static void setTgv(final TimedGameView t) {
         tgv = t;
     }
 
