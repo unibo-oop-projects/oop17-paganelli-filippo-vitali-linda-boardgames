@@ -78,12 +78,15 @@ public abstract class GameImpl implements Game {
      */
     public abstract boolean checkEat(final Box newPosition, final PieceImpl pieceToMove);
     
-    /**
-     * Allows the Piece hungry to eat the Piece pieceEaten
-     * @param hungry the Piece that eat pieceEaten
-     * @param pieceEaten the Piece eated by hungry
-     */
-    public abstract void eat(final PieceImpl hungry, final PieceImpl pieceEaten);
+    public void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
+        this.lastPieceEated.add(pieceEaten);
+        this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
+        if (pieceEaten.getColour().equals(Colour.Black)) {
+            this.board.removeBlackPiece(pieceEaten);
+        } else {
+            this.board.removeWhitePiece(pieceEaten);
+        }
+    }
 
     /**
      * @return a Pair containing the move that a Player must has to do in this turn, 

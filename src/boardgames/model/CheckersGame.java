@@ -102,6 +102,19 @@ public class CheckersGame extends GameImpl {
             return true;
         }
     }
+    
+    public void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
+        this.lastPieceEated.add(pieceEaten);
+        this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
+        if (pieceEaten.getColour().equals(Colour.Black)) {
+            this.board.removeBlackPiece(pieceEaten);
+            this.board.getBox(pieceEaten.getBox().getX(), pieceEaten.getBox().getY()).setPiece(Optional.empty());;
+        } else {
+            this.board.removeWhitePiece(pieceEaten);
+            this.board.getBox(pieceEaten.getBox().getX(), pieceEaten.getBox().getY()).setPiece(Optional.empty());
+        }
+    }
+    
 
     @Override
     public Pair<Optional<PieceImpl>, List<Box>> getMustMoves(Colour player) {
