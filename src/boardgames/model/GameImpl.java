@@ -22,6 +22,7 @@ public abstract class GameImpl implements Game {
     private Optional<PieceImpl> lastPieceMoved;
 
     public GameImpl() {
+        this.lastPieceEated = new LinkedList<>();
         this.observers = new LinkedList<>();
         this.board = new BoardImpl();
     }
