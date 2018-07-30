@@ -8,9 +8,9 @@ import boardgames.utility.PieceUtils;
 
 public class CheckersPawn implements PieceType {
 
-    private Box start;
     private final PieceUtils cp = new PieceUtils();
     private final String name = "Pawn";
+    private Box start;
 
     public CheckersPawn(final Box position) {
         this.start = position;
@@ -35,6 +35,17 @@ public class CheckersPawn implements PieceType {
                         if (b.getBox(x + 2, y + 2).isEmpty())
                             moves.add(b.getBox(x + 2, y + 2));
                     }
+                    if (this.cp.checkRange(x + 3, y + 3)) {
+                        if (!b.getBox(x + 3, y + 3).isEmpty()
+                                && b.getBox(x + 3, y + 3).getPiece().get().getColour() != colour) {
+                            if (this.cp.checkRange(x + 4, y + 4)) {
+                                if (b.getBox(x + 4, y + 4).isEmpty()) {
+                                    moves.remove(b.getBox(x + 2, y + 2));
+                                    moves.add(b.getBox(x + 4, y + 4));
+                                }
+                            }
+                        }
+                    }
                 }
             }
 
@@ -44,12 +55,22 @@ public class CheckersPawn implements PieceType {
                     moves.add(b.getBox(x - 1, y + 1));
             }
 
-            if (this.cp.checkRange(x - 1, y - 1)) {
-                if (!b.getBox(x - 1, y + 1).isEmpty()) {
-                    if (b.getBox(x - 1, y + 1).getPiece().get().getColour() != colour) {
-                        if (this.cp.checkRange(x - 2, y + 2)) {
-                            if (b.getBox(x - 2, y + 2).isEmpty())
-                                moves.add(b.getBox(x - 2, y + 2));
+            if (this.cp.checkRange(x - 1, y + 1)) {
+                if (!b.getBox(x - 1, y + 1).isEmpty()
+                        && b.getBox(x - 1, y + 1).getPiece().get().getColour() != colour) {
+                    if (this.cp.checkRange(x - 2, y + 2)) {
+                        if (b.getBox(x - 2, y + 2).isEmpty())
+                            moves.add(b.getBox(x - 2, y + 2));
+                    }
+                    if (this.cp.checkRange(x - 3, y + 3)) {
+                        if (!b.getBox(x - 3, y + 3).isEmpty()
+                                && b.getBox(x - 3, y + 3).getPiece().get().getColour() != colour) {
+                            if (this.cp.checkRange(x - 4, y + 4)) {
+                                if (b.getBox(x - 4, y + 4).isEmpty()) {
+                                    moves.remove(b.getBox(x - 2, y + 2));
+                                    moves.add(b.getBox(x - 4, y + 4));
+                                }
+                            }
                         }
                     }
                 }
@@ -58,7 +79,6 @@ public class CheckersPawn implements PieceType {
 
         if (colour == Colour.Black) {
             // black checerkspawn moves S-O
-
             if (this.cp.checkRange(x - 1, y - 1)) {
                 if (b.getBox(x - 1, y - 1).isEmpty())
                     moves.add(b.getBox(x - 1, y - 1));
@@ -70,6 +90,17 @@ public class CheckersPawn implements PieceType {
                         if (this.cp.checkRange(x - 2, y - 2)) {
                             if (b.getBox(x - 2, y - 2).isEmpty())
                                 moves.add(b.getBox(x - 2, y - 2));
+                        }
+                        if (this.cp.checkRange(x - 3, y - 3)) {
+                            if (!b.getBox(x - 3, y - 3).isEmpty()
+                                    && b.getBox(x - 3, y - 3).getPiece().get().getColour() != colour) {
+                                if (this.cp.checkRange(x - 4, y - 4)) {
+                                    if (b.getBox(x - 4, y - 4).isEmpty()) {
+                                        moves.remove(b.getBox(x - 2, y - 2));
+                                        moves.add(b.getBox(x - 4, y - 4));
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -87,6 +118,17 @@ public class CheckersPawn implements PieceType {
                         if (this.cp.checkRange(x + 2, y - 2)) {
                             if (b.getBox(x + 2, y - 2).isEmpty())
                                 moves.add(b.getBox(x + 2, y - 2));
+                        }
+                        if (this.cp.checkRange(x + 3, y - 3)) {
+                            if (!b.getBox(x + 3, y - 3).isEmpty()
+                                    && b.getBox(x + 3, y - 3).getPiece().get().getColour() != colour) {
+                                if (this.cp.checkRange(x + 4, y - 4)) {
+                                    if (b.getBox(x + 4, y - 4).isEmpty()) {
+                                        moves.remove(b.getBox(x + 2, y - 2));
+                                        moves.add(b.getBox(x + 4, y - 4));
+                                    }
+                                }
+                            }
                         }
                     }
                 }

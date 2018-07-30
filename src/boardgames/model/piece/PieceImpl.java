@@ -1,7 +1,7 @@
 package boardgames.model.piece;
 
-import java.util.*;
-
+import java.util.List;
+import java.util.Optional;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
@@ -10,7 +10,7 @@ public class PieceImpl implements Piece {
 
     private Optional<Box> piecePosition = Optional.empty();
     private Optional<Colour> pieceColour = Optional.empty();
-    private PieceType type;
+    private Optional<PieceType> type = Optional.empty();
     
     public PieceImpl(final Box piecePosition, final Colour pieceColour) {
         this.piecePosition = Optional.of(piecePosition);
@@ -18,10 +18,10 @@ public class PieceImpl implements Piece {
     }
     
     public void setPieceType(final PieceType type) {
-        this.type = type;
+        this.type = Optional.of(type);
     }
     
-    public PieceType getPieceType() {
+    public Optional<PieceType> getPieceType() {
         return this.type;
     }
     
@@ -31,11 +31,11 @@ public class PieceImpl implements Piece {
     }
 
     public Box getBox() {
-        return this.piecePosition.get();
+            return this.piecePosition.get();
     }
 
     public void setBox(final Optional<Box> piecePosition) {
-        this.piecePosition =piecePosition;
+        this.piecePosition = piecePosition;
     }
 
     public Colour getColour() {
@@ -43,10 +43,10 @@ public class PieceImpl implements Piece {
     }
 
     public String getName() {
-        return this.type.getName();
+        return this.type.get().getName();
     }
 
     public List<Box> possibleMoves(BoardImpl b) {
-        return this.type.possibleMoves(b, this.getBox(), this.getColour());
+        return this.type.get().possibleMoves(b, this.getBox(), this.getColour());
     }
 }

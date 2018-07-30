@@ -1,5 +1,6 @@
 package boardgames.model;
 
+import java.util.List;
 import java.util.Optional;
 import boardgames.model.board.Box;
 import boardgames.model.board.ChessBoard;
@@ -10,6 +11,8 @@ import boardgames.model.piece.Queen;
 import boardgames.model.piece.Rook;
 import boardgames.utility.AllChessPieces;
 import boardgames.utility.Colour;
+import boardgames.utility.Pair;
+import boardgames.utility.PairImpl;
 import boardgames.view.game.GameView;
 
 public class ChessGame extends GameImpl {
@@ -108,6 +111,15 @@ public class ChessGame extends GameImpl {
     
     public CheckMateImpl getBlackKingCheckMateController() {
         return this.kingB;
+    }
+
+    @Override
+    public Pair<Optional<PieceImpl>, List<Box>> getMustMoves(Colour player) {
+        if (player.equals(Colour.Black)) {
+            return this.kingB.getMustMovements();
+        } else {
+            return this.kingW.getMustMovements();
+        }
     }
 }
 

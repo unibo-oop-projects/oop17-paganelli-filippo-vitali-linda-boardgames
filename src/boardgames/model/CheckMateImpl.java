@@ -9,6 +9,8 @@ import boardgames.model.piece.King;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.AllChessPieces;
 import boardgames.utility.Colour;
+import boardgames.utility.Pair;
+import boardgames.utility.PairImpl;
 import boardgames.view.game.GameView;
 
 public class CheckMateImpl implements CheckMate {
@@ -16,6 +18,7 @@ public class CheckMateImpl implements CheckMate {
     private final BoardImpl board;
     private final ChessGame cg;
     private final PieceImpl king;
+    private Optional<PieceImpl> piece;
     private final Player player;
     private final Player opponents;
     private final List<GameView> observers;
@@ -25,14 +28,15 @@ public class CheckMateImpl implements CheckMate {
         this.cg = (ChessGame) cg;
         this.board = cg.getBoard();
         this.king = king;
+        this.piece = Optional.empty();
         this.player = player;
         this.opponents = this.getOpponents(player);
         this.observers = new LinkedList<>();
         this.liberty = new LinkedList<>();
     }
 
-    public List<Box> getMustMovements() {
-        return this.liberty;
+    public Pair<Optional<PieceImpl>,List<Box>> getMustMovements() {
+        return new PairImpl<Optional<PieceImpl>, List<Box>>(this.piece, this.liberty);
     }
 
     public PieceImpl getKing() {
@@ -42,10 +46,11 @@ public class CheckMateImpl implements CheckMate {
     public boolean isCheckMate(final PieceImpl lastPieceMoved) {
         this.liberty.clear();
         final List<Box> allPossibleMoves = new LinkedList<>();
-        King k = (King) this.king.getPieceType();
+        King k = (King) this.king.getPieceType().get();
         final List<Box> kingPM = this.king.possibleMoves(board);//k.calcMoves(board, this.king.getBox(), this.king.getColour());
         PieceImpl temp;
         Box current;
+        System.out.println(this.king.getColour().toString() + " King possible moves:");
         kingPM.forEach(a -> System.out.println(a.toString()));
         // inserisco in allMovesPossible tutte le mosse possibili dei pezzi dell'avversario
         this.opponents.getPlayerPieces().forEach(a -> allPossibleMoves.addAll(a.possibleMoves(board)));       
@@ -106,22 +111,20 @@ public class CheckMateImpl implements CheckMate {
                 // allora viene segnalato solo lo scacco semplice
                 if (this.helpCall()) {
                     this.notifyCheck();
-                    this.liberty.forEach(a -> System.out.println(a.toString()));
-                    System.out.println("ciao");
                     return false;
                 } else {
                     this.notifyCheckMate();
-                    this.liberty.forEach(a -> System.out.println(a.toString()));
-                    System.out.println("ciaone");
                     return true;
                 }
             } else {
                 this.notifyCheck();
                 this.liberty.forEach(a -> System.out.println(a.toString()));
-                System.out.println("ciao");
+                this.piece = Optional.of(this.king);
                 return false;
             }
         }
+        this.piece = Optional.empty();
+        this.liberty.clear();
         return false;
     }
 
@@ -159,7 +162,8 @@ public class CheckMateImpl implements CheckMate {
                         temp.setBox(Optional.of(b));
                         b.setPiece(Optional.of(temp));
                         this.liberty.add(b);
-                        System.out.println(temp.getName());
+                        this.piece = Optional.of(a);
+                        System.out.println("Piece that can help king: " + a.getName() + " in Box: " + b.toString());
                         return true;
                     }
                     this.opponents.getPlayerPieces().add(temp);
@@ -182,7 +186,8 @@ public class CheckMateImpl implements CheckMate {
                         a.setBox(Optional.of(current));
                         current.setPiece(Optional.of(a));
                         this.liberty.add(b);
-                        System.out.println(a.getName());
+                        this.piece = Optional.of(a);
+                        System.out.println("Piece that can help king: " + a.getName() + " in Box: " + b.toString());
                         return true;
                     }
                     allPossibleMoves.clear();

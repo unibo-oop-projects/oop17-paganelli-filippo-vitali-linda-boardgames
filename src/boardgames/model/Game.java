@@ -1,10 +1,12 @@
 package boardgames.model;
 
+import java.util.List;
 import java.util.Optional;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Colour;
+import boardgames.utility.Pair;
 import boardgames.view.game.GameView;
 
 public interface Game {

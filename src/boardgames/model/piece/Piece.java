@@ -15,9 +15,9 @@ public interface Piece {
     void setPieceType(PieceType type);
 
     /**
-     * @return the type of the Piece
+     * @return the type of the Piece if it was initialized, otherwise an empty optional
      */
-    PieceType getPieceType();
+    Optional<PieceType> getPieceType();
     
     /**
      * 

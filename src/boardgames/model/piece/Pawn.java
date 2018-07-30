@@ -93,7 +93,6 @@ public class Pawn implements PieceType {
             }
         }
         this.pu.checkBoxMoves(colour, moves, b);
-        moves.forEach(a -> System.out.println(a));
         return moves;  
     }
     

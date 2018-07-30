@@ -27,7 +27,7 @@ public class King implements PieceType {
         }
         for (PieceImpl a : opponents) {
             if (a.getName().equals(AllChessPieces.King.toString())) {
-                k = (King) a.getPieceType();
+                k = (King) a.getPieceType().get();
                 allPossibleMoves.addAll(k.calcMoves(b, a.getBox(), a.getColour()));
             } else {
                 allPossibleMoves.addAll(a.possibleMoves(b));
@@ -51,7 +51,7 @@ public class King implements PieceType {
                 allPossibleMoves.clear();
                 for (PieceImpl a : opponents) {
                     if (a.getName().equals(AllChessPieces.King.toString())) {
-                        k = (King) a.getPieceType();
+                        k = (King) a.getPieceType().get();
                         allPossibleMoves.addAll(k.calcMoves(b, a.getBox(), a.getColour()));
                     } else {
                         allPossibleMoves.addAll(a.possibleMoves(b));
@@ -82,7 +82,7 @@ public class King implements PieceType {
                 allPossibleMoves.clear();
                 for (PieceImpl a : opponents) {
                     if (a.getName().equals(AllChessPieces.King.toString())) {
-                        k = (King) a.getPieceType();
+                        k = (King) a.getPieceType().get();
                         allPossibleMoves.addAll(k.calcMoves(b, a.getBox(), a.getColour()));
                     } else {
                         allPossibleMoves.addAll(a.possibleMoves(b));
