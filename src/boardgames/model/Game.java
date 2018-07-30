@@ -17,7 +17,7 @@ public interface Game {
     BoardImpl getBoard();
     
     /**
-     * Check if is possible move a piece in a new box 
+     * Check if is possible move a piece in a new box.
      * @param player the Colour of the Player that has to move the piece
      * @param pieceToMove the Piece that player has to move
      * @param newPosition the Box where the Piece is moved
@@ -26,25 +26,25 @@ public interface Game {
     boolean move(Colour player, PieceImpl pieceToMove, Box newPosition);
 
     /**
-     * Real move of the piece on the board
+     * Real move of the piece on the board.
      * @param pieceToMove the piece that has to move
      * @param newPosition the Box where the Piece is moved
      */
     void updateMove(PieceImpl pieceToMove, Box newPosition);
 
     /**
-     * Inserts the indicated GameView gv as an observer
+     * Inserts the indicated GameView gv as an observer.
      * @param gv the observer that has to be added
      */
     void attach(GameView gv);
     
     /**
-     * Notify all observers in case of a piece eaten
+     * Notify all observers in case of a piece eaten.
      */
     void notifyEat();
     
     /**
-     * Notify all observers in case of a piece promotion
+     * Notify all observers in case of a piece promotion.
      */
     void notifyPromotion();
 
@@ -65,7 +65,7 @@ public interface Game {
     PieceImpl getLastPieceMoved();
     
     /**
-     * Sets lastPieceEated as the last Piece eated
+     * Sets lastPieceEated as the last Piece eated.
      * @param lastPieceEated the last Piece eated
      */
     void setLastPieceEated(PieceImpl lastPieceEated);
