@@ -33,13 +33,6 @@ public interface Game {
     void updateMove(PieceImpl pieceToMove, Box newPosition);
 
     /**
-     * Allows the Piece hungry to eat the Piece pieceEaten
-     * @param hungry the Piece that eat pieceEaten
-     * @param pieceEaten the Piece eated by hungry
-     */
-    void eat(PieceImpl hungry, PieceImpl pieceEaten);
-
-    /**
      * Inserts the indicated GameView gv as an observer
      * @param gv the observer that has to be added
      */

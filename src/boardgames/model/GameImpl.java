@@ -14,11 +14,11 @@ public abstract class GameImpl implements Game {
     
     protected final static int UPPER_BOUND = 7;
     protected final static int LOWER_BOUND = 0;
-    private BoardImpl board;
+    protected BoardImpl board;
     protected Player whitePlayer;
     protected Player blackPlayer;
     protected final List<GameView> observers;
-    private List<PieceImpl> lastPieceEated;
+    protected List<PieceImpl> lastPieceEated;
     private Optional<PieceImpl> lastPieceMoved;
 
     public GameImpl() {
@@ -78,15 +78,12 @@ public abstract class GameImpl implements Game {
      */
     public abstract boolean checkEat(final Box newPosition, final PieceImpl pieceToMove);
     
-    public void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
-        this.lastPieceEated.add(pieceEaten);
-        this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
-        if (pieceEaten.getColour().equals(Colour.Black)) {
-            this.board.removeBlackPiece(pieceEaten);
-        } else {
-            this.board.removeWhitePiece(pieceEaten);
-        }
-    }
+    /**
+     * Allows the Piece hungry to eat the Piece pieceEaten
+     * @param hungry the Piece that eat pieceEaten
+     * @param pieceEaten the Piece eated by hungry
+     */
+    public abstract void eat(final PieceImpl hungry, final PieceImpl pieceEaten);
 
     /**
      * @return a Pair containing the move that a Player must has to do in this turn, 
