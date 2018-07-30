@@ -14,11 +14,11 @@ public abstract class GameImpl implements Game {
     
     protected final static int UPPER_BOUND = 7;
     protected final static int LOWER_BOUND = 0;
-    private BoardImpl board;
+    protected BoardImpl board;
     protected Player whitePlayer;
     protected Player blackPlayer;
     protected final List<GameView> observers;
-    private List<PieceImpl> lastPieceEated;
+    protected List<PieceImpl> lastPieceEated;
     private Optional<PieceImpl> lastPieceMoved;
 
     public GameImpl() {

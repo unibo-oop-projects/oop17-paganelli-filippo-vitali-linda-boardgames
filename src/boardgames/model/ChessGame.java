@@ -56,6 +56,16 @@ public class ChessGame extends GameImpl {
         }
     }
     
+    public void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
+        this.lastPieceEated.add(pieceEaten);
+        this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
+        if (pieceEaten.getColour().equals(Colour.Black)) {
+            this.board.removeBlackPiece(pieceEaten);
+        } else {
+            this.board.removeWhitePiece(pieceEaten);
+        }
+    }
+    
     public void promotion(final Colour player, final String pieceUpgraded) {
         final Box boxU = this.getLastPieceMoved().getBox();
         final PieceImpl upgraded = new PieceImpl(boxU, player);
