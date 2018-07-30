@@ -4,8 +4,12 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.util.Optional;
 
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import boardgames.controller.GameControllerImpl;
 import boardgames.view.board.BoardView;
@@ -13,6 +17,7 @@ import boardgames.view.utility.GameFrameFactory;
 import boardgames.view.utility.PopUpFactory;
 
 public class ChessView extends GameViewImpl {
+    private static final Logger LOGGER = LogManager.getLogger(ChessView.class.getName());
 
     public ChessView(GameControllerImpl c, BoardView bv) {
         super(c, bv);
@@ -44,6 +49,40 @@ public class ChessView extends GameViewImpl {
         panel.add(getPopFactory().createButton(Optional.of(e -> this.replaceAction(frame, "Knight")), Optional.of("Knight")), gbc);
         return panel;
 
+    }
+
+
+    @Override
+    public void setMovement(JButton b) {
+        // implementare try catch
+        if (!getBoardView().getButtons().get(b).getPiece().equals(Optional.empty())
+                && !getController().getPieceToMove().equals(Optional.empty())
+                && getController().getPossibleMoves(getController().getPieceToMove())
+                        .contains(getBoardView().getButtons().get(b).getPiece().get().getBox())) {
+LOGGER.debug(  getController().getPieceToMove().get().getColour() + " " + getController().getPieceToMove().get().getName()
+        + " eats " + getBoardView().getButtons().get(b).getPiece().get().getColour() + " "
+        + getBoardView().getButtons().get(b).getPiece().get().getName() + "\n");
+
+
+            getController().movePieceTo(getBoardView().getButtons().get(b));
+
+        } else if (!getBoardView().getButtons().get(b).getPiece().equals(Optional.empty())) {
+            getController().setPieceToMove(getBoardView().getButtons().get(b).getPiece());
+            this.lightUpPossibleMoves(b);
+
+        } else if (!getController().getPieceToMove().equals(Optional.empty())) {
+            getController().movePieceTo(getBoardView().getButtons().get(b));
+
+        }
+        
+    }
+
+
+    @Override
+    public void setIconAfterMove(final JButton arrival, final JButton start) {
+        arrival.setIcon(start.getIcon());
+        start.setIcon(null);
+        
     }
 
 }

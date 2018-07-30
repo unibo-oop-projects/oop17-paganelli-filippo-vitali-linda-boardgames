@@ -181,20 +181,7 @@ public abstract class GameViewImpl implements GameView {
                 .forEach(arrivalButton -> boardView.getButtons().keySet().stream()
                         .filter(startButton -> boardView.getButtons().get(startButton).equals(from))
                         .forEach(startButton -> {
-                            arrivalButton.setIcon(startButton.getIcon());
-                            startButton.setIcon(null);
-                         if(controller.getGameType().equals(BoardGame.CHECKERS)) {
-                             LOGGER.debug("elenco pezzi mangiati dama " + controller.getEatedPiece());
-                             boardView.getButtons().keySet().forEach(b -> {
-                                 controller.getEatedPiece().forEach(piece -> {
-                                     if(boardView.getButtons().get(b).equals(piece.getBox())) {
-                                         b.setIcon(null);
-                                         
-                                     }
-                                 });
-                             });
-                             
-                         }
+                            this.setIconAfterMove(arrivalButton,startButton);
                         }));
 
 
@@ -207,31 +194,17 @@ public abstract class GameViewImpl implements GameView {
     /**
      * 
      */
-    @Override
-    public void setMovement(final JButton b) {
-        // implementare try catch
-        if (!boardView.getButtons().get(b).getPiece().equals(Optional.empty())
-                && !controller.getPieceToMove().equals(Optional.empty())
-                && controller.getPossibleMoves(controller.getPieceToMove())
-                        .contains(boardView.getButtons().get(b).getPiece().get().getBox())) {
+    
+    public abstract void setIconAfterMove(final JButton arrival, final JButton start);
+    
+    public abstract void setMovement(final JButton b);
 
-            // System.out.println(controller.getPieceToMove() + " mangia " +
-            // boardView.getButtons().get(b).getPiece());
-            console.append(
-                    controller.getPieceToMove().get().getColour() + " " + controller.getPieceToMove().get().getName()
-                            + " eats " + boardView.getButtons().get(b).getPiece().get().getColour() + " "
-                            + boardView.getButtons().get(b).getPiece().get().getName() + NEWLINE);
+    public JTextArea getConsole() {
+        return console;
+    }
 
-            controller.movePieceTo(boardView.getButtons().get(b));
-
-        } else if (!boardView.getButtons().get(b).getPiece().equals(Optional.empty())) {
-            controller.setPieceToMove(boardView.getButtons().get(b).getPiece());
-            this.lightUpPossibleMoves(b);
-
-        } else if (!controller.getPieceToMove().equals(Optional.empty())) {
-            controller.movePieceTo(boardView.getButtons().get(b));
-
-        }
+    public BoardView getBoardView() {
+        return boardView;
     }
 
     /**
@@ -278,6 +251,12 @@ public abstract class GameViewImpl implements GameView {
     @Override
     public void sendPieceToGraveyard() {
 LOGGER.debug("sendPieceToGraveYard " + controller.getEatedPiece());
+     
+        if (!getController().getEatedPiece().isEmpty()) {
+            getController().getEatedPiece().forEach(p -> {
+                getConsole().append(p.getColour() + " " + p.getName() + " was eated" + "\n");
+            });
+        }
         controller.getEatedPiece().forEach(piece->{
             final ImageIcon im = boardView.resizeIcon(piece.getColour().toString(), piece.getName(),
                     PERC_RESIZE_GRAVEYARD_ICON);

@@ -22,10 +22,7 @@ public interface GameView {
      */
     void drawMove(Box from, Box to);
 
-    /**
-     * @param b
-     */
-    void setMovement(JButton b);
+
 
     /**
      * @param jb

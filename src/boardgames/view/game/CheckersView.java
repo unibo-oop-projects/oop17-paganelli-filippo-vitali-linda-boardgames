@@ -4,15 +4,19 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.util.Optional;
 
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import boardgames.controller.GameControllerImpl;
 import boardgames.view.board.BoardView;
-import boardgames.view.utility.GameFrameFactory;
-import boardgames.view.utility.PopUpFactory;
 
 public class CheckersView extends GameViewImpl{
+    private static final Logger LOGGER = LogManager.getLogger(CheckersView.class.getName());
+
 
     public CheckersView(GameControllerImpl c, BoardView bv) {
         super(c, bv);
@@ -29,6 +33,39 @@ public class CheckersView extends GameViewImpl{
 
     @Override
     void popUpImplementation() {
+    }
+
+    @Override
+    public void setMovement(JButton b) {
+     // implementare try catch
+        LOGGER.debug(getController().getEatedPiece());
+        if(!getBoardView().getButtons().get(b).getPiece().equals(Optional.empty())) {
+            getController().setPieceToMove(getBoardView().getButtons().get(b).getPiece());
+            this.lightUpPossibleMoves(b);
+        }else if(getBoardView().getButtons().get(b).getPiece().equals(Optional.empty()) 
+                && !getController().getPieceToMove().equals(Optional.empty())) {
+            getController().movePieceTo(getBoardView().getButtons().get(b));
+        } 
+
+
+  
+        
+    }
+
+    @Override
+    public void setIconAfterMove(JButton arrival, JButton start) {
+        arrival.setIcon(start.getIcon());
+        start.setIcon(null);
+        LOGGER.debug("elenco pezzi mangiati dama " + getController().getEatedPiece());
+        getBoardView().getButtons().keySet().forEach(b -> {
+            getController().getEatedPiece().forEach(piece -> {
+                if(getBoardView().getButtons().get(b).equals(piece.getBox())) {
+                    b.setIcon(null);
+                    
+                }
+            });
+        });
+        
     }
 
 }
