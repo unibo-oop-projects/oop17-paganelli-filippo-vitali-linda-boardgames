@@ -27,8 +27,6 @@ import boardgames.view.utility.GameFrameFactory;
 import boardgames.view.utility.MainFrameFactory;
 import boardgames.view.utility.PopUpFactory;
 
-//SPOSTO QUEI METODI DI MOSSA ECC IN BOARDVIEW ?
-
 /**
  * This class creates a simple GUI to settle the BoardGames environment. Common
  * features are used for both a Chess and a Checkers match (either with or
@@ -72,7 +70,7 @@ public abstract class GameViewImpl implements GameView {
 
     private final GameControllerImpl controller;
     private final BoardView boardView;
-    protected final GameFrameFactory popFactory;
+    private final GameFrameFactory popFactory;
     private final GameFrameFactory mainFactory;
     // private final ActionListener al;
 
@@ -85,7 +83,7 @@ public abstract class GameViewImpl implements GameView {
         this.boardView = bv;
         this.popFactory = new PopUpFactory();
         this.mainFactory = new MainFrameFactory();
-
+        
         this.myFrame = mainFactory.createFrame(Optional.of(TITLE));
         this.graveyardBlack = mainFactory.cratePanel(Optional.of(GRAVEYARD_P2), new FlowLayout(), true);
         this.graveyardWhite = mainFactory.cratePanel(Optional.of(GRAVEYARD_P1), new FlowLayout(), true);
@@ -108,6 +106,10 @@ public abstract class GameViewImpl implements GameView {
         stopwatchBlackPanel.add(BLACKTIMERAREA);
         playTimePanel.add(PLAYTIMERAREA);
 
+    }
+
+    public GameFrameFactory getPopFactory() {
+        return popFactory;
     }
 
     @Override
@@ -268,18 +270,13 @@ public abstract class GameViewImpl implements GameView {
 
         }
     }
-
+    
     @Override
     public void updateCheckStatus() {
-        final JFrame frame = popFactory.createFrame(Optional.of("King under check"));
-        final JPanel panel = popFactory.cratePanel(
-                Optional.of(controller.getTurn() + " king " + "is under check"), new GridBagLayout(),true);
-        panel.add(popFactory.createButton(Optional.of(e -> frame.dispose()), Optional.of("Ok")));
-        frame.add(panel);
-        frame.setLocationRelativeTo(null);
-        frame.setVisible(true);
-   
+        this.popUpImplementation();
     }
+    
+    abstract void popUpImplementation();
 
     @Override
     public void updateWinStatus() {
@@ -321,25 +318,6 @@ public abstract class GameViewImpl implements GameView {
                 .filter(jb -> boardView.getButtons().get(jb).equals(controller.pieceMovedTo())).findFirst().get()
                 .setIcon(boardView.resizeIcon(piece.get().getColour().toString(), name, 0.8));
 
-    }
-
-    @Override
-    public void timedVictoryPanel() {
-        String winner = null;
-        final JFrame frame = popFactory.createFrame(Optional.of("The timed match is over"));
-        final JPanel panel = popFactory.cratePanel(Optional.of("Winning panel"), new GridBagLayout(),true);
-
-        final GridBagConstraints gbc = popFactory.createGridBagConstraints();
-
-        winner = controller.getTimedWinner().equals(Optional.empty()) ? "Parity"
-                : controller.getTimedWinner().get().toString() + " is the player with more pieces";
-
-        panel.add(popFactory.createJLabel(Optional.of(winner)), gbc);
-        gbc.gridy++;
-        panel.add(popFactory.createButton(Optional.of(e -> System.exit(0)), Optional.of(EXIT_BUTTON)), gbc);
-        frame.add(panel);
-        frame.setLocationRelativeTo(null);
-        frame.setVisible(true);
     }
 
 

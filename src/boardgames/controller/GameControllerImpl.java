@@ -26,6 +26,8 @@ import boardgames.view.board.ChessBoardView;
 import boardgames.view.game.CheckersView;
 import boardgames.view.game.ChessView;
 import boardgames.view.game.GameView;
+import boardgames.view.game.TimedGameView;
+import boardgames.view.game.TimedGameViewImpl;
 
 /**
  * This class implement the controller responsible of the game that will be
@@ -50,6 +52,7 @@ public final class GameControllerImpl implements GameController {
     private BoardView boardView;
     private Colour turn;
     private CheckTimedWinner ctw;
+    private TimedGameView tgv;
     private static final Integer MAX_MINUTES = 1;
 
     private GameControllerImpl() {
@@ -87,11 +90,12 @@ public final class GameControllerImpl implements GameController {
         this.gView.drawGraphics();
         this.model.attach(this.gView);
         
-        GameStopwatch.configTimer(MAX_MINUTES, this.gView);
+        GameStopwatch.configTimer(MAX_MINUTES);
 
         if (isTimed) {
             LOGGER.trace("Timed match");
             this.gView.setTimerPanelVisible();
+            this.tgv = new TimedGameViewImpl(this);
             GameStopwatch.wStart();
             this.ctw = new CheckTimedWinnerImpl(this.model);
         } else {

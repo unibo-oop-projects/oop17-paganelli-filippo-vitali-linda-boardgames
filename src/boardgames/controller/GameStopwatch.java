@@ -14,6 +14,8 @@ import javax.swing.SwingUtilities;
 
 import boardgames.view.game.GameView;
 import boardgames.view.game.GameViewImpl;
+import boardgames.view.game.TimedGameView;
+import boardgames.view.game.TimedGameViewImpl;
 
 /**
  * Class that implements the stopwatches for 2 players. It used to determinate
@@ -30,7 +32,7 @@ public final class GameStopwatch {
     private static StopWatch bStopwatch;
     private static StopWatch playTime;
     private static Integer maxMinutes;
-    private static GameView gvi;
+    private static TimedGameView tgv;
     private static final String DATAPATTERN = "mm:ss";
     private static final Logger LOGGER = LogManager.getLogger(GameStopwatch.class.getName());
 
@@ -44,11 +46,11 @@ public final class GameStopwatch {
      * @param game
      *            chess or checkers
      */
-    public static void configTimer(final Integer minutes, final GameView game) {
+    public static void configTimer(final Integer minutes) {
         GameStopwatch.maxMinutes = minutes;
-        gvi = game;
+       
     }
-
+    
     /**
      * Method that create white stopwatch and execute it every second in a new
      * thread with a Timer that starts itself.
@@ -61,7 +63,7 @@ public final class GameStopwatch {
             if (isTimeFinished(wStopwatch)) {
                 LOGGER.trace("White timer is finished");
                 timerW.stop();
-                gvi.timedVictoryPanel();
+                tgv.timedVictoryPanel();
             }
 
             final DateFormat timeFormat = new SimpleDateFormat(DATAPATTERN, Locale.ITALIAN);
@@ -84,7 +86,7 @@ public final class GameStopwatch {
             if (isTimeFinished(bStopwatch)) {
                 LOGGER.trace("Black timer is finished");
                 timerB.stop();
-                gvi.timedVictoryPanel();
+                tgv.timedVictoryPanel();
             }
             final DateFormat timeFormat = new SimpleDateFormat(DATAPATTERN, Locale.ITALIAN);
             SwingUtilities.invokeLater(() -> GameViewImpl.updateBlackTimer(timeFormat.format(bStopwatch.getTime())));
