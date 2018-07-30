@@ -22,6 +22,7 @@ public abstract class GameImpl implements Game {
     private Optional<PieceImpl> lastPieceMoved;
 
     public GameImpl() {
+        this.lastPieceEated = new LinkedList<>();
         this.observers = new LinkedList<>();
         this.board = new BoardImpl();
     }
@@ -114,14 +115,14 @@ public abstract class GameImpl implements Game {
     }
 
     /**
-     * Update the last Piece moved in the piece indicated by pieceUpgraded
+     * Update the last Piece moved in the piece indicated by pieceUpgraded.
      * @param player the Colour of the Player that has to do promotion
      * @param pieceUpgraded the name of the new Piece upgraded
      */
     public abstract void promotion(final Colour player, final String pieceUpgraded);
 
     /**
-     * @param player the Color of the Player on which we are controlling the winnings
+     * @param player the Color of the Player on which we are controlling the winnings.
      * @return true if the indicated player is the winner, otherwise false
      */
     public abstract boolean checkWinner(final Colour player);
