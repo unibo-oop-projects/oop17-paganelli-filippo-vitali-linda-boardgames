@@ -139,8 +139,8 @@ public final class GameControllerImpl implements GameController {
     }
 
     @Override
-    public Optional<PieceImpl> getEatedPiece() {
-        return Optional.of(model.getLastPieceEated());
+    public List<PieceImpl> getEatedPiece() {
+        return model.getLastPieceEated();
     }
 
     @Override

@@ -259,16 +259,20 @@ public abstract class GameViewImpl implements GameView {
 
     @Override
     public void sendPieceToGraveyard() {
-        ImageIcon im = boardView.resizeIcon(controller.getEatedPiece().get().getColour().toString(),
-                controller.getEatedPiece().get().getName(), PERC_RESIZE_GRAVEYARD_ICON);
+        controller.getEatedPiece().forEach(piece -> {
+            ImageIcon im = boardView.resizeIcon(piece.getColour().toString(),piece.getName(), PERC_RESIZE_GRAVEYARD_ICON);
+            if (controller.getTurn().equals(Colour.Black)) {
+                graveyardWhite.add(new JLabel(im));
 
-        if (controller.getTurn().equals(Colour.Black)) {
-            graveyardWhite.add(new JLabel(im));
+            } else {
+                graveyardBlack.add(new JLabel(im));
 
-        } else {
-            graveyardBlack.add(new JLabel(im));
-
-        }
+            }
+        
+        
+        });
+        
+      
     }
     
     @Override
