@@ -12,7 +12,6 @@ import java.util.concurrent.TimeUnit;
 
 import javax.swing.SwingUtilities;
 
-import boardgames.view.game.GameView;
 import boardgames.view.game.GameViewImpl;
 import boardgames.view.game.TimedGameView;
 import boardgames.view.game.TimedGameViewImpl;
@@ -129,7 +128,7 @@ public final class GameStopwatch {
      * @return the current time of playtime stopwatch
      */
     public static StopWatch getPlayTime() {
-        LOGGER.debug(" Getting how long the game lasted ");
+        LOGGER.trace(" Getting how long the game lasted ");
         return playTime;
     }
 
@@ -147,6 +146,11 @@ public final class GameStopwatch {
      */
     private static boolean isTimeFinished(final StopWatch s) {
         return s.getTime(TimeUnit.MINUTES) == maxMinutes;
+    }
+    
+    
+    public static void setTgv(TimedGameView t ) {
+        tgv = t;
     }
 
 }

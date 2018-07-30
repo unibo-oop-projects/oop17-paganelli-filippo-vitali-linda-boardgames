@@ -96,6 +96,7 @@ public final class GameControllerImpl implements GameController {
             LOGGER.trace("Timed match");
             this.gView.setTimerPanelVisible();
             this.tgv = new TimedGameViewImpl(this);
+            GameStopwatch.setTgv(tgv);
             GameStopwatch.wStart();
             this.ctw = new CheckTimedWinnerImpl(this.model);
         } else {
@@ -121,7 +122,11 @@ public final class GameControllerImpl implements GameController {
     @Override
     public List<Box> getPossibleMoves(final Optional<PieceImpl> p) {
         if (this.isRightTurn()) {
-            return p.get().possibleMoves(model.getBoard());
+            if(model.getMustMoves(turn).getY().isEmpty()) {
+                return p.get().possibleMoves(model.getBoard());
+            }
+            selectedPiece = model.getMustMoves(turn).getX();
+            return model.getMustMoves(turn).getY();
         } else {
             return Collections.emptyList();
         }
