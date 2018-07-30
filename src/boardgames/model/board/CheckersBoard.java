@@ -9,6 +9,7 @@ import boardgames.model.piece.Pawn;
 import boardgames.model.piece.PieceImpl;
 import boardgames.model.piece.CheckersPawn;
 import boardgames.utility.Colour;
+import boardgames.utility.PairImpl;
 import boardgames.utility.PieceUtils;
 
 /**
@@ -37,7 +38,7 @@ public class CheckersBoard implements BoardType {
         for (int x = 0; x <= PieceUtils.BOARD_SIZE; x++) {
             this.allPiecesOnBoard.add(new LinkedList<Box>());
             for (int y = 0; y <= PieceUtils.BOARD_SIZE; y++) {
-                this.allPiecesOnBoard.get(x).add(new Box(x, y, Optional.empty()));
+                this.allPiecesOnBoard.get(x).add(new Box (new PairImpl<>(x, y), Optional.empty()));
             }
         }
     }
