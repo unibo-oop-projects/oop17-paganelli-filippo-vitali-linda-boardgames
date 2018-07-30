@@ -75,7 +75,7 @@ public interface Game {
      * Sets lastPieceEated as the last Piece eated
      * @param lastPieceEated the last Piece eated
      */
-    void setLastPieceEated(Optional<PieceImpl> lastPieceEated);
+    void setLastPieceEated(PieceImpl lastPieceEated);
     
     /**
      * Sets lastPieceMoved as the last Piece moved

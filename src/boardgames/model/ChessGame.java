@@ -122,10 +122,5 @@ public class ChessGame extends GameImpl {
         }
     }
 
-    @Override
-    public void setLastPieceEated(Optional<PieceImpl> lastPieceEated) {
-        // TODO Auto-generated method stub
-        
-    }
 }
 
