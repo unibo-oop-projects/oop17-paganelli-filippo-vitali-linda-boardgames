@@ -18,7 +18,7 @@ public abstract class GameImpl implements Game {
     protected Player whitePlayer;
     protected Player blackPlayer;
     protected final List<GameView> observers;
-    private Optional<PieceImpl> lastPieceEated;
+    private List<PieceImpl> lastPieceEated;
     private Optional<PieceImpl> lastPieceMoved;
 
     public GameImpl() {
@@ -32,6 +32,7 @@ public abstract class GameImpl implements Game {
     
     public boolean move(final Colour player, final PieceImpl pieceToMove, final Box newPosition) {
         final Box currentPosition = pieceToMove.getBox();
+        this.lastPieceEated.clear();
         //controllo se il giocatore possiede il pezzo passato
         if (this.getPlayer(player).getPlayerPieces().contains(pieceToMove)) {
             //controllo se il pezzo può spostarsi nella nuova posizione indicata
@@ -77,7 +78,7 @@ public abstract class GameImpl implements Game {
     public abstract boolean checkEat(final Box newPosition, final PieceImpl pieceToMove);
     
     public void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
-        this.lastPieceEated = Optional.of(pieceEaten);
+        this.lastPieceEated.add(pieceEaten);
         this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
         if (pieceEaten.getColour().equals(Colour.Black)) {
             this.board.removeBlackPiece(pieceEaten);
@@ -125,16 +126,16 @@ public abstract class GameImpl implements Game {
      */
     public abstract boolean checkWinner(final Colour player);
 
-    public PieceImpl getLastPieceEated() {
-        return this.lastPieceEated.get();
+    public List<PieceImpl> getLastPieceEated() {
+        return this.lastPieceEated;
     }
     
     public PieceImpl getLastPieceMoved() {
         return this.lastPieceMoved.get();
     }
     
-    public void setLastPieceEated(final Optional<PieceImpl> lastPieceEated) {
-        this.lastPieceEated = lastPieceEated;
+    public void setLastPieceEated(final PieceImpl lastPieceEated) {
+        this.lastPieceEated.add(lastPieceEated);
     }
     
     public void setLastPieceMoved(final Optional<PieceImpl> lastPieceMoved) {

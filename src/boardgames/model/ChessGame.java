@@ -121,5 +121,11 @@ public class ChessGame extends GameImpl {
             return this.kingW.getMustMovements();
         }
     }
+
+    @Override
+    public void setLastPieceEated(Optional<PieceImpl> lastPieceEated) {
+        // TODO Auto-generated method stub
+        
+    }
 }
 

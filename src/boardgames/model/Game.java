@@ -62,9 +62,9 @@ public interface Game {
     Player getPlayer(Colour colourOfPlayer);
     
     /**
-     * @return the last Piece eated
+     * @return a List containing the Pieces eated in the last moves
      */
-    PieceImpl getLastPieceEated();
+    List<PieceImpl> getLastPieceEated();
     
     /**
      * @return the last piece moved
