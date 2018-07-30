@@ -76,7 +76,6 @@ public abstract class GameViewImpl implements GameView {
     private final GameControllerImpl controller;
     private final BoardView boardView;
     private final GameFrameFactory popFactory;
-    private final GameFrameFactory mainFactory;
     private static final Logger LOGGER = LogManager.getLogger(GameViewImpl.class.getName());
 
     // private final ActionListener al;
@@ -89,7 +88,7 @@ public abstract class GameViewImpl implements GameView {
         this.controller = c;
         this.boardView = bv;
         this.popFactory = new PopUpFactory();
-        this.mainFactory = new MainFrameFactory();
+        final GameFrameFactory mainFactory = new MainFrameFactory();
         
         this.myFrame = mainFactory.createFrame(Optional.of(TITLE));
         this.graveyardBlack = mainFactory.cratePanel(Optional.of(GRAVEYARD_P2), new FlowLayout(), true);
@@ -122,7 +121,15 @@ public abstract class GameViewImpl implements GameView {
     @Override
     public final void drawGraphics() {
         this.boardView.initBoardGrid(e -> setMovement((JButton) e.getSource()));
-
+        /*
+         * The layout uses two axis: the SequentialGroup places the object on an
+         * horizontal-parallel axis; the ParallelGroup places them on a vertical-
+         * parallel axis. The GroupLayout.Alignment it's used to align components with
+         * different dimensions. Each component has three size in the layout: the
+         * minimum, the preferred one and the maximum. Most of the components will be
+         * automatically resized. The Short.MAX_VALUE is used to make the component
+         * resize up to an infinite value. 0 means there's no minimum.
+         */
         centralPanelLayout.setHorizontalGroup(centralPanelLayout.createSequentialGroup()
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
                         .addComponent(graveyardWhite, 0, GRAVEYARD_PREF_SIZE, Short.MAX_VALUE)
@@ -252,8 +259,8 @@ public abstract class GameViewImpl implements GameView {
     public void sendPieceToGraveyard() {
 LOGGER.debug("sendPieceToGraveYard " + controller.getEatedPiece());
      
-        if (!getController().getEatedPiece().isEmpty()) {
-            getController().getEatedPiece().forEach(p -> {
+        if (!controller.getEatedPiece().isEmpty()) {
+            controller.getEatedPiece().forEach(p -> {
                 getConsole().append(p.getColour() + " " + p.getName() + " was eated" + "\n");
             });
         }
@@ -331,9 +338,4 @@ LOGGER.debug("sendPieceToGraveYard " + controller.getEatedPiece());
         this.console.append("This is a timed match," + NEWLINE
                 + "win by checkmate or by eating more pieces then your opponent before the time is up !" + NEWLINE);
     }
-
-    protected GameControllerImpl getController() {
-        return this.controller;
-    }
-
 }

@@ -28,7 +28,7 @@ public class ChessView extends GameViewImpl {
     public void popUpImplementation() {
         final JFrame frame = getPopFactory().createFrame(Optional.of("King under check"));
         final JPanel panel = getPopFactory().cratePanel(
-                Optional.of(getController().getTurn() + " king " + "is under check"), new GridBagLayout(),true);
+                Optional.of(GameControllerImpl.getGameControllerImpl().getTurn() + " king " + "is under check"), new GridBagLayout(),true);
         panel.add(getPopFactory().createButton(Optional.of(e -> frame.dispose()), Optional.of("Ok")));
         frame.add(panel);
         frame.setLocationRelativeTo(null);
@@ -56,22 +56,22 @@ public class ChessView extends GameViewImpl {
     public void setMovement(JButton b) {
         // implementare try catch
         if (!getBoardView().getButtons().get(b).getPiece().equals(Optional.empty())
-                && !getController().getPieceToMove().equals(Optional.empty())
-                && getController().getPossibleMoves(getController().getPieceToMove())
+                && !GameControllerImpl.getGameControllerImpl().getPieceToMove().equals(Optional.empty())
+                && GameControllerImpl.getGameControllerImpl().getPossibleMoves(GameControllerImpl.getGameControllerImpl().getPieceToMove())
                         .contains(getBoardView().getButtons().get(b).getPiece().get().getBox())) {
-LOGGER.debug(  getController().getPieceToMove().get().getColour() + " " + getController().getPieceToMove().get().getName()
+LOGGER.debug(GameControllerImpl.getGameControllerImpl().getPieceToMove().get().getColour() + " " + GameControllerImpl.getGameControllerImpl().getPieceToMove().get().getName()
         + " eats " + getBoardView().getButtons().get(b).getPiece().get().getColour() + " "
         + getBoardView().getButtons().get(b).getPiece().get().getName() + "\n");
 
 
-            getController().movePieceTo(getBoardView().getButtons().get(b));
+GameControllerImpl.getGameControllerImpl().movePieceTo(getBoardView().getButtons().get(b));
 
         } else if (!getBoardView().getButtons().get(b).getPiece().equals(Optional.empty())) {
-            getController().setPieceToMove(getBoardView().getButtons().get(b).getPiece());
+            GameControllerImpl.getGameControllerImpl().setPieceToMove(getBoardView().getButtons().get(b).getPiece());
             this.lightUpPossibleMoves(b);
 
-        } else if (!getController().getPieceToMove().equals(Optional.empty())) {
-            getController().movePieceTo(getBoardView().getButtons().get(b));
+        } else if (!GameControllerImpl.getGameControllerImpl().getPieceToMove().equals(Optional.empty())) {
+            GameControllerImpl.getGameControllerImpl().movePieceTo(getBoardView().getButtons().get(b));
 
         }
         

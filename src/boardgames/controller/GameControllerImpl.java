@@ -54,7 +54,7 @@ public final class GameControllerImpl implements GameController {
     private CheckTimedWinner ctw;
     private BoardGame gameType;
     private TimedGameView tgv;
-    private static final Integer MAX_MINUTES = 1;
+    private static final Integer MAX_MINUTES = 15;
 
     private GameControllerImpl() {
         this.turn = Colour.White;
@@ -233,11 +233,5 @@ public final class GameControllerImpl implements GameController {
     public boolean isTimed() {
         return timed;
     }
-    
-    
-    public BoardGame getGameType() {
-        return this.gameType;
-    }
-    
 
 }

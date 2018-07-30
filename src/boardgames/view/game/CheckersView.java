@@ -24,7 +24,7 @@ public class CheckersView extends GameViewImpl{
 
     @Override
     public JPanel promotionPanel(final JFrame frame) {
-        final JPanel panel = getPopFactory().cratePanel(Optional.of(getController().getOppositePlayerColour() + " king"), new GridBagLayout(),true);
+        final JPanel panel = getPopFactory().cratePanel(Optional.of(GameControllerImpl.getGameControllerImpl().getOppositePlayerColour() + " king"), new GridBagLayout(),true);
         final GridBagConstraints gbc = getPopFactory().createGridBagConstraints();
         panel.add(getPopFactory().createButton(Optional.of(e -> this.replaceAction(frame, "King")), Optional.of("King")), gbc);
 
@@ -38,27 +38,24 @@ public class CheckersView extends GameViewImpl{
     @Override
     public void setMovement(JButton b) {
      // implementare try catch
-        LOGGER.debug(getController().getEatedPiece());
+        
         if(!getBoardView().getButtons().get(b).getPiece().equals(Optional.empty())) {
-            getController().setPieceToMove(getBoardView().getButtons().get(b).getPiece());
+            GameControllerImpl.getGameControllerImpl().setPieceToMove(getBoardView().getButtons().get(b).getPiece());
             this.lightUpPossibleMoves(b);
         }else if(getBoardView().getButtons().get(b).getPiece().equals(Optional.empty()) 
-                && !getController().getPieceToMove().equals(Optional.empty())) {
-            getController().movePieceTo(getBoardView().getButtons().get(b));
+                && !GameControllerImpl.getGameControllerImpl().getPieceToMove().equals(Optional.empty())) {
+            GameControllerImpl.getGameControllerImpl().movePieceTo(getBoardView().getButtons().get(b));
         } 
-
-
-  
-        
+    
     }
 
     @Override
     public void setIconAfterMove(JButton arrival, JButton start) {
         arrival.setIcon(start.getIcon());
         start.setIcon(null);
-        LOGGER.debug("elenco pezzi mangiati dama " + getController().getEatedPiece());
+        LOGGER.debug("elenco pezzi mangiati dama " +GameControllerImpl.getGameControllerImpl().getEatedPiece());
         getBoardView().getButtons().keySet().forEach(b -> {
-            getController().getEatedPiece().forEach(piece -> {
+            GameControllerImpl.getGameControllerImpl().getEatedPiece().forEach(piece -> {
                 if(getBoardView().getButtons().get(b).equals(piece.getBox())) {
                     b.setIcon(null);
                     
