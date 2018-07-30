@@ -7,9 +7,11 @@ import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Colour;
+import boardgames.utility.Pair;
 import boardgames.view.game.GameView;
 
 public abstract class GameImpl implements Game {
+    
     protected final static int UPPER_BOUND = 7;
     protected final static int LOWER_BOUND = 0;
     private BoardImpl board;
@@ -34,7 +36,6 @@ public abstract class GameImpl implements Game {
         if (this.getPlayer(player).getPlayerPieces().contains(pieceToMove)) {
             //controllo se il pezzo può spostarsi nella nuova posizione indicata
             if (pieceToMove.possibleMoves(board).contains(newPosition)) {
-                System.out.println("culo");
                 //se è presente un pezzo avversario lo mangia e si sposta
               if (this.checkEat(newPosition, pieceToMove)) {
                     this.notifyEat();
@@ -65,7 +66,7 @@ public abstract class GameImpl implements Game {
      * @param pieceToMove the Piece that has to be promoted
      * @param newPosition the Box indicating the move of pieceToMove
      */
-    public abstract void checkPromotion(PieceImpl pieceToMove, Box newPosition);
+    public abstract void checkPromotion(final PieceImpl pieceToMove, final Box newPosition);
 
     /**
      * Establishes and verifies the conditions for eat pieces
@@ -73,7 +74,7 @@ public abstract class GameImpl implements Game {
      * @param pieceToMove the Piece that has to be moved in newPosition
      * @return true if pieceToMove must eat a Piece, otherwise false
      */
-    public abstract boolean checkEat(Box newPosition, PieceImpl pieceToMove);
+    public abstract boolean checkEat(final Box newPosition, final PieceImpl pieceToMove);
     
     public void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
         this.lastPieceEated = Optional.of(pieceEaten);
@@ -85,6 +86,12 @@ public abstract class GameImpl implements Game {
         }
     }
 
+    /**
+     * @return a Pair containing the move that a Player must has to do in this turn, 
+     * otherwise a Pair containing an empty optional and an empty List.
+     */
+    public abstract Pair<Optional<PieceImpl>,List<Box>> getMustMoves(final Colour player);
+    
     public void attach(final GameView gv) {
         this.observers.add(gv);
     }
@@ -110,13 +117,13 @@ public abstract class GameImpl implements Game {
      * @param player the Colour of the Player that has to do promotion
      * @param pieceUpgraded the name of the new Piece upgraded
      */
-    public abstract void promotion(Colour player, String pieceUpgraded);
+    public abstract void promotion(final Colour player, final String pieceUpgraded);
 
     /**
      * @param player the Color of the Player on which we are controlling the winnings
      * @return true if the indicated player is the winner, otherwise false
      */
-    public abstract boolean checkWinner(Colour player);
+    public abstract boolean checkWinner(final Colour player);
 
     public PieceImpl getLastPieceEated() {
         return this.lastPieceEated.get();

@@ -1,8 +1,11 @@
 package boardgames.model;
 
 import java.util.List;
+import java.util.Optional;
+
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
+import boardgames.utility.Pair;
 import boardgames.view.game.GameView;
 
 public interface CheckMate {
@@ -14,10 +17,10 @@ public interface CheckMate {
     boolean isCheckMate(PieceImpl lastPieceMoved);
     
     /**
-     * @return the possible moves that the king can do in case of check, 
-     * otherwise an empty list
+     * @return the possible moves that the king or an other piece can do in case of check to remove it, 
+     * otherwise a Pair containing an empty Optional and an empty list
      */
-    List<Box> getMustMovements();
+    Pair<Optional<PieceImpl>,List<Box>> getMustMovements();
 
     /**
      * @return the king on which there is checking the check state
