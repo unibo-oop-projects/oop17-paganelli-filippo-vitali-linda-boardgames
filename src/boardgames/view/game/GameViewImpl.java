@@ -222,7 +222,6 @@ public abstract class GameViewImpl implements GameView {
                             + " eats " + boardView.getButtons().get(b).getPiece().get().getColour() + " "
                             + boardView.getButtons().get(b).getPiece().get().getName() + NEWLINE);
 
-//            controller.setPieceToEat(boardView.getButtons().get(b).getPiece());
             controller.movePieceTo(boardView.getButtons().get(b));
 
         } else if (!boardView.getButtons().get(b).getPiece().equals(Optional.empty())) {
@@ -280,8 +279,9 @@ public abstract class GameViewImpl implements GameView {
     public void sendPieceToGraveyard() {
 LOGGER.debug("sendPieceToGraveYard " + controller.getEatedPiece());
         controller.getEatedPiece().forEach(piece->{
-            ImageIcon im = boardView.resizeIcon(piece.getColour().toString(),piece.getName(),PERC_RESIZE_GRAVEYARD_ICON);
-            
+            final ImageIcon im = boardView.resizeIcon(piece.getColour().toString(), piece.getName(),
+                    PERC_RESIZE_GRAVEYARD_ICON);
+
             if (controller.getTurn().equals(Colour.Black)) {
                 graveyardWhite.add(new JLabel(im));
 
@@ -290,7 +290,6 @@ LOGGER.debug("sendPieceToGraveYard " + controller.getEatedPiece());
 
             }
 
-        
         });
 
     }
