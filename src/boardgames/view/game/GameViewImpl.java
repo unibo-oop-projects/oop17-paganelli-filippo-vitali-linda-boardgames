@@ -21,6 +21,7 @@ import boardgames.controller.GameControllerImpl;
 import boardgames.controller.GameStopwatch;
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
+import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
 import boardgames.view.board.BoardView;
 import boardgames.view.utility.GameFrameFactory;
@@ -176,6 +177,16 @@ public abstract class GameViewImpl implements GameView {
                         .forEach(startButton -> {
                             arrivalButton.setIcon(startButton.getIcon());
                             startButton.setIcon(null);
+                         if(controller.getGameType().equals(BoardGame.CHECKERS)) {
+                             boardView.getButtons().keySet().forEach(b -> {
+                                 controller.getEatedPiece().forEach(piece -> {
+                                     if(boardView.getButtons().get(b).equals(piece.getBox())) {
+                                         b.setIcon(null);
+                                     }
+                                 });
+                             });
+                             
+                         }
                         }));
 
 
@@ -259,16 +270,17 @@ public abstract class GameViewImpl implements GameView {
 
     @Override
     public void sendPieceToGraveyard() {
-        ImageIcon im = boardView.resizeIcon(controller.getEatedPiece().get().getColour().toString(),
-                controller.getEatedPiece().get().getName(), PERC_RESIZE_GRAVEYARD_ICON);
+        controller.getEatedPiece().forEach(piece->{
+            ImageIcon im = boardView.resizeIcon(piece.getColour().toString(),piece.getName(),PERC_RESIZE_GRAVEYARD_ICON);
+            if (controller.getTurn().equals(Colour.Black)) {
+                graveyardWhite.add(new JLabel(im));
 
-        if (controller.getTurn().equals(Colour.Black)) {
-            graveyardWhite.add(new JLabel(im));
+            } else {
+                graveyardBlack.add(new JLabel(im));
 
-        } else {
-            graveyardBlack.add(new JLabel(im));
+            }
+        });
 
-        }
     }
     
     @Override

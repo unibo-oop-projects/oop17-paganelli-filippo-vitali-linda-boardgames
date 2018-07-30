@@ -79,9 +79,9 @@ public interface GameController {
     /**
      * takes from the model the last piece eaten during the game.
      * 
-     * @return the piece eaten and then removed from the game
+     * @return the pieces eaten and then removed from the game
      */
-    Optional<PieceImpl> getEatedPiece();
+    List<PieceImpl> getEatedPiece();
 
     /**
      * @return true if piece colour correspond to the colour of turn
