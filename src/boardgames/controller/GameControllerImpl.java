@@ -52,6 +52,7 @@ public final class GameControllerImpl implements GameController {
     private BoardView boardView;
     private Colour turn;
     private CheckTimedWinner ctw;
+    private BoardGame gameType;
     private TimedGameView tgv;
     private static final Integer MAX_MINUTES = 1;
 
@@ -60,6 +61,7 @@ public final class GameControllerImpl implements GameController {
         this.selectedPiece = Optional.empty();
         this.pieceMoved = null;
         this.isFirstMove = true;
+        this.gameType = null;
     }
 
     /** Get the unique ControllerImpl instance of the application.
@@ -72,7 +74,7 @@ public final class GameControllerImpl implements GameController {
 
     @Override
     public void setGameConfiguration(final BoardGame game, final boolean isTimed) {
-        final BoardGame gameType = game;
+        gameType = game;
         this.timed = isTimed;
 
         if (gameType.equals(BoardGame.CHESS)) {
@@ -230,5 +232,11 @@ public final class GameControllerImpl implements GameController {
     public boolean isTimed() {
         return timed;
     }
+    
+    
+    public BoardGame getGameType() {
+        return this.gameType;
+    }
+    
 
 }
