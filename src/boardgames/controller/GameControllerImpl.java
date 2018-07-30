@@ -1,12 +1,13 @@
 package boardgames.controller;
 
-import java.text.SimpleDateFormat;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Optional;
 
-import org.apache.commons.lang3.time.StopWatch;
+import java.util.Optional;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import boardgames.model.CheckTimedWinner;
 import boardgames.model.CheckTimedWinnerImpl;
@@ -34,17 +35,19 @@ import boardgames.view.game.GameView;
 public final class GameControllerImpl implements GameController {
 
     private static final GameControllerImpl SINGLETON = new GameControllerImpl();
-    private BoardGame gameType;
-    private boolean isTimed;
+
+    private static final Logger LOGGER = LogManager.getLogger(GameControllerImpl.class.getName());
+
+
+    private boolean timed;
 
     private boolean isFirstMove;
     private GameImpl model;
     private GameView gView;
     private Optional<PieceImpl> selectedPiece;
-    private Box pieceMovedTo;
+    private Box pieceMoved;
     private BoardImpl modelBoard;
     private BoardView boardView;
-    private GameStopwatch time;
     private Colour turn;
     private CheckTimedWinner ctw;
     private static final Integer MAX_MINUTES = 1;
@@ -52,20 +55,24 @@ public final class GameControllerImpl implements GameController {
     private GameControllerImpl() {
         this.turn = Colour.White;
         this.selectedPiece = Optional.empty();
-        this.pieceMovedTo = null;
+        this.pieceMoved = null;
         this.isFirstMove = true;
     }
 
+    /** Get the unique ControllerImpl instance of the application.
+     * @return the unique instance of the controller
+     * 
+     */
     public static GameControllerImpl getGameControllerImpl() {
         return SINGLETON;
     }
 
     @Override
     public void setGameConfiguration(final BoardGame game, final boolean isTimed) {
-        this.gameType = game;
-        this.isTimed = isTimed;
+        final BoardGame gameType = game;
+        this.timed = isTimed;
 
-        if (this.gameType.equals(BoardGame.CHESS)) {
+        if (gameType.equals(BoardGame.CHESS)) {
             this.model = new ChessGame();
             this.boardView = new ChessBoardView(this);
             this.gView = new ChessView(this, this.boardView);
@@ -79,9 +86,11 @@ public final class GameControllerImpl implements GameController {
 
         this.gView.drawGraphics();
         this.model.attach(this.gView);
-        this.time = new GameStopwatch(new SimpleDateFormat("mm:ss"), MAX_MINUTES, this.gView);
+        
+        GameStopwatch.configTimer(MAX_MINUTES, this.gView);
 
         if (isTimed) {
+            LOGGER.trace("Timed match");
             this.gView.setTimerPanelVisible();
             GameStopwatch.wStart();
             this.ctw = new CheckTimedWinnerImpl(this.model);
@@ -98,7 +107,7 @@ public final class GameControllerImpl implements GameController {
 
     @Override
     public List<PieceImpl> getGamePieces() {
-        List<PieceImpl> allPieces = new ArrayList<>();
+        final List<PieceImpl> allPieces = new ArrayList<>();
         allPieces.addAll(this.modelBoard.getBlackPieces());
         allPieces.addAll(this.modelBoard.getWhitePieces());
         return allPieces;
@@ -121,15 +130,8 @@ public final class GameControllerImpl implements GameController {
     }
 
     @Override
-    public void setPieceToEat(final Optional<PieceImpl> p) {
-        // this.pieceMovedTo = p;
-
-    }
-
-    @Override
     public Optional<PieceImpl> getEatedPiece() {
         return Optional.of(model.getLastPieceEated());
-
     }
 
     @Override
@@ -145,19 +147,15 @@ public final class GameControllerImpl implements GameController {
     @Override
     public void movePieceTo(final Box b) {
         if (this.isRightTurn()) {
-
-            // System.out.println("selectedPiece impostato in precedenza è nel box: " +
-            // selectedPiece.get().getBox());
-            // System.out.println("Posizione passata da view in cui spostare il pezzo: " +
-            // b);
+            LOGGER.debug("selectedPiece impostato in precedenza è nel box:" + selectedPiece.get().getBox());
+            LOGGER.debug("Posizione passata da view in cui spostare il pezzo: " + b);
 
             if (model.move(turn, selectedPiece.get(), b)) {
-                gView.drawMove(selectedPiece.get().getBox(), b);
-                model.updateMove(selectedPiece.get(), b);
                 this.changeTurn();
-                this.pieceMovedTo = b;
+                this.gView.drawMove(selectedPiece.get().getBox(), b);
+                this.model.updateMove(selectedPiece.get(), b);
+                this.pieceMoved = b;
                 setPieceToMove(Optional.empty());
-                setPieceToEat(Optional.empty());
 
             }
         }
@@ -170,32 +168,43 @@ public final class GameControllerImpl implements GameController {
 
     @Override
     public void changeTurn() {
-        if (isTimed) {
+        this.arrangeTimers();
+        this.turn = turn.equals(Colour.Black) ? Colour.White : Colour.Black;
+        LOGGER.trace("Is now " + turn + " turn");
+    }
+
+    @Override
+    public void arrangeTimers() {
+        if (timed) {
             if (isFirstMove) {
                 GameStopwatch.bStart();
+                LOGGER.debug("Black timer has started");
                 GameStopwatch.getWstopwatch().suspend();
                 isFirstMove = false;
             } else {
                 if (turn.equals(Colour.White)) {
+                    LOGGER.debug("White stopwatch has suspended");
                     GameStopwatch.getWstopwatch().suspend();
+                    LOGGER.debug("Black stopwatch has resumed");
                     GameStopwatch.getBstopwatch().resume();
                 } else if (turn.equals(Colour.Black)) {
+                    LOGGER.debug("White stopwatch has resumed");
                     GameStopwatch.getWstopwatch().resume();
+                    LOGGER.debug("Black stopwatch has suspended");
                     GameStopwatch.getBstopwatch().suspend();
                 }
             }
         }
-        this.turn = turn.equals(Colour.Black) ? Colour.White : Colour.Black;
-
     }
 
     @Override
-    public void doPiecePromotion(String upgraded) {
-        model.promotion(pieceMovedTo.getPiece().get().getColour(), upgraded);
+    public void doPiecePromotion(final String upgraded) {
+        model.promotion(pieceMoved.getPiece().get().getColour(), upgraded);
     }
 
+    @Override
     public Box pieceMovedTo() {
-        return this.pieceMovedTo;
+        return this.pieceMoved;
     }
 
     @Override
@@ -208,8 +217,9 @@ public final class GameControllerImpl implements GameController {
         return this.ctw.checkPieceNumber();
     }
 
+    @Override
     public boolean isTimed() {
-        return isTimed;
+        return timed;
     }
 
 }

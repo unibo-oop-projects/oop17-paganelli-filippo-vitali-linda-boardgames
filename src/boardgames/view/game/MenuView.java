@@ -1,4 +1,4 @@
-package boardgames.view;
+package boardgames.view.game;
 
 /**
  * Interface that that models a generic menu.

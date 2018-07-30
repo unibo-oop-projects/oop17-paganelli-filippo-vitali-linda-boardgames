@@ -2,49 +2,56 @@ package boardgames.controller;
 
 import javax.swing.Timer;
 import org.apache.commons.lang3.time.StopWatch;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
+import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
-import javax.swing.JFrame;
-import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
-import boardgames.model.CheckTimedWinner;
-import boardgames.model.CheckTimedWinnerImpl;
 import boardgames.view.game.GameView;
 import boardgames.view.game.GameViewImpl;
 
 /**
- * Class that implements the stopwatches for 2 players. It used to determinate who wins before the time is up
+ * Class that implements the stopwatches for 2 players. It used to determinate
+ * who wins before the time is up
  *
  */
 
-public class GameStopwatch {
+public final class GameStopwatch {
 
     private static Timer timerW;
     private static Timer timerB;
     private static Timer timerP;
-    private static SimpleDateFormat timeFormat;
     private static StopWatch wStopwatch;
     private static StopWatch bStopwatch;
     private static StopWatch playTime;
     private static Integer maxMinutes;
     private static GameView gvi;
+    private static final String DATAPATTERN = "mm:ss";
+    private static final Logger LOGGER = LogManager.getLogger(GameStopwatch.class.getName());
+
+    //utility class for stopwatch
+    private GameStopwatch() {
+    }
 
     /**
-     * @param sdf the format of the stopwatch that will be displayed on the gui
-     * @param minutes the maximum number of minutes available to a player
+     * @param minutes
+     *            the maximum number of minutes available to a player
+     * @param game
+     *            chess or checkers
      */
-    public GameStopwatch(final SimpleDateFormat sdf, final Integer minutes, final GameView game) {
-        GameStopwatch.timeFormat = sdf;
+    public static void configTimer(final Integer minutes, final GameView game) {
         GameStopwatch.maxMinutes = minutes;
         gvi = game;
     }
 
     /**
-     * Method that create black stopwatch and execute it every second in a new thread with a Timer
-     * that starts itself.
+     * Method that create white stopwatch and execute it every second in a new
+     * thread with a Timer that starts itself.
      */
     public static void wStart() {
 
@@ -52,9 +59,12 @@ public class GameStopwatch {
         timerW = new Timer(1000, e -> {
 
             if (isTimeFinished(wStopwatch)) {
+                LOGGER.trace("White timer is finished");
                 timerW.stop();
                 gvi.timedVictoryPanel();
             }
+
+            final DateFormat timeFormat = new SimpleDateFormat(DATAPATTERN, Locale.ITALIAN);
             SwingUtilities.invokeLater(() -> GameViewImpl.updateWhiteTimer(timeFormat.format(wStopwatch.getTime())));
         });
 
@@ -63,8 +73,8 @@ public class GameStopwatch {
     }
 
     /**
-     * Method that create black stopwatch and execute it every second in a new thread with a Timer
-     * that starts itself.
+     * Method that create black stopwatch and execute it every second in a new
+     * thread with a Timer that starts itself.
      */
     public static void bStart() {
 
@@ -72,20 +82,26 @@ public class GameStopwatch {
         timerB = new Timer(1000, e -> {
 
             if (isTimeFinished(bStopwatch)) {
+                LOGGER.trace("Black timer is finished");
                 timerB.stop();
                 gvi.timedVictoryPanel();
             }
+            final DateFormat timeFormat = new SimpleDateFormat(DATAPATTERN, Locale.ITALIAN);
             SwingUtilities.invokeLater(() -> GameViewImpl.updateBlackTimer(timeFormat.format(bStopwatch.getTime())));
         });
-
         timerB.setInitialDelay(0);
         timerB.start();
     }
 
+    /**
+     *  Method that create the play time stopwatch and execute it every second in a new
+     * thread with a Timer that starts itself.
+     */
     public static void playTimeStart() {
 
         playTime = StopWatch.createStarted();
         timerP = new Timer(1000, e -> {
+            final DateFormat timeFormat = new SimpleDateFormat(DATAPATTERN, Locale.ITALIAN);
             SwingUtilities.invokeLater(() -> GameViewImpl.updatePlayTime(timeFormat.format(playTime.getTime())));
         });
 
@@ -106,17 +122,25 @@ public class GameStopwatch {
     public static StopWatch getBstopwatch() {
         return bStopwatch;
     }
-    
+
+    /**
+     * @return the current time of playtime stopwatch
+     */
     public static StopWatch getPlayTime() {
+        LOGGER.debug(" Getting how long the game lasted ");
         return playTime;
     }
-    
+
+    /**
+     * Method that stops the play time timer.
+     */
     public static void stopPlayTimer() {
         timerP.stop();
     }
 
     /**
-     * @param s the stopwatch from which to evaluate the time
+     * @param s
+     *            the stopwatch from which to evaluate the time
      * @return true if maxMinutes minutes have passed
      */
     private static boolean isTimeFinished(final StopWatch s) {

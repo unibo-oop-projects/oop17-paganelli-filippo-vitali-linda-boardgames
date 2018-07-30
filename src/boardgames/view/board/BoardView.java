@@ -1,12 +1,9 @@
 package boardgames.view.board;
 
-import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.event.ActionListener;
-import java.util.Collection;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
@@ -15,14 +12,13 @@ import java.util.stream.IntStream;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
-import javax.swing.JLabel;
+
 import javax.swing.JPanel;
 
 import boardgames.controller.GameControllerImpl;
 import boardgames.model.board.Box;
-import boardgames.model.piece.PieceImpl;
-import boardgames.view.GameFrameFactory;
-import boardgames.view.MainFrameFactory;
+import boardgames.view.utility.GameFrameFactory;
+import boardgames.view.utility.MainFrameFactory;
 
 public abstract class BoardView {
 
@@ -45,11 +41,16 @@ public abstract class BoardView {
      * portando di qua le cose non c'è bisogno di passare l'action listener di qua ma posso implementarlo
      * semplicemente come è ora: jb.addActionListener(e -> this.setMovement((JButton) e.getSource()));*/
 
-    public BoardView(GameControllerImpl controller) {
-        this.gridPanel = new JPanel(new GridLayout(NUM_BUTTONS, NUM_BUTTONS));
+    /**
+     * Constructor of the class, that initializes class principal components.
+     * @param controller of entire application
+     */
+    public BoardView(final GameControllerImpl controller) {
+        this.factory = new MainFrameFactory();
+        this.gridPanel = factory.cratePanel(Optional.empty(), new GridLayout(NUM_BUTTONS, NUM_BUTTONS), true);
         this.buttons = new HashMap<>();
         this.controller = controller;
-        this.factory = new MainFrameFactory();
+        
     }
 
     public Map<JButton, Box> getButtons() {
@@ -118,11 +119,18 @@ public abstract class BoardView {
         }
     }
 
+    /**
+     * method that shrinks (or enlarges) the icon of the board's pieces, according to buttons dimension
+     * @param color of piece  to take the picture of
+     * @param name of piece  to take the picture of
+     * @param perc rate of picture resizing
+     * @return new ImageIcon resized
+     */
     public ImageIcon resizeIcon(final String color, final String name, final double perc) {
-        ImageIcon ia = new ImageIcon(BoardView.class.getResource("/images/" + color + name + this.nameIconExtension()));
-        JButton bj = buttons.keySet().stream().findFirst().get();
-        Image resizableImage = ia.getImage();
-        ImageIcon im = new ImageIcon(resizableImage.getScaledInstance((int) (bj.getSize().getWidth() * perc),
+        final ImageIcon ia = new ImageIcon(BoardView.class.getResource("/images/" + color + name + this.nameIconExtension()));
+        final JButton bj = buttons.keySet().stream().findFirst().get();
+        final Image resizableImage = ia.getImage();
+        final ImageIcon im = new ImageIcon(resizableImage.getScaledInstance((int) (bj.getSize().getWidth() * perc),
                 (int) (bj.getSize().getHeight() * perc), Image.SCALE_SMOOTH));
         return im;
 

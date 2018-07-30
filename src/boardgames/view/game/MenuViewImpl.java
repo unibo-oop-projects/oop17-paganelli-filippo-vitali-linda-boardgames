@@ -1,18 +1,13 @@
-package boardgames.view;
+package boardgames.view.game;
 
-import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontFormatException;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.Insets;
 import java.awt.Toolkit;
-
 import java.awt.event.ActionListener;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Optional;
@@ -21,13 +16,13 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.WindowConstants;
 
 import boardgames.controller.GameControllerImpl;
 
 import boardgames.utility.BoardGame;
+import boardgames.view.utility.GameFrameFactory;
+import boardgames.view.utility.MainFrameFactory;
 
 /**
  * that draw the boot menù graphics and launch the game view according to the
@@ -50,23 +45,23 @@ public final class MenuViewImpl implements MenuView {
     private static final String EXIT = "Exit";
 
     private final JFrame frame;
-    private final JPanel panel;
-    private final JLabel label;
     private final JCheckBox checkBox;
 
     private final GameControllerImpl controller;
     private BoardGame gameType;
 
     /**
-     * @param c 
+     * Constructor that initialize and define all components.
+     * 
+     * @param c controller of entire application
      */
     public MenuViewImpl(final GameControllerImpl c) {
         this.controller = c;
 
         final GameFrameFactory factory = new MainFrameFactory();
         this.frame = factory.createFrame(Optional.of(GAME_NAME));
-        this.panel = factory.cratePanel(Optional.empty(), new GridBagLayout(), true);
-        this.label = factory.createJLabel(Optional.of(GAME_NAME));
+        final JPanel panel = factory.cratePanel(Optional.empty(), new GridBagLayout(), true);
+        final JLabel label = factory.createJLabel(Optional.of(GAME_NAME));
         this.checkBox = factory.createCheckBox(Optional.of(CHECKBOX_MESSAGE));
 
         final ActionListener ac = e -> {
@@ -83,17 +78,6 @@ public final class MenuViewImpl implements MenuView {
 
         this.frame.setSize((int) (this.screenSize.getWidth() * PERC_RESIZE_MENU),
                 (int) (this.screenSize.getHeight() * PERC_RESIZE_MENU));
-        this.frame.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
-
-        this.frame.addWindowListener(new WindowAdapter() {
-            public void windowClosing(final WindowEvent e) {
-                final int n = JOptionPane.showConfirmDialog(frame, "Do you really want to quit ?", "Quitting ..",
-                        JOptionPane.YES_NO_OPTION);
-                if (n == JOptionPane.YES_OPTION) {
-                    System.exit(0);
-                }
-            }
-        });
 
         try {
             label.setFont(this.getFont());

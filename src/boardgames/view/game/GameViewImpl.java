@@ -6,12 +6,9 @@ import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.List;
 import java.util.Optional;
 import javax.swing.GroupLayout;
-import javax.swing.GroupLayout.Alignment;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -19,18 +16,16 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
-import javax.swing.LayoutStyle.ComponentPlacement;
 import javax.swing.ScrollPaneLayout;
-import javax.swing.border.TitledBorder;
 import boardgames.controller.GameControllerImpl;
 import boardgames.controller.GameStopwatch;
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Colour;
-import boardgames.view.GameFrameFactory;
-import boardgames.view.MainFrameFactory;
-import boardgames.view.PopUpFactory;
 import boardgames.view.board.BoardView;
+import boardgames.view.utility.GameFrameFactory;
+import boardgames.view.utility.MainFrameFactory;
+import boardgames.view.utility.PopUpFactory;
 
 //SPOSTO QUEI METODI DI MOSSA ECC IN BOARDVIEW ?
 
@@ -54,14 +49,14 @@ public abstract class GameViewImpl implements GameView {
     private static final String EXIT_BUTTON = "Exit";
     private static final String GRAVEYARD_P1 = "White Graveyard";
     private static final String GRAVEYARD_P2 = "Black Graveyard";
-    private static final String MATCH_TIME = "timer";
+    private static final String TIMER = "timer";
 
     private static final String STARTGAME_STATEMENT1 = "Welcome to BoardGames! A new match begins, ready?"
             + " White player moves first";
 
-    private static JTextArea whiteTimerArea;
-    private static JTextArea blackTimerArea;
-    private static JTextArea playTimeArea;
+    private static final JTextArea WHITETIMERAREA = MainFrameFactory.createJTextArea(Optional.empty(), false, false);
+    private static final JTextArea BLACKTIMERAREA = MainFrameFactory.createJTextArea(Optional.empty(), false, false);
+    private static final JTextArea PLAYTIMERAREA = MainFrameFactory.createJTextArea(Optional.empty(), false, false);
 
     private final JFrame myFrame;
     private final JPanel graveyardBlack;
@@ -75,8 +70,10 @@ public abstract class GameViewImpl implements GameView {
     private final JPanel stopwatchBlackPanel;
     private final JPanel playTimePanel;
 
-    private GameControllerImpl controller;
-    private BoardView boardView;
+    private final GameControllerImpl controller;
+    private final BoardView boardView;
+    protected final GameFrameFactory popFactory;
+    private final GameFrameFactory mainFactory;
     // private final ActionListener al;
 
     /**
@@ -86,39 +83,35 @@ public abstract class GameViewImpl implements GameView {
     public GameViewImpl(final GameControllerImpl c, final BoardView bv) {
         this.controller = c;
         this.boardView = bv;
+        this.popFactory = new PopUpFactory();
+        this.mainFactory = new MainFrameFactory();
 
-        final GameFrameFactory factory = new MainFrameFactory();
-        this.myFrame = factory.createFrame(Optional.of(TITLE));
-        this.graveyardBlack = factory.cratePanel(Optional.of(GRAVEYARD_P2), new FlowLayout(), true);
-        this.graveyardWhite = factory.cratePanel(Optional.of(GRAVEYARD_P1), new FlowLayout(), true);
-        this.console = factory.createJTextArea(Optional.of(STARTGAME_STATEMENT1), true, false);
-        this.consoleContainer = factory.createJScrollPane(console, new ScrollPaneLayout());
-        this.centralPanel = factory.cratePanel(Optional.empty(), null, true); /// NULLL
-        this.centralPanelLayout = factory.createGroupLayout(centralPanel);
+        this.myFrame = mainFactory.createFrame(Optional.of(TITLE));
+        this.graveyardBlack = mainFactory.cratePanel(Optional.of(GRAVEYARD_P2), new FlowLayout(), true);
+        this.graveyardWhite = mainFactory.cratePanel(Optional.of(GRAVEYARD_P1), new FlowLayout(), true);
+        this.console = MainFrameFactory.createJTextArea(Optional.of(STARTGAME_STATEMENT1), true, false);
+        this.consoleContainer = mainFactory.createJScrollPane(console, new ScrollPaneLayout());
+        this.centralPanel = mainFactory.cratePanel(Optional.empty(), null, true); /// NULLL
+        this.centralPanelLayout = mainFactory.createGroupLayout(centralPanel);
         this.centralPanel.setLayout(centralPanelLayout);
-        GameViewImpl.whiteTimerArea = factory.createJTextArea(Optional.empty(), false, false);
-        GameViewImpl.blackTimerArea = factory.createJTextArea(Optional.empty(), false, false);
-        GameViewImpl.playTimeArea = factory.createJTextArea(Optional.empty(), false, false);
 
-        this.stopwatchWhitePanel = factory.cratePanel(Optional.empty(), new FlowLayout(), false);
-        this.stopwatchBlackPanel = factory.cratePanel(Optional.empty(), new FlowLayout(), false);
-        this.playTimePanel = factory.cratePanel(Optional.empty(), new FlowLayout(), true);
 
-        stopwatchWhitePanel.add(factory.createJLabel(Optional.of("White " + MATCH_TIME + ": ")));
-        stopwatchBlackPanel.add(factory.createJLabel(Optional.of("Black " + MATCH_TIME + ": ")));
-        playTimePanel.add(factory.createJLabel(Optional.of("Play time: ")));
+        this.stopwatchWhitePanel = mainFactory.cratePanel(Optional.empty(), new FlowLayout(), false);
+        this.stopwatchBlackPanel = mainFactory.cratePanel(Optional.empty(), new FlowLayout(), false);
+        this.playTimePanel = mainFactory.cratePanel(Optional.empty(), new FlowLayout(), true);
 
-        stopwatchWhitePanel.add(whiteTimerArea);
-        stopwatchBlackPanel.add(blackTimerArea);
-        playTimePanel.add(playTimeArea);
+        stopwatchWhitePanel.add(mainFactory.createJLabel(Optional.of("White " + TIMER + ": ")));
+        stopwatchBlackPanel.add(mainFactory.createJLabel(Optional.of("Black " + TIMER + ": ")));
+        playTimePanel.add(mainFactory.createJLabel(Optional.of("Play time: ")));
+
+        stopwatchWhitePanel.add(WHITETIMERAREA);
+        stopwatchBlackPanel.add(BLACKTIMERAREA);
+        playTimePanel.add(PLAYTIMERAREA);
 
     }
 
-    // frame tempo totale di gioco !!!!!!!!!!!!!!!
-
     @Override
     public final void drawGraphics() {
-        
         this.boardView.initBoardGrid(e -> setMovement((JButton) e.getSource()));
 
         centralPanelLayout.setHorizontalGroup(centralPanelLayout.createSequentialGroup()
@@ -153,8 +146,6 @@ public abstract class GameViewImpl implements GameView {
                         .addComponent(playTimePanel)
                         .addComponent(stopwatchWhitePanel, 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
                         .addComponent(stopwatchBlackPanel, 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
-                       
-
         ));
 
         this.myFrame.add(centralPanel, BorderLayout.CENTER);
@@ -174,34 +165,22 @@ public abstract class GameViewImpl implements GameView {
     @Override
     public void drawMove(final Box from, final Box to) {
         // System.out.println("drawMoves: " + " From: " + from + " To: " + to);
-        console.append("drawMoves: " + " From: " + from + " To: " + to + NEWLINE);
+        console.append(controller.getPieceToMove().get().getName() + " moves from: " + from.getPair() + " to: " + to.getPair() + NEWLINE);
 
-        // rifare con stream
-        boardView.getButtons().keySet().forEach(arrivalButton -> {
-            if (boardView.getButtons().get(arrivalButton).equals(to)) {
-                boardView.getButtons().keySet().forEach(startButton -> {
-                    if (boardView.getButtons().get(startButton).equals(from)) {
-                        arrivalButton.setIcon(startButton.getIcon());
-                        startButton.setIcon(null);
-                    }
-                });
-            }
-        });
+        boardView.getButtons().keySet().stream()
+                .filter(arrivalButton -> boardView.getButtons().get(arrivalButton).equals(to))
+                .forEach(arrivalButton -> boardView.getButtons().keySet().stream()
+                        .filter(startButton -> boardView.getButtons().get(startButton).equals(from))
+                        .forEach(startButton -> {
+                            arrivalButton.setIcon(startButton.getIcon());
+                            startButton.setIcon(null);
+                        }));
 
-        // for (final JButton arrivalButton : boardView.getButtons().keySet()) {
-        // if (boardView.getButtons().get(arrivalButton).equals(to)) {
-        // for (final JButton startButton : boardView.getButtons().keySet()) {
-        // if (boardView.getButtons().get(startButton).equals(from)) {
-        // arrivalButton.setIcon(startButton.getIcon());
-        // startButton.setIcon(null);
-        //
-        // }
-        // }
-        //
-        // }
-        // }
+
 
         this.boardView.repaintBoard();
+
+        console.append("is now " + controller.getTurn() + " turn" + NEWLINE);
     }
 
     /**
@@ -217,10 +196,12 @@ public abstract class GameViewImpl implements GameView {
 
             // System.out.println(controller.getPieceToMove() + " mangia " +
             // boardView.getButtons().get(b).getPiece());
-            console.append(controller.getPieceToMove().get() + " mangia " + boardView.getButtons().get(b).getPiece()
-                    + NEWLINE);
+            console.append(
+                    controller.getPieceToMove().get().getColour() + " " + controller.getPieceToMove().get().getName()
+                            + " eats " + boardView.getButtons().get(b).getPiece().get().getColour() + " "
+                            + boardView.getButtons().get(b).getPiece().get().getName() + NEWLINE);
 
-            controller.setPieceToEat(boardView.getButtons().get(b).getPiece());
+//            controller.setPieceToEat(boardView.getButtons().get(b).getPiece());
             controller.movePieceTo(boardView.getButtons().get(b));
 
         } else if (!boardView.getButtons().get(b).getPiece().equals(Optional.empty())) {
@@ -256,16 +237,22 @@ public abstract class GameViewImpl implements GameView {
      * @param timer
      */
     public static void updateWhiteTimer(final String timer) {
-        whiteTimerArea.setText(timer);
+        WHITETIMERAREA.setText(timer);
 
     }
 
+    /**
+     * @param timer
+     */
     public static void updateBlackTimer(final String timer) {
-        blackTimerArea.setText(timer);
+        BLACKTIMERAREA.setText(timer);
     }
     
+    /**
+     * @param timer
+     */
     public static void updatePlayTime(final String timer) {
-        playTimeArea.setText(timer);
+        PLAYTIMERAREA.setText(timer);
     }
 
     @Override
@@ -284,11 +271,10 @@ public abstract class GameViewImpl implements GameView {
 
     @Override
     public void updateCheckStatus() {
-        final GameFrameFactory factory = new PopUpFactory();
-        final JFrame frame = factory.createFrame(Optional.of("King under check"));
-        final JPanel panel = factory.cratePanel(
-                Optional.of(controller.getOppositePlayerColour() + " king " + "is under check"), new GridBagLayout(),true);
-        panel.add(factory.createButton(Optional.of(e -> frame.dispose()), Optional.of("Ok")));
+        final JFrame frame = popFactory.createFrame(Optional.of("King under check"));
+        final JPanel panel = popFactory.cratePanel(
+                Optional.of(controller.getTurn() + " king " + "is under check"), new GridBagLayout(),true);
+        panel.add(popFactory.createButton(Optional.of(e -> frame.dispose()), Optional.of("Ok")));
         frame.add(panel);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
@@ -297,13 +283,12 @@ public abstract class GameViewImpl implements GameView {
 
     @Override
     public void updateWinStatus() {
-        final GameFrameFactory factory = new PopUpFactory();
-        final JFrame frame = factory.createFrame(Optional.of("The match is over"));
-        final JPanel panel = factory.cratePanel(Optional.of("Winning panel"), new GridBagLayout(), true);
-        final GridBagConstraints gbc = factory.createGridBagConstraints();
-        panel.add(factory.createJLabel(Optional.of(controller.getTurn() + " player won")), gbc);
+        final JFrame frame = popFactory.createFrame(Optional.of("The match is over"));
+        final JPanel panel = popFactory.cratePanel(Optional.of("Winning panel"), new GridBagLayout(), true);
+        final GridBagConstraints gbc = popFactory.createGridBagConstraints();
+        panel.add(popFactory.createJLabel(Optional.of(controller.getOppositePlayerColour() + " player won")), gbc);
         gbc.gridy++;
-        panel.add(factory.createButton(Optional.of(e -> System.exit(0)), Optional.of(EXIT_BUTTON)), gbc);
+        panel.add(popFactory.createButton(Optional.of(e -> System.exit(0)), Optional.of(EXIT_BUTTON)), gbc);
         if (!controller.isTimed()) {
             GameStopwatch.stopPlayTimer();
             System.out.println(GameStopwatch.getPlayTime());
@@ -315,8 +300,7 @@ public abstract class GameViewImpl implements GameView {
 
     @Override
     public void updatePromotionStatus() {
-        final GameFrameFactory factory = new PopUpFactory();
-        final JFrame frame = factory.createFrame(Optional.of("Promotion pop-up"));
+        final JFrame frame = popFactory.createFrame(Optional.of("Promotion pop-up"));
         frame.add(this.promotionPanel(frame));
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
@@ -342,23 +326,24 @@ public abstract class GameViewImpl implements GameView {
     @Override
     public void timedVictoryPanel() {
         String winner = null;
-        final GameFrameFactory factory = new PopUpFactory();
-        final JFrame frame = factory.createFrame(Optional.of("The timed match is over"));
-        final JPanel panel = factory.cratePanel(Optional.of("Winning panel"), new GridBagLayout(),true);
+        final JFrame frame = popFactory.createFrame(Optional.of("The timed match is over"));
+        final JPanel panel = popFactory.cratePanel(Optional.of("Winning panel"), new GridBagLayout(),true);
 
-        final GridBagConstraints gbc = factory.createGridBagConstraints();
+        final GridBagConstraints gbc = popFactory.createGridBagConstraints();
 
         winner = controller.getTimedWinner().equals(Optional.empty()) ? "Parity"
                 : controller.getTimedWinner().get().toString() + " is the player with more pieces";
 
-        panel.add(factory.createJLabel(Optional.of(winner)), gbc);
+        panel.add(popFactory.createJLabel(Optional.of(winner)), gbc);
         gbc.gridy++;
-        panel.add(factory.createButton(Optional.of(e -> System.exit(0)), Optional.of(EXIT_BUTTON)), gbc);
+        panel.add(popFactory.createButton(Optional.of(e -> System.exit(0)), Optional.of(EXIT_BUTTON)), gbc);
         frame.add(panel);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
     }
 
+
+    @Override
     public void setTimerPanelVisible() {
         this.stopwatchWhitePanel.setVisible(true);
         this.stopwatchBlackPanel.setVisible(true);
