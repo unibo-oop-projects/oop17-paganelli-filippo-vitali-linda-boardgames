@@ -1,16 +1,16 @@
 package boardgames.model;
 
-import java.awt.List;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Optional;
-
-import boardgames.model.board.Board;
-import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.board.CheckersBoard;
 import boardgames.model.piece.Dama;
+import boardgames.model.piece.CheckersPawn;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.AllCheckersPieces;
 import boardgames.utility.Colour;
+import boardgames.utility.Pair;
 import boardgames.view.game.GameView;
 
 /**
@@ -47,18 +47,17 @@ public class CheckersGame extends GameImpl {
         }
     }
 
-    @Override
     public boolean checkWinner(final Colour player) {
-//        final BoardImpl b = new BoardImpl();
-//        
-//        if (player == Colour.Black) {
-//            if (b.getWhitePieces().toString() == null) {
-//                return true;
-//            }
-//        } else {
-//            if (b.getBlackPieces().toString() == null)
-//                return true;
-//        }
+        // final BoardImpl b = new BoardImpl();
+        //
+        // if (player == Colour.Black) {
+        // if (b.getWhitePieces().toString() == null) {
+        // return true;
+        // }
+        // } else {
+        // if (b.getBlackPieces().toString() == null)
+        // return true;
+        // }
         return false;
     }
 
@@ -67,7 +66,7 @@ public class CheckersGame extends GameImpl {
         final PieceImpl impl = new PieceImpl(box, player);
         box.setPiece(Optional.of(impl));
 
-        //impl.setPieceType(impl.getPieceType());
+        impl.setPieceType(new Dama());
 
         this.getPlayer(player).getPlayerPieces().remove(this.getLastPieceMoved());
         this.getPlayer(player).getPlayerPieces().add(impl);
@@ -77,10 +76,10 @@ public class CheckersGame extends GameImpl {
             this.getBoard().addWhitePiece(impl);
             this.setLastPieceMoved(Optional.of(impl));
         } else {
-            if(player == Colour.Black) {
-            this.getBoard().removeBlackPiece(this.getLastPieceMoved());
-            this.getBoard().addBlackPiece(impl);
-            this.setLastPieceMoved(Optional.of(impl));
+            if (player == Colour.Black) {
+                this.getBoard().removeBlackPiece(this.getLastPieceMoved());
+                this.getBoard().addBlackPiece(impl);
+                this.setLastPieceMoved(Optional.of(impl));
             }
         }
     }
@@ -92,7 +91,20 @@ public class CheckersGame extends GameImpl {
 
     @Override
     public boolean checkEat(final Box newPosition, final PieceImpl pieceToMove) {
-        return false;
-        
+        CheckersPawn piece = (CheckersPawn) pieceToMove.getPieceType().get();
+        if (piece.getPossibleEated().isEmpty()) {
+            return false;
+        } else {
+            piece.getPossibleEated().forEach(a -> {
+                this.eat(pieceToMove, a);
+            });
+            return true;
+        }
+    }
+
+    @Override
+    public Pair<Optional<PieceImpl>, List<Box>> getMustMoves(Colour player) {
+        // TODO Auto-generated method stub
+        return null;
     }
 }
