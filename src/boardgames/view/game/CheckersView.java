@@ -20,7 +20,7 @@ public class CheckersView extends GameViewImpl{
 
     @Override
     public JPanel promotionPanel(final JFrame frame) {
-        final JPanel panel = getPopFactory().cratePanel(Optional.of(getController().getTurn() + " king"), new GridBagLayout(),true);
+        final JPanel panel = getPopFactory().cratePanel(Optional.of(getController().getOppositePlayerColour() + " king"), new GridBagLayout(),true);
         final GridBagConstraints gbc = getPopFactory().createGridBagConstraints();
         panel.add(getPopFactory().createButton(Optional.of(e -> this.replaceAction(frame, "King")), Optional.of("King")), gbc);
 

@@ -17,6 +17,10 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.ScrollPaneLayout;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import boardgames.controller.GameControllerImpl;
 import boardgames.controller.GameStopwatch;
 import boardgames.model.board.Box;
@@ -73,6 +77,8 @@ public abstract class GameViewImpl implements GameView {
     private final BoardView boardView;
     private final GameFrameFactory popFactory;
     private final GameFrameFactory mainFactory;
+    private static final Logger LOGGER = LogManager.getLogger(GameViewImpl.class.getName());
+
     // private final ActionListener al;
 
     /**
@@ -178,10 +184,12 @@ public abstract class GameViewImpl implements GameView {
                             arrivalButton.setIcon(startButton.getIcon());
                             startButton.setIcon(null);
                          if(controller.getGameType().equals(BoardGame.CHECKERS)) {
+                             LOGGER.debug("elenco pezzi mangiati dama " + controller.getEatedPiece());
                              boardView.getButtons().keySet().forEach(b -> {
                                  controller.getEatedPiece().forEach(piece -> {
                                      if(boardView.getButtons().get(b).equals(piece.getBox())) {
                                          b.setIcon(null);
+                                         
                                      }
                                  });
                              });
@@ -270,7 +278,7 @@ public abstract class GameViewImpl implements GameView {
 
     @Override
     public void sendPieceToGraveyard() {
-
+LOGGER.debug("sendPieceToGraveYard " + controller.getEatedPiece());
         controller.getEatedPiece().forEach(piece->{
             ImageIcon im = boardView.resizeIcon(piece.getColour().toString(),piece.getName(),PERC_RESIZE_GRAVEYARD_ICON);
             
