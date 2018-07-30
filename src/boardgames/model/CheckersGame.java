@@ -1,6 +1,6 @@
 package boardgames.model;
 
-import java.util.LinkedList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import boardgames.model.board.Box;
@@ -11,6 +11,7 @@ import boardgames.model.piece.PieceImpl;
 import boardgames.utility.AllCheckersPieces;
 import boardgames.utility.Colour;
 import boardgames.utility.Pair;
+import boardgames.utility.PairImpl;
 import boardgames.view.game.GameView;
 
 /**
@@ -104,7 +105,6 @@ public class CheckersGame extends GameImpl {
 
     @Override
     public Pair<Optional<PieceImpl>, List<Box>> getMustMoves(Colour player) {
-        // TODO Auto-generated method stub
-        return null;
+        return new PairImpl<Optional<PieceImpl>, List<Box>>(Optional.empty(), Collections.emptyList());
     }
 }
