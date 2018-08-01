@@ -55,6 +55,9 @@ public class ChessBoard implements BoardType {
     private final List<PieceImpl> whitePieces;
     private final List<PieceImpl> blackPieces;
     private List<List<Box>> allPiecesOnBoard;
+    private PieceImpl whiteKing;
+    private PieceImpl blackKing;
+    
     
     public ChessBoard() {
         this.whitePieces = new LinkedList<>();
@@ -87,11 +90,13 @@ public class ChessBoard implements BoardType {
        
        final PieceImpl kW = new PieceImpl(allPiecesOnBoard.get(WHITE_KING_X).get(WHITE_KING_Y), Colour.White);
        kW.setPieceType(new King());
+       this.whiteKing = kW;
        this.addWhitePiece(kW);
        allPiecesOnBoard.get(WHITE_KING_X).get(WHITE_KING_Y).setPiece(Optional.of(kW));
        
        final PieceImpl kB = new PieceImpl(allPiecesOnBoard.get(BLACK_KING_X).get(BLACK_KING_Y), Colour.Black);
        kB.setPieceType(new King());
+       this.blackKing = kB;
        this.addBlackPiece(kB);
        allPiecesOnBoard.get(BLACK_KING_X).get(BLACK_KING_Y).setPiece(Optional.of(kB));
        
@@ -166,6 +171,14 @@ public class ChessBoard implements BoardType {
        allPiecesOnBoard.get(BLACK_2KNIGHT_X).get(BLACK_2KNIGHT_Y).setPiece(Optional.of(k2B));   
        
        return this.allPiecesOnBoard;
+    }
+    
+    public PieceImpl getWhiteKing() {
+        return this.whiteKing;
+    }
+    
+    public PieceImpl getBlackKing() {
+        return this.blackKing;
     }
 
     private void addWhitePiece(final PieceImpl pw) {

@@ -21,31 +21,29 @@ public class Pawn implements PieceType {
     public List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
         final int x = current.getX();
         final int y =  current.getY();
-        final List<Box> moves = new LinkedList<>();
-        
+        final List<Box> moves = new LinkedList<>();        
         if (this.initial != current) {
             this.isFirstMove = false;
-        }
-        
+        }        
         if (colour == Colour.White) {
             if (isFirstMove) {
-                if (b.getBox(x, y + 2).isEmpty() && b.getBox(x, y + 1).isEmpty()) {
-                    moves.add(b.getBox(x, y + 2));
+                if (b.getBox(x, y + 2).get().isEmpty() && b.getBox(x, y + 1).get().isEmpty()) {
+                    moves.add(b.getBox(x, y + 2).get());
                 }
             }
 
             if (this.pu.checkRange(x, y + 1)) {
-                if (b.getBox(x, y + 1).isEmpty()) {
-                    moves.add(b.getBox(x, y + 1));
+                if (b.getBox(x, y + 1).get().isEmpty()) {
+                    moves.add(b.getBox(x, y + 1).get());
                 }
             } 
             /*  check if there is a piece of the opponent in the 
              *  box north-east of the piece
              */
             if (this.pu.checkRange(x + 1, y + 1)) {
-                if (!b.getBox(x + 1, y + 1).isEmpty()) {
-                    if (b.getBox(x + 1, y + 1).getPiece().get().getColour() != colour) {
-                        moves.add(b.getBox(x + 1, y + 1));
+                if (!b.getBox(x + 1, y + 1).get().isEmpty()) {
+                    if (b.getBox(x + 1, y + 1).get().getPiece().get().getColour() != colour) {
+                        moves.add(b.getBox(x + 1, y + 1).get());
                     }
                 }
             }               
@@ -53,31 +51,31 @@ public class Pawn implements PieceType {
              *  box north-west of the piece
              */ 
             if (this.pu.checkRange(x - 1, y + 1)) {
-                if (!b.getBox(x - 1, y + 1).isEmpty()) {
-                    if (b.getBox(x - 1, y + 1).getPiece().get().getColour() != colour) {
-                        moves.add(b.getBox(x - 1, y + 1));
+                if (!b.getBox(x - 1, y + 1).get().isEmpty()) {
+                    if (b.getBox(x - 1, y + 1).get().getPiece().get().getColour() != colour) {
+                        moves.add(b.getBox(x - 1, y + 1).get());
                     }
                 }
             }           
         } else {
             if (isFirstMove) {
-                if (b.getBox(x, y - 2).isEmpty() && b.getBox(x, y - 1).isEmpty()) {
-                    moves.add(b.getBox(x, y - 2));
+                if (b.getBox(x, y - 2).get().isEmpty() && b.getBox(x, y - 1).get().isEmpty()) {
+                    moves.add(b.getBox(x, y - 2).get());
                 }
             }
 
             if (this.pu.checkRange(x, y - 1)) {
-                 if (b.getBox(x, y - 1).isEmpty()) {
-                     moves.add(b.getBox(x, y - 1));
+                 if (b.getBox(x, y - 1).get().isEmpty()) {
+                     moves.add(b.getBox(x, y - 1).get());
                  }
             }
             /*  check if there is a piece of the opponent in the 
              *  box south-east of the piece
              */
             if (this.pu.checkRange(x + 1, y - 1)) {
-                if (!b.getBox(x + 1, y - 1).isEmpty()) {
-                    if (b.getBox(x + 1, y - 1).getPiece().get().getColour() != colour) {
-                        moves.add(b.getBox(x + 1, y - 1));
+                if (!b.getBox(x + 1, y - 1).get().isEmpty()) {
+                    if (b.getBox(x + 1, y - 1).get().getPiece().get().getColour() != colour) {
+                        moves.add(b.getBox(x + 1, y - 1).get());
                     }
                 }
             }
@@ -85,9 +83,9 @@ public class Pawn implements PieceType {
              *  box south-west of the piece
              */ 
             if (this.pu.checkRange(x - 1, y - 1)) {
-                if (!b.getBox(x - 1, y - 1).isEmpty()) {
-                    if (b.getBox(x - 1, y - 1).getPiece().get().getColour() != colour) {
-                        moves.add(b.getBox(x - 1, y - 1));
+                if (!b.getBox(x - 1, y - 1).get().isEmpty()) {
+                    if (b.getBox(x - 1, y - 1).get().getPiece().get().getColour() != colour) {
+                        moves.add(b.getBox(x - 1, y - 1).get());
                     }
                 }
             }

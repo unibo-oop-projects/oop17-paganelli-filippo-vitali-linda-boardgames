@@ -12,12 +12,12 @@ import boardgames.view.game.GameView;
 
 public abstract class GameImpl implements Game {
     
-    protected final static int UPPER_BOUND = 7;
-    protected final static int LOWER_BOUND = 0;
-    protected BoardImpl board;
-    protected Player whitePlayer;
-    protected Player blackPlayer;
-    protected final List<GameView> observers;
+    protected static final int UPPER_BOUND = 7;
+    protected static final int LOWER_BOUND = 0;
+    private BoardImpl board;
+    private Player whitePlayer;
+    private Player blackPlayer;
+    private final List<GameView> observers;
     protected List<PieceImpl> lastPieceEated;
     private Optional<PieceImpl> lastPieceMoved;
 
@@ -37,7 +37,7 @@ public abstract class GameImpl implements Game {
         //controllo se il giocatore possiede il pezzo passato
         if (this.getPlayer(player).getPlayerPieces().contains(pieceToMove)) {
             //controllo se il pezzo può spostarsi nella nuova posizione indicata
-            if (pieceToMove.possibleMoves(board).contains(newPosition)) {
+            if (this.checkMove(newPosition, pieceToMove)) {
                 //se è presente un pezzo avversario lo mangia e si sposta
               if (this.checkEat(newPosition, pieceToMove)) {
                     this.notifyEat();
@@ -55,9 +55,17 @@ public abstract class GameImpl implements Game {
         return false;
     }
 
+    /**
+     * Checks if pieceToMove can move in newPosition.
+     * @param newPosition the Box indicating the move of pieceToMove
+     * @param pieceToMove the Piece that has to be moved
+     * @return true if pieceToMove can moves in newPosition, otherwise false
+     */
+    public abstract boolean checkMove(final Box newPosition, final PieceImpl pieceToMove);
+    
     public void updateMove(final PieceImpl pieceToMove, final Box newPosition) {
         pieceToMove.setBox(Optional.of(newPosition));
-        board.getBox(newPosition.getX(), newPosition.getY()).setPiece(Optional.of(pieceToMove));
+        board.getBox(newPosition.getX(), newPosition.getY()).get().setPiece(Optional.of(pieceToMove));
         this.lastPieceMoved = Optional.of(pieceToMove);
         this.checkWinner(pieceToMove.getColour());
         this.checkPromotion(pieceToMove, newPosition);
@@ -88,12 +96,6 @@ public abstract class GameImpl implements Game {
         }
     }
 
-    /**
-     * @return a Pair containing the move that a Player must has to do in this turn, 
-     * otherwise a Pair containing an empty optional and an empty List.
-     */
-    public abstract Pair<Optional<PieceImpl>,List<Box>> getMustMoves(final Colour player);
-    
     public void attach(final GameView gv) {
         this.observers.add(gv);
     }
@@ -114,6 +116,18 @@ public abstract class GameImpl implements Game {
         }
     }
 
+    public void setPlayer(final Colour colourOfPlayer, final Player player) {
+        if (player.getColour().equals(colourOfPlayer)) {
+            if (colourOfPlayer.equals(Colour.White)) {
+                this.whitePlayer = player;
+            } else {
+                this.blackPlayer = player;
+            }
+        } else {
+            throw new IllegalArgumentException();
+        }
+    }
+    
     /**
      * Update the last Piece moved in the piece indicated by pieceUpgraded.
      * @param player the Colour of the Player that has to do promotion
