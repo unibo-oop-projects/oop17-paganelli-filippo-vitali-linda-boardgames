@@ -6,7 +6,6 @@ import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Colour;
-import boardgames.utility.Pair;
 import boardgames.view.game.GameView;
 
 public interface Game {
@@ -53,6 +52,13 @@ public interface Game {
      * @return the Player that has the indicated Colour
      */
     Player getPlayer(Colour colourOfPlayer);
+    
+    /**
+     * Sets the indicated player to the game with the indicated colour.
+     * @param colourOfPlayer the Colour of the Player
+     * @param player the player that was initialized
+     */
+    void setPlayer(final Colour colourOfPlayer, final Player player);
     
     /**
      * @return a List containing the Pieces eated in the last moves

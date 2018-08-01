@@ -3,6 +3,8 @@ package boardgames.model;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.King;
@@ -23,6 +25,7 @@ public class CheckMateImpl implements CheckMate {
     private final Player opponents;
     private final List<GameView> observers;
     private final List<Box> liberty;
+    private static final Logger LOGGER = LogManager.getLogger(CheckMateImpl.class.getName());
     
     public CheckMateImpl(final GameImpl cg, final PieceImpl king, final Player player) {
         this.cg = (ChessGame) cg;
@@ -35,8 +38,8 @@ public class CheckMateImpl implements CheckMate {
         this.liberty = new LinkedList<>();
     }
 
-    public Pair<Optional<PieceImpl>,List<Box>> getMustMovements() {
-        return new PairImpl<Optional<PieceImpl>, List<Box>>(this.piece, this.liberty);
+    public List<Box> getMustMovements() {
+        return this.liberty;
     }
 
     public PieceImpl getKing() {
@@ -50,8 +53,8 @@ public class CheckMateImpl implements CheckMate {
         final List<Box> kingPM = this.king.possibleMoves(board);
         PieceImpl temp;
         Box current;
-        System.out.println(this.king.getColour().toString() + " King possible moves:");
-        kingPM.forEach(a -> System.out.println(a.toString()));
+        LOGGER.debug(this.king.getColour().toString() + " King possible moves:");
+        kingPM.forEach(a -> LOGGER.debug(a.toString()));
         // inserisco in allMovesPossible tutte le mosse possibili dei pezzi dell'avversario
         this.opponents.getPlayerPieces().forEach(a -> allPossibleMoves.addAll(a.possibleMoves(board)));       
         //controllo se il pezzo appena mosso può mangiare il re
@@ -163,7 +166,7 @@ public class CheckMateImpl implements CheckMate {
                         b.setPiece(Optional.of(temp));
                         this.liberty.add(b);
                         this.piece = Optional.of(a);
-                        System.out.println("Piece that can help king: " + a.getName() + " in Box: " + b.toString());
+                        LOGGER.debug("Piece that can help king: " + a.getName() + " in Box: " + b.toString());
                         return true;
                     }
                     this.opponents.getPlayerPieces().add(temp);
@@ -187,7 +190,7 @@ public class CheckMateImpl implements CheckMate {
                         current.setPiece(Optional.of(a));
                         this.liberty.add(b);
                         this.piece = Optional.of(a);
-                        System.out.println("Piece that can help king: " + a.getName() + " in Box: " + b.toString());
+                        LOGGER.debug("Piece that can help king: " + a.getName() + " in Box: " + b.toString());
                         return true;
                     }
                     allPossibleMoves.clear();
