@@ -20,10 +20,10 @@ public class Rook implements PieceType {
         /*movimento nord*/
         for (int i = y + 1; i <= PieceUtils.BOARD_SIZE; i++) {
                 /*controllo se il box sopra è occupato*/
-                if (!b.getBox(x, i).isEmpty()) {
+                if (!b.getBox(x, i).get().isEmpty()) {
                     /*se il box è occupato da un pezzo avversario posso mangiarlo*/
-                    if (b.getBox(x, i).getPiece().get().getColour() != colour) {
-                        moves.add(b.getBox(x, i));
+                    if (b.getBox(x, i).get().getPiece().get().getColour() != colour) {
+                        moves.add(b.getBox(x, i).get());
                         //non posso scavalcare i pezzi quindi esco dal ciclo for
                         i = PieceUtils.BOARD_SIZE;
                     } else {
@@ -31,16 +31,16 @@ public class Rook implements PieceType {
                     }    
                 } else {
                     /*il box è libero e quindi posso andarci sopra*/
-                    moves.add(b.getBox(x, i));
+                    moves.add(b.getBox(x, i).get());
                 }
         }
         /*movimento sud*/
         for (int i = y - 1; i >= 0; i--) {
                 /*controllo se pezzo sopra è occupato*/
-                if (!b.getBox(x, i).isEmpty()) {
+                if (!b.getBox(x, i).get().isEmpty()) {
                     /*se il box è occupato da un pezzo avversario posso mangiarlo*/
-                    if (b.getBox(x, i).getPiece().get().getColour() != colour) {
-                        moves.add(b.getBox(x, i));
+                    if (b.getBox(x, i).get().getPiece().get().getColour() != colour) {
+                        moves.add(b.getBox(x, i).get());
                     //non posso scavalcare i pezzi quindi esco dal ciclo for
                         i = 0;
                     } else {
@@ -48,16 +48,16 @@ public class Rook implements PieceType {
                     }
                 } else {
                     /*il box è libero e quindi posso andarci sopra*/
-                    moves.add(b.getBox(x, i));
+                    moves.add(b.getBox(x, i).get());
                 }
         }
         /*movimento est*/
         for (int i = x + 1; i <= PieceUtils.BOARD_SIZE; i++) {
                 /*controllo se pezzo sopra è occupato*/
-                if (!b.getBox(i, y).isEmpty()) {
+                if (!b.getBox(i, y).get().isEmpty()) {
                     /*se il box è occupato da un pezzo avversario posso mangiarlo*/
-                    if (b.getBox(i, y).getPiece().get().getColour() != colour) {
-                        moves.add(b.getBox(i, y));
+                    if (b.getBox(i, y).get().getPiece().get().getColour() != colour) {
+                        moves.add(b.getBox(i, y).get());
                         //non posso scavalcare i pezzi quindi esco dal ciclo for
                         i = PieceUtils.BOARD_SIZE;
                     } else {
@@ -65,16 +65,16 @@ public class Rook implements PieceType {
                     }
                 } else {
                     /*il box è libero e quindi posso andarci sopra*/
-                    moves.add(b.getBox(i, y));
+                    moves.add(b.getBox(i, y).get());
                 }
         }     
         /*movimento ovest*/
         for (int i = x - 1; i >= 0; i--) {
                 /*controllo se pezzo sopra è occupato*/
-                if (!b.getBox(i, y).isEmpty()) {
+                if (!b.getBox(i, y).get().isEmpty()) {
                     /*se il box è occupato da un pezzo avversario posso mangiarlo*/
-                    if (b.getBox(i, y).getPiece().get().getColour() != colour) {
-                        moves.add(b.getBox(i, y));
+                    if (b.getBox(i, y).get().getPiece().get().getColour() != colour) {
+                        moves.add(b.getBox(i, y).get());
                     //non posso scavalcare i pezzi quindi esco dal ciclo for
                         i = 0;
                     } else {
@@ -82,7 +82,7 @@ public class Rook implements PieceType {
                     }
                 } else {
                     /*il box è libero e quindi posso andarci sopra*/
-                    moves.add(b.getBox(i, y));
+                    moves.add(b.getBox(i, y).get());
                 }
         }
         this.pu.checkRangeMoves(moves);

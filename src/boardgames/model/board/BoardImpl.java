@@ -1,6 +1,10 @@
 package boardgames.model.board;
 
 import java.util.List;
+import java.util.NoSuchElementException;
+import java.util.Optional;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.PieceUtils;
 
@@ -9,27 +13,33 @@ public class BoardImpl implements Board {
     private List<List<Box>> allPiecesOnBoard;
     private List<PieceImpl> whitePieces;
     private List<PieceImpl> blackPieces;
-    private BoardType type;
+    private Optional<BoardType> type = Optional.empty();
+    private static final Logger LOGGER = LogManager.getLogger(BoardImpl.class.getName());
 
     public void setBoardType(final BoardType type) {
-        this.type = type;
+        this.type = Optional.of(type);
     }
     
-    public BoardType getBoardType() {
+    public Optional<BoardType> getBoardType() {
         return this.type;
     }
     
     public void reset() {
-        this.allPiecesOnBoard = this.type.reset();
-        this.whitePieces = this.type.getWhiteStartPieces();
-        this.blackPieces = this.type.getBlackStartPieces();
+        try {
+            this.allPiecesOnBoard = this.type.get().reset();
+            this.whitePieces = this.type.get().getWhiteStartPieces();
+            this.blackPieces = this.type.get().getBlackStartPieces();
+        } catch (NoSuchElementException e) { 
+            LOGGER.debug("BoardType not initialized");
+        }
     }
     
-    public Box getBox(final int x, final int y) {
+    public Optional<Box> getBox(final int x, final int y) {
         if (this.checkBox(x, y)) {
-            return this.allPiecesOnBoard.get(x).get(y);
+            return Optional.of(this.allPiecesOnBoard.get(x).get(y));
         } else {
-            return null;
+            LOGGER.debug("Coordinates out of range when getting a box");
+            return Optional.empty();
         }
     }
 

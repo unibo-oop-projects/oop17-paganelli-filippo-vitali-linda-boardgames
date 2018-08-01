@@ -20,10 +20,10 @@ public class Bishop implements PieceType {
         /*movimento nord-ovest*/
         for (int i = y + 1, x1 = x - 1; (i <= PieceUtils.BOARD_SIZE) && (x1 >= 0); i++, x1--) {
                /*controllo se pezzo sopra è occupato*/
-               if (!b.getBox(x1, i).isEmpty()) {
+               if (!b.getBox(x1, i).get().isEmpty()) {
                     /*se il box è occupato da un pezzo avversario posso mangiarlo */
-                    if (b.getBox(x1, i).getPiece().get().getColour() != colour) {
-                        moves.add(b.getBox(x1, i));
+                    if (b.getBox(x1, i).get().getPiece().get().getColour() != colour) {
+                        moves.add(b.getBox(x1, i).get());
                         // non posso scavalcare i pezzi quindi si esce dal ciclo for
                         i = PieceUtils.BOARD_SIZE;
                     } else {
@@ -31,16 +31,16 @@ public class Bishop implements PieceType {
                     }         
                 } else {
                     /*il box è libero e quindi posso andarci sopra*/
-                    moves.add(b.getBox(x1, i));
+                    moves.add(b.getBox(x1, i).get());
                 }
         }  
         /*movimento sud-ovest*/
         for (int i = y - 1, x1 = x - 1; (i >= 0) && (x1 >= 0); i--, x1--) {
                 /*controllo se pezzo sopra è occupato*/
-                if (!b.getBox(x1, i).isEmpty()) {
+                if (!b.getBox(x1, i).get().isEmpty()) {
                     /*se il box è occupato da un pezzo avversario posso mangiarlo */
-                    if (b.getBox(x1, i).getPiece().get().getColour() != colour) {
-                        moves.add(b.getBox(x1, i));
+                    if (b.getBox(x1, i).get().getPiece().get().getColour() != colour) {
+                        moves.add(b.getBox(x1, i).get());
                     // non posso scavalcare i pezzi quindi si esce dal ciclo for
                         i = 0;
                     } else {
@@ -48,16 +48,16 @@ public class Bishop implements PieceType {
                     }
                 } else {
                     /*il box è libero e quindi posso andarci sopra*/
-                    moves.add(b.getBox(x1, i));
+                    moves.add(b.getBox(x1, i).get());
                 }
         }            
         /*movimento nord-est*/
         for (int i = y + 1, x1 = x + 1; (i <= PieceUtils.BOARD_SIZE) && (x1 <= PieceUtils.BOARD_SIZE); i++, x1++) {
                 /*controllo se pezzo sopra è occupato*/
-                if (!b.getBox(x1, i).isEmpty()) {
+                if (!b.getBox(x1, i).get().isEmpty()) {
                     /*se il box è occupato da un pezzo avversario posso mangiarlo*/
-                    if (b.getBox(x1, i).getPiece().get().getColour() != colour) {
-                           moves.add(b.getBox(x1, i));
+                    if (b.getBox(x1, i).get().getPiece().get().getColour() != colour) {
+                           moves.add(b.getBox(x1, i).get());
                         // non posso scavalcare i pezzi quindi si esce dal ciclo for
                         i = PieceUtils.BOARD_SIZE;
                     } else {
@@ -65,16 +65,16 @@ public class Bishop implements PieceType {
                     }              
                 } else {
                     /*il box è libero e quindi posso andarci sopra*/
-                    moves.add(b.getBox(x1, i));
+                    moves.add(b.getBox(x1, i).get());
                 }
         }        
         /*movimento sud-est*/
         for (int i = y - 1, x1 = x + 1; (i >= 0) && (x1 <= PieceUtils.BOARD_SIZE); i--, x1++) {
                 /*controllo se pezzo sopra è occupato*/
-                if (!b.getBox(x1, i).isEmpty()) {
+                if (!b.getBox(x1, i).get().isEmpty()) {
                     /*se il box è occupato da un pezzo avversario posso mangiarlo*/
-                    if (b.getBox(x1, i).getPiece().get().getColour() != colour) {
-                        moves.add(b.getBox(x1, i));
+                    if (b.getBox(x1, i).get().getPiece().get().getColour() != colour) {
+                        moves.add(b.getBox(x1, i).get());
                         // non posso scavalcare i pezzi quindi si esce dal ciclo for
                         i = 0;
                     } else {
@@ -82,7 +82,7 @@ public class Bishop implements PieceType {
                     }
                 } else {
                     /*il box è libero e quindi posso andarci sopra*/
-                    moves.add(b.getBox(x1, i));
+                    moves.add(b.getBox(x1, i).get());
                 }
         }
         this.pu.checkRangeMoves(moves);

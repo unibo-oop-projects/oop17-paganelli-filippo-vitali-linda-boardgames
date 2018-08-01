@@ -19,35 +19,35 @@ public class Knight implements PieceType {
         
         if (this.pu.checkRange(x + 2, y - 1) 
                 && this.pu.checkOpponent(x + 2, y - 1, colour, b))  {
-            moves.add(b.getBox(x + 2, y - 1));
+            moves.add(b.getBox(x + 2, y - 1).get());
         }
         if (this.pu.checkRange(x + 2, y + 1)
                 && this.pu.checkOpponent(x + 2, y + 1, colour, b)) {
-            moves.add(b.getBox(x + 2, y + 1));
+            moves.add(b.getBox(x + 2, y + 1).get());
         }
         if (this.pu.checkRange(x + 1, y + 2)
                 && this.pu.checkOpponent(x + 1, y + 2, colour, b)) {
-            moves.add(b.getBox(x + 1, y + 2));
+            moves.add(b.getBox(x + 1, y + 2).get());
         }
         if (this.pu.checkRange(x - 1, y + 2)
                 && this.pu.checkOpponent(x - 1, y + 2, colour, b)) {
-            moves.add(b.getBox(x - 1, y + 2));
+            moves.add(b.getBox(x - 1, y + 2).get());
         }
         if (this.pu.checkRange(x - 2, y + 1)
                 && this.pu.checkOpponent(x - 2, y + 1, colour, b)) {
-            moves.add(b.getBox(x - 2, y + 1));
+            moves.add(b.getBox(x - 2, y + 1).get());
         }
         if (this.pu.checkRange(x - 2, y - 1)
                 && this.pu.checkOpponent(x - 2, y - 1, colour, b)) {
-            moves.add(b.getBox(x - 2, y - 1));
+            moves.add(b.getBox(x - 2, y - 1).get());
         }
         if (this.pu.checkRange(x + 1, y - 2)
                 && this.pu.checkOpponent(x + 1, y - 2, colour, b)) {
-            moves.add(b.getBox(x + 1, y - 2));
+            moves.add(b.getBox(x + 1, y - 2).get());
         }
         if (this.pu.checkRange(x - 1, y - 2)
                 && this.pu.checkOpponent(x - 1, y - 2, colour, b)) {
-            moves.add(b.getBox(x - 1, y - 2));
+            moves.add(b.getBox(x - 1, y - 2).get());
         }
         return moves;
     }

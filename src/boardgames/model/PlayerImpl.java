@@ -40,6 +40,8 @@ public class PlayerImpl implements Player {
 
     @Override
     public void addPiece(final PieceImpl p) {
-        this.playerPieces.add(p);
+        if (p.getColour().equals(player)) {
+            this.playerPieces.add(p);
+        }
     }  
 }

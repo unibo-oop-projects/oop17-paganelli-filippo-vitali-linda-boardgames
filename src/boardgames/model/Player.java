@@ -12,11 +12,13 @@ public interface Player {
     List<PieceImpl> getPlayerPieces();
 
     /**
+     * Removes the past Piece from the Player's pieces if contains it
      * @param p Piece to be removed from the Player's Pieces
      */
     void removePiece(PieceImpl p);
 
     /**
+     * Add the past piece to the Player's Pieces if they have the same colour
      * @param p Piece to be added to the Player's Pieces
      */
     void addPiece(PieceImpl p);

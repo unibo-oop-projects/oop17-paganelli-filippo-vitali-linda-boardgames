@@ -23,8 +23,8 @@ public class PieceUtils {
     }
 
     public boolean checkOpponent(final int x, final int y, final Colour c, final BoardImpl b) {
-       if (!b.getBox(x, y).isEmpty()) {
-           return b.getBox(x, y).getPiece().get().getColour() != c;
+       if (!b.getBox(x, y).get().isEmpty()) {
+           return b.getBox(x, y).get().getPiece().get().getColour() != c;
        }
        return true;
     }
@@ -32,7 +32,7 @@ public class PieceUtils {
     // elimina dalle mosse possibili i box contenenti pezzi dello stesso colore di chi sta muovendo
     public void checkBoxMoves(final Colour colour, final List<Box> moves, final BoardImpl b) {        
         for (int i = 0; i < moves.size(); i++) {
-           final Box a = b.getBox(moves.get(i).getX(), moves.get(i).getY());            
+           final Box a = b.getBox(moves.get(i).getX(), moves.get(i).getY()).get();            
            if ((!a.isEmpty()) && (colour == a.getPiece().get().getColour())) {
                   moves.remove(i);
                   i--;       

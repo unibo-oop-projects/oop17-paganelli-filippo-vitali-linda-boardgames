@@ -32,8 +32,8 @@ public class ChessGame extends GameImpl {
         this.getBoard().reset();
         this.setPlayer(Colour.White, new PlayerImpl(Colour.White, this.getBoard()));
         this.setPlayer(Colour.Black, new PlayerImpl(Colour.Black, this.getBoard()));
-        this.kingW = new CheckMateImpl(this, this.getBoard().getBox(WHITE_KING_X, WHITE_KING_Y).getPiece().get(), this.getPlayer(Colour.White));
-        this.kingB = new CheckMateImpl(this, this.getBoard().getBox(BLACK_KING_X, BLACK_KING_Y).getPiece().get(), this.getPlayer(Colour.Black));
+        this.kingW = new CheckMateImpl(this, this.getBoard().getBox(WHITE_KING_X, WHITE_KING_Y).get().getPiece().get(), this.getPlayer(Colour.White));
+        this.kingB = new CheckMateImpl(this, this.getBoard().getBox(BLACK_KING_X, BLACK_KING_Y).get().getPiece().get(), this.getPlayer(Colour.Black));
     }
 
     public void checkPromotion(final PieceImpl pieceToMove, final Box newPosition) {

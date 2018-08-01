@@ -65,7 +65,7 @@ public abstract class GameImpl implements Game {
     
     public void updateMove(final PieceImpl pieceToMove, final Box newPosition) {
         pieceToMove.setBox(Optional.of(newPosition));
-        board.getBox(newPosition.getX(), newPosition.getY()).setPiece(Optional.of(pieceToMove));
+        board.getBox(newPosition.getX(), newPosition.getY()).get().setPiece(Optional.of(pieceToMove));
         this.lastPieceMoved = Optional.of(pieceToMove);
         this.checkWinner(pieceToMove.getColour());
         this.checkPromotion(pieceToMove, newPosition);

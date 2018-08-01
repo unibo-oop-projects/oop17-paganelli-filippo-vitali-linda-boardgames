@@ -112,28 +112,28 @@ public class King implements PieceType {
         final List<Box> moves = new LinkedList<>();
 
         if (this.pu.checkRange(x + 1, y) && this.pu.checkOpponent(x + 1, y, colour, b)) {
-            moves.add(b.getBox(x + 1, y));
+            moves.add(b.getBox(x + 1, y).get());
         }
         if (this.pu.checkRange(x, y + 1) && this.pu.checkOpponent(x, y + 1, colour, b)) {
-            moves.add(b.getBox(x, y + 1));
+            moves.add(b.getBox(x, y + 1).get());
         }
         if (this.pu.checkRange(x - 1, y) && this.pu.checkOpponent(x - 1, y, colour, b)) {
-            moves.add(b.getBox(x - 1, y));
+            moves.add(b.getBox(x - 1, y).get());
         }
         if (this.pu.checkRange(x, y - 1) && this.pu.checkOpponent(x, y - 1, colour, b)) {
-            moves.add(b.getBox(x, y - 1));
+            moves.add(b.getBox(x, y - 1).get());
         }
         if (this.pu.checkRange(x + 1, y + 1) && this.pu.checkOpponent(x + 1, y + 1, colour, b)) {
-            moves.add(b.getBox(x + 1, y + 1));
+            moves.add(b.getBox(x + 1, y + 1).get());
         }
         if (this.pu.checkRange(x - 1, y - 1) && this.pu.checkOpponent(x - 1, y - 1, colour, b)) {
-            moves.add(b.getBox(x - 1, y - 1));
+            moves.add(b.getBox(x - 1, y - 1).get());
         }
         if (this.pu.checkRange(x + 1, y - 1) && this.pu.checkOpponent(x + 1, y - 1, colour, b)) {
-            moves.add(b.getBox(x + 1, y - 1));
+            moves.add(b.getBox(x + 1, y - 1).get());
         }
         if (this.pu.checkRange(x - 1, y + 1) && this.pu.checkOpponent(x - 1, y + 1, colour, b)) {
-            moves.add(b.getBox(x - 1, y + 1));
+            moves.add(b.getBox(x - 1, y + 1).get());
         }
         return moves;
     }

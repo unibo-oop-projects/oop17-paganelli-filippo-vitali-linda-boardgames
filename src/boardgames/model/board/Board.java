@@ -1,6 +1,7 @@
 package boardgames.model.board;
 
 import java.util.List;
+import java.util.Optional;
 
 import boardgames.model.piece.PieceImpl;
 
@@ -13,9 +14,9 @@ public interface Board {
     void setBoardType(BoardType type);
     
     /**
-     * @return the type of the Board
+     * @return an optional of BoardType representing the type of board, otherwise an empty optional
      */
-    public BoardType getBoardType();
+    public Optional<BoardType> getBoardType();
     
     /**
      * Initializes the Board
@@ -25,9 +26,10 @@ public interface Board {
     /**
      * @param x integer indicating the x coordinate
      * @param y integer indicating the y coordinate
-     * @return the Box having x and y coordinates
+     * @return an optional representing the Box having x and y coordinates if it's present
+     *  in the board, otherwise and empty optional
      */
-    Box getBox(int x, int y);
+    Optional<Box> getBox(int x, int y);
     
     /**
      * @return a List of List of Box containing all the Board's Boxes
