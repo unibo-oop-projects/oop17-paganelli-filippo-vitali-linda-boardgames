@@ -47,7 +47,7 @@ public class CheckMateImpl implements CheckMate {
         this.liberty.clear();
         final List<Box> allPossibleMoves = new LinkedList<>();
         King k = (King) this.king.getPieceType().get();
-        final List<Box> kingPM = this.king.possibleMoves(board);//k.calcMoves(board, this.king.getBox(), this.king.getColour());
+        final List<Box> kingPM = this.king.possibleMoves(board);
         PieceImpl temp;
         Box current;
         System.out.println(this.king.getColour().toString() + " King possible moves:");
@@ -128,7 +128,7 @@ public class CheckMateImpl implements CheckMate {
         return false;
     }
 
-    private boolean helpCall() {
+    public boolean helpCall() {
         final List<Box> allPossibleMoves = new LinkedList<>();
         final List<PieceImpl> myPieces = new LinkedList<>(this.player.getPlayerPieces());
         final Box kingPos = this.king.getBox();

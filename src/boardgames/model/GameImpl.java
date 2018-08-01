@@ -37,7 +37,7 @@ public abstract class GameImpl implements Game {
         //controllo se il giocatore possiede il pezzo passato
         if (this.getPlayer(player).getPlayerPieces().contains(pieceToMove)) {
             //controllo se il pezzo può spostarsi nella nuova posizione indicata
-            if (pieceToMove.possibleMoves(board).contains(newPosition)) {
+            if (this.checkMove(newPosition, pieceToMove)) {
                 //se è presente un pezzo avversario lo mangia e si sposta
               if (this.checkEat(newPosition, pieceToMove)) {
                     this.notifyEat();
@@ -55,6 +55,14 @@ public abstract class GameImpl implements Game {
         return false;
     }
 
+    /**
+     * Checks if pieceToMove can move in newPosition.
+     * @param newPosition the Box indicating the move of pieceToMove
+     * @param pieceToMove the Piece that has to be moved
+     * @return true if pieceToMove can moves in newPosition, otherwise false
+     */
+    public abstract boolean checkMove(final Box newPosition, final PieceImpl pieceToMove);
+    
     public void updateMove(final PieceImpl pieceToMove, final Box newPosition) {
         pieceToMove.setBox(Optional.of(newPosition));
         board.getBox(newPosition.getX(), newPosition.getY()).setPiece(Optional.of(pieceToMove));

@@ -13,6 +13,11 @@ public interface Board {
     void setBoardType(BoardType type);
     
     /**
+     * @return the type of the Board
+     */
+    public BoardType getBoardType();
+    
+    /**
      * Initializes the Board
      */
     void reset();

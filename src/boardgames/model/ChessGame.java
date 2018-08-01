@@ -1,5 +1,6 @@
 package boardgames.model;
 
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import boardgames.model.board.Box;
@@ -12,7 +13,6 @@ import boardgames.model.piece.Rook;
 import boardgames.utility.AllChessPieces;
 import boardgames.utility.Colour;
 import boardgames.utility.Pair;
-import boardgames.utility.PairImpl;
 import boardgames.view.game.GameView;
 
 public class ChessGame extends GameImpl {
@@ -132,5 +132,61 @@ public class ChessGame extends GameImpl {
         }
     }
 
+    @Override
+    public boolean checkMove(Box newPosition, PieceImpl pieceToMove) {
+        List<Box> opponentsMoves = new LinkedList<>();
+        boolean canMove = false;
+        if (pieceToMove.possibleMoves(board).contains(newPosition)) {
+            if (!pieceToMove.getName().equals(AllChessPieces.King.toString())) {
+                Box from = pieceToMove.getBox();
+                if (newPosition.isEmpty()) {
+                    // simulo mossa               
+                    newPosition.setPiece(Optional.of(pieceToMove));
+                    from.setPiece(Optional.empty());
+                    if (pieceToMove.getColour().equals(Colour.Black)) {
+                        this.whitePlayer.getPlayerPieces().forEach(piece -> opponentsMoves.addAll(piece.possibleMoves(board)));
+                        if (!opponentsMoves.contains(this.kingB.getKing().getBox())) {
+                            canMove = true;
+                        }
+                    } else {
+                        this.blackPlayer.getPlayerPieces().forEach(piece -> opponentsMoves.addAll(piece.possibleMoves(board)));
+                        if (!opponentsMoves.contains(this.kingW.getKing().getBox())) {
+                            canMove = true;
+                        }
+                    }
+                    from.setPiece(Optional.of(pieceToMove));
+                    pieceToMove.setBox(Optional.of(from));
+                    newPosition.setPiece(Optional.empty());
+                } else {
+                    // simulo mangiata
+                    PieceImpl temp = newPosition.getPiece().get();
+                    temp.setBox(Optional.empty());
+                    newPosition.setPiece(Optional.of(pieceToMove));
+                    from.setPiece(Optional.empty());
+                    if (pieceToMove.getColour().equals(Colour.Black)) {
+                        this.whitePlayer.getPlayerPieces().remove(temp);
+                        this.whitePlayer.getPlayerPieces().forEach(piece -> opponentsMoves.addAll(piece.possibleMoves(board)));
+                        if (!opponentsMoves.contains(this.kingB.getKing().getBox())) {
+                            canMove = true;
+                        }
+                        this.whitePlayer.getPlayerPieces().add(temp);
+                    } else {
+                        this.blackPlayer.getPlayerPieces().remove(temp);
+                        this.blackPlayer.getPlayerPieces().forEach(piece -> opponentsMoves.addAll(piece.possibleMoves(board)));
+                        if (!opponentsMoves.contains(this.kingW.getKing().getBox())) {
+                            canMove = true;
+                        }
+                        this.blackPlayer.getPlayerPieces().add(temp);
+                    }
+                    temp.setBox(Optional.of(newPosition));
+                    from.setPiece(Optional.of(pieceToMove));
+                    pieceToMove.setBox(Optional.of(from));
+                    newPosition.setPiece(Optional.of(temp));              
+                }
+            } else {
+                canMove = true;
+            }
+        }
+        return canMove;
+    }
 }
-

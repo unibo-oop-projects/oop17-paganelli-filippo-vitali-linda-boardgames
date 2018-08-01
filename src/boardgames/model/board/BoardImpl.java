@@ -15,6 +15,10 @@ public class BoardImpl implements Board {
         this.type = type;
     }
     
+    public BoardType getBoardType() {
+        return this.type;
+    }
+    
     public void reset() {
         this.allPiecesOnBoard = this.type.reset();
         this.whitePieces = this.type.getWhiteStartPieces();
