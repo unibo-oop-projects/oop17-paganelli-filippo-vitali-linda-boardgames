@@ -28,6 +28,7 @@ import boardgames.model.piece.PieceImpl;
 import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
 import boardgames.view.board.BoardView;
+import boardgames.view.board.BoardViewImpl;
 import boardgames.view.utility.GameFrameFactory;
 import boardgames.view.utility.MainFrameFactory;
 import boardgames.view.utility.PopUpFactory;
@@ -114,9 +115,6 @@ public abstract class GameViewImpl implements GameView {
 
     }
 
-    public GameFrameFactory getPopFactory() {
-        return popFactory;
-    }
 
     @Override
     public final void drawGraphics() {
@@ -202,16 +200,20 @@ public abstract class GameViewImpl implements GameView {
      * 
      */
     
-    public abstract void setIconAfterMove(final JButton arrival, final JButton start);
+    protected abstract void setIconAfterMove(final JButton arrival, final JButton start);
     
-    public abstract void setMovement(final JButton b);
+    protected abstract void setMovement(final JButton b);
 
-    public JTextArea getConsole() {
+    protected JTextArea getConsole() {
         return console;
     }
 
-    public BoardView getBoardView() {
+    protected BoardView getBoardView() {
         return boardView;
+    }
+
+    protected GameFrameFactory getPopFactory() {
+        return popFactory;
     }
 
     /**
@@ -257,7 +259,7 @@ public abstract class GameViewImpl implements GameView {
 
     @Override
     public void sendPieceToGraveyard() {
-LOGGER.debug("sendPieceToGraveYard " + controller.getEatedPiece());
+        LOGGER.debug("sendPieceToGraveYard " + controller.getEatedPiece());
      
         if (!controller.getEatedPiece().isEmpty()) {
             controller.getEatedPiece().forEach(p -> {
@@ -313,7 +315,7 @@ LOGGER.debug("sendPieceToGraveYard " + controller.getEatedPiece());
 
     }
 
-    abstract JPanel promotionPanel(JFrame frame);
+    protected abstract JPanel promotionPanel(JFrame frame);
     
 
     protected void replaceAction(final JFrame frame, final String name) {

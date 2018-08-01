@@ -11,7 +11,7 @@ import boardgames.controller.GameControllerImpl;
 
 import boardgames.model.board.Box;
 
-public class ChessBoardView extends BoardView{
+public class ChessBoardView extends BoardViewImpl{
 
 
     public ChessBoardView(GameControllerImpl ctr) {
@@ -21,12 +21,12 @@ public class ChessBoardView extends BoardView{
 
     @Override
     Color getFirstBoxColor() {
-        return new Color(BoardView.getRgb1());
+        return new Color(BoardViewImpl.getRgb1());
 
     }
     @Override
     Color getSecondBoxColor() {
-        return new Color(BoardView.getRgb2());
+        return new Color(BoardViewImpl.getRgb2());
 
     }
 

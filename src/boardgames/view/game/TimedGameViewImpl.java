@@ -13,14 +13,12 @@ import boardgames.view.utility.GameFrameFactory;
 import boardgames.view.utility.PopUpFactory;
 
 public class TimedGameViewImpl implements TimedGameView{
-    private GameController controller;
-  
-    public TimedGameViewImpl(final GameControllerImpl c) {
-        this.controller = c;
+
+    public TimedGameViewImpl() {
     }
 
-    @Override
-    public void timedVictoryPanel() {
+    
+    public static void timedVictoryPanel() {
         String winner = null;
         GameFrameFactory popFactory = new PopUpFactory();
         final JFrame frame = popFactory.createFrame(Optional.of("The timed match is over"));
@@ -28,8 +26,8 @@ public class TimedGameViewImpl implements TimedGameView{
 
         final GridBagConstraints gbc = popFactory.createGridBagConstraints();
 
-        winner = controller.getTimedWinner().equals(Optional.empty()) ? "Parity"
-                : controller.getTimedWinner().get().toString() + " is the player with more pieces";
+        winner = GameControllerImpl.getController().getTimedWinner().equals(Optional.empty()) ? "Parity"
+                : GameControllerImpl.getController().getTimedWinner().get().toString() + " is the player with more pieces";
 
         panel.add(popFactory.createJLabel(Optional.of(winner)), gbc);
         gbc.gridy++;

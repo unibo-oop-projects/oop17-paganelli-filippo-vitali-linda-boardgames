@@ -13,6 +13,7 @@ import org.apache.logging.log4j.Logger;
 
 import boardgames.controller.GameControllerImpl;
 import boardgames.view.board.BoardView;
+import boardgames.view.board.BoardViewImpl;
 
 public class CheckersView extends GameViewImpl{
     private static final Logger LOGGER = LogManager.getLogger(CheckersView.class.getName());
@@ -24,7 +25,7 @@ public class CheckersView extends GameViewImpl{
 
     @Override
     public JPanel promotionPanel(final JFrame frame) {
-        final JPanel panel = getPopFactory().cratePanel(Optional.of(GameControllerImpl.getGameControllerImpl().getOppositePlayerColour() + " king"), new GridBagLayout(),true);
+        final JPanel panel = getPopFactory().cratePanel(Optional.of(GameControllerImpl.getController().getOppositePlayerColour() + " king"), new GridBagLayout(),true);
         final GridBagConstraints gbc = getPopFactory().createGridBagConstraints();
         panel.add(getPopFactory().createButton(Optional.of(e -> this.replaceAction(frame, "King")), Optional.of("King")), gbc);
 
@@ -40,11 +41,11 @@ public class CheckersView extends GameViewImpl{
      // implementare try catch
         
         if(!getBoardView().getButtons().get(b).getPiece().equals(Optional.empty())) {
-            GameControllerImpl.getGameControllerImpl().setPieceToMove(getBoardView().getButtons().get(b).getPiece());
+            GameControllerImpl.getController().setPieceToMove(getBoardView().getButtons().get(b).getPiece());
             this.lightUpPossibleMoves(b);
         }else if(getBoardView().getButtons().get(b).getPiece().equals(Optional.empty()) 
-                && !GameControllerImpl.getGameControllerImpl().getPieceToMove().equals(Optional.empty())) {
-            GameControllerImpl.getGameControllerImpl().movePieceTo(getBoardView().getButtons().get(b));
+                && !GameControllerImpl.getController().getPieceToMove().equals(Optional.empty())) {
+            GameControllerImpl.getController().movePieceTo(getBoardView().getButtons().get(b));
         } 
     
     }
@@ -53,12 +54,12 @@ public class CheckersView extends GameViewImpl{
     public void setIconAfterMove(JButton arrival, JButton start) {
         arrival.setIcon(start.getIcon());
         start.setIcon(null);
-        LOGGER.debug("elenco pezzi mangiati dama " +GameControllerImpl.getGameControllerImpl().getEatedPiece());
+        LOGGER.debug("elenco pezzi mangiati dama " + GameControllerImpl.getController().getEatedPiece());
         getBoardView().getButtons().keySet().forEach(b -> {
-            GameControllerImpl.getGameControllerImpl().getEatedPiece().forEach(piece -> {
+            GameControllerImpl.getController().getEatedPiece().forEach(piece -> {
                 if(getBoardView().getButtons().get(b).equals(piece.getBox())) {
                     b.setIcon(null);
-                    
+                    //stream
                 }
             });
         });

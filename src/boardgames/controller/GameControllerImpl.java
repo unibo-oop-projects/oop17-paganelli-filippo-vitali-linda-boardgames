@@ -21,13 +21,13 @@ import boardgames.model.piece.PieceImpl;
 import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
 import boardgames.view.board.BoardView;
+import boardgames.view.board.BoardViewImpl;
 import boardgames.view.board.CheckersBoardView;
 import boardgames.view.board.ChessBoardView;
 import boardgames.view.game.CheckersView;
 import boardgames.view.game.ChessView;
 import boardgames.view.game.GameView;
-import boardgames.view.game.TimedGameView;
-import boardgames.view.game.TimedGameViewImpl;
+
 
 /**
  * This class implement the controller responsible of the game that will be
@@ -42,7 +42,6 @@ public final class GameControllerImpl implements GameController {
 
 
     private boolean timed;
-
     private boolean isFirstMove;
     private GameImpl model;
     private GameView gView;
@@ -51,10 +50,9 @@ public final class GameControllerImpl implements GameController {
     private BoardImpl modelBoard;
     private BoardView boardView;
     private Colour turn;
+    private GameStopwatch timer;
     private CheckTimedWinner ctw;
     private BoardGame gameType;
-    private TimedGameView tgv;
-    private static final Integer MAX_MINUTES = 15;
 
     private GameControllerImpl() {
         this.turn = Colour.White;
@@ -68,7 +66,7 @@ public final class GameControllerImpl implements GameController {
      * @return the unique instance of the controller
      * 
      */
-    public static GameControllerImpl getGameControllerImpl() {
+    public static GameControllerImpl getController() {
         return SINGLETON;
     }
 
@@ -91,18 +89,16 @@ public final class GameControllerImpl implements GameController {
 
         this.gView.drawGraphics();
         this.model.attach(this.gView);
-        
-        GameStopwatch.configTimer(MAX_MINUTES);
+
+        this.timer = new GameStopwatch();
 
         if (isTimed) {
             LOGGER.trace("Timed match");
             this.gView.setTimerPanelVisible();
-            this.tgv = new TimedGameViewImpl(this);
-            GameStopwatch.setTgv(tgv);
-            GameStopwatch.wStart();
+            timer.wStart();
             this.ctw = new CheckTimedWinnerImpl(this.model);
         } else {
-            GameStopwatch.playTimeStart();
+            timer.playTimeStart();
         }
 
     }
@@ -124,7 +120,7 @@ public final class GameControllerImpl implements GameController {
     @Override
     public List<Box> getPossibleMoves(final Optional<PieceImpl> p) {
         if (this.isRightTurn()) {
-            if(model.getMustMoves(turn).getY().isEmpty()) {
+            if (model.getMustMoves(turn).getY().isEmpty()) {
                 return p.get().possibleMoves(model.getBoard());
             }
             selectedPiece = model.getMustMoves(turn).getX();
@@ -189,7 +185,7 @@ public final class GameControllerImpl implements GameController {
     public void arrangeTimers() {
         if (timed) {
             if (isFirstMove) {
-                GameStopwatch.bStart();
+                timer.bStart();
                 LOGGER.debug("Black timer has started");
                 GameStopwatch.getWstopwatch().suspend();
                 isFirstMove = false;
