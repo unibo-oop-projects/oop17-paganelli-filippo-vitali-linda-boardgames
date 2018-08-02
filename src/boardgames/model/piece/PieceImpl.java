@@ -2,6 +2,8 @@ package boardgames.model.piece;
 
 import java.util.List;
 import java.util.Optional;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
@@ -11,6 +13,7 @@ public class PieceImpl implements Piece {
     private Optional<Box> piecePosition = Optional.empty();
     private Optional<Colour> pieceColour = Optional.empty();
     private Optional<PieceType> type = Optional.empty();
+    private static final Logger LOGGER = LogManager.getLogger(PieceImpl.class.getName());
     
     public PieceImpl(final Box piecePosition, final Colour pieceColour) {
         this.piecePosition = Optional.of(piecePosition);
@@ -30,11 +33,15 @@ public class PieceImpl implements Piece {
         return piecePosition.get().toString() + ", Colour = " + pieceColour.get();
     }
 
-    public Box getBox() {
-            return this.piecePosition.get();
+    public Optional<Box> getBox() {
+            if (!this.piecePosition.isPresent()) {
+                LOGGER.debug("Empty box setted in a piece");
+            }
+            return this.piecePosition;
     }
 
     public void setBox(final Optional<Box> piecePosition) {
+        
         this.piecePosition = piecePosition;
     }
 
@@ -47,6 +54,6 @@ public class PieceImpl implements Piece {
     }
 
     public List<Box> possibleMoves(BoardImpl b) {
-        return this.type.get().possibleMoves(b, this.getBox(), this.getColour());
+        return this.type.get().possibleMoves(b, this.getBox().get(), this.getColour());
     }
 }

@@ -26,9 +26,9 @@ public interface Piece {
     String toString();
     
     /**
-     * @return the Box containing the Piece
+     * @return an Optional containing the Box of the Piece, otherwise an empty optional
      */
-    public Box getBox();
+    public Optional<Box> getBox();
     
     /**
      * Set the new Piece position

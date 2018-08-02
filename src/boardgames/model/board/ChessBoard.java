@@ -16,58 +16,55 @@ import boardgames.utility.PieceUtils;
 
 public class ChessBoard implements BoardType {
  
-    private final static int PLAYER_PAWNS = 8;   
-    private final static int PLAYER_WHITE_PAWNS_ROW = 1;
-    private final static int PLAYER_BLACK_PAWNS_ROW = 6;   
-    private final static int WHITE_KING_X = 4;
-    private final static int WHITE_KING_Y = 0;   
-    private final static int BLACK_KING_X = 4;
-    private final static int BLACK_KING_Y = 7;   
-    private final static int WHITE_QUEEN_X = 3;
-    private final static int WHITE_QUEEN_Y = 0;  
-    private final static int BLACK_QUEEN_X = 3;
-    private final static int BLACK_QUEEN_Y = 7;   
-    private final static int WHITE_1ROOK_X = 0;
-    private final static int WHITE_1ROOK_Y = 0;  
-    private final static int WHITE_2ROOK_X = 7;
-    private final static int WHITE_2ROOK_Y = 0;  
-    private final static int BLACK_1ROOK_X = 0;
-    private final static int BLACK_1ROOK_Y = 7;   
-    private final static int BLACK_2ROOK_X = 7;
-    private final static int BLACK_2ROOK_Y = 7;   
-    private final static int WHITE_1BISHOP_X = 2;
-    private final static int WHITE_1BISHOP_Y = 0;   
-    private final static int WHITE_2BISHOP_X = 5;
-    private final static int WHITE_2BISHOP_Y = 0;   
-    private final static int BLACK_1BISHOP_X = 2;
-    private final static int BLACK_1BISHOP_Y = 7;
-    private final static int BLACK_2BISHOP_X = 5;
-    private final static int BLACK_2BISHOP_Y = 7;
-    private final static int WHITE_1KNIGHT_X = 1;
-    private final static int WHITE_1KNIGHT_Y = 0;
-    private final static int WHITE_2KNIGHT_X = 6;
-    private final static int WHITE_2KNIGHT_Y = 0;
-    private final static int BLACK_1KNIGHT_X = 1;
-    private final static int BLACK_1KNIGHT_Y = 7;
-    private final static int BLACK_2KNIGHT_X = 6;
-    private final static int BLACK_2KNIGHT_Y = 7;
-
+    private static final int PLAYER_PAWNS = 8;
+    private static final int PLAYER_WHITE_PAWNS_ROW = 1;
+    private static final int PLAYER_BLACK_PAWNS_ROW = 6;
+    private static final int WHITE_KING_X = 4;
+    private static final int WHITE_KING_Y = 0;
+    private static final int BLACK_KING_X = 4;
+    private static final int BLACK_KING_Y = 7;
+    private static final int WHITE_QUEEN_X = 3;
+    private static final int WHITE_QUEEN_Y = 0;
+    private static final int BLACK_QUEEN_X = 3;
+    private static final int BLACK_QUEEN_Y = 7;
+    private static final int WHITE_1ROOK_X = 0;
+    private static final int WHITE_1ROOK_Y = 0;
+    private static final int WHITE_2ROOK_X = 7;
+    private static final int WHITE_2ROOK_Y = 0;
+    private static final int BLACK_1ROOK_X = 0;
+    private static final int BLACK_1ROOK_Y = 7;
+    private static final int BLACK_2ROOK_X = 7;
+    private static final int BLACK_2ROOK_Y = 7;
+    private static final int WHITE_1BISHOP_X = 2;
+    private static final int WHITE_1BISHOP_Y = 0;
+    private static final int WHITE_2BISHOP_X = 5;
+    private static final int WHITE_2BISHOP_Y = 0;
+    private static final int BLACK_1BISHOP_X = 2;
+    private static final int BLACK_1BISHOP_Y = 7;
+    private static final int BLACK_2BISHOP_X = 5;
+    private static final int BLACK_2BISHOP_Y = 7;
+    private static final int WHITE_1KNIGHT_X = 1;
+    private static final int WHITE_1KNIGHT_Y = 0;
+    private static final int WHITE_2KNIGHT_X = 6;
+    private static final int WHITE_2KNIGHT_Y = 0;
+    private static final int BLACK_1KNIGHT_X = 1;
+    private static final int BLACK_1KNIGHT_Y = 7;
+    private static final int BLACK_2KNIGHT_X = 6;
+    private static final int BLACK_2KNIGHT_Y = 7;
     private final List<PieceImpl> whitePieces;
     private final List<PieceImpl> blackPieces;
     private List<List<Box>> allPiecesOnBoard;
     private PieceImpl whiteKing;
     private PieceImpl blackKing;
     
-    
     public ChessBoard() {
         this.whitePieces = new LinkedList<>();
         this.blackPieces = new LinkedList<>();
         this.allPiecesOnBoard = new LinkedList<>();
-        
         for (int i = 0; i <= PieceUtils.BOARD_SIZE; i++) {
             this.allPiecesOnBoard.add(new LinkedList<Box>());
             for (int y = 0; y <= PieceUtils.BOARD_SIZE; y++) {
-                this.allPiecesOnBoard.get(i).add(new Box(new PairImpl<>(i,y), Optional.empty()));
+                this.allPiecesOnBoard.get(i).add(new Box(new PairImpl<>(i, y), Optional.empty()));
             }
         }
     }

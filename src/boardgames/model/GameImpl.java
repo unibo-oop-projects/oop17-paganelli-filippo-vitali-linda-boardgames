@@ -32,7 +32,7 @@ public abstract class GameImpl implements Game {
     }
     
     public boolean move(final Colour player, final PieceImpl pieceToMove, final Box newPosition) {
-        final Box currentPosition = pieceToMove.getBox();
+        final Box currentPosition = pieceToMove.getBox().get();
         this.lastPieceEated.clear();
         //controllo se il giocatore possiede il pezzo passato
         if (this.getPlayer(player).getPlayerPieces().contains(pieceToMove)) {
