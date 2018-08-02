@@ -2,17 +2,13 @@ package boardgames.test;
 
 import org.junit.Test;
 
-import boardgames.controller.GameController;
-import boardgames.controller.GameControllerImpl;
+
 import boardgames.model.ChessGame;
 import boardgames.model.Game;
-import boardgames.model.board.Board;
 import boardgames.model.board.BoardImpl;
-import boardgames.model.board.BoardType;
-import boardgames.model.board.Box;
+
 import boardgames.model.board.ChessBoard;
-import boardgames.model.piece.Knight;
-import boardgames.model.piece.PieceImpl;
+
 import boardgames.utility.Colour;
 import boardgames.utility.PairImpl;
 
@@ -21,12 +17,10 @@ import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.util.Arrays;
-import java.util.Collection;
 import java.util.Collections;
-import java.util.List;
 
-import org.junit.Assert;
+
+
 
 
 public class ChessLogicTest {

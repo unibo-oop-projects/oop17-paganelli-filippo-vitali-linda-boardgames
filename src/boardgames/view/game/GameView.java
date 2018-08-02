@@ -1,5 +1,7 @@
 package boardgames.view.game;
 
+import java.util.Optional;
+
 import javax.swing.JButton;
 
 import boardgames.model.board.Box;
@@ -20,7 +22,7 @@ public interface GameView {
      * @param to
      * @param isEated
      */
-    void drawMove(Box from, Box to);
+    void drawMove(Optional<Box> from, Optional<Box> to);
 
 
 

@@ -7,6 +7,7 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Toolkit;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 import javax.swing.GroupLayout;
 import javax.swing.ImageIcon;
@@ -28,6 +29,7 @@ import boardgames.model.piece.PieceImpl;
 import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
 import boardgames.view.board.BoardView;
+import boardgames.view.board.BoardViewImpl;
 import boardgames.view.utility.GameFrameFactory;
 import boardgames.view.utility.MainFrameFactory;
 import boardgames.view.utility.PopUpFactory;
@@ -76,7 +78,6 @@ public abstract class GameViewImpl implements GameView {
     private final GameControllerImpl controller;
     private final BoardView boardView;
     private final GameFrameFactory popFactory;
-    private final GameFrameFactory mainFactory;
     private static final Logger LOGGER = LogManager.getLogger(GameViewImpl.class.getName());
 
     // private final ActionListener al;
@@ -89,7 +90,7 @@ public abstract class GameViewImpl implements GameView {
         this.controller = c;
         this.boardView = bv;
         this.popFactory = new PopUpFactory();
-        this.mainFactory = new MainFrameFactory();
+        final GameFrameFactory mainFactory = new MainFrameFactory();
         
         this.myFrame = mainFactory.createFrame(Optional.of(TITLE));
         this.graveyardBlack = mainFactory.cratePanel(Optional.of(GRAVEYARD_P2), new FlowLayout(), true);
@@ -115,14 +116,19 @@ public abstract class GameViewImpl implements GameView {
 
     }
 
-    public GameFrameFactory getPopFactory() {
-        return popFactory;
-    }
 
     @Override
     public final void drawGraphics() {
         this.boardView.initBoardGrid(e -> setMovement((JButton) e.getSource()));
-
+        /*
+         * The layout uses two axis: the SequentialGroup places the object on an
+         * horizontal-parallel axis; the ParallelGroup places them on a vertical-
+         * parallel axis. The GroupLayout.Alignment it's used to align components with
+         * different dimensions. Each component has three size in the layout: the
+         * minimum, the preferred one and the maximum. Most of the components will be
+         * automatically resized. The Short.MAX_VALUE is used to make the component
+         * resize up to an infinite value. 0 means there's no minimum.
+         */
         centralPanelLayout.setHorizontalGroup(centralPanelLayout.createSequentialGroup()
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
                         .addComponent(graveyardWhite, 0, GRAVEYARD_PREF_SIZE, Short.MAX_VALUE)
@@ -172,9 +178,13 @@ public abstract class GameViewImpl implements GameView {
      * @param isEated
      */
     @Override
-    public void drawMove(final Box from, final Box to) {
+    public void drawMove(final Optional<Box> from, final Optional<Box> to) {
+        if(from == null || to == null) {
+            LOGGER.debug("al metodo draw move passati box non esistenti");
+            throw new NoSuchElementException();
+        }
         // System.out.println("drawMoves: " + " From: " + from + " To: " + to);
-        console.append(controller.getPieceToMove().get().getName() + " moves from: " + from.getPair() + " to: " + to.getPair() + NEWLINE);
+        console.append(controller.getPieceToMove().get().getName() + " moves from: " + from.get().getPair() + " to: " + to.get().getPair() + NEWLINE);
 
         boardView.getButtons().keySet().stream()
                 .filter(arrivalButton -> boardView.getButtons().get(arrivalButton).equals(to))
@@ -195,16 +205,20 @@ public abstract class GameViewImpl implements GameView {
      * 
      */
     
-    public abstract void setIconAfterMove(final JButton arrival, final JButton start);
+    protected abstract void setIconAfterMove(final JButton arrival, final JButton start);
     
-    public abstract void setMovement(final JButton b);
+    protected abstract void setMovement(final JButton b);
 
-    public JTextArea getConsole() {
+    protected JTextArea getConsole() {
         return console;
     }
 
-    public BoardView getBoardView() {
+    protected BoardView getBoardView() {
         return boardView;
+    }
+
+    protected GameFrameFactory getPopFactory() {
+        return popFactory;
     }
 
     /**
@@ -212,11 +226,11 @@ public abstract class GameViewImpl implements GameView {
      */
     @Override
     public void lightUpPossibleMoves(final JButton jb) {
-        final List<Box> moves = controller.getPossibleMoves(boardView.getButtons().get(jb).getPiece());
+        final List<Box> moves = controller.getPossibleMoves(boardView.getButtons().get(jb).get().getPiece());
         this.boardView.repaintBoard();
         boardView.getButtons().keySet().stream()
                 .filter(button -> moves.stream()
-                        .anyMatch(box -> box.getPair().equals(boardView.getButtons().get(button).getPair())))
+                        .anyMatch(box -> box.getPair().equals(boardView.getButtons().get(button).get().getPair())))
                 .forEach(j -> {
                     j.setBackground(Color.cyan);
                     j.setBorderPainted(true);
@@ -250,10 +264,10 @@ public abstract class GameViewImpl implements GameView {
 
     @Override
     public void sendPieceToGraveyard() {
-LOGGER.debug("sendPieceToGraveYard " + controller.getEatedPiece());
+        LOGGER.debug("sendPieceToGraveYard " + controller.getEatedPiece());
      
-        if (!getController().getEatedPiece().isEmpty()) {
-            getController().getEatedPiece().forEach(p -> {
+        if (!controller.getEatedPiece().isEmpty()) {
+            controller.getEatedPiece().forEach(p -> {
                 getConsole().append(p.getColour() + " " + p.getName() + " was eated" + "\n");
             });
         }
@@ -306,7 +320,7 @@ LOGGER.debug("sendPieceToGraveYard " + controller.getEatedPiece());
 
     }
 
-    abstract JPanel promotionPanel(JFrame frame);
+    protected abstract JPanel promotionPanel(JFrame frame);
     
 
     protected void replaceAction(final JFrame frame, final String name) {
@@ -317,7 +331,7 @@ LOGGER.debug("sendPieceToGraveYard " + controller.getEatedPiece());
 
     private void replacePromotedPieceIcon(final Optional<PieceImpl> piece, final String name) {
         boardView.getButtons().keySet().stream()
-                .filter(jb -> boardView.getButtons().get(jb).equals(controller.pieceMovedTo())).findFirst().get()
+                .filter(jb -> boardView.getButtons().get(jb).get().equals(controller.pieceMovedTo())).findFirst().get()
                 .setIcon(boardView.resizeIcon(piece.get().getColour().toString(), name, 0.8));
 
     }
@@ -331,9 +345,4 @@ LOGGER.debug("sendPieceToGraveYard " + controller.getEatedPiece());
         this.console.append("This is a timed match," + NEWLINE
                 + "win by checkmate or by eating more pieces then your opponent before the time is up !" + NEWLINE);
     }
-
-    protected GameControllerImpl getController() {
-        return this.controller;
-    }
-
 }
