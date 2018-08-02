@@ -35,6 +35,7 @@ public class PlayerImpl implements Player {
             this.playerPieces.remove(p);      
         } else {
             LOGGER.debug(player.toString() + " player not contains " + p.getName());
+            throw new IllegalArgumentException();
         }
     }
 
@@ -49,6 +50,7 @@ public class PlayerImpl implements Player {
             this.playerPieces.add(p);
         } else {
             LOGGER.debug(player.toString() + " player can't has a " + p.getColour().toString() + " piece");
+            throw new IllegalArgumentException();
         }      
     }  
 }
