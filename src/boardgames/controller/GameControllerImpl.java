@@ -173,7 +173,7 @@ public final class GameControllerImpl implements GameController {
 
     @Override
     public void changeTurn() {
-       LOGGER.debug("CAMBIO TURNO " + model.getLastPieceEated());
+       LOGGER.debug("CAMBIO TURNO model.getLastPieceEated" + model.getLastPieceEated());
         this.arrangeTimers();
         this.turn = turn.equals(Colour.Black) ? Colour.White : Colour.Black;
         LOGGER.trace("Is now " + turn + " turn");

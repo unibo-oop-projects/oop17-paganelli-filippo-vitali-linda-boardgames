@@ -13,9 +13,7 @@ import boardgames.model.board.Box;
 
 public class CheckersBoardView extends BoardViewImpl{
     
-    private static final URL BLACKKINGCHECKERS = CheckersBoardView.class.getResource("/images/BlackKing(Checkers).png");
-    private static final URL WHITEKINGCHECKERS = CheckersBoardView.class.getResource("/images/WhiteKing(Checkers).png");
-   
+
     public CheckersBoardView(final GameControllerImpl ctr) {
         super(ctr); 
     }

@@ -60,7 +60,7 @@ public class CheckersGame extends GameImpl {
     }
 
     public void promotion(final Colour player, final String pieceUpgraded) {
-        final Box box = this.getLastPieceMoved().getBox();
+        final Box box = this.getLastPieceMoved().getBox().get();
         final PieceImpl impl = new PieceImpl(box, player);
         box.setPiece(Optional.of(impl));
 
