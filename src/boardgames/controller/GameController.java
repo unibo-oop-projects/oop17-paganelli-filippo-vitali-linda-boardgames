@@ -7,7 +7,7 @@ import boardgames.utility.Colour;
 import java.util.List;
 import java.util.Optional;
 
-
+import boardgames.model.board.Board;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
@@ -47,14 +47,14 @@ public interface GameController {
      * @param b
      *            box where the piece will be moved
      */
-    void movePieceTo(Box b);
+    void movePieceTo(Optional<Box> b);
 
     /**
      * Method that provides the model's board.
      * 
      * @return the game board
      */
-    BoardImpl getGameBoard();
+    Board getGameBoard();
 
     /**
      * Pass to the model the piece that must be "promoted".

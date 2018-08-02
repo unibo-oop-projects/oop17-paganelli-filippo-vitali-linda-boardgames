@@ -29,7 +29,7 @@ public final class ApplicationLauncher {
 
         final Logger logger = LogManager.getLogger(ApplicationLauncher.class.getName());
         logger.trace("Starting application");
-        final GameControllerImpl controller = GameControllerImpl.getGameControllerImpl();
+        final GameControllerImpl controller = GameControllerImpl.getController();
         final MenuView v = new MenuViewImpl(controller);
         v.showMenu();
     }

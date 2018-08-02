@@ -13,8 +13,7 @@ import org.apache.logging.log4j.Logger;
 
 import boardgames.controller.GameControllerImpl;
 import boardgames.view.board.BoardView;
-import boardgames.view.utility.GameFrameFactory;
-import boardgames.view.utility.PopUpFactory;
+
 
 public class ChessView extends GameViewImpl {
     private static final Logger LOGGER = LogManager.getLogger(ChessView.class.getName());
@@ -28,7 +27,7 @@ public class ChessView extends GameViewImpl {
     public void popUpImplementation() {
         final JFrame frame = getPopFactory().createFrame(Optional.of("King under check"));
         final JPanel panel = getPopFactory().cratePanel(
-                Optional.of(getController().getTurn() + " king " + "is under check"), new GridBagLayout(),true);
+                Optional.of(GameControllerImpl.getController().getTurn() + " king " + "is under check"), new GridBagLayout(),true);
         panel.add(getPopFactory().createButton(Optional.of(e -> frame.dispose()), Optional.of("Ok")));
         frame.add(panel);
         frame.setLocationRelativeTo(null);
@@ -55,23 +54,23 @@ public class ChessView extends GameViewImpl {
     @Override
     public void setMovement(JButton b) {
         // implementare try catch
-        if (!getBoardView().getButtons().get(b).getPiece().equals(Optional.empty())
-                && !getController().getPieceToMove().equals(Optional.empty())
-                && getController().getPossibleMoves(getController().getPieceToMove())
-                        .contains(getBoardView().getButtons().get(b).getPiece().get().getBox())) {
-LOGGER.debug(  getController().getPieceToMove().get().getColour() + " " + getController().getPieceToMove().get().getName()
-        + " eats " + getBoardView().getButtons().get(b).getPiece().get().getColour() + " "
-        + getBoardView().getButtons().get(b).getPiece().get().getName() + "\n");
+        if (!getBoardView().getButtons().get(b).get().getPiece().equals(Optional.empty())
+                && !GameControllerImpl.getController().getPieceToMove().equals(Optional.empty())
+                && GameControllerImpl.getController().getPossibleMoves(GameControllerImpl.getController().getPieceToMove())
+                        .contains(getBoardView().getButtons().get(b).get().getPiece().get().getBox().get())) {
+LOGGER.debug(GameControllerImpl.getController().getPieceToMove().get().getColour() + " " + GameControllerImpl.getController().getPieceToMove().get().getName()
+        + " eats " + getBoardView().getButtons().get(b).get().getPiece().get().getColour() + " "
+        + getBoardView().getButtons().get(b).get().getPiece().get().getName() + "\n");
 
 
-            getController().movePieceTo(getBoardView().getButtons().get(b));
+GameControllerImpl.getController().movePieceTo(getBoardView().getButtons().get(b));
 
-        } else if (!getBoardView().getButtons().get(b).getPiece().equals(Optional.empty())) {
-            getController().setPieceToMove(getBoardView().getButtons().get(b).getPiece());
+        } else if (!getBoardView().getButtons().get(b).get().getPiece().equals(Optional.empty())) {
+            GameControllerImpl.getController().setPieceToMove(getBoardView().getButtons().get(b).get().getPiece());
             this.lightUpPossibleMoves(b);
 
-        } else if (!getController().getPieceToMove().equals(Optional.empty())) {
-            getController().movePieceTo(getBoardView().getButtons().get(b));
+        } else if (!GameControllerImpl.getController().getPieceToMove().equals(Optional.empty())) {
+            GameControllerImpl.getController().movePieceTo(getBoardView().getButtons().get(b));
 
         }
         
