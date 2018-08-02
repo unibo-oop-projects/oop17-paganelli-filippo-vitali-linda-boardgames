@@ -40,8 +40,7 @@ public class PieceImpl implements Piece {
             return this.piecePosition;
     }
 
-    public void setBox(final Optional<Box> piecePosition) {
-        
+    public void setBox(final Optional<Box> piecePosition) {        
         this.piecePosition = piecePosition;
     }
 

@@ -7,7 +7,6 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
-import boardgames.model.piece.King;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.AllChessPieces;
 import boardgames.utility.Colour;
@@ -18,7 +17,6 @@ public class CheckMateImpl implements CheckMate {
     private final BoardImpl board;
     private final ChessGame cg;
     private final PieceImpl king;
-    private Optional<PieceImpl> piece;
     private final Player player;
     private final Player opponents;
     private final List<GameView> observers;
@@ -29,7 +27,6 @@ public class CheckMateImpl implements CheckMate {
         this.cg = (ChessGame) cg;
         this.board = cg.getBoard();
         this.king = king;
-        this.piece = Optional.empty();
         this.player = player;
         this.opponents = this.getOpponents(player);
         this.observers = new LinkedList<>();
@@ -47,7 +44,6 @@ public class CheckMateImpl implements CheckMate {
     public boolean isCheckMate(final PieceImpl lastPieceMoved) {
         this.liberty.clear();
         final List<Box> allPossibleMoves = new LinkedList<>();
-        King k = (King) this.king.getPieceType().get();
         final List<Box> kingPM = this.king.possibleMoves(board);
         PieceImpl temp;
         Box current;
@@ -56,7 +52,7 @@ public class CheckMateImpl implements CheckMate {
         // inserisco in allMovesPossible tutte le mosse possibili dei pezzi dell'avversario
         this.opponents.getPlayerPieces().forEach(a -> allPossibleMoves.addAll(a.possibleMoves(board)));       
         //controllo se il pezzo appena mosso può mangiare il re
-        if (lastPieceMoved.possibleMoves(board).contains(this.king.getBox())) {
+        if (lastPieceMoved.possibleMoves(board).contains(this.king.getBox().get())) {
             // se tutte le mosse del re dove non mangia (isEmpty) e dove mangia sono contenute in allPossibleMoves 
             // significa che il re è in scacco matto           
             for (Box c : kingPM) {
@@ -111,6 +107,7 @@ public class CheckMateImpl implements CheckMate {
                 // se un pezzo dello stesso colore del re può muoversi per togliere il re dallo scacco matto,
                 // allora viene segnalato solo lo scacco semplice
                 if (this.helpCall()) {
+                    LOGGER.debug("culo");
                     this.notifyCheck();
                     return false;
                 } else {
@@ -119,12 +116,11 @@ public class CheckMateImpl implements CheckMate {
                 }
             } else {
                 this.notifyCheck();
+                LOGGER.debug("culo");
                 this.liberty.forEach(a -> System.out.println(a.toString()));
-                this.piece = Optional.of(this.king);
                 return false;
             }
         }
-        this.piece = Optional.empty();
         this.liberty.clear();
         return false;
     }
@@ -163,7 +159,6 @@ public class CheckMateImpl implements CheckMate {
                         temp.setBox(Optional.of(b));
                         b.setPiece(Optional.of(temp));
                         this.liberty.add(b);
-                        this.piece = Optional.of(a);
                         LOGGER.debug("Piece that can help king: " + a.getName() + " in Box: " + b.toString());
                         return true;
                     }
@@ -187,7 +182,6 @@ public class CheckMateImpl implements CheckMate {
                         a.setBox(Optional.of(current));
                         current.setPiece(Optional.of(a));
                         this.liberty.add(b);
-                        this.piece = Optional.of(a);
                         LOGGER.debug("Piece that can help king: " + a.getName() + " in Box: " + b.toString());
                         return true;
                     }
