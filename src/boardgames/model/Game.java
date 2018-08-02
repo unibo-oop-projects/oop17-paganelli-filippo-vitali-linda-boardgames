@@ -29,7 +29,7 @@ public interface Game {
      * @param pieceToMove the piece that has to move
      * @param newPosition the Box where the Piece is moved
      */
-    void updateMove(PieceImpl pieceToMove, Box newPosition);
+    void updateMove(PieceImpl pieceToMove, Optional<Box> newPosition);
 
     /**
      * Inserts the indicated GameView gv as an observer.
