@@ -1,6 +1,8 @@
 package boardgames.model;
 
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Colour;
@@ -10,6 +12,7 @@ public class PlayerImpl implements Player {
     private final List<PieceImpl> playerPieces;
     private final Colour player;
     private final BoardImpl board;
+    private static final Logger LOGGER = LogManager.getLogger(PlayerImpl.class.getName());
 
     public PlayerImpl(final Colour player, final BoardImpl board) {
         this.player = player;
@@ -30,6 +33,8 @@ public class PlayerImpl implements Player {
     public void removePiece(final PieceImpl p) {
         if (this.playerPieces.contains(p)) {
             this.playerPieces.remove(p);      
+        } else {
+            LOGGER.debug(player.toString() + " player not contains " + p.getName());
         }
     }
 
@@ -42,6 +47,8 @@ public class PlayerImpl implements Player {
     public void addPiece(final PieceImpl p) {
         if (p.getColour().equals(player)) {
             this.playerPieces.add(p);
-        }
+        } else {
+            LOGGER.debug(player.toString() + " player can't has a " + p.getColour().toString() + " piece");
+        }      
     }  
 }

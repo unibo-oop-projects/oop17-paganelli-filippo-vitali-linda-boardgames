@@ -6,7 +6,7 @@ import boardgames.model.board.Box;
 
 public class PieceUtils {
 
-    public final static int BOARD_SIZE = 7;
+    public static final int BOARD_SIZE = 7;
     
     public boolean checkRange(final int x, final int y) {
         return (((x >= 0) && (x <= BOARD_SIZE)) && ((y >= 0) && (y <= BOARD_SIZE)));
@@ -35,7 +35,7 @@ public class PieceUtils {
            final Box a = b.getBox(moves.get(i).getX(), moves.get(i).getY()).get();            
            if ((!a.isEmpty()) && (colour == a.getPiece().get().getColour())) {
                   moves.remove(i);
-                  i--;       
+                  i--;
            }
         }
     }

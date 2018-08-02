@@ -11,8 +11,6 @@ import boardgames.model.piece.King;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.AllChessPieces;
 import boardgames.utility.Colour;
-import boardgames.utility.Pair;
-import boardgames.utility.PairImpl;
 import boardgames.view.game.GameView;
 
 public class CheckMateImpl implements CheckMate {
@@ -66,7 +64,7 @@ public class CheckMateImpl implements CheckMate {
                 if (!c.isEmpty()) {
                     // simulazione del re che mangia uno dei possibili pezzi mangiabili
                     temp = c.getPiece().get();         
-                    current = this.king.getBox();
+                    current = this.king.getBox().get();
                     temp.setBox(Optional.empty());
                     current.setPiece(Optional.empty());
                     this.king.setBox(Optional.of(c));
@@ -89,7 +87,7 @@ public class CheckMateImpl implements CheckMate {
                     current.setPiece(Optional.of(this.king));
                 } else {
                     // simulo della mossa del re in un box vuoto
-                    current = this.king.getBox();
+                    current = this.king.getBox().get();
                     current.setPiece(Optional.empty());
                     this.king.setBox(Optional.of(c));
                     c.setPiece(Optional.of(this.king));
@@ -134,14 +132,14 @@ public class CheckMateImpl implements CheckMate {
     public boolean helpCall() {
         final List<Box> allPossibleMoves = new LinkedList<>();
         final List<PieceImpl> myPieces = new LinkedList<>(this.player.getPlayerPieces());
-        final Box kingPos = this.king.getBox();
+        final Box kingPos = this.king.getBox().get();
         List<Box> pieceMoves = new LinkedList<>();
         for (PieceImpl a : myPieces) {
             pieceMoves.clear();
             if (!a.getName().equals(AllChessPieces.King.toString())) {
                 pieceMoves.addAll(a.possibleMoves(board));
             }
-            Box current = a.getBox();
+            Box current = a.getBox().get();
             PieceImpl temp;
             for (Box b : pieceMoves) {
                 if (!b.isEmpty()) {

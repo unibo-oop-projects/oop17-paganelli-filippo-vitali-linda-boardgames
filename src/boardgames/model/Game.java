@@ -22,14 +22,14 @@ public interface Game {
      * @param newPosition the Box where the Piece is moved
      * @return true if piece is moved, otherwise false
      */
-    boolean move(Colour player, PieceImpl pieceToMove, Box newPosition);
+    boolean move(Colour player, PieceImpl pieceToMove, Optional<Box> newPosition);
 
     /**
      * Real move of the piece on the board.
      * @param pieceToMove the piece that has to move
      * @param newPosition the Box where the Piece is moved
      */
-    void updateMove(PieceImpl pieceToMove, Box newPosition);
+    void updateMove(PieceImpl pieceToMove, Optional<Box> newPosition);
 
     /**
      * Inserts the indicated GameView gv as an observer.
