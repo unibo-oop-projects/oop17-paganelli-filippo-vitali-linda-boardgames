@@ -29,7 +29,7 @@ public abstract class BoardViewImpl implements BoardView{
     private static final double PERC_RESIZE_ICON = 0.8;
     private final JPanel gridPanel;
     private final GameFrameFactory factory;
-    private final Map<JButton, Box> buttons;
+    private final Map<JButton, Optional<Box>> buttons;
     private final GameControllerImpl controller;
 
     /*per ora passo un action listener al metodo initBoardGrid, ma valutare di portare i movimenti della
@@ -50,7 +50,7 @@ public abstract class BoardViewImpl implements BoardView{
         
     }
 
-    public Map<JButton, Box> getButtons() {
+    public Map<JButton, Optional<Box>> getButtons() {
         return buttons;
     }
 
@@ -82,7 +82,7 @@ public abstract class BoardViewImpl implements BoardView{
     public void repaintBoard() {
         this.buttons.keySet().stream().filter(j -> j.getBackground().equals(Color.cyan))
                 .peek(j -> j.setBorderPainted(false))
-                .forEach(jb -> this.setBoxesBackground(buttons.get(jb).getX(), buttons.get(jb).getY(), jb));
+                .forEach(jb -> this.setBoxesBackground(buttons.get(jb).get().getX(), buttons.get(jb).get().getY(), jb));
 
     }
 
@@ -92,9 +92,9 @@ public abstract class BoardViewImpl implements BoardView{
     public void arrangeInitPiecesIcon() {
 
        controller.getGamePieces().forEach(gamePiece -> this.buttons.keySet().stream()
-               .filter(bj -> this.buttons.get(bj).getPair().equals(gamePiece.getBox().getPair()))
+               .filter(bj -> this.buttons.get(bj).get().getPair().equals(gamePiece.getBox().getPair()))
                .forEach(bj -> {
-                   this.buttons.get(bj).setPiece(Optional.of(gamePiece));
+                   this.buttons.get(bj).get().setPiece(Optional.of(gamePiece));
 
                    bj.setIcon(this.resizeIcon(gamePiece.getColour().toString(), gamePiece.getName(), PERC_RESIZE_ICON));
 

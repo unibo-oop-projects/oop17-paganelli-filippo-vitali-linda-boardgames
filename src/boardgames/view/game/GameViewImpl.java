@@ -7,6 +7,7 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Toolkit;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 import javax.swing.GroupLayout;
 import javax.swing.ImageIcon;
@@ -177,9 +178,13 @@ public abstract class GameViewImpl implements GameView {
      * @param isEated
      */
     @Override
-    public void drawMove(final Box from, final Box to) {
+    public void drawMove(final Optional<Box> from, final Optional<Box> to) {
+        if(from == null || to == null) {
+            LOGGER.debug("al metodo draw move passati box non esistenti");
+            throw new NoSuchElementException();
+        }
         // System.out.println("drawMoves: " + " From: " + from + " To: " + to);
-        console.append(controller.getPieceToMove().get().getName() + " moves from: " + from.getPair() + " to: " + to.getPair() + NEWLINE);
+        console.append(controller.getPieceToMove().get().getName() + " moves from: " + from.get().getPair() + " to: " + to.get().getPair() + NEWLINE);
 
         boardView.getButtons().keySet().stream()
                 .filter(arrivalButton -> boardView.getButtons().get(arrivalButton).equals(to))
@@ -221,11 +226,11 @@ public abstract class GameViewImpl implements GameView {
      */
     @Override
     public void lightUpPossibleMoves(final JButton jb) {
-        final List<Box> moves = controller.getPossibleMoves(boardView.getButtons().get(jb).getPiece());
+        final List<Box> moves = controller.getPossibleMoves(boardView.getButtons().get(jb).get().getPiece());
         this.boardView.repaintBoard();
         boardView.getButtons().keySet().stream()
                 .filter(button -> moves.stream()
-                        .anyMatch(box -> box.getPair().equals(boardView.getButtons().get(button).getPair())))
+                        .anyMatch(box -> box.getPair().equals(boardView.getButtons().get(button).get().getPair())))
                 .forEach(j -> {
                     j.setBackground(Color.cyan);
                     j.setBorderPainted(true);
@@ -326,7 +331,7 @@ public abstract class GameViewImpl implements GameView {
 
     private void replacePromotedPieceIcon(final Optional<PieceImpl> piece, final String name) {
         boardView.getButtons().keySet().stream()
-                .filter(jb -> boardView.getButtons().get(jb).equals(controller.pieceMovedTo())).findFirst().get()
+                .filter(jb -> boardView.getButtons().get(jb).get().equals(controller.pieceMovedTo())).findFirst().get()
                 .setIcon(boardView.resizeIcon(piece.get().getColour().toString(), name, 0.8));
 
     }

@@ -54,23 +54,23 @@ public class ChessView extends GameViewImpl {
     @Override
     public void setMovement(JButton b) {
         // implementare try catch
-        if (!getBoardView().getButtons().get(b).getPiece().equals(Optional.empty())
+        if (!getBoardView().getButtons().get(b).get().getPiece().equals(Optional.empty())
                 && !GameControllerImpl.getController().getPieceToMove().equals(Optional.empty())
                 && GameControllerImpl.getController().getPossibleMoves(GameControllerImpl.getController().getPieceToMove())
-                        .contains(getBoardView().getButtons().get(b).getPiece().get().getBox())) {
+                        .contains(getBoardView().getButtons().get(b).get().getPiece().get().getBox())) {
 LOGGER.debug(GameControllerImpl.getController().getPieceToMove().get().getColour() + " " + GameControllerImpl.getController().getPieceToMove().get().getName()
-        + " eats " + getBoardView().getButtons().get(b).getPiece().get().getColour() + " "
-        + getBoardView().getButtons().get(b).getPiece().get().getName() + "\n");
+        + " eats " + getBoardView().getButtons().get(b).get().getPiece().get().getColour() + " "
+        + getBoardView().getButtons().get(b).get().getPiece().get().getName() + "\n");
 
 
-GameControllerImpl.getController().movePieceTo(getBoardView().getButtons().get(b));
+GameControllerImpl.getController().movePieceTo(getBoardView().getButtons().get(b).get());
 
-        } else if (!getBoardView().getButtons().get(b).getPiece().equals(Optional.empty())) {
-            GameControllerImpl.getController().setPieceToMove(getBoardView().getButtons().get(b).getPiece());
+        } else if (!getBoardView().getButtons().get(b).get().getPiece().equals(Optional.empty())) {
+            GameControllerImpl.getController().setPieceToMove(getBoardView().getButtons().get(b).get().getPiece());
             this.lightUpPossibleMoves(b);
 
         } else if (!GameControllerImpl.getController().getPieceToMove().equals(Optional.empty())) {
-            GameControllerImpl.getController().movePieceTo(getBoardView().getButtons().get(b));
+            GameControllerImpl.getController().movePieceTo(getBoardView().getButtons().get(b).get());
 
         }
         

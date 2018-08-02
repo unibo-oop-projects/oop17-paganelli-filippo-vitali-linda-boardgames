@@ -7,7 +7,7 @@ import boardgames.utility.Colour;
 import java.util.List;
 import java.util.Optional;
 
-
+import boardgames.model.board.Board;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
@@ -54,7 +54,7 @@ public interface GameController {
      * 
      * @return the game board
      */
-    BoardImpl getGameBoard();
+    Board getGameBoard();
 
     /**
      * Pass to the model the piece that must be "promoted".

@@ -111,18 +111,18 @@ public class ChessLogicTest {
 //        System.out.println("PLAYERPIECES"+game.getPlayer(Colour.White).getPlayerPieces());
         
         //try to move Pawn 
-        assertTrue(game.move(Colour.White ,game.getBoard().getWhitePieces().get(0), b.getBox(0, 3)));
-        game.updateMove(game.getBoard().getWhitePieces().get(0), b.getBox(0, 3));
+        assertTrue(game.move(Colour.White ,game.getBoard().getWhitePieces().get(0), b.getBox(0, 3).get()));
+        game.updateMove(game.getBoard().getWhitePieces().get(0), b.getBox(0, 3).get());
 
         //Pawn possible moves after move
         assertEquals(game.getBoard().getWhitePieces().get(0).possibleMoves(b).get(0).getPair(), new PairImpl<>(0,4));
         
         //Queen can't move
-        assertFalse(game.move(Colour.White ,game.getBoard().getWhitePieces().get(9), b.getBox(3, 1)));
+        assertFalse(game.move(Colour.White ,game.getBoard().getWhitePieces().get(9), b.getBox(3, 1).get()));
         
         //Pawn move
-        assertTrue(game.move(Colour.White ,game.getBoard().getWhitePieces().get(3), b.getBox(3, 3)));
-        game.updateMove(game.getBoard().getWhitePieces().get(3), b.getBox(3, 3));
+        assertTrue(game.move(Colour.White ,game.getBoard().getWhitePieces().get(3), b.getBox(3, 3).get()));
+        game.updateMove(game.getBoard().getWhitePieces().get(3), b.getBox(3, 3).get());
         
         assertEquals(game.getBoard().getWhitePieces().get(3).possibleMoves(b).get(0).getPair(), new PairImpl<>(3,4));
 
@@ -131,8 +131,8 @@ public class ChessLogicTest {
 //        System.out.println(game.getBoard().getWhitePieces().get(9).getPieceType().possibleMoves(b, b.getBox(3, 0), Colour.White));
         
         //Queen can move after Pawn move
-        assertTrue(game.move(Colour.White, game.getBoard().getWhitePieces().get(9), b.getBox(3, 1)));
-        game.updateMove(game.getBoard().getWhitePieces().get(9), b.getBox(3, 1));
+        assertTrue(game.move(Colour.White, game.getBoard().getWhitePieces().get(9), b.getBox(3, 1).get()));
+        game.updateMove(game.getBoard().getWhitePieces().get(9), b.getBox(3, 1).get());
 
         
     }
