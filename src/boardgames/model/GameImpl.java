@@ -7,7 +7,6 @@ import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Colour;
-import boardgames.utility.Pair;
 import boardgames.view.game.GameView;
 
 public abstract class GameImpl implements Game {
@@ -31,15 +30,15 @@ public abstract class GameImpl implements Game {
         return this.board;
     }
     
-    public boolean move(final Colour player, final PieceImpl pieceToMove, final Box newPosition) {
+    public boolean move(final Colour player, final PieceImpl pieceToMove, final Optional<Box> newPosition) {
         final Box currentPosition = pieceToMove.getBox().get();
         this.lastPieceEated.clear();
         //controllo se il giocatore possiede il pezzo passato
         if (this.getPlayer(player).getPlayerPieces().contains(pieceToMove)) {
             //controllo se il pezzo può spostarsi nella nuova posizione indicata
-            if (this.checkMove(newPosition, pieceToMove)) {
+            if (this.checkMove(newPosition.get(), pieceToMove)) {
                 //se è presente un pezzo avversario lo mangia e si sposta
-              if (this.checkEat(newPosition, pieceToMove)) {
+              if (this.checkEat(newPosition.get(), pieceToMove)) {
                     this.notifyEat();
                     //aggiorno il box precedente del pezzo spostato
                     currentPosition.setPiece(Optional.empty());
@@ -63,12 +62,12 @@ public abstract class GameImpl implements Game {
      */
     public abstract boolean checkMove(final Box newPosition, final PieceImpl pieceToMove);
     
-    public void updateMove(final PieceImpl pieceToMove, final Box newPosition) {
-        pieceToMove.setBox(Optional.of(newPosition));
-        board.getBox(newPosition.getX(), newPosition.getY()).get().setPiece(Optional.of(pieceToMove));
+    public void updateMove(final PieceImpl pieceToMove, final Optional<Box> newPosition) {
+        pieceToMove.setBox(newPosition);
+        board.getBox(newPosition.get().getX(), newPosition.get().getY()).get().setPiece(Optional.of(pieceToMove));
         this.lastPieceMoved = Optional.of(pieceToMove);
         this.checkWinner(pieceToMove.getColour());
-        this.checkPromotion(pieceToMove, newPosition);
+        this.checkPromotion(pieceToMove, newPosition.get());
     }
 
     /**
