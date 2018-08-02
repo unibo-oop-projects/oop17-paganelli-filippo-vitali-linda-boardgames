@@ -27,8 +27,8 @@ public class CheckersGame extends GameImpl {
         super();
         this.getBoard().setBoardType(new CheckersBoard());
         this.getBoard().reset();
-        this.whitePlayer = new PlayerImpl(Colour.White, this.getBoard());
-        this.blackPlayer = new PlayerImpl(Colour.Black, this.getBoard());
+        this.setPlayer(Colour.White, new PlayerImpl(Colour.White, this.getBoard()));
+        this.setPlayer(Colour.Black, new PlayerImpl(Colour.Black, this.getBoard()));
     }
 
     /*
@@ -49,16 +49,13 @@ public class CheckersGame extends GameImpl {
     }
 
     public boolean checkWinner(final Colour player) {
-        // final BoardImpl b = new BoardImpl();
-        //
-        // if (player == Colour.Black) {
-        // if (b.getWhitePieces().toString() == null) {
-        // return true;
-        // }
-        // } else {
-        // if (b.getBlackPieces().toString() == null)
-        // return true;
-        // }
+        CheckersPawn piece = new CheckersPawn(null);
+        
+        if(player == Colour.White && piece.checkWin(player) == 12) {
+            return true;
+        } else if(player == Colour.Black && piece.checkWin(player) == 12) {
+            return true;
+        }
         return false;
     }
 
@@ -87,37 +84,49 @@ public class CheckersGame extends GameImpl {
 
     @Override
     public void attach(final GameView gv) {
-        this.observers.add(gv);
+        super.attach(gv);
     }
 
     @Override
     public boolean checkEat(final Box newPosition, final PieceImpl pieceToMove) {
         CheckersPawn piece = (CheckersPawn) pieceToMove.getPieceType().get();
+        Dama piece1 = (Dama) pieceToMove.getPieceType().get();
+        
         if (piece.getPossibleEated().isEmpty()) {
+            return false;
+        } else if (piece1.getPossibleEated().isEmpty()){
             return false;
         } else {
             piece.getPossibleEated().forEach(a -> {
                 this.eat(pieceToMove, a);
             });
+            piece1.getPossibleEated().forEach(b -> {
+                this.eat(pieceToMove, b);
+            });
             return true;
         }
     }
-    
-    public void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
+
+    public void eat(final PieceImpl hungry, final PieceImpl pieceEaten) {
         this.lastPieceEated.add(pieceEaten);
         this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
         if (pieceEaten.getColour().equals(Colour.Black)) {
-            this.board.removeBlackPiece(pieceEaten);
-            this.board.getBox(pieceEaten.getBox().getX(), pieceEaten.getBox().getY()).setPiece(Optional.empty());;
+            this.getBoard().removeBlackPiece(pieceEaten);
         } else {
-            this.board.removeWhitePiece(pieceEaten);
-            this.board.getBox(pieceEaten.getBox().getX(), pieceEaten.getBox().getY()).setPiece(Optional.empty());
+            this.getBoard().removeWhitePiece(pieceEaten);
         }
     }
-    
+
+    public Pair<Optional<PieceImpl>, List<Box>> getMustMoves(final Colour player) {
+        return new PairImpl<Optional<PieceImpl>, List<Box>>(Optional.empty(), Collections.emptyList());
+    }
 
     @Override
-    public Pair<Optional<PieceImpl>, List<Box>> getMustMoves(Colour player) {
-        return new PairImpl<Optional<PieceImpl>, List<Box>>(Optional.empty(), Collections.emptyList());
+    public boolean checkMove(Box newPosition, PieceImpl pieceToMove) {
+        if (pieceToMove.possibleMoves(this.getBoard()).contains(newPosition)) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }
