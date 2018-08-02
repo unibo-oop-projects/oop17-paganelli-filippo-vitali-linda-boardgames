@@ -57,20 +57,20 @@ public class ChessView extends GameViewImpl {
         if (!getBoardView().getButtons().get(b).get().getPiece().equals(Optional.empty())
                 && !GameControllerImpl.getController().getPieceToMove().equals(Optional.empty())
                 && GameControllerImpl.getController().getPossibleMoves(GameControllerImpl.getController().getPieceToMove())
-                        .contains(getBoardView().getButtons().get(b).get().getPiece().get().getBox())) {
+                        .contains(getBoardView().getButtons().get(b).get().getPiece().get().getBox().get())) {
 LOGGER.debug(GameControllerImpl.getController().getPieceToMove().get().getColour() + " " + GameControllerImpl.getController().getPieceToMove().get().getName()
         + " eats " + getBoardView().getButtons().get(b).get().getPiece().get().getColour() + " "
         + getBoardView().getButtons().get(b).get().getPiece().get().getName() + "\n");
 
 
-GameControllerImpl.getController().movePieceTo(getBoardView().getButtons().get(b).get());
+GameControllerImpl.getController().movePieceTo(getBoardView().getButtons().get(b));
 
         } else if (!getBoardView().getButtons().get(b).get().getPiece().equals(Optional.empty())) {
             GameControllerImpl.getController().setPieceToMove(getBoardView().getButtons().get(b).get().getPiece());
             this.lightUpPossibleMoves(b);
 
         } else if (!GameControllerImpl.getController().getPieceToMove().equals(Optional.empty())) {
-            GameControllerImpl.getController().movePieceTo(getBoardView().getButtons().get(b).get());
+            GameControllerImpl.getController().movePieceTo(getBoardView().getButtons().get(b));
 
         }
         

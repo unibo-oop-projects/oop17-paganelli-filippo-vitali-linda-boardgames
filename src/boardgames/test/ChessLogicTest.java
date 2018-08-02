@@ -2,17 +2,13 @@ package boardgames.test;
 
 import org.junit.Test;
 
-import boardgames.controller.GameController;
-import boardgames.controller.GameControllerImpl;
+
 import boardgames.model.ChessGame;
 import boardgames.model.Game;
-import boardgames.model.board.Board;
 import boardgames.model.board.BoardImpl;
-import boardgames.model.board.BoardType;
-import boardgames.model.board.Box;
+
 import boardgames.model.board.ChessBoard;
-import boardgames.model.piece.Knight;
-import boardgames.model.piece.PieceImpl;
+
 import boardgames.utility.Colour;
 import boardgames.utility.PairImpl;
 
@@ -21,12 +17,10 @@ import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import java.util.Arrays;
-import java.util.Collection;
 import java.util.Collections;
-import java.util.List;
 
-import org.junit.Assert;
+
+
 
 
 public class ChessLogicTest {
@@ -111,18 +105,18 @@ public class ChessLogicTest {
 //        System.out.println("PLAYERPIECES"+game.getPlayer(Colour.White).getPlayerPieces());
         
         //try to move Pawn 
-        assertTrue(game.move(Colour.White ,game.getBoard().getWhitePieces().get(0), b.getBox(0, 3).get()));
-        game.updateMove(game.getBoard().getWhitePieces().get(0), b.getBox(0, 3).get());
+        assertTrue(game.move(Colour.White ,game.getBoard().getWhitePieces().get(0), b.getBox(0, 3)));
+        game.updateMove(game.getBoard().getWhitePieces().get(0), b.getBox(0, 3));
 
         //Pawn possible moves after move
         assertEquals(game.getBoard().getWhitePieces().get(0).possibleMoves(b).get(0).getPair(), new PairImpl<>(0,4));
         
         //Queen can't move
-        assertFalse(game.move(Colour.White ,game.getBoard().getWhitePieces().get(9), b.getBox(3, 1).get()));
+        assertFalse(game.move(Colour.White ,game.getBoard().getWhitePieces().get(9), b.getBox(3, 1)));
         
         //Pawn move
-        assertTrue(game.move(Colour.White ,game.getBoard().getWhitePieces().get(3), b.getBox(3, 3).get()));
-        game.updateMove(game.getBoard().getWhitePieces().get(3), b.getBox(3, 3).get());
+        assertTrue(game.move(Colour.White ,game.getBoard().getWhitePieces().get(3), b.getBox(3, 3)));
+        game.updateMove(game.getBoard().getWhitePieces().get(3), b.getBox(3, 3));
         
         assertEquals(game.getBoard().getWhitePieces().get(3).possibleMoves(b).get(0).getPair(), new PairImpl<>(3,4));
 
@@ -131,8 +125,8 @@ public class ChessLogicTest {
 //        System.out.println(game.getBoard().getWhitePieces().get(9).getPieceType().possibleMoves(b, b.getBox(3, 0), Colour.White));
         
         //Queen can move after Pawn move
-        assertTrue(game.move(Colour.White, game.getBoard().getWhitePieces().get(9), b.getBox(3, 1).get()));
-        game.updateMove(game.getBoard().getWhitePieces().get(9), b.getBox(3, 1).get());
+        assertTrue(game.move(Colour.White, game.getBoard().getWhitePieces().get(9), b.getBox(3, 1)));
+        game.updateMove(game.getBoard().getWhitePieces().get(9), b.getBox(3, 1));
 
         
     }

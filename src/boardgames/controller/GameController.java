@@ -47,7 +47,7 @@ public interface GameController {
      * @param b
      *            box where the piece will be moved
      */
-    void movePieceTo(Box b);
+    void movePieceTo(Optional<Box> b);
 
     /**
      * Method that provides the model's board.

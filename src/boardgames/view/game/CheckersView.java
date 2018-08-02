@@ -40,10 +40,10 @@ public class CheckersView extends GameViewImpl{
     public void setMovement(JButton b) {
      // implementare try catch
         
-        if(!getBoardView().getButtons().get(b).getPiece().equals(Optional.empty())) {
-            GameControllerImpl.getController().setPieceToMove(getBoardView().getButtons().get(b).getPiece());
+        if(!getBoardView().getButtons().get(b).get().getPiece().equals(Optional.empty())) {
+            GameControllerImpl.getController().setPieceToMove(getBoardView().getButtons().get(b).get().getPiece());
             this.lightUpPossibleMoves(b);
-        }else if(getBoardView().getButtons().get(b).getPiece().equals(Optional.empty()) 
+        }else if(getBoardView().getButtons().get(b).get().getPiece().equals(Optional.empty()) 
                 && !GameControllerImpl.getController().getPieceToMove().equals(Optional.empty())) {
             GameControllerImpl.getController().movePieceTo(getBoardView().getButtons().get(b));
         } 

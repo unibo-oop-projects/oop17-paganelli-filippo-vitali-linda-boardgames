@@ -150,16 +150,16 @@ public final class GameControllerImpl implements GameController {
     }
 
     @Override
-    public void movePieceTo(final Optional<Box> b) { //anche qui
+    public void movePieceTo(final Optional<Box> b) {
         if (this.isRightTurn()) {
             LOGGER.debug("selectedPiece impostato in precedenza è nel box:" + selectedPiece.get().getBox());
             LOGGER.debug("Posizione passata da view in cui spostare il pezzo: " + b);
 
-            if (model.move(turn, selectedPiece.get(), b)) {//qui dovrebbe prendere optional
+            if (model.move(turn, selectedPiece.get(), b)) {
                 this.changeTurn();
-                this.gView.drawMove(selectedPiece.get().getBox(), b);//anche qui
-                this.model.updateMove(selectedPiece.get(), b);//anche qui
-                this.pieceMoved = b; //questo deve restare dopo aver tolto quella cosa di possiblemoves?
+                this.gView.drawMove(selectedPiece.get().getBox(), b);
+                this.model.updateMove(selectedPiece.get(), b);
+                this.pieceMoved = b.get(); //questo deve restare dopo aver tolto quella cosa di possiblemoves?
                 setPieceToMove(Optional.empty());
 
             }

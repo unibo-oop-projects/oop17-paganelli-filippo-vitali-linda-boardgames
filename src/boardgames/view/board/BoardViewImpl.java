@@ -92,7 +92,7 @@ public abstract class BoardViewImpl implements BoardView{
     public void arrangeInitPiecesIcon() {
 
        controller.getGamePieces().forEach(gamePiece -> this.buttons.keySet().stream()
-               .filter(bj -> this.buttons.get(bj).get().getPair().equals(gamePiece.getBox().getPair()))
+               .filter(bj -> this.buttons.get(bj).get().getPair().equals(gamePiece.getBox().get().getPair()))
                .forEach(bj -> {
                    this.buttons.get(bj).get().setPiece(Optional.of(gamePiece));
 
