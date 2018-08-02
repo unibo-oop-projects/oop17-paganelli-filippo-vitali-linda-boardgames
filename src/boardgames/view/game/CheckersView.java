@@ -13,7 +13,6 @@ import org.apache.logging.log4j.Logger;
 
 import boardgames.controller.GameControllerImpl;
 import boardgames.view.board.BoardView;
-import boardgames.view.board.BoardViewImpl;
 
 public class CheckersView extends GameViewImpl{
     private static final Logger LOGGER = LogManager.getLogger(CheckersView.class.getName());
