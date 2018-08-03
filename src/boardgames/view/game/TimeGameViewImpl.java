@@ -9,7 +9,6 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
 
-import boardgames.controller.GameController;
 import boardgames.controller.GameControllerImpl;
 import boardgames.view.utility.GameFrameFactory;
 import boardgames.view.utility.MainFrameFactory;
@@ -48,14 +47,10 @@ public class TimeGameViewImpl implements TimeGameView{
         return this.stopwatchWhitePanel;
     }
 
-
-
-
     @Override
     public JPanel getBlackPanel() {
         return this.stopwatchBlackPanel;
     }
-
 
     @Override
     public JPanel getPlayPanel() {

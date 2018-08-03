@@ -10,9 +10,7 @@ public interface TimeGameView {
     JPanel getBlackPanel();
     
     JPanel getPlayPanel();
-    /**
-     * Method that shows the winning panel in a timed match that inform which player has won.
-     */
+ 
     void setTimerPanelVisible();
 
 }
