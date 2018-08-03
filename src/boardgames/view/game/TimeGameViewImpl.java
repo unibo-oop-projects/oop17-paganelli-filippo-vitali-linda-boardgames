@@ -14,18 +14,24 @@ import boardgames.view.utility.GameFrameFactory;
 import boardgames.view.utility.MainFrameFactory;
 import boardgames.view.utility.PopUpFactory;
 
-public class TimeGameViewImpl implements TimeGameView{
-    
+/**
+ *Class responsible for creating and updating the components of time-based play mode.
+ *
+ */
+public class TimeGameViewImpl implements TimeGameView {
+
     private static final JTextArea WHITETIMERAREA = MainFrameFactory.createJTextArea(Optional.empty(), false, false);
     private static final JTextArea BLACKTIMERAREA = MainFrameFactory.createJTextArea(Optional.empty(), false, false);
     private static final JTextArea PLAYTIMERAREA = MainFrameFactory.createJTextArea(Optional.empty(), false, false);
     private static final String TIMER = "timer";
 
-
     private final JPanel stopwatchWhitePanel;
     private final JPanel stopwatchBlackPanel;
     private final JPanel playTimePanel;
 
+    /**
+     * Constructor of the class that create the "time view" components like panels and labels.
+     */
     public TimeGameViewImpl() {
         final GameFrameFactory mainFactory = new MainFrameFactory();
 
@@ -41,37 +47,33 @@ public class TimeGameViewImpl implements TimeGameView{
         this.stopwatchBlackPanel.add(BLACKTIMERAREA);
         this.playTimePanel.add(PLAYTIMERAREA);
     }
-    
+
     @Override
-    public JPanel getWhitePanel() {
+    public final JPanel getWhitePanel() {
         return this.stopwatchWhitePanel;
     }
 
     @Override
-    public JPanel getBlackPanel() {
+    public final JPanel getBlackPanel() {
         return this.stopwatchBlackPanel;
     }
 
     @Override
-    public JPanel getPlayPanel() {
+    public final JPanel getPlayPanel() {
         return this.playTimePanel;
     }
-    
+
     @Override
-    public void setTimerPanelVisible() {
+    public final void setTimerPanelVisible() {
         this.stopwatchWhitePanel.setVisible(true);
         this.stopwatchBlackPanel.setVisible(true);
         this.playTimePanel.setVisible(false);
-//        this.console.append("This is a timed match," + "\n"
-//                + "win by checkmate or by eating more pieces then your opponent before the time is up !" + "\n");
+
     }
 
-
     /**
-     * This method updates the view of the Stopwatch, using the information taken
-     * from the model. It has been made static to become thread-safe.
-     * 
-     * @param timer
+     * This method shows the flow of white player stopwatch.
+     * @param timer string that contains time
      */
     public static void updateWhiteTimer(final String timer) {
         WHITETIMERAREA.setText(timer);
@@ -79,21 +81,24 @@ public class TimeGameViewImpl implements TimeGameView{
     }
 
     /**
-     * @param timer
+     * This method shows the flow of black player stopwatch.
+     * @param timer string that contains time
      */
     public static void updateBlackTimer(final String timer) {
         BLACKTIMERAREA.setText(timer);
     }
-    
+
     /**
-     * @param timer
+     * This method shows the flow of play timer.
+     * @param timer string that contains time
      */
     public static void updatePlayTime(final String timer) {
         PLAYTIMERAREA.setText(timer);
     }
-    
+
     /**
-     * Method that shows the winning panel in a timed match that inform which player has won.
+     * Method that shows the winning panel in a timed match that inform which player
+     * has won.
      */
     public static void timedVictoryPanel() {
         String winner = null;
@@ -104,7 +109,8 @@ public class TimeGameViewImpl implements TimeGameView{
         final GridBagConstraints gbc = popFactory.createGridBagConstraints();
 
         winner = GameControllerImpl.getController().getTimedWinner().equals(Optional.empty()) ? "Parity"
-                : GameControllerImpl.getController().getTimedWinner().get().toString() + " is the player with more pieces";
+                : GameControllerImpl.getController().getTimedWinner().get().toString()
+                        + " is the player with more pieces";
 
         panel.add(popFactory.createJLabel(Optional.of(winner)), gbc);
         gbc.gridy++;
@@ -112,11 +118,7 @@ public class TimeGameViewImpl implements TimeGameView{
         frame.add(panel);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
-        
+
     }
-
-
-
-
 
 }

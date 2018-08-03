@@ -10,9 +10,6 @@ import java.text.SimpleDateFormat;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
-
-
-import boardgames.view.game.GameViewImpl;
 import boardgames.view.game.TimeGameViewImpl;
 
 /**

@@ -75,8 +75,9 @@ public abstract class GameViewImpl implements GameView {
     // private final ActionListener al;
 
     /**
-     * @param c 
-     * @param bv 
+     * @param c
+     * @param bv
+     * @param timed
      */
     public GameViewImpl(final GameControllerImpl c, final BoardView bv, final boolean timed) {
         this.controller = c;
@@ -93,8 +94,10 @@ public abstract class GameViewImpl implements GameView {
         this.centralPanel = mainFactory.cratePanel(Optional.empty(), new FlowLayout(), true); /// NULLL
         this.centralPanelLayout = mainFactory.createGroupLayout(centralPanel);
         this.centralPanel.setLayout(centralPanelLayout);
-        if(timed) {
+        if (timed) {
             timeGameView.setTimerPanelVisible();
+            this.console.append("This is a timed match, win by checkmate or by eating more pieces then your opponent, "
+                    + NEWLINE + "before the time is up !" + NEWLINE);
         }
 
     }

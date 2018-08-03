@@ -122,7 +122,7 @@ public class CheckersGame extends GameImpl {
         
         if(piece.getPossibleEated().isEmpty() && piece.getPossibleEatedLeft().isEmpty()) {
             return false;
-        } 
+        } else {
         if(!piece.getPossibleEated().isEmpty()) {
             piece.getPossibleEated().forEach(a ->{
                 this.eat(pieceToMove, a);
@@ -136,6 +136,8 @@ public class CheckersGame extends GameImpl {
             return true;
         }
         return false;
+    }
+        
     }
 
     private boolean checkEatDama(final Box newPosition, final PieceImpl pieceToMove) {

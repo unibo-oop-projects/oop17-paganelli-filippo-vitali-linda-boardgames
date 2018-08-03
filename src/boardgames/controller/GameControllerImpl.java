@@ -26,8 +26,7 @@ import boardgames.view.board.ChessBoardView;
 import boardgames.view.game.CheckersView;
 import boardgames.view.game.ChessView;
 import boardgames.view.game.GameView;
-import boardgames.view.game.TimeGameView;
-import boardgames.view.game.TimeGameViewImpl;
+
 
 
 /**
@@ -121,7 +120,6 @@ public final class GameControllerImpl implements GameController {
     public List<Box> getPossibleMoves(final Optional<PieceImpl> p) {
         if (this.isRightTurn()) {
                 return p.get().possibleMoves(model.getBoard());
-         
         } else {
             return Collections.emptyList();
         }
