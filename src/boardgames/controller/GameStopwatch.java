@@ -13,7 +13,7 @@ import java.util.concurrent.TimeUnit;
 
 
 import boardgames.view.game.GameViewImpl;
-import boardgames.view.game.TimedGameViewImpl;
+import boardgames.view.game.TimeGameViewImpl;
 
 /**
  * Class that implements the stopwatches for 2 players. It used to determinate
@@ -44,11 +44,11 @@ public final class GameStopwatch {
             if (isTimeFinished(wStopwatch)) {
                 LOGGER.trace("White timer is finished");
                 timerW.stop();
-                TimedGameViewImpl.timedVictoryPanel();
+                TimeGameViewImpl.timedVictoryPanel();
             }
 
             final DateFormat timeFormat = new SimpleDateFormat(DATAPATTERN, Locale.ITALIAN);
-            GameViewImpl.updateWhiteTimer(timeFormat.format(wStopwatch.getTime()));
+            TimeGameViewImpl.updateWhiteTimer(timeFormat.format(wStopwatch.getTime()));
         });
 
         timerW.setInitialDelay(0);
@@ -67,10 +67,10 @@ public final class GameStopwatch {
             if (isTimeFinished(bStopwatch)) {
                 LOGGER.trace("Black timer is finished");
                 timerB.stop();
-                TimedGameViewImpl.timedVictoryPanel();
+                TimeGameViewImpl.timedVictoryPanel();
             }
             final DateFormat timeFormat = new SimpleDateFormat(DATAPATTERN, Locale.ITALIAN);
-            GameViewImpl.updateBlackTimer(timeFormat.format(bStopwatch.getTime()));
+            TimeGameViewImpl.updateBlackTimer(timeFormat.format(bStopwatch.getTime()));
         });
         timerB.setInitialDelay(0);
         timerB.start();
@@ -85,7 +85,7 @@ public final class GameStopwatch {
         playTime = StopWatch.createStarted();
         timerP = new Timer(1000, e -> {
             final DateFormat timeFormat = new SimpleDateFormat(DATAPATTERN, Locale.ITALIAN);
-            GameViewImpl.updatePlayTime(timeFormat.format(playTime.getTime()));
+            TimeGameViewImpl.updatePlayTime(timeFormat.format(playTime.getTime()));
         });
 
         timerP.setInitialDelay(0);

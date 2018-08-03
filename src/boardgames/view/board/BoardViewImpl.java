@@ -20,8 +20,11 @@ import boardgames.model.board.Box;
 import boardgames.view.utility.GameFrameFactory;
 import boardgames.view.utility.MainFrameFactory;
 
-public abstract class BoardViewImpl implements BoardView{
-
+/**
+ * Class that provides methods to initialize and draw the game board.
+ *
+ */
+public abstract class BoardViewImpl implements BoardView {
 
     private static final Integer RGB1 = 11435303;
     private static final Integer RGB2 = 13483421;
@@ -32,81 +35,83 @@ public abstract class BoardViewImpl implements BoardView{
     private final Map<JButton, Optional<Box>> buttons;
     private final GameControllerImpl controller;
 
-    /*per ora passo un action listener al metodo initBoardGrid, ma valutare di portare i movimenti della
-     * scacchiera in questa classe invece che in gameView facendo i modo che si occupi di grafica 
-     * e dei vari popup).
-     * portando di qua le cose non c'è bisogno di passare l'action listener di qua ma posso implementarlo
-     * semplicemente come è ora: jb.addActionListener(e -> this.setMovement((JButton) e.getSource()));*/
+    /*
+     * per ora passo un action listener al metodo initBoardGrid, ma valutare di
+     * portare i movimenti della scacchiera in questa classe invece che in gameView
+     * sfacendo i modo che si occupi di grafica e dei vari popup). portando di qua
+     * le cose non c'è bisogno di passare l'action listener di qua ma posso
+     * implementarlo semplicemente come è ora: jb.addActionListener(e ->
+     * this.setMovement((JButton) e.getSource()));
+     */
 
     /**
-     * Constructor of the class, that initializes class principal components.
-     * @param controller of entire application
+     * Constructor of the class, that creates the frame of board.
+     * 
+     * @param controller
+     *            of entire application
      */
     public BoardViewImpl(final GameControllerImpl controller) {
         this.factory = new MainFrameFactory();
         this.gridPanel = factory.cratePanel(Optional.empty(), new GridLayout(NUM_BUTTONS, NUM_BUTTONS), true);
         this.buttons = new HashMap<>();
         this.controller = controller;
-        
+
     }
 
-    public Map<JButton, Optional<Box>> getButtons() {
+    @Override
+    public final Map<JButton, Optional<Box>> getButtons() {
         return buttons;
     }
 
-    public JPanel getGridPanel() {
+    @Override
+    public final JPanel getGridPanel() {
         return gridPanel;
     }
 
-    /**
-     * This methods sets the JButtons in the grid (with their colors) and the axis,
-     * used to define the coordinates for each button.
-     * 
-     * @param myPanel 
-     * @param numButtons 
-     * @param al 
-     */
-    public void initBoardGrid(final ActionListener al) { 
+    @Override
+    public final void initBoardGrid(final ActionListener al) {
         IntStream.range(0, NUM_BUTTONS).boxed().sorted(Comparator.reverseOrder())
-        .forEach(i -> IntStream.range(0, NUM_BUTTONS).forEach(j -> {
-            final JButton jb = factory.createButton(Optional.of(al), Optional.empty());
-            this.setBoxesBackground(j, i, jb);
-            this.buttons.put(jb, this.controller.getGameBoard().getBox(j, i));
-            jb.setBorderPainted(false);
-            this.gridPanel.add(jb);
-        }));
+                .forEach(i -> IntStream.range(0, NUM_BUTTONS).forEach(j -> {
+                    final JButton jb = factory.createButton(Optional.of(al), Optional.empty());
+                    this.setBoxesBackground(j, i, jb);
+                    this.buttons.put(jb, this.controller.getGameBoard().getBox(j, i));
+                    jb.setBorderPainted(false);
+                    this.gridPanel.add(jb);
+                }));
     }
-    /**
-     * Method that repaint the board's color after every move.
-     */
-    public void repaintBoard() {
+
+    @Override
+    public final void repaintBoard() {
         this.buttons.keySet().stream().filter(j -> j.getBackground().equals(Color.cyan))
                 .peek(j -> j.setBorderPainted(false))
                 .forEach(jb -> this.setBoxesBackground(buttons.get(jb).get().getX(), buttons.get(jb).get().getY(), jb));
 
     }
 
-    /**
-     * Place the images corresponding to the pieces on the board.
-     */
-    public void arrangeInitPiecesIcon() {
+    @Override
+    public final void arrangeInitPiecesIcon() {
 
-       controller.getGamePieces().forEach(gamePiece -> this.buttons.keySet().stream()
-               .filter(bj -> this.buttons.get(bj).get().getPair().equals(gamePiece.getBox().get().getPair()))
-               .forEach(bj -> {
-                   this.buttons.get(bj).get().setPiece(Optional.of(gamePiece));
+        controller.getGamePieces()
+                .forEach(gamePiece -> this.buttons.keySet().stream()
+                        .filter(bj -> this.buttons.get(bj).get().getPair().equals(gamePiece.getBox().get().getPair()))
+                        .forEach(bj -> {
+                            this.buttons.get(bj).get().setPiece(Optional.of(gamePiece));
 
-                   bj.setIcon(this.resizeIcon(gamePiece.getColour().toString(), gamePiece.getName(), PERC_RESIZE_ICON));
+                            bj.setIcon(this.resizeIcon(gamePiece.getColour().toString(), gamePiece.getName(),
+                                    PERC_RESIZE_ICON));
 
-               }));
+                        }));
     }
 
     /**
      * Set the colors of the board that are inverse for checkers and chess.
      * 
-     * @param i  first coordinate
-     * @param j  second coordinate
-     * @param jb button to color
+     * @param i
+     *            first coordinate
+     * @param j
+     *            second coordinate
+     * @param jb
+     *            button to color
      */
     private void setBoxesBackground(final int i, final int j, final JButton jb) {
         if ((j % 2 == 0 && i % 2 == 0) || (j % 2 != 0 && i % 2 != 0)) {
@@ -116,15 +121,11 @@ public abstract class BoardViewImpl implements BoardView{
         }
     }
 
-    /**
-     * method that shrinks (or enlarges) the icon of the board's pieces, according to buttons dimension
-     * @param color of piece  to take the picture of
-     * @param name of piece  to take the picture of
-     * @param perc rate of picture resizing
-     * @return new ImageIcon resized
-     */
-    public ImageIcon resizeIcon(final String color, final String name, final double perc) {
-        final ImageIcon ia = new ImageIcon(BoardViewImpl.class.getResource("/images/" + color + name + this.nameIconExtension()));
+
+    @Override
+    public final ImageIcon resizeIcon(final String color, final String name, final double perc) {
+        final ImageIcon ia = new ImageIcon(
+                BoardViewImpl.class.getResource("/images/" + color + name + this.nameIconExtension()));
         final JButton bj = buttons.keySet().stream().findFirst().get();
         final Image resizableImage = ia.getImage();
         final ImageIcon im = new ImageIcon(resizableImage.getScaledInstance((int) (bj.getSize().getWidth() * perc),
@@ -134,24 +135,22 @@ public abstract class BoardViewImpl implements BoardView{
     }
 
     /**
-     * @return the string piece of the icon name that specifies the name and its extension
+     * @return the string piece of the icon name that specifies the name and its
+     *         extension
      */
-    abstract String nameIconExtension();
-
+    protected abstract String nameIconExtension();
 
     /**
-     * @return the first color that will be put as a background on the button,
-     * since the checkersboard and chessboard colors are reversed
+     * @return the first color that will be put as a background on the button, since
+     *         the checkersboard and chessboard colors are reversed
      */
-    abstract Color getFirstBoxColor();
-
+    protected abstract Color getFirstBoxColor();
 
     /**
      * @return the second color that will be put as a background on the button,
-     * since the checkerboard and chessboard colors are reversed
+     *         since the checkerboard and chessboard colors are reversed
      */
-    abstract Color getSecondBoxColor();
-
+    protected abstract Color getSecondBoxColor();
 
     /**
      * @return darker color of the board's box

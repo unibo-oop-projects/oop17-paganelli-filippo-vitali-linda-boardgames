@@ -16,18 +16,18 @@ import boardgames.model.ChessGame;
 
 import boardgames.model.GameImpl;
 import boardgames.model.board.Board;
-import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
 import boardgames.view.board.BoardView;
-import boardgames.view.board.BoardViewImpl;
 import boardgames.view.board.CheckersBoardView;
 import boardgames.view.board.ChessBoardView;
 import boardgames.view.game.CheckersView;
 import boardgames.view.game.ChessView;
 import boardgames.view.game.GameView;
+import boardgames.view.game.TimeGameView;
+import boardgames.view.game.TimeGameViewImpl;
 
 
 /**
@@ -79,11 +79,11 @@ public final class GameControllerImpl implements GameController {
         if (gameType.equals(BoardGame.CHESS)) {
             this.model = new ChessGame();
             this.boardView = new ChessBoardView(this);
-            this.gView = new ChessView(this, this.boardView);
+            this.gView = new ChessView(this, this.boardView, isTimed);
         } else {
             this.model = new CheckersGame();
             this.boardView = new CheckersBoardView(this);
-            this.gView = new CheckersView(this, this.boardView);
+            this.gView = new CheckersView(this, this.boardView, isTimed);
         }
 
         this.modelBoard = model.getBoard();
@@ -95,7 +95,6 @@ public final class GameControllerImpl implements GameController {
 
         if (isTimed) {
             LOGGER.trace("Timed match");
-            this.gView.setTimerPanelVisible();
             timer.wStart();
             this.ctw = new CheckTimedWinnerImpl(this.model);
         } else {
