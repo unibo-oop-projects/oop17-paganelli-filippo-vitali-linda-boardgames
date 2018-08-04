@@ -2,36 +2,37 @@ package boardgames.view.board;
 
 import java.awt.Color;
 
-import java.net.URL;
-
-import java.util.Map;
-import javax.swing.JButton;
 
 import boardgames.controller.GameControllerImpl;
 
-import boardgames.model.board.Box;
+/**
+ * This class is used for Chess board's settings.
+ *
+ */
+public class ChessBoardView extends BoardViewImpl {
 
-public class ChessBoardView extends BoardViewImpl{
 
-
-    public ChessBoardView(GameControllerImpl ctr) {
+    /**
+     * @param ctr controller of the entire project
+     */
+    public ChessBoardView(final GameControllerImpl ctr) {
         super(ctr);
     }
 
 
     @Override
-    Color getFirstBoxColor() {
+    protected final Color getFirstBoxColor() {
         return new Color(BoardViewImpl.getRgb1());
 
     }
     @Override
-    Color getSecondBoxColor() {
+    protected final Color getSecondBoxColor() {
         return new Color(BoardViewImpl.getRgb2());
 
     }
 
     @Override
-    final String nameIconExtension() {
+    protected final String nameIconExtension() {
         return "(Chess).png";
     }
 

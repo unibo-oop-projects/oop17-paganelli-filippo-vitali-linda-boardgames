@@ -26,10 +26,8 @@ import boardgames.controller.GameControllerImpl;
 import boardgames.controller.GameStopwatch;
 import boardgames.model.board.Box;
 import boardgames.model.piece.PieceImpl;
-import boardgames.utility.BoardGame;
 import boardgames.utility.Colour;
 import boardgames.view.board.BoardView;
-import boardgames.view.board.BoardViewImpl;
 import boardgames.view.utility.GameFrameFactory;
 import boardgames.view.utility.MainFrameFactory;
 import boardgames.view.utility.PopUpFactory;
@@ -54,16 +52,11 @@ public abstract class GameViewImpl implements GameView {
     private static final String EXIT_BUTTON = "Exit";
     private static final String GRAVEYARD_P1 = "White Graveyard";
     private static final String GRAVEYARD_P2 = "Black Graveyard";
-    private static final String TIMER = "timer";
 
     private static final String STARTGAME_STATEMENT1 = "Welcome to BoardGames! A new match begins, ready?"
             + " White player moves first";
 
-    private static final JTextArea WHITETIMERAREA = MainFrameFactory.createJTextArea(Optional.empty(), false, false);
-    private static final JTextArea BLACKTIMERAREA = MainFrameFactory.createJTextArea(Optional.empty(), false, false);
-    private static final JTextArea PLAYTIMERAREA = MainFrameFactory.createJTextArea(Optional.empty(), false, false);
-
-    private final JFrame myFrame;
+      private final JFrame myFrame;
     private final JPanel graveyardBlack;
     private final JPanel graveyardWhite;
     private final JTextArea console;
@@ -71,51 +64,43 @@ public abstract class GameViewImpl implements GameView {
     private final JPanel centralPanel;
     private final GroupLayout centralPanelLayout;
 
-    private final JPanel stopwatchWhitePanel;
-    private final JPanel stopwatchBlackPanel;
-    private final JPanel playTimePanel;
+
 
     private final GameControllerImpl controller;
     private final BoardView boardView;
+    private final TimeGameView timeGameView;
     private final GameFrameFactory popFactory;
     private static final Logger LOGGER = LogManager.getLogger(GameViewImpl.class.getName());
 
     // private final ActionListener al;
 
     /**
-     * @param c 
-     * @param bv 
+     * @param c
+     * @param bv
+     * @param timed
      */
-    public GameViewImpl(final GameControllerImpl c, final BoardView bv) {
+    public GameViewImpl(final GameControllerImpl c, final BoardView bv, final boolean timed) {
         this.controller = c;
         this.boardView = bv;
         this.popFactory = new PopUpFactory();
+        this.timeGameView = new TimeGameViewImpl();
         final GameFrameFactory mainFactory = new MainFrameFactory();
-        
+
         this.myFrame = mainFactory.createFrame(Optional.of(TITLE));
         this.graveyardBlack = mainFactory.cratePanel(Optional.of(GRAVEYARD_P2), new FlowLayout(), true);
         this.graveyardWhite = mainFactory.cratePanel(Optional.of(GRAVEYARD_P1), new FlowLayout(), true);
         this.console = MainFrameFactory.createJTextArea(Optional.of(STARTGAME_STATEMENT1), true, false);
         this.consoleContainer = mainFactory.createJScrollPane(console, new ScrollPaneLayout());
-        this.centralPanel = mainFactory.cratePanel(Optional.empty(), null, true); /// NULLL
+        this.centralPanel = mainFactory.cratePanel(Optional.empty(), new FlowLayout(), true); /// NULLL
         this.centralPanelLayout = mainFactory.createGroupLayout(centralPanel);
         this.centralPanel.setLayout(centralPanelLayout);
-
-
-        this.stopwatchWhitePanel = mainFactory.cratePanel(Optional.empty(), new FlowLayout(), false);
-        this.stopwatchBlackPanel = mainFactory.cratePanel(Optional.empty(), new FlowLayout(), false);
-        this.playTimePanel = mainFactory.cratePanel(Optional.empty(), new FlowLayout(), true);
-
-        stopwatchWhitePanel.add(mainFactory.createJLabel(Optional.of("White " + TIMER + ": ")));
-        stopwatchBlackPanel.add(mainFactory.createJLabel(Optional.of("Black " + TIMER + ": ")));
-        playTimePanel.add(mainFactory.createJLabel(Optional.of("Play time: ")));
-
-        stopwatchWhitePanel.add(WHITETIMERAREA);
-        stopwatchBlackPanel.add(BLACKTIMERAREA);
-        playTimePanel.add(PLAYTIMERAREA);
+        if (timed) {
+            timeGameView.setTimerPanelVisible();
+            this.console.append("This is a timed match, win by checkmate or by eating more pieces then your opponent, "
+                    + NEWLINE + "before the time is up !" + NEWLINE);
+        }
 
     }
-
 
     @Override
     public final void drawGraphics() {
@@ -132,8 +117,8 @@ public abstract class GameViewImpl implements GameView {
         centralPanelLayout.setHorizontalGroup(centralPanelLayout.createSequentialGroup()
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
                         .addComponent(graveyardWhite, 0, GRAVEYARD_PREF_SIZE, Short.MAX_VALUE)
-                        .addComponent(playTimePanel)
-                        .addComponent(stopwatchWhitePanel, 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE))
+                        .addComponent(timeGameView.getPlayPanel(), 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
+                        .addComponent(timeGameView.getWhitePanel(), 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE))
 
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addComponent(boardView.getGridPanel(), 0, (int) BOARD_SIZE, Short.MAX_VALUE)
@@ -141,7 +126,7 @@ public abstract class GameViewImpl implements GameView {
                 .addGroup(centralPanelLayout.createSequentialGroup())
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addComponent(graveyardBlack, 0, GRAVEYARD_PREF_SIZE, Short.MAX_VALUE)
-                        .addComponent(stopwatchBlackPanel, 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
+                        .addComponent(timeGameView.getBlackPanel(), 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
                                )
 
         );
@@ -158,9 +143,9 @@ public abstract class GameViewImpl implements GameView {
                                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
                                         .addComponent(consoleContainer, 0, CONSOLE_PREF_SIZE, Short.MAX_VALUE))
                                 )
-                        .addComponent(playTimePanel)
-                        .addComponent(stopwatchWhitePanel, 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
-                        .addComponent(stopwatchBlackPanel, 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
+                        .addComponent(timeGameView.getPlayPanel(), 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
+                        .addComponent(timeGameView.getWhitePanel(), 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
+                        .addComponent(timeGameView.getBlackPanel(), 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
         ));
 
         this.myFrame.add(centralPanel, BorderLayout.CENTER);
@@ -172,14 +157,11 @@ public abstract class GameViewImpl implements GameView {
 
     }
 
-    /**
-     * @param from
-     * @param to
-     * @param isEated
-     */
+
+
     @Override
-    public void drawMove(final Optional<Box> from, final Optional<Box> to) {
-        if(from == null || to == null) {
+    public final void drawMove(final Optional<Box> from, final Optional<Box> to) {
+        if (from == null || to == null) {
             LOGGER.debug("al metodo draw move passati box non esistenti");
             throw new NoSuchElementException();
         }
@@ -191,8 +173,8 @@ public abstract class GameViewImpl implements GameView {
                 .forEach(arrivalButton -> boardView.getButtons().keySet().stream()
                         .filter(startButton -> boardView.getButtons().get(startButton).equals(from))
                         .forEach(startButton -> {
-                            this.setIconAfterMove(arrivalButton,startButton);
-                        }));
+                            this.setIconAfterMove(arrivalButton, startButton); 
+                        })); 
 
 
 
@@ -201,22 +183,36 @@ public abstract class GameViewImpl implements GameView {
         console.append("is now " + controller.getTurn() + " turn" + NEWLINE);
     }
 
-    /**
-     * 
-     */
-    
-    protected abstract void setIconAfterMove(final JButton arrival, final JButton start);
-    
-    protected abstract void setMovement(final JButton b);
 
+    /**
+     * Method that draw pieces movement.
+     * @param arrival
+     * @param start
+     */
+    protected abstract void setIconAfterMove(JButton arrival, JButton start);
+    
+    /**
+     * @param b
+     */
+    protected abstract void setMovement(JButton b);
+
+    /**
+     * @return
+     */
     protected JTextArea getConsole() {
         return console;
     }
 
+    /**
+     * @return
+     */
     protected BoardView getBoardView() {
         return boardView;
     }
 
+    /**
+     * @return
+     */
     protected GameFrameFactory getPopFactory() {
         return popFactory;
     }
@@ -237,30 +233,7 @@ public abstract class GameViewImpl implements GameView {
                 });
     }
 
-    /**
-     * This method updates the view of the Stopwatch, using the information taken
-     * from the model. It has been made static to become thread-safe.
-     * 
-     * @param timer
-     */
-    public static void updateWhiteTimer(final String timer) {
-        WHITETIMERAREA.setText(timer);
-
-    }
-
-    /**
-     * @param timer
-     */
-    public static void updateBlackTimer(final String timer) {
-        BLACKTIMERAREA.setText(timer);
-    }
-    
-    /**
-     * @param timer
-     */
-    public static void updatePlayTime(final String timer) {
-        PLAYTIMERAREA.setText(timer);
-    }
+ 
 
     @Override
     public void sendPieceToGraveyard() {
@@ -288,11 +261,11 @@ public abstract class GameViewImpl implements GameView {
     }
     
     @Override
-    public void updateCheckStatus() {
+    public void updatePieceStatus() {
         this.popUpImplementation();
     }
     
-    abstract void popUpImplementation();
+    protected abstract void popUpImplementation();
 
     @Override
     public void updateWinStatus() {
@@ -337,12 +310,5 @@ public abstract class GameViewImpl implements GameView {
     }
 
 
-    @Override
-    public void setTimerPanelVisible() {
-        this.stopwatchWhitePanel.setVisible(true);
-        this.stopwatchBlackPanel.setVisible(true);
-        this.playTimePanel.setVisible(false);
-        this.console.append("This is a timed match," + NEWLINE
-                + "win by checkmate or by eating more pieces then your opponent before the time is up !" + NEWLINE);
-    }
+
 }

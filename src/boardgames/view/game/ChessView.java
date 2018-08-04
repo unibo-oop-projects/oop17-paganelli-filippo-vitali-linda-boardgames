@@ -14,56 +14,73 @@ import org.apache.logging.log4j.Logger;
 import boardgames.controller.GameControllerImpl;
 import boardgames.view.board.BoardView;
 
-
+/**
+ * Class that manage the view "action" for Chess game like create promotion
+ * panel, set movement and positioning icon on GUI.
+ *
+ */
 public class ChessView extends GameViewImpl {
     private static final Logger LOGGER = LogManager.getLogger(ChessView.class.getName());
 
-    public ChessView(GameControllerImpl c, BoardView bv) {
-        super(c, bv);
+    /**
+     * @param c
+     *            controller of entire game
+     * @param bv
+     *            chess board view
+     */
+    public ChessView(final GameControllerImpl c, final BoardView bv, final boolean timed) {
+        super(c, bv, timed);
     }
-    
-    
+
     @Override
-    public void popUpImplementation() {
+    protected final void popUpImplementation() {
         final JFrame frame = getPopFactory().createFrame(Optional.of("King under check"));
         final JPanel panel = getPopFactory().cratePanel(
-                Optional.of(GameControllerImpl.getController().getTurn() + " king " + "is under check"), new GridBagLayout(),true);
+                Optional.of(GameControllerImpl.getController().getTurn() + " king " + "is under check"),
+                new GridBagLayout(), true);
         panel.add(getPopFactory().createButton(Optional.of(e -> frame.dispose()), Optional.of("Ok")));
         frame.add(panel);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
-   
+
     }
 
     @Override
-    public JPanel promotionPanel(final JFrame frame) {
-        final JPanel panel = getPopFactory().cratePanel(Optional.of("Please select the piece to replace with"), new GridBagLayout(),true);
+    public final JPanel promotionPanel(final JFrame frame) {
+        final JPanel panel = getPopFactory().cratePanel(Optional.of("Please select the piece to replace with"),
+                new GridBagLayout(), true);
         final GridBagConstraints gbc = getPopFactory().createGridBagConstraints();
-        panel.add(getPopFactory().createButton(Optional.of(e -> this.replaceAction(frame, "Queen")), Optional.of("Queen")), gbc);
+        panel.add(getPopFactory().createButton(Optional.of(e -> this.replaceAction(frame, "Queen")),
+                Optional.of("Queen")), gbc);
         gbc.gridy++;
-        panel.add(getPopFactory().createButton(Optional.of(e -> this.replaceAction(frame, "Rook")), Optional.of("Rook")), gbc);
+        panel.add(
+                getPopFactory().createButton(Optional.of(e -> this.replaceAction(frame, "Rook")), Optional.of("Rook")),
+                gbc);
         gbc.gridy++;
-        panel.add(getPopFactory().createButton(Optional.of(e -> this.replaceAction(frame, "Bishop")), Optional.of("Bishop")), gbc);
+        panel.add(getPopFactory().createButton(Optional.of(e -> this.replaceAction(frame, "Bishop")),
+                Optional.of("Bishop")), gbc);
         gbc.gridy++;
-        panel.add(getPopFactory().createButton(Optional.of(e -> this.replaceAction(frame, "Knight")), Optional.of("Knight")), gbc);
+        panel.add(getPopFactory().createButton(Optional.of(e -> this.replaceAction(frame, "Knight")),
+                Optional.of("Knight")), gbc);
         return panel;
 
     }
 
-
     @Override
-    public void setMovement(JButton b) {
+    public final void setMovement(final JButton b) {
         // implementare try catch
         if (!getBoardView().getButtons().get(b).get().getPiece().equals(Optional.empty())
                 && !GameControllerImpl.getController().getPieceToMove().equals(Optional.empty())
-                && GameControllerImpl.getController().getPossibleMoves(GameControllerImpl.getController().getPieceToMove())
+                && GameControllerImpl.getController()
+                        .getPossibleMoves(GameControllerImpl.getController().getPieceToMove())
                         .contains(getBoardView().getButtons().get(b).get().getPiece().get().getBox().get())) {
-LOGGER.debug(GameControllerImpl.getController().getPieceToMove().get().getColour() + " " + GameControllerImpl.getController().getPieceToMove().get().getName()
-        + " eats " + getBoardView().getButtons().get(b).get().getPiece().get().getColour() + " "
-        + getBoardView().getButtons().get(b).get().getPiece().get().getName() + "\n");
 
+            LOGGER.debug(GameControllerImpl.getController().getPieceToMove().get().getColour() + " "
+                    + GameControllerImpl.getController().getPieceToMove().get().getName() + " eats "
+                    + getBoardView().getButtons().get(b).get().getPiece().get().getColour() + " "
+                    + getBoardView().getButtons().get(b).get().getPiece().get().getName() + "\n");
 
-GameControllerImpl.getController().movePieceTo(getBoardView().getButtons().get(b));
+            GameControllerImpl.getController().movePieceTo(getBoardView().getButtons().get(b));
 
         } else if (!getBoardView().getButtons().get(b).get().getPiece().equals(Optional.empty())) {
             GameControllerImpl.getController().setPieceToMove(getBoardView().getButtons().get(b).get().getPiece());
@@ -73,15 +90,14 @@ GameControllerImpl.getController().movePieceTo(getBoardView().getButtons().get(b
             GameControllerImpl.getController().movePieceTo(getBoardView().getButtons().get(b));
 
         }
-        
+
     }
 
-
     @Override
-    public void setIconAfterMove(final JButton arrival, final JButton start) {
+    public final void setIconAfterMove(final JButton arrival, final JButton start) {
         arrival.setIcon(start.getIcon());
         start.setIcon(null);
-        
+
     }
 
 }

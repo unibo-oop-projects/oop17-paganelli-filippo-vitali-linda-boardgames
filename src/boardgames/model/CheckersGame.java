@@ -49,18 +49,11 @@ public class CheckersGame extends GameImpl {
     }
 
     public boolean checkWinner(final Colour player) {
-        CheckersPawn piece = new CheckersPawn(null);
-        
-        if(player == Colour.White && piece.checkWin(player) == 12) {
-            return true;
-        } else if(player == Colour.Black && piece.checkWin(player) == 12) {
-            return true;
-        }
-        return false;
+      return false;
     }
 
     public void promotion(final Colour player, final String pieceUpgraded) {
-        final Box box = this.getLastPieceMoved().getBox();
+        final Box box = this.getLastPieceMoved().getBox().get();
         final PieceImpl impl = new PieceImpl(box, player);
         box.setPiece(Optional.of(impl));
 
@@ -89,31 +82,25 @@ public class CheckersGame extends GameImpl {
 
     @Override
     public boolean checkEat(final Box newPosition, final PieceImpl pieceToMove) {
-        CheckersPawn piece = (CheckersPawn) pieceToMove.getPieceType().get();
-        Dama piece1 = (Dama) pieceToMove.getPieceType().get();
-        
-        if (piece.getPossibleEated().isEmpty()) {
-            return false;
-        } else if (piece1.getPossibleEated().isEmpty()){
-            return false;
+        if (pieceToMove.getName().equals(AllCheckersPieces.Pawn.toString())) {
+            return this.checkEatCheckersPawn(newPosition, pieceToMove);
         } else {
-            piece.getPossibleEated().forEach(a -> {
-                this.eat(pieceToMove, a);
-            });
-            piece1.getPossibleEated().forEach(b -> {
-                this.eat(pieceToMove, b);
-            });
-            return true;
+            return this.checkEatDama(newPosition, pieceToMove);
         }
     }
 
     public void eat(final PieceImpl hungry, final PieceImpl pieceEaten) {
+        this.lastPieceEated.clear();
         this.lastPieceEated.add(pieceEaten);
         this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
         if (pieceEaten.getColour().equals(Colour.Black)) {
             this.getBoard().removeBlackPiece(pieceEaten);
+            this.getBoard().getBox(pieceEaten.getBox().get().getX(), pieceEaten.getBox().get().getY()).get()
+                    .setPiece(Optional.empty());
         } else {
             this.getBoard().removeWhitePiece(pieceEaten);
+            this.getBoard().getBox(pieceEaten.getBox().get().getX(), pieceEaten.getBox().get().getY()).get()
+                    .setPiece(Optional.empty());
         }
     }
 
@@ -127,6 +114,50 @@ public class CheckersGame extends GameImpl {
             return true;
         } else {
             return false;
+        }
+    }
+
+    private boolean checkEatCheckersPawn(final Box newPosition, final PieceImpl pieceToMove) {
+        CheckersPawn piece = (CheckersPawn) pieceToMove.getPieceType().get();
+        
+        if(piece.getPossibleEated().isEmpty() && piece.getPossibleEatedLeft().isEmpty()) {
+            return false;
+        } else {
+        if(!piece.getPossibleEated().isEmpty()) {
+            piece.getPossibleEated().forEach(a ->{
+                this.eat(pieceToMove, a);
+            });
+            return true;
+        }
+        if(!piece.getPossibleEatedLeft().isEmpty()) {
+            piece.getPossibleEatedLeft().forEach(b ->{
+                this.eat(pieceToMove, b);
+            });
+            return true;
+        }
+        return false;
+    }
+        
+    }
+
+    private boolean checkEatDama(final Box newPosition, final PieceImpl pieceToMove) {
+        Dama piece = (Dama) pieceToMove.getPieceType().get();
+        
+
+        if (piece.getPossibleEated().isEmpty()) {
+            return false;
+        } else if (!piece.getPossibleEated().isEmpty()) {
+            piece.getPossibleEated().forEach(a -> {
+                this.eat(pieceToMove, a);
+            });
+            return true;
+        } else if (piece.getPossibleEatedLeft().isEmpty()) {
+            return false;
+        } else {
+            piece.getPossibleEatedLeft().forEach(b -> {
+                this.eat(pieceToMove, b);
+            });
+            return true;
         }
     }
 }

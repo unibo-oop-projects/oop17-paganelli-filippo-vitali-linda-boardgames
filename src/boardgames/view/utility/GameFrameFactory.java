@@ -15,8 +15,6 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ScrollPaneLayout;
 
-
-//abstract factory
 /**
  * Interface that models a frame factory.
  *
