@@ -110,7 +110,7 @@ public class CheckMateImpl implements CheckMate {
                 // allora viene segnalato solo lo scacco
                 if (this.helpCall()) {
                     LOGGER.debug(this.king.getColour() + this.king.getName() + " check");
-                    this.helper.forEach(a -> this.cg.notifyConsole("Can move " + a.getX() + " in " + a.getY()));
+                    this.helper.forEach(a -> this.cg.notifyConsole("Can move " + a.getX().getName() + " in " + a.getY()));
                     this.notifyCheck();
                     return false;
                 } else {

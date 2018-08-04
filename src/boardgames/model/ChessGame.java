@@ -167,7 +167,8 @@ public class ChessGame extends GameImpl {
             }
         }
         if (!canMove) {
-            LOGGER.debug("you can't move the " + pieceToMove.getName() + "in the Box " + newPosition.toString() + " because the king becomes in check");
+            this.notifyConsole("Can't move the " + pieceToMove.getName() + " in Box " + newPosition.toString() + " because is check");
+            LOGGER.debug("Can't move the " + pieceToMove.getName() + " in Box " + newPosition.toString() + " because is check");
         }
         return canMove;
     }
