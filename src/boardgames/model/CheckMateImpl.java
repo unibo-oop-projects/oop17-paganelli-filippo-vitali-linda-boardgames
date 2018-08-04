@@ -47,8 +47,6 @@ public class CheckMateImpl implements CheckMate {
         final List<Box> kingPM = this.king.possibleMoves(board);
         PieceImpl temp;
         Box current;
-        LOGGER.debug(this.king.getColour().toString() + " King possible moves:");
-        kingPM.forEach(a -> LOGGER.debug(a.toString()));
         // inserisco in allMovesPossible tutte le mosse possibili dei pezzi dell'avversario
         this.opponents.getPlayerPieces().forEach(a -> allPossibleMoves.addAll(a.possibleMoves(board)));       
         //controllo se il pezzo appena mosso può mangiare il re
@@ -105,17 +103,20 @@ public class CheckMateImpl implements CheckMate {
             // se liberty è vuota significa che scacco matto
             if (liberty.isEmpty()) {
                 // se un pezzo dello stesso colore del re può muoversi per togliere il re dallo scacco matto,
-                // allora viene segnalato solo lo scacco semplice
+                // allora viene segnalato solo lo scacco
                 if (this.helpCall()) {
+                    LOGGER.debug(this.king.getColour() + this.king.getName() + " check");
                     this.notifyCheck();
                     return false;
                 } else {
+                    LOGGER.debug(this.king.getColour() + this.king.getName() + " check mate");
                     this.notifyCheckMate();
                     return true;
                 }
             } else {
+                // liberty contiene qualche mossa quindi è scacco
+                LOGGER.debug(this.king.getColour() + this.king.getName() + " check");
                 this.notifyCheck();
-                this.liberty.forEach(a -> System.out.println(a.toString()));
                 return false;
             }
         }

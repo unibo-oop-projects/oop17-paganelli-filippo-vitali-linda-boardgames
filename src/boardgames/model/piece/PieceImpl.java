@@ -1,6 +1,5 @@
 package boardgames.model.piece;
 
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import org.apache.logging.log4j.LogManager;

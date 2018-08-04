@@ -49,7 +49,7 @@ public class ChessGame extends GameImpl {
         }
     }
     
-    public boolean checkEat(Box newPosition, PieceImpl pieceToMove) {
+    public boolean checkEat(final Box newPosition, final PieceImpl pieceToMove) {
     if ((!newPosition.isEmpty()) && (newPosition.getPiece().get().getColour() != pieceToMove.getColour())) {
         this.eat(pieceToMove, newPosition.getPiece().get());
         return true;
@@ -69,31 +69,16 @@ public class ChessGame extends GameImpl {
     }
     
     public void promotion(final Colour player, final String pieceUpgraded) {
-        final Box boxU = this.getLastPieceMoved().getBox().get();
-        final PieceImpl upgraded = new PieceImpl(boxU, player);
-        boxU.setPiece(Optional.of(upgraded));
-        upgraded.setBox(Optional.of(boxU));
         switch (pieceUpgraded) {
-            case "Queen" : upgraded.setPieceType(new Queen());
+            case "Queen" : this.getLastPieceMoved().setPieceType(new Queen());
                            break;
-            case "Rook"  : upgraded.setPieceType(new Rook());
+            case "Rook"  : this.getLastPieceMoved().setPieceType(new Rook());
                            break;
-            case "Knight": upgraded.setPieceType(new Knight());
+            case "Knight": this.getLastPieceMoved().setPieceType(new Knight());
                            break;
-            case "Bishop": upgraded.setPieceType(new Bishop());      
+            case "Bishop": this.getLastPieceMoved().setPieceType(new Bishop());    
                            break;
         }       
-        this.getPlayer(player).getPlayerPieces().remove(this.getLastPieceMoved());
-        this.getPlayer(player).getPlayerPieces().add(upgraded);
-        if (player.equals(Colour.Black)) {
-            this.getBoard().removeBlackPiece(this.getLastPieceMoved());
-            this.getBoard().addBlackPiece(upgraded);
-            this.setLastPieceMoved(Optional.of(upgraded));
-        } else {
-            this.getBoard().removeWhitePiece(this.getLastPieceMoved());
-            this.getBoard().addWhitePiece(upgraded);
-            this.setLastPieceMoved(Optional.of(upgraded));
-        }
         this.checkWinner(player);        
     }
 
@@ -127,7 +112,7 @@ public class ChessGame extends GameImpl {
     }
 
     @Override
-    public boolean checkMove(Box newPosition, PieceImpl pieceToMove) {
+    public boolean checkMove(final Box newPosition, final PieceImpl pieceToMove) {
         List<Box> opponentsMoves = new LinkedList<>();
         boolean canMove = false;
         if (pieceToMove.possibleMoves(this.getBoard()).contains(newPosition)) {

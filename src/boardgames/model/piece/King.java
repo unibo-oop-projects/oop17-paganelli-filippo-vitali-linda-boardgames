@@ -25,9 +25,6 @@ public class King implements PieceType {
         } else {
             opponents = b.getBlackPieces();
         }
-        
-        opponents.forEach(a -> System.out.println(a.toString()));
-        
         for (PieceImpl piece : opponents) {
             if (piece.getName().equals(AllChessPieces.King.toString())) {
                 k = (King) piece.getPieceType().get();
@@ -40,29 +37,23 @@ public class King implements PieceType {
             if (!kingMoves.isEmpty()) {
                 // simulo mangiata
                 PieceImpl pieceEated = kingMoves.getPiece().get();
-                System.out.println(pieceEated.getName());
                 current.getPiece().get().setBox(Optional.of(kingMoves));
                 kingMoves.setPiece(Optional.of(current.getPiece().get()));
                 current.setPiece(Optional.empty());
                 pieceEated.setBox(Optional.empty());
                 if (pieceEated.getColour().equals(Colour.Black)) {
                     b.getBlackPieces().remove(pieceEated);
-                    opponents = b.getBlackPieces();                   
+                    opponents = b.getBlackPieces();
                 } else {
                     b.getWhitePieces().remove(pieceEated);
                     opponents = b.getWhitePieces();
                 }
-            
                 allPossibleMoves.clear();
-                opponents.forEach(a -> System.out.println(a.toString()));
-                
                 for (PieceImpl piece : opponents) {
                     if (piece.getName().equals(AllChessPieces.King.toString())) {
                         k = (King) piece.getPieceType().get();
                         allPossibleMoves.addAll(k.calcMoves(b, piece.getBox().get(), piece.getColour()));
                     } else {
-                        System.out.println(piece.getName());
-                        System.out.println(piece.getBox().toString());
                         allPossibleMoves.addAll(piece.possibleMoves(b));
                     }
                 }
