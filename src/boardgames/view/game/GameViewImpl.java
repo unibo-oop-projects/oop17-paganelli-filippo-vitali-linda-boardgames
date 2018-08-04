@@ -96,8 +96,8 @@ public abstract class GameViewImpl implements GameView {
         this.centralPanel.setLayout(centralPanelLayout);
         if (timed) {
             timeGameView.setTimerPanelVisible();
-            this.console.append("This is a timed match, win by checkmate or by eating more pieces then your opponent, "
-                    + NEWLINE + "before the time is up !" + NEWLINE);
+            this.console.append("This is a timed match. You have 15 minutes each, win by checkmate or by eating more pieces then "
+                    + NEWLINE + "your opponent, before the time is up !" + NEWLINE);
         }
 
     }
@@ -278,6 +278,13 @@ public abstract class GameViewImpl implements GameView {
         if (!controller.isTimed()) {
             GameStopwatch.stopPlayTimer();
             System.out.println(GameStopwatch.getPlayTime());
+        }else {
+            if(!GameStopwatch.getBstopwatch().isSuspended()) {
+                GameStopwatch.getBstopwatch().stop();
+            }
+            if(!GameStopwatch.getWstopwatch().isSuspended()) {
+                GameStopwatch.getWstopwatch().stop();
+            }
         }
         frame.add(panel);
         frame.setLocationRelativeTo(null);
