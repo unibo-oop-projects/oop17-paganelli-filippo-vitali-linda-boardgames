@@ -241,7 +241,7 @@ public abstract class GameViewImpl implements GameView {
      
         if (!controller.getEatedPiece().isEmpty()) {
             controller.getEatedPiece().forEach(p -> {
-                getConsole().append(p.getColour() + " " + p.getName() + " was eated" + "\n");
+                console.append(p.getColour() + " " + p.getName() + " was eated" + "\n");
             });
         }
         controller.getEatedPiece().forEach(piece->{
@@ -316,6 +316,9 @@ public abstract class GameViewImpl implements GameView {
 
     }
 
-
+    @Override
+    public final void updateConsole(final String label) {
+        console.append(label + NEWLINE);
+    }
 
 }

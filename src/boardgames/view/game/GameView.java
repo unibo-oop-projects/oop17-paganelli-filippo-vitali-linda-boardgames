@@ -54,5 +54,12 @@ public interface GameView {
      * Method that appears if a piece is in a particular condition.
      */
     void updatePieceStatus();
+    
+    
+    /**
+     * Method that update console match log with play events
+     * @param label that will be shows
+     */
+    void updateConsole(final String label);
 
 }
