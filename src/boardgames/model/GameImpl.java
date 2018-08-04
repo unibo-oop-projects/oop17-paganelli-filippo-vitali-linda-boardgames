@@ -16,7 +16,7 @@ public abstract class GameImpl implements Game {
     private BoardImpl board;
     private Player whitePlayer;
     private Player blackPlayer;
-    private final List<GameView> observers;
+    protected final List<GameView> observers;
     protected List<PieceImpl> lastPieceEated;
     private Optional<PieceImpl> lastPieceMoved;
 
@@ -105,6 +105,10 @@ public abstract class GameImpl implements Game {
     
     public void notifyPromotion() {
         this.observers.forEach(a -> a.updatePromotionStatus());
+    }
+    
+    public void notifyConsole(final String arg) {
+        this.observers.forEach(a -> a.updateConsole(arg));
     }
 
     public Player getPlayer(final Colour colourOfPlayer) {
