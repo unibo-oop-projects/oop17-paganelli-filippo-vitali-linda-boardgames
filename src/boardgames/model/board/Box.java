@@ -8,7 +8,7 @@ import boardgames.utility.PairImpl;
 public class Box extends PairDecorator<Integer, Integer> {
 
     private Optional<PieceImpl> pieceInBox = Optional.empty();
-    public Box(final PairImpl<Integer,Integer> coordinate, final Optional<PieceImpl> currentPiece) {
+    public Box(final PairImpl<Integer, Integer> coordinate, final Optional<PieceImpl> currentPiece) {
             super(coordinate);
             this.pieceInBox = currentPiece;           
     }

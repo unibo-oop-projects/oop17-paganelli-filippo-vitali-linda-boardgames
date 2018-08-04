@@ -11,70 +11,70 @@ import boardgames.utility.PieceUtils;
 
 public class King implements PieceType {
     private final PieceUtils pu = new PieceUtils();
-    private final static String NAME = "King";
+    private static final String NAME = "King";
 
-    public List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
-        List<Box> moves = this.calcMoves(b, current, colour);
+    public List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour myColour) {
+        List<Box> moves = this.calcMoves(b, current, myColour);
         List<Box> allPossibleMoves = new LinkedList<>();
         List<PieceImpl> opponents;
         List<Box> effective = new LinkedList<>();       
         King k;
         
-        if (colour.equals(Colour.Black)) {
+        if (myColour.equals(Colour.Black)) {
             opponents = b.getWhitePieces();
         } else {
             opponents = b.getBlackPieces();
         }
-        for (PieceImpl a : opponents) {
-            if (a.getName().equals(AllChessPieces.King.toString())) {
-                k = (King) a.getPieceType().get();
-                allPossibleMoves.addAll(k.calcMoves(b, a.getBox().get(), a.getColour()));
+        for (PieceImpl piece : opponents) {
+            if (piece.getName().equals(AllChessPieces.King.toString())) {
+                k = (King) piece.getPieceType().get();
+                allPossibleMoves.addAll(k.calcMoves(b, piece.getBox().get(), piece.getColour()));
             } else {
-                allPossibleMoves.addAll(a.possibleMoves(b));
+                allPossibleMoves.addAll(piece.possibleMoves(b));
             }
         }
-        for (Box c : moves) {
-            if (!c.isEmpty()) {
+        for (Box kingMoves : moves) {
+            if (!kingMoves.isEmpty()) {
                 // simulo mangiata
-                PieceImpl temp = c.getPiece().get();
-                current.getPiece().get().setBox(Optional.of(c));
-                c.setPiece(Optional.of(current.getPiece().get()));
+                PieceImpl pieceEated = kingMoves.getPiece().get();
+                current.getPiece().get().setBox(Optional.of(kingMoves));
+                kingMoves.setPiece(Optional.of(current.getPiece().get()));
                 current.setPiece(Optional.empty());
-                temp.setBox(Optional.empty());
-                if (temp.getColour().equals(Colour.Black)) {
-                    b.getBlackPieces().remove(temp);
+                pieceEated.setBox(Optional.empty());
+                if (pieceEated.getColour().equals(Colour.Black)) {
+                    b.getBlackPieces().remove(pieceEated);
                     opponents = b.getBlackPieces();
                 } else {
-                    b.getWhitePieces().remove(temp);
+                    b.getWhitePieces().remove(pieceEated);
                     opponents = b.getWhitePieces();
                 }
                 allPossibleMoves.clear();
-                for (PieceImpl a : opponents) {
-                    if (a.getName().equals(AllChessPieces.King.toString())) {
-                        k = (King) a.getPieceType().get();
-                        allPossibleMoves.addAll(k.calcMoves(b, a.getBox().get(), a.getColour()));
+                for (PieceImpl piece : opponents) {
+                    if (piece.getName().equals(AllChessPieces.King.toString())) {
+                        k = (King) piece.getPieceType().get();
+                        allPossibleMoves.addAll(k.calcMoves(b, piece.getBox().get(), piece.getColour()));
                     } else {
-                        allPossibleMoves.addAll(a.possibleMoves(b));
+                        allPossibleMoves.addAll(piece.possibleMoves(b));
                     }
                 }
-                if (!allPossibleMoves.contains(c)) {
-                    effective.add(c);
+                if (!allPossibleMoves.contains(kingMoves)) {
+                    effective.add(kingMoves);
                 }
-                c.getPiece().get().setBox(Optional.of(current));
-                current.setPiece(Optional.of(c.getPiece().get()));
-                c.setPiece(Optional.of(temp));
-                temp.setBox(Optional.of(c));
-                if (temp.getColour().equals(Colour.Black)) {
-                    b.getBlackPieces().add(temp);
+                kingMoves.getPiece().get().setBox(Optional.of(current));
+                current.setPiece(Optional.of(kingMoves.getPiece().get()));
+                kingMoves.setPiece(Optional.of(pieceEated));
+                pieceEated.setBox(Optional.of(kingMoves));
+                if (pieceEated.getColour().equals(Colour.Black)) {
+                    b.getBlackPieces().add(pieceEated);
                 } else {
-                    b.getWhitePieces().add(temp);
+                    b.getWhitePieces().add(pieceEated);
                 }
             } else {
              // simulo mossa
-                current.getPiece().get().setBox(Optional.of(c));
-                c.setPiece(Optional.of(current.getPiece().get()));
+                current.getPiece().get().setBox(Optional.of(kingMoves));
+                kingMoves.setPiece(Optional.of(current.getPiece().get()));
                 current.setPiece(Optional.empty());
-                if (colour.equals(Colour.Black)) {
+                if (myColour.equals(Colour.Black)) {
                     opponents = b.getWhitePieces();
                 } else {
                     opponents = b.getBlackPieces();
@@ -88,12 +88,12 @@ public class King implements PieceType {
                         allPossibleMoves.addAll(a.possibleMoves(b));
                     }
                 }
-                if (!allPossibleMoves.contains(c)) {
-                    effective.add(c);
+                if (!allPossibleMoves.contains(kingMoves)) {
+                    effective.add(kingMoves);
                 }
-                c.getPiece().get().setBox(Optional.of(current));
-                current.setPiece(Optional.of(c.getPiece().get()));
-                c.setPiece(Optional.empty());
+                kingMoves.getPiece().get().setBox(Optional.of(current));
+                current.setPiece(Optional.of(kingMoves.getPiece().get()));
+                kingMoves.setPiece(Optional.empty());
             }
         }
         return effective;

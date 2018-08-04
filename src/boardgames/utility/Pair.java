@@ -1,6 +1,6 @@
 package boardgames.utility;
 
-public interface Pair<X,Y> {
+public interface Pair<X, Y> {
 
     /**
      * @return the X component of the Pair

@@ -47,8 +47,6 @@ public class CheckMateImpl implements CheckMate {
         final List<Box> kingPM = this.king.possibleMoves(board);
         PieceImpl temp;
         Box current;
-        LOGGER.debug(this.king.getColour().toString() + " King possible moves:");
-        kingPM.forEach(a -> LOGGER.debug(a.toString()));
         // inserisco in allMovesPossible tutte le mosse possibili dei pezzi dell'avversario
         this.opponents.getPlayerPieces().forEach(a -> allPossibleMoves.addAll(a.possibleMoves(board)));       
         //controllo se il pezzo appena mosso può mangiare il re
@@ -105,19 +103,20 @@ public class CheckMateImpl implements CheckMate {
             // se liberty è vuota significa che scacco matto
             if (liberty.isEmpty()) {
                 // se un pezzo dello stesso colore del re può muoversi per togliere il re dallo scacco matto,
-                // allora viene segnalato solo lo scacco semplice
+                // allora viene segnalato solo lo scacco
                 if (this.helpCall()) {
-                    LOGGER.debug("culo");
+                    LOGGER.debug(this.king.getColour() + this.king.getName() + " check");
                     this.notifyCheck();
                     return false;
                 } else {
+                    LOGGER.debug(this.king.getColour() + this.king.getName() + " check mate");
                     this.notifyCheckMate();
                     return true;
                 }
             } else {
+                // liberty contiene qualche mossa quindi è scacco
+                LOGGER.debug(this.king.getColour() + this.king.getName() + " check");
                 this.notifyCheck();
-                LOGGER.debug("culo");
-                this.liberty.forEach(a -> System.out.println(a.toString()));
                 return false;
             }
         }
@@ -158,6 +157,10 @@ public class CheckMateImpl implements CheckMate {
                         a.setBox(Optional.of(current));
                         temp.setBox(Optional.of(b));
                         b.setPiece(Optional.of(temp));
+                        // necessario per reimpostare il pedone nella situazione di prima mossa in caso non sia stato ancora mosso
+                        if (a.getName().equals(AllChessPieces.Pawn.toString())) {
+                            a.possibleMoves(board);
+                        }                        
                         this.liberty.add(b);
                         LOGGER.debug("Piece that can help king: " + a.getName() + " in Box: " + b.toString());
                         return true;
@@ -168,19 +171,27 @@ public class CheckMateImpl implements CheckMate {
                     a.setBox(Optional.of(current));
                     temp.setBox(Optional.of(b));
                     b.setPiece(Optional.of(temp));
+                    // necessario per reimpostare il pedone nella situazione di prima mossa in caso non sia stato ancora mosso
+                    if (a.getName().equals(AllChessPieces.Pawn.toString())) {
+                        a.possibleMoves(board);
+                    }
                 } else {
                     // simulo mossa
                     b.setPiece(Optional.of(a));
                     a.setBox(Optional.of(b));
                     current.setPiece(Optional.empty());
                     this.opponents.getPlayerPieces().forEach(d -> {
-                        allPossibleMoves.addAll(d.possibleMoves(board));
+                            allPossibleMoves.addAll(d.possibleMoves(board));
                     });
                     if (!allPossibleMoves.contains(kingPos)) {
                         allPossibleMoves.clear();
                         b.setPiece(Optional.empty());
                         a.setBox(Optional.of(current));
                         current.setPiece(Optional.of(a));
+                        // necessario per reimpostare il pedone nella situazione di prima mossa in caso non sia stato ancora mosso
+                        if (a.getName().equals(AllChessPieces.Pawn.toString())) {
+                            a.possibleMoves(board);
+                        }                        
                         this.liberty.add(b);
                         LOGGER.debug("Piece that can help king: " + a.getName() + " in Box: " + b.toString());
                         return true;
@@ -189,6 +200,10 @@ public class CheckMateImpl implements CheckMate {
                     b.setPiece(Optional.empty());
                     a.setBox(Optional.of(current));
                     current.setPiece(Optional.of(a));
+                    // necessario per reimpostare il pedone nella situazione di prima mossa in caso non sia stato ancora mosso
+                    if (a.getName().equals(AllChessPieces.Pawn.toString())) {
+                        a.possibleMoves(board);
+                    }                   
                 }
             }
         }

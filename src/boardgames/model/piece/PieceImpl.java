@@ -54,5 +54,6 @@ public class PieceImpl implements Piece {
 
     public List<Box> possibleMoves(BoardImpl b) {
         return this.type.get().possibleMoves(b, this.getBox().get(), this.getColour());
+
     }
 }

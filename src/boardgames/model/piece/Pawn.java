@@ -24,7 +24,9 @@ public class Pawn implements PieceType {
         final List<Box> moves = new LinkedList<>();        
         if (this.initial != current) {
             this.isFirstMove = false;
-        }        
+        } else {
+            this.isFirstMove = true;
+        }
         if (colour == Colour.White) {
             if (isFirstMove) {
                 if (b.getBox(x, y + 2).get().isEmpty() && b.getBox(x, y + 1).get().isEmpty()) {
