@@ -1,6 +1,6 @@
 package boardgames.utility;
 
-public class PairImpl<X,Y> implements Pair<X,Y> {
+public class PairImpl<X, Y> implements Pair<X, Y> {
     private final X x;
     private final Y y;
 

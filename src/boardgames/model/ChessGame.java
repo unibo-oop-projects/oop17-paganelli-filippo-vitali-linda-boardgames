@@ -72,6 +72,7 @@ public class ChessGame extends GameImpl {
         final Box boxU = this.getLastPieceMoved().getBox().get();
         final PieceImpl upgraded = new PieceImpl(boxU, player);
         boxU.setPiece(Optional.of(upgraded));
+        upgraded.setBox(Optional.of(boxU));
         switch (pieceUpgraded) {
             case "Queen" : upgraded.setPieceType(new Queen());
                            break;
@@ -81,7 +82,7 @@ public class ChessGame extends GameImpl {
                            break;
             case "Bishop": upgraded.setPieceType(new Bishop());      
                            break;
-        }
+        }       
         this.getPlayer(player).getPlayerPieces().remove(this.getLastPieceMoved());
         this.getPlayer(player).getPlayerPieces().add(upgraded);
         if (player.equals(Colour.Black)) {
@@ -93,7 +94,7 @@ public class ChessGame extends GameImpl {
             this.getBoard().addWhitePiece(upgraded);
             this.setLastPieceMoved(Optional.of(upgraded));
         }
-        this.checkWinner(player);
+        this.checkWinner(player);        
     }
 
     @Override

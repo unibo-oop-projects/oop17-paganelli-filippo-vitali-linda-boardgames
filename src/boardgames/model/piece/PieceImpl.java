@@ -1,5 +1,6 @@
 package boardgames.model.piece;
 
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import org.apache.logging.log4j.LogManager;
@@ -54,5 +55,6 @@ public class PieceImpl implements Piece {
 
     public List<Box> possibleMoves(BoardImpl b) {
         return this.type.get().possibleMoves(b, this.getBox().get(), this.getColour());
+
     }
 }
