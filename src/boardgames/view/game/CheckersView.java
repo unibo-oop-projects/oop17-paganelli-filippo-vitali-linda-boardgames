@@ -61,8 +61,7 @@ public class CheckersView extends GameViewImpl {
         }
 
     }
-//   PROVARE A METTERE PARTE DAMA IN SEND PIECE TO GRAVEYARD DI GAME VIEW IMPL
-    // QUELLO DEL CIMITERO
+    
     @Override
     public final void setIconAfterMove(final JButton arrival, final JButton start) {
         arrival.setIcon(start.getIcon());
