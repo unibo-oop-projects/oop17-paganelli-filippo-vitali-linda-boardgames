@@ -9,6 +9,8 @@ import java.awt.Toolkit;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
+import java.util.concurrent.TimeUnit;
+
 import javax.swing.GroupLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -277,9 +279,11 @@ public abstract class GameViewImpl implements GameView {
         panel.add(popFactory.createButton(Optional.of(e -> System.exit(0)), Optional.of(EXIT_BUTTON)), gbc);
         if (!controller.isTimed()) {
             GameStopwatch.stopPlayTimer();
-            System.out.println(GameStopwatch.getPlayTime());
-        }else {
-            if(!GameStopwatch.getBstopwatch().isSuspended()) {
+            System.out.println(GameStopwatch.getPlayTime().getTime(TimeUnit.HOURS) + ":"
+                    + GameStopwatch.getPlayTime().getTime(TimeUnit.MINUTES) + ":"
+                    + GameStopwatch.getPlayTime().getTime(TimeUnit.SECONDS));
+        } else {
+            if (!GameStopwatch.getBstopwatch().isSuspended()) {
                 GameStopwatch.getBstopwatch().stop();
             }
             if(!GameStopwatch.getWstopwatch().isSuspended()) {
