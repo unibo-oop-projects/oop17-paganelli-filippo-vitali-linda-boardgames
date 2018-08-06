@@ -57,9 +57,9 @@ public final class GameControllerImpl implements GameController {
     private GameControllerImpl() {
         this.turn = Colour.White;
         this.selectedPiece = Optional.empty();
-        this.pieceMoved = null;
+//        this.pieceMoved = null;
         this.isFirstMove = true;
-        this.gameType = null;
+//        this.gameType = null;
     }
 
     /** Get the unique ControllerImpl instance of the application.

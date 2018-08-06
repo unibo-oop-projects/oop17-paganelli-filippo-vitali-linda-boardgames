@@ -120,24 +120,14 @@ public class CheckersGame extends GameImpl {
     private boolean checkEatCheckersPawn(final Box newPosition, final PieceImpl pieceToMove) {
         CheckersPawn piece = (CheckersPawn) pieceToMove.getPieceType().get();
         
-        if(piece.getPossibleEated().isEmpty() && piece.getPossibleEatedLeft().isEmpty()) {
+        if(piece.getPossibleEated().isEmpty()) {
             return false;
         } else {
-        if(!piece.getPossibleEated().isEmpty()) {
             piece.getPossibleEated().forEach(a ->{
                 this.eat(pieceToMove, a);
             });
             return true;
         }
-        if(!piece.getPossibleEatedLeft().isEmpty()) {
-            piece.getPossibleEatedLeft().forEach(b ->{
-                this.eat(pieceToMove, b);
-            });
-            return true;
-        }
-        return false;
-    }
-        
     }
 
     private boolean checkEatDama(final Box newPosition, final PieceImpl pieceToMove) {

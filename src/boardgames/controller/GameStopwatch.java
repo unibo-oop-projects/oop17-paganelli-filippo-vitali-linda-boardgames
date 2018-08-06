@@ -1,13 +1,12 @@
 package boardgames.controller;
 
 import javax.swing.Timer;
+
+import org.apache.commons.lang3.time.DurationFormatUtils;
 import org.apache.commons.lang3.time.StopWatch;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
 import boardgames.view.game.TimeGameViewImpl;
@@ -25,8 +24,7 @@ public final class GameStopwatch {
     private static StopWatch wStopwatch;
     private static StopWatch bStopwatch;
     private static StopWatch playTime;
-    private static final Integer MAXMINUTES = 60;
-    private static final String DATAPATTERN = "mm:ss";
+    private static final Integer MAXMINUTES = 15;
     private static final Logger LOGGER = LogManager.getLogger(GameStopwatch.class.getName());
 
     /**
@@ -43,9 +41,7 @@ public final class GameStopwatch {
                 timerW.stop();
                 TimeGameViewImpl.timedVictoryPanel();
             }
-
-            final DateFormat timeFormat = new SimpleDateFormat(DATAPATTERN, Locale.ITALIAN);
-            TimeGameViewImpl.updateWhiteTimer(timeFormat.format(wStopwatch.getTime()));
+            TimeGameViewImpl.updateWhiteTimer(DurationFormatUtils.formatDuration(wStopwatch.getTime(), "mm:ss"));
         });
 
         timerW.setInitialDelay(0);
@@ -66,8 +62,7 @@ public final class GameStopwatch {
                 timerB.stop();
                 TimeGameViewImpl.timedVictoryPanel();
             }
-            final DateFormat timeFormat = new SimpleDateFormat(DATAPATTERN, Locale.ITALIAN);
-            TimeGameViewImpl.updateBlackTimer(timeFormat.format(bStopwatch.getTime()));
+            TimeGameViewImpl.updateBlackTimer(DurationFormatUtils.formatDuration(bStopwatch.getTime(), "mm:ss"));
         });
         timerB.setInitialDelay(0);
         timerB.start();
@@ -78,13 +73,9 @@ public final class GameStopwatch {
      * new thread with a Timer that starts itself.
      */
     public void playTimeStart() {
-
         playTime = StopWatch.createStarted();
-        timerP = new Timer(1000, e -> {
-            final DateFormat timeFormat = new SimpleDateFormat(DATAPATTERN, Locale.ITALIAN);
-            TimeGameViewImpl.updatePlayTime(timeFormat.format(playTime.getTime()));
-        });
-
+        timerP = new Timer(1000, e -> TimeGameViewImpl
+                .updatePlayTime(DurationFormatUtils.formatDuration(playTime.getTime(), "HH:mm:ss")));
         timerP.setInitialDelay(0);
         timerP.start();
     }
