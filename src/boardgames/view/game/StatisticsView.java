@@ -70,9 +70,4 @@ public class StatisticsView {
         frame.setVisible(true);
 
     }
-
-    @Override
-    public void showMenu() {
-
-    }
 }
