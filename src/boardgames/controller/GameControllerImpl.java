@@ -46,7 +46,7 @@ public final class GameControllerImpl implements GameController {
     private GameImpl model;
     private GameView gView;
     private Optional<PieceImpl> selectedPiece;
-    private Box pieceMoved;
+    private Optional<Box> pieceMovedIn;
     private Board modelBoard;
     private BoardView boardView;
     private Colour turn;
@@ -156,7 +156,7 @@ public final class GameControllerImpl implements GameController {
                 this.changeTurn();
                 this.gView.drawMove(selectedPiece.get().getBox(), b);
                 this.model.updateMove(selectedPiece.get(), b);
-                this.pieceMoved = b.get(); //questo deve restare dopo aver tolto quella cosa di possiblemoves?
+                this.pieceMovedIn = b;
                 setPieceToMove(Optional.empty());
 
             }
@@ -202,12 +202,12 @@ public final class GameControllerImpl implements GameController {
 
     @Override
     public void doPiecePromotion(final String upgraded) {
-        model.promotion(pieceMoved.getPiece().get().getColour(), upgraded);
+        model.promotion(pieceMovedIn.get().getPiece().get().getColour(), upgraded);
     }
 
     @Override
-    public Box pieceMovedTo() {
-        return this.pieceMoved;
+    public Optional<Box> pieceMovedTo() {
+        return this.pieceMovedIn;
     }
 
     @Override

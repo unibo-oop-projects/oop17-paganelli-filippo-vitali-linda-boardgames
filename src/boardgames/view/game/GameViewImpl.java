@@ -309,13 +309,13 @@ public abstract class GameViewImpl implements GameView {
 
     protected void replaceAction(final JFrame frame, final String name) {
         controller.doPiecePromotion(name);
-        this.replacePromotedPieceIcon(controller.pieceMovedTo().getPiece(), name);
+        this.replacePromotedPieceIcon(controller.pieceMovedTo().get().getPiece(), name);
         frame.dispose();
     }
 
     private void replacePromotedPieceIcon(final Optional<PieceImpl> piece, final String name) {
         boardView.getButtons().keySet().stream()
-                .filter(jb -> boardView.getButtons().get(jb).get().equals(controller.pieceMovedTo())).findFirst().get()
+                .filter(jb -> boardView.getButtons().get(jb).equals(controller.pieceMovedTo())).findFirst().get()
                 .setIcon(boardView.resizeIcon(piece.get().getColour().toString(), name, 0.8));
 
     }
