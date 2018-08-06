@@ -7,7 +7,6 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Toolkit;
 import java.util.List;
-import java.util.NoSuchElementException;
 import java.util.Optional;
 import java.util.concurrent.TimeUnit;
 
@@ -47,6 +46,7 @@ public abstract class GameViewImpl implements GameView {
             * 0.13);
     private static final double BOARD_SIZE = Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 0.6;
     private static final double PERC_RESIZE_GRAVEYARD_ICON = 0.4;
+    private static final double PERC_RESIZE_ICON = 0.8;
 
     private static final String TITLE = "BoardsGames";
     private static final String NEWLINE = "\n";
@@ -74,12 +74,12 @@ public abstract class GameViewImpl implements GameView {
     private final GameFrameFactory popFactory;
     private static final Logger LOGGER = LogManager.getLogger(GameViewImpl.class.getName());
 
-    // private final ActionListener al;
-
     /**
-     * @param c
-     * @param bv
-     * @param timed
+     * Constructor who is responsible for creating the main components of the game frame,
+     *  as well as correctly initializing the fields of his class.
+     * @param c controller of the game
+     * @param bv the actual game (Chess or Checkers)
+     * @param timed boolean that is true if the user has selected "play with time"
      */
     public GameViewImpl(final GameControllerImpl c, final BoardView bv, final boolean timed) {
         this.controller = c;
@@ -93,7 +93,7 @@ public abstract class GameViewImpl implements GameView {
         this.graveyardWhite = mainFactory.cratePanel(Optional.of(GRAVEYARD_P1), new FlowLayout(), true);
         this.console = MainFrameFactory.createJTextArea(Optional.of(STARTGAME_STATEMENT1), true, false);
         this.consoleContainer = mainFactory.createJScrollPane(console, new ScrollPaneLayout());
-        this.centralPanel = mainFactory.cratePanel(Optional.empty(), new FlowLayout(), true); /// NULLL
+        this.centralPanel = mainFactory.cratePanel(Optional.empty(), new FlowLayout(), true);
         this.centralPanelLayout = mainFactory.createGroupLayout(centralPanel);
         this.centralPanel.setLayout(centralPanelLayout);
         if (timed) {
@@ -107,48 +107,32 @@ public abstract class GameViewImpl implements GameView {
     @Override
     public final void drawGraphics() {
         this.boardView.initBoardGrid(e -> setMovement((JButton) e.getSource()));
-        /*
-         * The layout uses two axis: the SequentialGroup places the object on an
-         * horizontal-parallel axis; the ParallelGroup places them on a vertical-
-         * parallel axis. The GroupLayout.Alignment it's used to align components with
-         * different dimensions. Each component has three size in the layout: the
-         * minimum, the preferred one and the maximum. Most of the components will be
-         * automatically resized. The Short.MAX_VALUE is used to make the component
-         * resize up to an infinite value. 0 means there's no minimum.
-         */
+        
         centralPanelLayout.setHorizontalGroup(centralPanelLayout.createSequentialGroup()
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
                         .addComponent(graveyardWhite, 0, GRAVEYARD_PREF_SIZE, Short.MAX_VALUE)
                         .addComponent(timeGameView.getPlayPanel(), 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
                         .addComponent(timeGameView.getWhitePanel(), 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE))
-
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addComponent(boardView.getGridPanel(), 0, (int) BOARD_SIZE, Short.MAX_VALUE)
                         .addComponent(consoleContainer, 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE))
                 .addGroup(centralPanelLayout.createSequentialGroup())
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.CENTER)
                         .addComponent(graveyardBlack, 0, GRAVEYARD_PREF_SIZE, Short.MAX_VALUE)
-                        .addComponent(timeGameView.getBlackPanel(), 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
-                               )
-
-        );
+                        .addComponent(timeGameView.getBlackPanel(), 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)));
 
         centralPanelLayout.setVerticalGroup(centralPanelLayout.createSequentialGroup()
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
                         .addComponent(graveyardWhite, 0, GRAVEYARD_PREF_SIZE, Short.MAX_VALUE)
                         .addComponent(boardView.getGridPanel(), 0, (int) BOARD_SIZE, Short.MAX_VALUE)
                         .addComponent(graveyardBlack, 0, GRAVEYARD_PREF_SIZE, Short.MAX_VALUE))
-
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
-
                         .addGroup(centralPanelLayout.createSequentialGroup()
                                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.BASELINE)
-                                        .addComponent(consoleContainer, 0, CONSOLE_PREF_SIZE, Short.MAX_VALUE))
-                                )
+                                        .addComponent(consoleContainer, 0, CONSOLE_PREF_SIZE, Short.MAX_VALUE)))
                         .addComponent(timeGameView.getPlayPanel(), 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
                         .addComponent(timeGameView.getWhitePanel(), 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
-                        .addComponent(timeGameView.getBlackPanel(), 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)
-        ));
+                        .addComponent(timeGameView.getBlackPanel(), 0, GroupLayout.PREFERRED_SIZE, Short.MAX_VALUE)));
 
         this.myFrame.add(centralPanel, BorderLayout.CENTER);
         this.myFrame.pack();
@@ -160,14 +144,14 @@ public abstract class GameViewImpl implements GameView {
     }
 
 
-
     @Override
     public final void drawMove(final Optional<Box> from, final Optional<Box> to) {
-        if (from == null || to == null) {
-            LOGGER.debug("al metodo draw move passati box non esistenti");
-            throw new NoSuchElementException();
-        }
-        // System.out.println("drawMoves: " + " From: " + from + " To: " + to);
+//        throws NoSuchElementException 
+//        if (from.equals(Optional.empty()) || to.equals(Optional.empty())) {
+//            LOGGER.debug("al metodo draw move passati box non esistenti");
+//            throw new NoSuchElementException();
+//        }
+
         console.append(controller.getPieceToMove().get().getName() + " moves from: " + from.get().getPair() + " to: " + to.get().getPair() + NEWLINE);
 
         boardView.getButtons().keySet().stream()
@@ -185,45 +169,43 @@ public abstract class GameViewImpl implements GameView {
         console.append("is now " + controller.getTurn() + " turn" + NEWLINE);
     }
 
-
     /**
      * Method that draw pieces movement.
-     * @param arrival
-     * @param start
+     * @param arrival the button where the icon will be set
+     * @param start the button where the icon will be take
      */
     protected abstract void setIconAfterMove(JButton arrival, JButton start);
-    
+
     /**
-     * @param b
+     * Method that specifics what is the action that will be done after every click on board.
+     * @param b the JButton that will be link with action
      */
     protected abstract void setMovement(JButton b);
 
     /**
-     * @return
+     * @return the console of the game GUI
      */
     protected JTextArea getConsole() {
         return console;
     }
 
     /**
-     * @return
+     * @return the board view of the game
      */
     protected BoardView getBoardView() {
         return boardView;
     }
 
     /**
-     * @return
+     * @return the pop up factory that can be used by subclasses
      */
     protected GameFrameFactory getPopFactory() {
         return popFactory;
     }
 
-    /**
-     * @param jb
-     */
+
     @Override
-    public void lightUpPossibleMoves(final JButton jb) {
+    public final void lightUpPossibleMoves(final JButton jb) {
         final List<Box> moves = controller.getPossibleMoves(boardView.getButtons().get(jb).get().getPiece());
         this.boardView.repaintBoard();
         boardView.getButtons().keySet().stream()
@@ -238,15 +220,15 @@ public abstract class GameViewImpl implements GameView {
  
 
     @Override
-    public void sendPieceToGraveyard() {
+    public final void sendPieceToGraveyard() {
         LOGGER.debug("sendPieceToGraveYard " + controller.getEatedPiece());
-     
+
         if (!controller.getEatedPiece().isEmpty()) {
             controller.getEatedPiece().forEach(p -> {
                 console.append(p.getColour() + " " + p.getName() + " was eated" + "\n");
             });
         }
-        controller.getEatedPiece().forEach(piece->{
+        controller.getEatedPiece().forEach(piece -> {
             final ImageIcon im = boardView.resizeIcon(piece.getColour().toString(), piece.getName(),
                     PERC_RESIZE_GRAVEYARD_ICON);
 
@@ -261,16 +243,20 @@ public abstract class GameViewImpl implements GameView {
         });
 
     }
-    
+
     @Override
-    public void updatePieceStatus() {
+    public final void updatePieceStatus() {
         this.popUpImplementation();
     }
-    
+
+    /**
+     * Method used by subclasses to implement appropriate pop up relative
+     * to particular piece status.
+     */
     protected abstract void popUpImplementation();
 
     @Override
-    public void updateWinStatus() {
+    public final void updateWinStatus() {
         final JFrame frame = popFactory.createFrame(Optional.of("The match is over"));
         final JPanel panel = popFactory.cratePanel(Optional.of("Winning panel"), new GridBagLayout(), true);
         final GridBagConstraints gbc = popFactory.createGridBagConstraints();
@@ -286,7 +272,7 @@ public abstract class GameViewImpl implements GameView {
             if (!GameStopwatch.getBstopwatch().isSuspended()) {
                 GameStopwatch.getBstopwatch().stop();
             }
-            if(!GameStopwatch.getWstopwatch().isSuspended()) {
+            if (!GameStopwatch.getWstopwatch().isSuspended()) {
                 GameStopwatch.getWstopwatch().stop();
             }
         }
@@ -296,7 +282,7 @@ public abstract class GameViewImpl implements GameView {
     }
 
     @Override
-    public void updatePromotionStatus() {
+    public final void updatePromotionStatus() {
         final JFrame frame = popFactory.createFrame(Optional.of("Promotion pop-up"));
         frame.add(this.promotionPanel(frame));
         frame.setLocationRelativeTo(null);
@@ -304,9 +290,16 @@ public abstract class GameViewImpl implements GameView {
 
     }
 
+    /** Method to implement for establish the promotion criteria.
+     * @param frame where will be added appropriate panel
+     * @return the jpanel containing the JButtons of choices
+     */
     protected abstract JPanel promotionPanel(JFrame frame);
-    
 
+    /**Method that make the promotion by calling the controller and the method to change the icon.
+     * @param frame where will be added appropriate panel
+     * @param name of piece that will be added on the board 
+     */
     protected void replaceAction(final JFrame frame, final String name) {
         controller.doPiecePromotion(name);
         this.replacePromotedPieceIcon(controller.pieceMovedTo().get().getPiece(), name);
@@ -316,8 +309,7 @@ public abstract class GameViewImpl implements GameView {
     private void replacePromotedPieceIcon(final Optional<PieceImpl> piece, final String name) {
         boardView.getButtons().keySet().stream()
                 .filter(jb -> boardView.getButtons().get(jb).equals(controller.pieceMovedTo())).findFirst().get()
-                .setIcon(boardView.resizeIcon(piece.get().getColour().toString(), name, 0.8));
-
+                .setIcon(boardView.resizeIcon(piece.get().getColour().toString(), name, PERC_RESIZE_ICON)); 
     }
 
     @Override
