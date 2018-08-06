@@ -35,15 +35,6 @@ public abstract class BoardViewImpl implements BoardView {
     private final Map<JButton, Optional<Box>> buttons;
     private final GameControllerImpl controller;
 
-    /*
-     * per ora passo un action listener al metodo initBoardGrid, ma valutare di
-     * portare i movimenti della scacchiera in questa classe invece che in gameView
-     * sfacendo i modo che si occupi di grafica e dei vari popup). portando di qua
-     * le cose non c'è bisogno di passare l'action listener di qua ma posso
-     * implementarlo semplicemente come è ora: jb.addActionListener(e ->
-     * this.setMovement((JButton) e.getSource()));
-     */
-
     /**
      * Constructor of the class, that creates the frame of board.
      * 
@@ -128,9 +119,8 @@ public abstract class BoardViewImpl implements BoardView {
                 BoardViewImpl.class.getResource("/images/" + color + name + this.nameIconExtension()));
         final JButton bj = buttons.keySet().stream().findFirst().get();
         final Image resizableImage = ia.getImage();
-        final ImageIcon im = new ImageIcon(resizableImage.getScaledInstance((int) (bj.getSize().getWidth() * perc),
+        return new ImageIcon(resizableImage.getScaledInstance((int) (bj.getSize().getWidth() * perc),
                 (int) (bj.getSize().getHeight() * perc), Image.SCALE_SMOOTH));
-        return im;
 
     }
 
