@@ -12,12 +12,13 @@ public class CheckersPawn implements PieceType {
     private final String name = "Pawn";
     public final List<PieceImpl> eated;
     public final List<PieceImpl> eated1;
-//    int white = 0;
-//    int black = 0;
+    private final Box current;
 
     public CheckersPawn(final Box position) {
+        this.current = position;
         this.eated = new LinkedList<>();
         this.eated1 = new LinkedList<>();
+
     }
 
     public List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
@@ -25,10 +26,12 @@ public class CheckersPawn implements PieceType {
         final int x = current.getX();
         final int y = current.getY();
         final List<Box> moves = new LinkedList<>();
-        final List<Box> eatedMoves = new LinkedList<>();
+        final List<Box> eatedMovesL = new LinkedList<>();
+        final List<Box> eatedMovesR = new LinkedList<>();
 
         if (colour == Colour.White) {
             eated.clear();
+
             eated1.clear();
             // white checkerspawn moves N-E
             if (this.cp.checkRange(x + 1, y + 1) && b.getBox(x + 1, y + 1).get().isEmpty()) {
@@ -39,20 +42,25 @@ public class CheckersPawn implements PieceType {
                 if (!b.getBox(x + 1, y + 1).get().isEmpty()
                         && b.getBox(x + 1, y + 1).get().getPiece().get().getColour() != colour) {
                     if (this.cp.checkRange(x + 2, y + 2) && b.getBox(x + 2, y + 2).get().isEmpty()) {
-                        eatedMoves.add(b.getBox(x + 2, y + 2).get());
+                        eatedMovesR.add(b.getBox(x + 2, y + 2).get());
+                        eated.add(b.getBox(x + 1, y + 1).get().getPiece().get());
+                    }
+                    if (this.current == b.getBox(this.current.getX(), this.current.getY()).get()) {
                         eated1.add(b.getBox(x + 1, y + 1).get().getPiece().get());
-                        eated1.clear();
-                        
                     }
 
                     if (this.cp.checkRange(x + 3, y + 3)) {
                         if (!b.getBox(x + 3, y + 3).get().isEmpty() && b.getBox(x + 2, y + 2).get().isEmpty()
                                 && b.getBox(x + 3, y + 3).get().getPiece().get().getColour() != colour) {
                             if (this.cp.checkRange(x + 4, y + 4) && b.getBox(x + 4, y + 4).get().isEmpty()) {
-                                eatedMoves.remove(b.getBox(x + 2, y + 2).get());
-                                eatedMoves.add(b.getBox(x + 4, y + 4).get());
-                                eated.add(b.getBox(x + 3, y + 3).get().getPiece().get());
+                                eatedMovesR.remove(b.getBox(x + 2, y + 2).get());
+                                eatedMovesR.add(b.getBox(x + 4, y + 4).get());
                                 
+                            }
+                            if (this.current == b.getBox(this.current.getX(), this.current.getY()).get()) {
+                                eated1.add(b.getBox(x + 1, y + 1).get().getPiece().get());
+                                eated1.add(b.getBox(x + 3, y + 3).get().getPiece().get());
+
                             }
                         }
                     }
@@ -60,10 +68,10 @@ public class CheckersPawn implements PieceType {
                         if (!b.getBox(x + 5, y + 5).get().isEmpty() && b.getBox(x + 4, y + 4).get().isEmpty()
                                 && b.getBox(x + 5, y + 5).get().getPiece().get().getColour() != colour) {
                             if (this.cp.checkRange(x + 6, y + 6) && b.getBox(x + 6, y + 6).get().isEmpty()) {
-                                eatedMoves.remove(b.getBox(x + 4, y + 4).get());
-                                eatedMoves.add(b.getBox(x + 6, y + 6).get());
-                                eated.add(b.getBox(x + 5, y + 5).get().getPiece().get());
-                               
+                                eatedMovesR.remove(b.getBox(x + 4, y + 4).get());
+                                eatedMovesR.add(b.getBox(x + 6, y + 6).get());
+                                // eated.add(b.getBox(x + 5, y + 5).get().getPiece().get());
+
                             }
                         }
                     }
@@ -79,19 +87,20 @@ public class CheckersPawn implements PieceType {
                 if (!b.getBox(x - 1, y + 1).get().isEmpty()
                         && b.getBox(x - 1, y + 1).get().getPiece().get().getColour() != colour) {
                     if (this.cp.checkRange(x - 2, y + 2) && b.getBox(x - 2, y + 2).get().isEmpty()) {
-                        eatedMoves.add(b.getBox(x - 2, y + 2).get());
-                        eated1.add(b.getBox(x - 1, y + 1).get().getPiece().get());
-                        
-                        
+                        eatedMovesL.add(b.getBox(x - 2, y + 2).get());
+
+                        // eated.add(b.getBox(x - 1, y + 1).get().getPiece().get());
+
                     }
 
                     if (this.cp.checkRange(x - 3, y + 3)) {
                         if (!b.getBox(x - 3, y + 3).get().isEmpty() && b.getBox(x - 2, y + 2).get().isEmpty()
                                 && b.getBox(x - 3, y + 3).get().getPiece().get().getColour() != colour) {
                             if (this.cp.checkRange(x - 4, y + 4) && b.getBox(x - 4, y + 4).get().isEmpty()) {
-                                eatedMoves.remove(b.getBox(x - 2, y + 2).get());
-                                eatedMoves.add(b.getBox(x - 4, y + 4).get());
-                                eated1.add(b.getBox(x - 3, y + 3).get().getPiece().get());
+                                eatedMovesL.remove(b.getBox(x - 2, y + 2).get());
+                                eatedMovesL.add(b.getBox(x - 4, y + 4).get());
+                                // eated.add(b.getBox(x - 3, y + 3).get().getPiece().get());
+
                             }
                         }
                     }
@@ -99,9 +108,10 @@ public class CheckersPawn implements PieceType {
                         if (!b.getBox(x - 5, y + 5).get().isEmpty() && b.getBox(x - 4, y + 4).get().isEmpty()
                                 && b.getBox(x - 5, y + 5).get().getPiece().get().getColour() != colour) {
                             if (this.cp.checkRange(x - 6, y + 6) && b.getBox(x - 6, y + 6).get().isEmpty()) {
-                                eatedMoves.remove(b.getBox(x - 5, y + 5).get());
-                                eatedMoves.add(b.getBox(x - 6, y + 6).get());
-                                eated1.add(b.getBox(x - 5, y + 5).get().getPiece().get());
+                                eatedMovesL.remove(b.getBox(x - 5, y + 5).get());
+                                eatedMovesL.add(b.getBox(x - 6, y + 6).get());
+                                // eated.add(b.getBox(x - 5, y + 5).get().getPiece().get());
+
                             }
                         }
                     }
@@ -111,7 +121,6 @@ public class CheckersPawn implements PieceType {
 
         if (colour == Colour.Black) {
             eated.clear();
-            eated1.clear();
             // black checerkspawn moves S-O
             if (this.cp.checkRange(x - 1, y - 1) && b.getBox(x - 1, y - 1).get().isEmpty()) {
                 moves.add(b.getBox(x - 1, y - 1).get());
@@ -121,18 +130,18 @@ public class CheckersPawn implements PieceType {
                 if (!b.getBox(x - 1, y - 1).get().isEmpty()
                         && b.getBox(x - 1, y - 1).get().getPiece().get().getColour() != colour) {
                     if (this.cp.checkRange(x - 2, y - 2) && b.getBox(x - 2, y - 2).get().isEmpty()) {
-                        eatedMoves.add(b.getBox(x - 2, y - 2).get());
+                        eatedMovesL.add(b.getBox(x - 2, y - 2).get());
                         eated.add(b.getBox(x - 1, y - 1).get().getPiece().get());
-                        
+
                     }
                     if (this.cp.checkRange(x - 3, y - 3)) {
                         if (!b.getBox(x - 3, y - 3).get().isEmpty() && b.getBox(x - 2, y - 2).get().isEmpty()
                                 && b.getBox(x - 3, y - 3).get().getPiece().get().getColour() != colour) {
                             if (this.cp.checkRange(x - 4, y - 4) && b.getBox(x - 4, y - 4).get().isEmpty()) {
-                                eatedMoves.remove(b.getBox(x - 2, y - 2).get());
-                                eatedMoves.add(b.getBox(x - 4, y - 4).get());
+                                eatedMovesL.remove(b.getBox(x - 2, y - 2).get());
+                                eatedMovesL.add(b.getBox(x - 4, y - 4).get());
                                 eated.add(b.getBox(x - 3, y - 3).get().getPiece().get());
-                                
+
                             }
                         }
                     }
@@ -140,10 +149,10 @@ public class CheckersPawn implements PieceType {
                         if (!b.getBox(x - 5, y - 5).get().isEmpty() && b.getBox(x - 4, y - 4).get().isEmpty()
                                 && b.getBox(x - 5, y - 5).get().getPiece().get().getColour() != colour) {
                             if (this.cp.checkRange(x - 6, y - 6) && b.getBox(x - 6, y - 6).get().isEmpty()) {
-                                eatedMoves.remove(b.getBox(x - 5, y - 5).get());
-                                eatedMoves.add(b.getBox(x - 6, y - 6).get());
+                                eatedMovesL.remove(b.getBox(x - 5, y - 5).get());
+                                eatedMovesL.add(b.getBox(x - 6, y - 6).get());
                                 eated.add(b.getBox(x - 5, y - 5).get().getPiece().get());
-                                
+
                             }
                         }
                     }
@@ -159,18 +168,18 @@ public class CheckersPawn implements PieceType {
                 if (!b.getBox(x + 1, y - 1).get().isEmpty()
                         && b.getBox(x + 1, y - 1).get().getPiece().get().getColour() != colour) {
                     if (this.cp.checkRange(x + 2, y - 2) && b.getBox(x + 2, y - 2).get().isEmpty()) {
-                        eatedMoves.add(b.getBox(x + 2, y - 2).get());
-                        eated1.add(b.getBox(x + 1, y - 1).get().getPiece().get());
-                        
+                        eatedMovesR.add(b.getBox(x + 2, y - 2).get());
+                        eated.add(b.getBox(x + 1, y - 1).get().getPiece().get());
+
                     }
                     if (this.cp.checkRange(x + 3, y - 3)) {
                         if (!b.getBox(x + 3, y - 3).get().isEmpty() && b.getBox(x + 2, y - 2).get().isEmpty()
                                 && b.getBox(x + 3, y - 3).get().getPiece().get().getColour() != colour) {
                             if (this.cp.checkRange(x + 4, y - 4) && b.getBox(x + 4, y - 4).get().isEmpty()) {
-                                eatedMoves.remove(b.getBox(x + 2, y - 2).get());
-                                eatedMoves.add(b.getBox(x + 4, y - 4).get());
-                                eated1.add(b.getBox(x + 3, y - 3).get().getPiece().get());
-                                
+                                eatedMovesR.remove(b.getBox(x + 2, y - 2).get());
+                                eatedMovesR.add(b.getBox(x + 4, y - 4).get());
+                                eated.add(b.getBox(x + 3, y - 3).get().getPiece().get());
+
                             }
                         }
                     }
@@ -178,10 +187,10 @@ public class CheckersPawn implements PieceType {
                         if (!b.getBox(x + 5, y - 5).get().isEmpty() && b.getBox(x + 4, y - 4).get().isEmpty()
                                 && b.getBox(x + 5, y - 5).get().getPiece().get().getColour() != colour) {
                             if (this.cp.checkRange(x + 6, y - 6) && b.getBox(x + 6, y - 6).get().isEmpty()) {
-                                eatedMoves.remove(b.getBox(x + 5, y - 5).get());
-                                eatedMoves.add(b.getBox(x + 6, y - 6).get());
-                                eated1.add(b.getBox(x + 5, y - 5).get().getPiece().get());
-                                
+                                eatedMovesR.remove(b.getBox(x + 5, y - 5).get());
+                                eatedMovesR.add(b.getBox(x + 6, y - 6).get());
+                                eated.add(b.getBox(x + 5, y - 5).get().getPiece().get());
+
                             }
                         }
                     }
@@ -191,25 +200,19 @@ public class CheckersPawn implements PieceType {
 
         this.cp.checkRangeMoves(moves);
         this.cp.checkBoxMoves(colour, moves, b);
-        
-        System.out.println("pezzi mangiati" + eated);
+
         System.out.println("pezzi mangiati" + eated1);
-        
-        if (eated.isEmpty() && eated1.isEmpty()) {
+
+        if (!eated.isEmpty()) {
+            return eatedMovesR;
+        } else
             return moves;
-        } else {
-            return eatedMoves;
-        }
     }
 
     public List<PieceImpl> getPossibleEated() {
-        return eated;
-    }
-
-    public List<PieceImpl> getPossibleEatedLeft(){
         return eated1;
     }
-    
+
     public String getName() {
         return this.name;
     }
