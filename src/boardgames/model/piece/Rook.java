@@ -10,13 +10,13 @@ import boardgames.utility.PieceUtils;
 public class Rook implements PieceType {
 
     private final PieceUtils pu = new PieceUtils();
-    private final static String NAME = "Rook";
+    private static final  String NAME = "Rook";
 
     public List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
         final int x = current.getX();
         final int y = current.getY();
         final List<Box> moves = new LinkedList<>();
-        
+
         /*movimento nord*/
         for (int i = y + 1; i <= PieceUtils.BOARD_SIZE; i++) {
                 /*controllo se il box sopra è occupato*/
@@ -28,7 +28,7 @@ public class Rook implements PieceType {
                         i = PieceUtils.BOARD_SIZE;
                     } else {
                         i = PieceUtils.BOARD_SIZE;
-                    }    
+                    }
                 } else {
                     /*il box è libero e quindi posso andarci sopra*/
                     moves.add(b.getBox(x, i).get());
@@ -67,7 +67,7 @@ public class Rook implements PieceType {
                     /*il box è libero e quindi posso andarci sopra*/
                     moves.add(b.getBox(i, y).get());
                 }
-        }     
+        }
         /*movimento ovest*/
         for (int i = x - 1; i >= 0; i--) {
                 /*controllo se pezzo sopra è occupato*/

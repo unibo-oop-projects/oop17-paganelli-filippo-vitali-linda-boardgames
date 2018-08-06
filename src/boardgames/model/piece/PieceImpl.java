@@ -14,20 +14,20 @@ public class PieceImpl implements Piece {
     private Optional<Colour> pieceColour = Optional.empty();
     private Optional<PieceType> type = Optional.empty();
     private static final Logger LOGGER = LogManager.getLogger(PieceImpl.class.getName());
-    
+
     public PieceImpl(final Box piecePosition, final Colour pieceColour) {
         this.piecePosition = Optional.of(piecePosition);
         this.pieceColour = Optional.of(pieceColour);
     }
-    
+
     public void setPieceType(final PieceType type) {
         this.type = Optional.of(type);
     }
-    
+
     public Optional<PieceType> getPieceType() {
         return this.type;
     }
-    
+
     @Override
     public String toString() {
         return piecePosition.get().toString() + ", Colour = " + pieceColour.get();

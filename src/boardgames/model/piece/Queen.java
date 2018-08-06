@@ -8,9 +8,9 @@ import boardgames.utility.Colour;
 import boardgames.utility.PieceUtils;
 
 public class Queen implements PieceType {
-    
+
     private final PieceUtils pu = new PieceUtils();
-    private final static String NAME = "Queen";
+    private static final String NAME = "Queen";
 
     public List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
         final int x = current.getX();
@@ -28,7 +28,7 @@ public class Queen implements PieceType {
                             i = PieceUtils.BOARD_SIZE;
                     } else {
                         i = PieceUtils.BOARD_SIZE;
-                    }            
+                    }
                 } else {
                         /*il box è libero e quindi posso andarci sopra*/
                         moves.add(b.getBox(x, i).get());
@@ -50,7 +50,7 @@ public class Queen implements PieceType {
                     /*il box è libero e quindi posso andarci sopra*/
                         moves.add(b.getBox(x, i).get());
                 }
-        }       
+        }
         /*movimento est*/
         for (int i = x + 1; i <= PieceUtils.BOARD_SIZE; i++) {
             /*controllo se pezzo sopra è occupato*/
@@ -96,7 +96,7 @@ public class Queen implements PieceType {
                             i = PieceUtils.BOARD_SIZE;
                     } else {
                         i = PieceUtils.BOARD_SIZE;
-                    }          
+                    }
                 } else {
                         /*il box è libero e quindi posso andarci sopra*/
                         moves.add(b.getBox(x1, i).get());
@@ -118,7 +118,7 @@ public class Queen implements PieceType {
                         /*il box è libero e quindi posso andarci sopra*/
                         moves.add(b.getBox(x1, i).get());
                   }
-        }        
+        }
         /*movimento nord-est*/
         for (int i = y + 1, x1 = x + 1; (i <= PieceUtils.BOARD_SIZE) && (x1 <= PieceUtils.BOARD_SIZE); i++, x1++) {
                 /*controllo se pezzo sopra è occupato*/
@@ -157,7 +157,7 @@ public class Queen implements PieceType {
         this.pu.checkBoxMoves(colour, moves, b);
         return moves;
     }
-    
+
     public String getName() {
         return NAME;
     }

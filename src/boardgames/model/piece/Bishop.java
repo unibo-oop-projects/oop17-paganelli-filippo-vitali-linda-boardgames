@@ -10,13 +10,13 @@ import boardgames.utility.PieceUtils;
 public class Bishop implements PieceType {
 
     private final PieceUtils pu = new PieceUtils();
-    private final static String NAME = "Bishop";
+    private static final String NAME = "Bishop";
 
     public List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
         final int x = current.getX();
         final int y = current.getY();
         final List<Box> moves = new LinkedList<>();
-   
+
         /*movimento nord-ovest*/
         for (int i = y + 1, x1 = x - 1; (i <= PieceUtils.BOARD_SIZE) && (x1 >= 0); i++, x1--) {
                /*controllo se pezzo sopra è occupato*/
@@ -28,12 +28,12 @@ public class Bishop implements PieceType {
                         i = PieceUtils.BOARD_SIZE;
                     } else {
                         i = PieceUtils.BOARD_SIZE;
-                    }         
+                    }
                 } else {
                     /*il box è libero e quindi posso andarci sopra*/
                     moves.add(b.getBox(x1, i).get());
                 }
-        }  
+        }
         /*movimento sud-ovest*/
         for (int i = y - 1, x1 = x - 1; (i >= 0) && (x1 >= 0); i--, x1--) {
                 /*controllo se pezzo sopra è occupato*/
@@ -50,7 +50,7 @@ public class Bishop implements PieceType {
                     /*il box è libero e quindi posso andarci sopra*/
                     moves.add(b.getBox(x1, i).get());
                 }
-        }            
+        }
         /*movimento nord-est*/
         for (int i = y + 1, x1 = x + 1; (i <= PieceUtils.BOARD_SIZE) && (x1 <= PieceUtils.BOARD_SIZE); i++, x1++) {
                 /*controllo se pezzo sopra è occupato*/
@@ -62,12 +62,12 @@ public class Bishop implements PieceType {
                         i = PieceUtils.BOARD_SIZE;
                     } else {
                         i = PieceUtils.BOARD_SIZE;
-                    }              
+                    }
                 } else {
                     /*il box è libero e quindi posso andarci sopra*/
                     moves.add(b.getBox(x1, i).get());
                 }
-        }        
+        }
         /*movimento sud-est*/
         for (int i = y - 1, x1 = x + 1; (i >= 0) && (x1 <= PieceUtils.BOARD_SIZE); i--, x1++) {
                 /*controllo se pezzo sopra è occupato*/
@@ -87,9 +87,9 @@ public class Bishop implements PieceType {
         }
         this.pu.checkRangeMoves(moves);
         this.pu.checkBoxMoves(colour, moves, b);
-        return moves;       
+        return moves;
     }
-    
+
     public String getName() {
         return NAME;
     }

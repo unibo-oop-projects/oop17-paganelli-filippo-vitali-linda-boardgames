@@ -48,7 +48,7 @@ public class ChessGame extends GameImpl {
             }
         }
     }
-    
+
     public boolean checkEat(final Box newPosition, final PieceImpl pieceToMove) {
     if ((!newPosition.isEmpty()) && (newPosition.getPiece().get().getColour() != pieceToMove.getColour())) {
         this.eat(pieceToMove, newPosition.getPiece().get());
@@ -57,17 +57,7 @@ public class ChessGame extends GameImpl {
             return false;
         }
     }
-    
-    public void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
-        this.lastPieceEated.add(pieceEaten);
-        this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
-        if (pieceEaten.getColour().equals(Colour.Black)) {
-            this.getBoard().removeBlackPiece(pieceEaten);
-        } else {
-            this.getBoard().removeWhitePiece(pieceEaten);
-        }
-    }
-    
+
     public void promotion(final Colour player, final String pieceUpgraded) {
         switch (pieceUpgraded) {
             case "Queen" : this.getLastPieceMoved().setPieceType(new Queen());
@@ -76,10 +66,11 @@ public class ChessGame extends GameImpl {
                            break;
             case "Knight": this.getLastPieceMoved().setPieceType(new Knight());
                            break;
-            case "Bishop": this.getLastPieceMoved().setPieceType(new Bishop());    
+            case "Bishop": this.getLastPieceMoved().setPieceType(new Bishop());
                            break;
-        }       
-        this.checkWinner(player);        
+            default: LOGGER.debug("promotion without success");
+        }
+        this.checkWinner(player);
     }
 
     @Override
@@ -95,18 +86,18 @@ public class ChessGame extends GameImpl {
         }
         return false;
     }
-    
+
     @Override
     public void attach(final GameView gv) {
         super.attach(gv);
         this.kingB.attach(gv);
         this.kingW.attach(gv);
     }
-    
+
     public CheckMateImpl getWhiteKingCheckMateController() {
         return this.kingW;
     }
-    
+
     public CheckMateImpl getBlackKingCheckMateController() {
         return this.kingB;
     }
@@ -119,7 +110,7 @@ public class ChessGame extends GameImpl {
             if (!pieceToMove.getName().equals(AllChessPieces.King.toString())) {
                 Box from = pieceToMove.getBox().get();
                 if (newPosition.isEmpty()) {
-                    // simulo mossa               
+                    // simulo mossa
                     newPosition.setPiece(Optional.of(pieceToMove));
                     from.setPiece(Optional.empty());
                     if (pieceToMove.getColour().equals(Colour.Black)) {
@@ -138,7 +129,7 @@ public class ChessGame extends GameImpl {
                     newPosition.setPiece(Optional.empty());
                 } else {
                     // simulo mangiata
-                    PieceImpl temp = newPosition.getPiece().get();
+                    final PieceImpl temp = newPosition.getPiece().get();
                     temp.setBox(Optional.empty());
                     newPosition.setPiece(Optional.of(pieceToMove));
                     from.setPiece(Optional.empty());
@@ -160,7 +151,7 @@ public class ChessGame extends GameImpl {
                     temp.setBox(Optional.of(newPosition));
                     from.setPiece(Optional.of(pieceToMove));
                     pieceToMove.setBox(Optional.of(from));
-                    newPosition.setPiece(Optional.of(temp));              
+                    newPosition.setPiece(Optional.of(temp));
                 }
             } else {
                 canMove = true;

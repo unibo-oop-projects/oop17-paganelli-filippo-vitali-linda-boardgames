@@ -10,10 +10,10 @@ import boardgames.utility.Colour;
 import boardgames.view.game.GameView;
 
 public abstract class GameImpl implements Game {
-    
+
     protected static final int UPPER_BOUND = 7;
     protected static final int LOWER_BOUND = 0;
-    private BoardImpl board;
+    private final BoardImpl board;
     private Player whitePlayer;
     private Player blackPlayer;
     protected final List<GameView> observers;
@@ -29,7 +29,7 @@ public abstract class GameImpl implements Game {
     public BoardImpl getBoard() {
         return this.board;
     }
-    
+
     public boolean move(final Colour player, final PieceImpl pieceToMove, final Optional<Box> newPosition) {
         final Box currentPosition = pieceToMove.getBox().get();
         this.lastPieceEated.clear();
@@ -60,8 +60,8 @@ public abstract class GameImpl implements Game {
      * @param pieceToMove the Piece that has to be moved
      * @return true if pieceToMove can moves in newPosition, otherwise false
      */
-    public abstract boolean checkMove(final Box newPosition, final PieceImpl pieceToMove);
-    
+    public abstract boolean checkMove(Box newPosition, PieceImpl pieceToMove);
+
     public void updateMove(final PieceImpl pieceToMove, final Optional<Box> newPosition) {
         pieceToMove.setBox(newPosition);
         board.getBox(newPosition.get().getX(), newPosition.get().getY()).get().setPiece(Optional.of(pieceToMove));
@@ -75,16 +75,16 @@ public abstract class GameImpl implements Game {
      * @param pieceToMove the Piece that has to be promoted
      * @param newPosition the Box indicating the move of pieceToMove
      */
-    public abstract void checkPromotion(final PieceImpl pieceToMove, final Box newPosition);
+    public abstract void checkPromotion(PieceImpl pieceToMove, Box newPosition);
 
     /**
-     * Establishes and verifies the conditions for eat pieces
+     * Establishes and verifies the conditions for eating piece.
      * @param newPosition the Box indicating the move of pieceToMove
      * @param pieceToMove the Piece that has to be moved in newPosition
      * @return true if pieceToMove must eat a Piece, otherwise false
      */
-    public abstract boolean checkEat(final Box newPosition, final PieceImpl pieceToMove);
-    
+    public abstract boolean checkEat(Box newPosition, PieceImpl pieceToMove);
+
     public void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
         this.lastPieceEated.add(pieceEaten);
         this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
@@ -98,15 +98,15 @@ public abstract class GameImpl implements Game {
     public void attach(final GameView gv) {
         this.observers.add(gv);
     }
-    
+
     public void notifyEat() {
         this.observers.forEach(a -> a.sendPieceToGraveyard());
     }
-    
+
     public void notifyPromotion() {
         this.observers.forEach(a -> a.updatePromotionStatus());
     }
-    
+
     public void notifyConsole(final String arg) {
         this.observers.forEach(a -> a.updateConsole(arg));
     }
@@ -130,7 +130,7 @@ public abstract class GameImpl implements Game {
             throw new IllegalArgumentException();
         }
     }
-    
+
     /**
      * Update the last Piece moved in the piece indicated by pieceUpgraded.
      * @param player the Colour of the Player that has to do promotion
@@ -151,11 +151,11 @@ public abstract class GameImpl implements Game {
     public PieceImpl getLastPieceMoved() {
         return this.lastPieceMoved.get();
     }
-    
+
     public void setLastPieceEated(final PieceImpl lastPieceEated) {
         this.lastPieceEated.add(lastPieceEated);
     }
-    
+
     public void setLastPieceMoved(final Optional<PieceImpl> lastPieceMoved) {
         this.lastPieceMoved = lastPieceMoved;
     }

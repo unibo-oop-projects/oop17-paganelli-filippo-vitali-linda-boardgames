@@ -23,7 +23,7 @@ public class PlayerImpl implements Player {
             this.playerPieces = this.board.getWhitePieces();
         }
     }
-    
+
     @Override
     public List<PieceImpl> getPlayerPieces() {
         return this.playerPieces;
@@ -32,7 +32,7 @@ public class PlayerImpl implements Player {
     @Override
     public void removePiece(final PieceImpl p) {
         if (this.playerPieces.contains(p)) {
-            this.playerPieces.remove(p);      
+            this.playerPieces.remove(p);
         } else {
             LOGGER.debug(player.toString() + " player not contains " + p.getName());
             throw new IllegalArgumentException();
@@ -51,6 +51,6 @@ public class PlayerImpl implements Player {
         } else {
             LOGGER.debug(player.toString() + " player can't has a " + p.getColour().toString() + " piece");
             throw new IllegalArgumentException();
-        }      
-    }  
+        }
+    }
 }

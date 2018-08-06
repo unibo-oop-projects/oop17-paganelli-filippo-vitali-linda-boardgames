@@ -14,7 +14,7 @@ public interface PieceType {
      * @return all the possible moves that the Piece can do
      */
     List<Box> possibleMoves(BoardImpl b, Box current, Colour colour);
-    
+
     /**
      * @return the String representation of the piece's name
      */

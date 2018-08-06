@@ -19,11 +19,11 @@ public class BoardImpl implements Board {
     public void setBoardType(final BoardType type) {
         this.type = Optional.of(type);
     }
-    
+
     public Optional<BoardType> getBoardType() {
         return this.type;
     }
-    
+
     public void reset() {
         try {
             this.allPiecesOnBoard = this.type.get().reset();
@@ -33,7 +33,7 @@ public class BoardImpl implements Board {
             LOGGER.debug("BoardType not initialized");
         }
     }
-    
+
     public Optional<Box> getBox(final int x, final int y) {
         if (this.checkBox(x, y)) {
             return Optional.of(this.allPiecesOnBoard.get(x).get(y));
@@ -50,11 +50,11 @@ public class BoardImpl implements Board {
     public List<PieceImpl> getWhitePieces() {
         return this.whitePieces;
    }
-    
+
     public void addWhitePiece(final PieceImpl pw) {
         this.whitePieces.add(pw);
     }
-    
+
     public void removeWhitePiece(final PieceImpl pb) {
         this.whitePieces.remove(pb);
     }
@@ -62,16 +62,16 @@ public class BoardImpl implements Board {
     public List<PieceImpl> getBlackPieces() {
         return this.blackPieces;
     }
-    
+
     public void addBlackPiece(final PieceImpl pb) {
         this.blackPieces.add(pb);
     }
-    
+
     public void removeBlackPiece(final PieceImpl pb) {
         this.blackPieces.remove(pb);
-    }   
+    }
 
     private boolean checkBox(final int x, final int y) {
-        return ((x >= 0) && (x <= PieceUtils.BOARD_SIZE)) && ((y >= 0) && (y <= PieceUtils.BOARD_SIZE));      
+        return ((x >= 0) && (x <= PieceUtils.BOARD_SIZE)) && ((y >= 0) && (y <= PieceUtils.BOARD_SIZE));
     }
 }
