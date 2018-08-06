@@ -35,8 +35,8 @@ public class StatisticsView {
         Object[][] datad1 = {
                 { "Black", new Integer(10), new Integer(10), new Integer(100), new Integer(5), new Integer(20) } };
 
-        final String[] columnNames = { "Colour", "Win", "Lose", "Number of move", "Match Time",
-                "Number of piece eated" };
+        final String[] columnNames = { "Colour", "Win", "Lose", "Number of moves", "Match Time",
+                "Number of pieces eated" };
 
         final JTable tables = new JTable(datas, columnNames);
         final JTable tables1 = new JTable(datas1, columnNames);
@@ -44,13 +44,13 @@ public class StatisticsView {
         final JTable tabled = new JTable(datad, columnNames);
         final JTable tabled1 = new JTable(datad1, columnNames);
 
-        JScrollPane scrollPanes = new JScrollPane(tables);
+        final JScrollPane scrollPanes = new JScrollPane(tables);
         scrollPanes.setBorder(new TitledBorder(GAME_PLAYER_S));
-        JScrollPane scrollPanes1 = new JScrollPane(tables1);
+        final JScrollPane scrollPanes1 = new JScrollPane(tables1);
 
-        JScrollPane scrollPaned = new JScrollPane(tabled);
+        final JScrollPane scrollPaned = new JScrollPane(tabled);
         scrollPaned.setBorder(new TitledBorder(GAME_PLAYER_D));
-        JScrollPane scrollPaned1 = new JScrollPane(tabled1);
+        final JScrollPane scrollPaned1 = new JScrollPane(tabled1);
 
         tables.setRowHeight(50);
         tables1.setRowHeight(50);
@@ -66,7 +66,6 @@ public class StatisticsView {
         panel.add(scrollPaned1);
 
         frame.getContentPane().add(panel);
-
         frame.setVisible(true);
 
     }
