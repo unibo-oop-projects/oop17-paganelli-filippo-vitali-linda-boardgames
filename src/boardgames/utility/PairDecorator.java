@@ -2,7 +2,7 @@ package boardgames.utility;
 
 public abstract class PairDecorator<X, Y> implements Pair<X, Y> {
 
-    protected final Pair<X, Y> decorated;
+    private final Pair<X, Y> decorated;
 
     public PairDecorator(Pair<X, Y> pair) {
         this.decorated = pair;

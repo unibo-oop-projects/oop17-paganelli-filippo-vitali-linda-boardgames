@@ -8,13 +8,14 @@ import boardgames.utility.PairImpl;
 public class Box extends PairDecorator<Integer, Integer> {
 
     private Optional<PieceImpl> pieceInBox = Optional.empty();
+
     public Box(final PairImpl<Integer, Integer> coordinate, final Optional<PieceImpl> currentPiece) {
             super(coordinate);
             this.pieceInBox = currentPiece;
     }
 
     @Override
-    public boolean equals(final Object obj) {
+    public final boolean equals(final Object obj) {
         if (this == obj) {
             return true;
         }
@@ -40,6 +41,15 @@ public class Box extends PairDecorator<Integer, Integer> {
             return false;
         }
         return true;
+    }
+
+    @Override
+    public final int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((this.getX() == null) ? 0 : this.getX().hashCode());
+        result = prime * result + ((this.getY() == null) ? 0 : this.getY().hashCode());
+        return result;
     }
 
     /**
@@ -71,7 +81,7 @@ public class Box extends PairDecorator<Integer, Integer> {
         return this.pieceInBox;
     }
 
-    public String toString() {
+    public final String toString() {
         if (this.isEmpty()) {
             return super.toString();
         } else {

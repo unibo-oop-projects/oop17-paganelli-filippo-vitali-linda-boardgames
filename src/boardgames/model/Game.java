@@ -16,7 +16,8 @@ public interface Game {
     BoardImpl getBoard();
 
     /**
-     * Check if is possible move a piece in a new box.
+     * Check if is possible move a piece in a new box. If newPosition isn't a valid 
+     * Box throws an IllegalArgumentException.
      * @param player the Colour of the Player that has to move the piece
      * @param pieceToMove the Piece that player has to move
      * @param newPosition the Box where the Piece is moved
@@ -25,7 +26,8 @@ public interface Game {
     boolean move(Colour player, PieceImpl pieceToMove, Optional<Box> newPosition);
 
     /**
-     * Real move of the piece on the board.
+     * Real move of the piece on the board. If newPosition isn't a valid 
+     * Box throws an IllegalArgumentException.
      * @param pieceToMove the piece that has to move
      * @param newPosition the Box where the Piece is moved
      */
@@ -68,6 +70,8 @@ public interface Game {
 
     /**
      * Sets the indicated player to the game with the indicated colour.
+     * If the player indicated has a different colour to the indicated one,
+     * throws an IllegalStateException. 
      * @param colourOfPlayer the Colour of the Player
      * @param player the player that was initialized
      */
@@ -79,9 +83,9 @@ public interface Game {
     List<PieceImpl> getLastPieceEated();
 
     /**
-     * @return the last piece moved
+     * @return an Optional containing the last piece moved, otherwise and empty Optional
      */
-    PieceImpl getLastPieceMoved();
+    Optional<PieceImpl> getLastPieceMoved();
 
     /**
      * Sets lastPieceEated as the last Piece eated.

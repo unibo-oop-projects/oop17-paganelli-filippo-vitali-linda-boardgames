@@ -2,6 +2,7 @@ package boardgames.model;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -18,25 +19,22 @@ import boardgames.view.game.GameView;
 
 public class ChessGame extends GameImpl {
 
-    private static final int WHITE_KING_X = 4;
-    private static final int WHITE_KING_Y = 0; 
-    private static final int BLACK_KING_X = 4;
-    private static final int BLACK_KING_Y = 7;
     private final CheckMateImpl kingW;
     private final CheckMateImpl kingB;
     private static final Logger LOGGER = LogManager.getLogger(ChessGame.class.getName());
 
     public ChessGame() {
         super();
-        this.getBoard().setBoardType(new ChessBoard());
+        final ChessBoard cb = new ChessBoard();
+        this.getBoard().setBoardType(cb);
         this.getBoard().reset();
         this.setPlayer(Colour.White, new PlayerImpl(Colour.White, this.getBoard()));
         this.setPlayer(Colour.Black, new PlayerImpl(Colour.Black, this.getBoard()));
-        this.kingW = new CheckMateImpl(this, this.getBoard().getBox(WHITE_KING_X, WHITE_KING_Y).get().getPiece().get(), this.getPlayer(Colour.White));
-        this.kingB = new CheckMateImpl(this, this.getBoard().getBox(BLACK_KING_X, BLACK_KING_Y).get().getPiece().get(), this.getPlayer(Colour.Black));
+        this.kingW = new CheckMateImpl(this, cb.getWhiteKing(), this.getPlayer(Colour.White));
+        this.kingB = new CheckMateImpl(this, cb.getBlackKing(), this.getPlayer(Colour.Black));
     }
 
-    public void checkPromotion(final PieceImpl pieceToMove, final Box newPosition) {
+    public final void checkPromotion(final PieceImpl pieceToMove, final Box newPosition) {
         // controllo se il pezzo passato è un pedone
         if (pieceToMove.getName().equals(AllChessPieces.Pawn.toString())) {
             // se il pedone è bianco per essere promosso deve arrivare in un qualsiasi box dell'
@@ -49,7 +47,7 @@ public class ChessGame extends GameImpl {
         }
     }
 
-    public boolean checkEat(final Box newPosition, final PieceImpl pieceToMove) {
+    public final boolean checkEat(final Box newPosition, final PieceImpl pieceToMove) {
     if ((!newPosition.isEmpty()) && (newPosition.getPiece().get().getColour() != pieceToMove.getColour())) {
         this.eat(pieceToMove, newPosition.getPiece().get());
         return true;
@@ -58,57 +56,67 @@ public class ChessGame extends GameImpl {
         }
     }
 
-    public void promotion(final Colour player, final String pieceUpgraded) {
-        switch (pieceUpgraded) {
-            case "Queen" : this.getLastPieceMoved().setPieceType(new Queen());
-                           break;
-            case "Rook"  : this.getLastPieceMoved().setPieceType(new Rook());
-                           break;
-            case "Knight": this.getLastPieceMoved().setPieceType(new Knight());
-                           break;
-            case "Bishop": this.getLastPieceMoved().setPieceType(new Bishop());
-                           break;
-            default: LOGGER.debug("promotion without success");
+    public final void promotion(final Colour player, final String pieceUpgraded) {
+        try {
+            switch (pieceUpgraded) {
+                case "Queen" : this.getLastPieceMoved().get().setPieceType(new Queen());
+                               break;
+                case "Rook"  : this.getLastPieceMoved().get().setPieceType(new Rook());
+                               break;
+                case "Knight": this.getLastPieceMoved().get().setPieceType(new Knight());
+                               break;
+                case "Bishop": this.getLastPieceMoved().get().setPieceType(new Bishop());
+                               break;
+                default : LOGGER.debug("promotion without success");
+            }
+            this.checkWinner(player);
+        } catch (NoSuchElementException e) {
+            LOGGER.debug("no piece has yet been moved");
         }
-        this.checkWinner(player);
     }
 
     @Override
-    public boolean checkWinner(final Colour player) {
-        if (player == Colour.White) {
-            if (this.kingB.isCheckMate(this.getLastPieceMoved())) {
-                return true;
+    public final boolean checkWinner(final Colour player) {
+        try {
+            if (player == Colour.White) {
+                return this.kingB.isCheckMate(this.getLastPieceMoved().get());
+            } else {
+                return this.kingW.isCheckMate(this.getLastPieceMoved().get());
             }
-        } else {
-            if (this.kingW.isCheckMate(this.getLastPieceMoved())) {
-                return true;
-            }
+        } catch (NoSuchElementException e) {
+            LOGGER.debug("no piece has yet been moved");
         }
         return false;
     }
 
     @Override
-    public void attach(final GameView gv) {
+    public final void attach(final GameView gv) {
         super.attach(gv);
         this.kingB.attach(gv);
         this.kingW.attach(gv);
     }
 
-    public CheckMateImpl getWhiteKingCheckMateController() {
+    /**
+     * @return a CheckMateImpl that is the white king status controller
+     */
+    public final CheckMateImpl getWhiteKingCheckMateController() {
         return this.kingW;
     }
 
-    public CheckMateImpl getBlackKingCheckMateController() {
+    /**
+     * @return a CheckMateImpl that is the black king status controller
+     */
+    public final CheckMateImpl getBlackKingCheckMateController() {
         return this.kingB;
     }
 
     @Override
-    public boolean checkMove(final Box newPosition, final PieceImpl pieceToMove) {
-        List<Box> opponentsMoves = new LinkedList<>();
+    public final boolean checkMove(final Box newPosition, final PieceImpl pieceToMove) {
+        final List<Box> opponentsMoves = new LinkedList<>();
         boolean canMove = false;
         if (pieceToMove.possibleMoves(this.getBoard()).contains(newPosition)) {
             if (!pieceToMove.getName().equals(AllChessPieces.King.toString())) {
-                Box from = pieceToMove.getBox().get();
+                final Box from = pieceToMove.getBox().get();
                 if (newPosition.isEmpty()) {
                     // simulo mossa
                     newPosition.setPiece(Optional.of(pieceToMove));
@@ -153,13 +161,18 @@ public class ChessGame extends GameImpl {
                     pieceToMove.setBox(Optional.of(from));
                     newPosition.setPiece(Optional.of(temp));
                 }
+                if (!canMove) {
+                    final String log = "Can't move the " + pieceToMove.getName() + " in Box " + newPosition.toString() + " because king can be eated";
+                    this.notifyConsole(log);
+                    LOGGER.debug(log);
+                }
             } else {
                 canMove = true;
             }
-        }
-        if (!canMove) {
-            this.notifyConsole("Can't move the " + pieceToMove.getName() + " in Box " + newPosition.toString() + " because is check");
-            LOGGER.debug("Can't move the " + pieceToMove.getName() + " in Box " + newPosition.toString() + " because is check");
+        } else {
+            final String log = "Can't move the " + pieceToMove.getName() + " in Box " + newPosition.toString();
+                this.notifyConsole(log);
+                LOGGER.debug(log);
         }
         return canMove;
     }

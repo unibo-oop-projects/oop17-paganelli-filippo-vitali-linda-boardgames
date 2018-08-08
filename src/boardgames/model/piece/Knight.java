@@ -12,7 +12,7 @@ public class Knight implements PieceType {
     private final PieceUtils pu = new PieceUtils();
     private static final String NAME = "Knight";
 
-    public List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
+    public final List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
         final int x = current.getX();
         final int y = current.getY();
         final List<Box> moves = new LinkedList<>();
@@ -52,7 +52,7 @@ public class Knight implements PieceType {
         return moves;
     }
 
-    public String getName() {
+    public final String getName() {
         return NAME;
     }
 }

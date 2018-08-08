@@ -16,7 +16,7 @@ public interface Board {
     /**
      * @return an optional of BoardType representing the type of board, otherwise an empty optional
      */
-    public Optional<BoardType> getBoardType();
+    Optional<BoardType> getBoardType();
 
     /**
      * Initializes the Board.
@@ -27,7 +27,7 @@ public interface Board {
      * @param x integer indicating the x coordinate
      * @param y integer indicating the y coordinate
      * @return an optional representing the Box having x and y coordinates if it's present
-     *  in the board, otherwise and empty optional
+     *  in the board, otherwise throws an IllegalArgumentException
      */
     Optional<Box> getBox(int x, int y);
 
@@ -42,7 +42,7 @@ public interface Board {
     List<PieceImpl> getWhitePieces();
 
     /**
-     * @param pw Piece to add to the white pieces
+     * @param pw Piece to add to the white pieces, otherwise throws an IllegalArgumentException
      */
     void addWhitePiece(PieceImpl pw);
 
@@ -57,7 +57,7 @@ public interface Board {
     List<PieceImpl> getBlackPieces();
 
     /**
-     * @param pb Piece to add to the black pieces
+     * @param pb Piece to add to the black pieces, otherwise throws an IllegalArgumentException
      */
     void addBlackPiece(PieceImpl pb);
 

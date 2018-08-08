@@ -28,7 +28,7 @@ public interface Piece {
     /**
      * @return an Optional containing the Box of the Piece, otherwise an empty optional
      */
-    public Optional<Box> getBox();
+    Optional<Box> getBox();
 
     /**
      * Set the new Piece position.
@@ -42,7 +42,7 @@ public interface Piece {
     Colour getColour();
 
     /**
-     * @return the String representation of the Piece
+     * @return the String representation of the Piece if Piecetype is setted, otherwise throws a IllegalStateException
      */
     String getName();
 

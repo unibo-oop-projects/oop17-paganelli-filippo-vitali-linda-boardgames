@@ -69,7 +69,7 @@ public class ChessBoard implements BoardType {
         }
     }
 
-    public List<List<Box>> reset() {
+    public final List<List<Box>> reset() {
        for (int i = 0; i < PLAYER_PAWNS; i++) {
            /*   Initialization of white player's pawns
             */
@@ -170,11 +170,17 @@ public class ChessBoard implements BoardType {
        return this.allPiecesOnBoard;
     }
 
-    public PieceImpl getWhiteKing() {
+    /**
+     * @return a PieceImpl that is the White King
+     */
+    public final PieceImpl getWhiteKing() {
         return this.whiteKing;
     }
 
-    public PieceImpl getBlackKing() {
+    /**
+     * @return a PieceImpl that is the Black King
+     */
+    public final PieceImpl getBlackKing() {
         return this.blackKing;
     }
 
@@ -186,11 +192,11 @@ public class ChessBoard implements BoardType {
         this.blackPieces.add(pb);
     }
 
-    public List<PieceImpl> getWhiteStartPieces() {
+    public final List<PieceImpl> getWhiteStartPieces() {
         return this.whitePieces;
     }
 
-    public List<PieceImpl> getBlackStartPieces() {
+    public final List<PieceImpl> getBlackStartPieces() {
         return this.blackPieces;
     }
 }

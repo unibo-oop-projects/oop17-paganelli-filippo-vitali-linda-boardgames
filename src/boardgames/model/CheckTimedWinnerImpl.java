@@ -13,7 +13,7 @@ public class CheckTimedWinnerImpl implements CheckTimedWinner {
         this.cg = cg;
     }
 
-    public Optional<Colour> checkPieceNumber() {
+    public final Optional<Colour> checkPieceNumber() {
         final List<PieceImpl> whitePieces = this.cg.getPlayer(Colour.White).getPlayerPieces();
         final List<PieceImpl> blackPieces = this.cg.getPlayer(Colour.Black).getPlayerPieces();
         if (whitePieces.size() > blackPieces.size()) {

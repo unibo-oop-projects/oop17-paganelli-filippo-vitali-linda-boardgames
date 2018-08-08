@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import boardgames.model.piece.PieceImpl;
+import boardgames.utility.Colour;
 import boardgames.utility.PieceUtils;
 
 public class BoardImpl implements Board {
@@ -35,11 +36,11 @@ public class BoardImpl implements Board {
     }
 
     public Optional<Box> getBox(final int x, final int y) {
-        if (this.checkBox(x, y)) {
-            return Optional.of(this.allPiecesOnBoard.get(x).get(y));
-        } else {
+        if (!this.checkBox(x, y)) {
             LOGGER.debug("Coordinates out of range when getting a box");
-            return Optional.empty();
+            throw new IllegalArgumentException();
+        } else {
+            return Optional.of(this.allPiecesOnBoard.get(x).get(y));
         }
     }
 
@@ -52,7 +53,12 @@ public class BoardImpl implements Board {
    }
 
     public void addWhitePiece(final PieceImpl pw) {
-        this.whitePieces.add(pw);
+        if (!pw.getColour().equals(Colour.White)) {
+            LOGGER.debug("White player can't has a " + pw.getColour().toString() + " piece");
+            throw new IllegalArgumentException();
+        } else {
+            this.whitePieces.add(pw);
+        }
     }
 
     public void removeWhitePiece(final PieceImpl pb) {
@@ -64,7 +70,12 @@ public class BoardImpl implements Board {
     }
 
     public void addBlackPiece(final PieceImpl pb) {
-        this.blackPieces.add(pb);
+        if (!pb.getColour().equals(Colour.Black)) {
+            LOGGER.debug("Black player can't has a " + pb.getColour().toString() + " piece");
+            throw new IllegalArgumentException();
+        } else {
+            this.blackPieces.add(pb);
+        }
     }
 
     public void removeBlackPiece(final PieceImpl pb) {
