@@ -38,7 +38,6 @@ public final class GameControllerImpl implements GameController {
 
     private static final Logger LOGGER = LogManager.getLogger(GameControllerImpl.class.getName());
 
-
     private boolean timed;
     private boolean isFirstMove;
     private GameImpl model;
@@ -50,7 +49,6 @@ public final class GameControllerImpl implements GameController {
     private Colour turn;
     private GameStopwatch timer;
     private CheckTimedWinner ctw;
-    private BoardGame gameType;
 
     private GameControllerImpl() {
         this.turn = Colour.White;
@@ -70,7 +68,7 @@ public final class GameControllerImpl implements GameController {
 
     @Override
     public void setGameConfiguration(final BoardGame game, final boolean isTimed) {
-        gameType = game;
+        final BoardGame gameType = game;
         this.timed = isTimed;
 
         if (gameType.equals(BoardGame.CHESS)) {

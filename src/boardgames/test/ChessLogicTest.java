@@ -19,10 +19,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.Collections;
 
-
-
-
-
 public class ChessLogicTest {
 
     //testing pieces initial possible moves
