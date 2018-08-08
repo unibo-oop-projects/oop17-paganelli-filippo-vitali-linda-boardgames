@@ -13,30 +13,29 @@ public class King implements PieceType {
     private final PieceUtils pu = new PieceUtils();
     private static final String NAME = "King";
 
-    public List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour myColour) {
-        List<Box> moves = this.calcMoves(b, current, myColour);
-        List<Box> allPossibleMoves = new LinkedList<>();
+    public final List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour myColour) {
+        final List<Box> moves = this.calcMoves(b, current, myColour);
+        final List<Box> allPossibleMoves = new LinkedList<>();
         List<PieceImpl> opponents;
-        List<Box> effective = new LinkedList<>();       
-        King k;
-        
+        final List<Box> effective = new LinkedList<>();
+
         if (myColour.equals(Colour.Black)) {
             opponents = b.getWhitePieces();
         } else {
             opponents = b.getBlackPieces();
         }
-        for (PieceImpl piece : opponents) {
+        opponents.forEach(piece -> {
             if (piece.getName().equals(AllChessPieces.King.toString())) {
-                k = (King) piece.getPieceType().get();
-                allPossibleMoves.addAll(k.calcMoves(b, piece.getBox().get(), piece.getColour()));
+                final King king = (King) piece.getPieceType().get();
+                allPossibleMoves.addAll(king.calcMoves(b, piece.getBox().get(), piece.getColour()));
             } else {
                 allPossibleMoves.addAll(piece.possibleMoves(b));
             }
-        }
-        for (Box kingMoves : moves) {
+        });
+        for (final Box kingMoves : moves) {
             if (!kingMoves.isEmpty()) {
                 // simulo mangiata
-                PieceImpl pieceEated = kingMoves.getPiece().get();
+                final PieceImpl pieceEated = kingMoves.getPiece().get();
                 current.getPiece().get().setBox(Optional.of(kingMoves));
                 kingMoves.setPiece(Optional.of(current.getPiece().get()));
                 current.setPiece(Optional.empty());
@@ -49,14 +48,14 @@ public class King implements PieceType {
                     opponents = b.getWhitePieces();
                 }
                 allPossibleMoves.clear();
-                for (PieceImpl piece : opponents) {
+                opponents.forEach(piece -> {
                     if (piece.getName().equals(AllChessPieces.King.toString())) {
-                        k = (King) piece.getPieceType().get();
-                        allPossibleMoves.addAll(k.calcMoves(b, piece.getBox().get(), piece.getColour()));
+                        final King king = (King) piece.getPieceType().get();
+                        allPossibleMoves.addAll(king.calcMoves(b, piece.getBox().get(), piece.getColour()));
                     } else {
                         allPossibleMoves.addAll(piece.possibleMoves(b));
                     }
-                }
+                });
                 if (!allPossibleMoves.contains(kingMoves)) {
                     effective.add(kingMoves);
                 }
@@ -80,14 +79,14 @@ public class King implements PieceType {
                     opponents = b.getBlackPieces();
                 }
                 allPossibleMoves.clear();
-                for (PieceImpl a : opponents) {
-                    if (a.getName().equals(AllChessPieces.King.toString())) {
-                        k = (King) a.getPieceType().get();
-                        allPossibleMoves.addAll(k.calcMoves(b, a.getBox().get(), a.getColour()));
+                opponents.forEach(piece -> {
+                    if (piece.getName().equals(AllChessPieces.King.toString())) {
+                        final King king = (King) piece.getPieceType().get();
+                        allPossibleMoves.addAll(king.calcMoves(b, piece.getBox().get(), piece.getColour()));
                     } else {
-                        allPossibleMoves.addAll(a.possibleMoves(b));
+                        allPossibleMoves.addAll(piece.possibleMoves(b));
                     }
-                }
+                });
                 if (!allPossibleMoves.contains(kingMoves)) {
                     effective.add(kingMoves);
                 }
@@ -106,7 +105,7 @@ public class King implements PieceType {
      * @param colour the Colour of the King
      * @return a List of Box containing the possible moves of King without check if it can be eated
      */
-    public List<Box> calcMoves(final BoardImpl b, final Box current, final Colour colour) {
+    public final List<Box> calcMoves(final BoardImpl b, final Box current, final Colour colour) {
         final int x = current.getX();
         final int y = current.getY();
         final List<Box> moves = new LinkedList<>();
@@ -138,7 +137,7 @@ public class King implements PieceType {
         return moves;
     }
 
-    public String getName() {
+    public final String getName() {
         return NAME;
     }
 }

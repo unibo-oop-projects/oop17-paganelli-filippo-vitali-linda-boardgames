@@ -10,33 +10,31 @@ import boardgames.utility.Colour;
 
 public class PieceImpl implements Piece {
 
-    private Optional<Box> piecePosition = Optional.empty();
-    private Optional<Colour> pieceColour = Optional.empty();
-    private Optional<PieceType> type = Optional.empty();
+    private Optional<Box> piecePosition;
+    private final Optional<Colour> pieceColour;
+    private Optional<PieceType> type;
     private static final Logger LOGGER = LogManager.getLogger(PieceImpl.class.getName());
-    
+
     public PieceImpl(final Box piecePosition, final Colour pieceColour) {
+        this.type = Optional.empty();
         this.piecePosition = Optional.of(piecePosition);
         this.pieceColour = Optional.of(pieceColour);
     }
-    
+
     public void setPieceType(final PieceType type) {
         this.type = Optional.of(type);
     }
-    
+
     public Optional<PieceType> getPieceType() {
         return this.type;
     }
-    
+
     @Override
     public String toString() {
         return piecePosition.get().toString() + ", Colour = " + pieceColour.get();
     }
 
     public Optional<Box> getBox() {
-            if (!this.piecePosition.isPresent()) {
-                LOGGER.debug("Empty box setted in a piece");
-            }
             return this.piecePosition;
     }
 
@@ -49,11 +47,20 @@ public class PieceImpl implements Piece {
     }
 
     public String getName() {
-        return this.type.get().getName();
+        if (!this.type.isPresent()) {
+            LOGGER.debug("Piece type not setted");
+            throw new IllegalStateException();
+        } else {
+            return this.type.get().getName();
+        }
     }
 
-    public List<Box> possibleMoves(BoardImpl b) {
-        return this.type.get().possibleMoves(b, this.getBox().get(), this.getColour());
-
+    public List<Box> possibleMoves(final BoardImpl b) {
+        if (!this.type.isPresent()) {
+            LOGGER.debug("Piece type not setted");
+            throw new IllegalStateException();
+        } else {
+            return this.type.get().possibleMoves(b, this.getBox().get(), this.getColour());
+        }
     }
 }

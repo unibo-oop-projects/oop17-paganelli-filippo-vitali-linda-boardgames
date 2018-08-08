@@ -2,11 +2,11 @@ package boardgames.utility;
 
 public abstract class PairDecorator<X, Y> implements Pair<X, Y> {
 
-    protected final Pair<X, Y> decorated;
-    
+    private final Pair<X, Y> decorated;
+
     public PairDecorator(Pair<X, Y> pair) {
         this.decorated = pair;
-    }   
+    }
 
     public X getX() {
         return this.decorated.getX();
@@ -19,7 +19,7 @@ public abstract class PairDecorator<X, Y> implements Pair<X, Y> {
     public int hashCode() {
         return this.decorated.hashCode();
     }
-    
+
     public boolean equals(Object obj) {
         return this.decorated.equals(obj);
     }

@@ -26,10 +26,10 @@ public class PairImpl<X, Y> implements Pair<X, Y> {
         result = prime * result + ((y == null) ? 0 : y.hashCode());
         return result;
     }
-    
+
     @SuppressWarnings("rawtypes")
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(final Object obj) {
         if (this == obj) {
             return true;
         }
@@ -39,7 +39,7 @@ public class PairImpl<X, Y> implements Pair<X, Y> {
         if (getClass() != obj.getClass()) {
             return false;
         }
-        PairImpl other = (PairImpl) obj;
+        final PairImpl other = (PairImpl) obj;
         if (x == null) {
             if (other.x != null) {
                 return false;

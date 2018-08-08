@@ -11,19 +11,17 @@ public class PlayerImpl implements Player {
 
     private final List<PieceImpl> playerPieces;
     private final Colour player;
-    private final BoardImpl board;
     private static final Logger LOGGER = LogManager.getLogger(PlayerImpl.class.getName());
 
     public PlayerImpl(final Colour player, final BoardImpl board) {
         this.player = player;
-        this.board = board;
         if (player == Colour.Black) {
-            this.playerPieces = this.board.getBlackPieces();
+            this.playerPieces = board.getBlackPieces();
         } else {
-            this.playerPieces = this.board.getWhitePieces();
+            this.playerPieces = board.getWhitePieces();
         }
     }
-    
+
     @Override
     public List<PieceImpl> getPlayerPieces() {
         return this.playerPieces;
@@ -31,11 +29,8 @@ public class PlayerImpl implements Player {
 
     @Override
     public void removePiece(final PieceImpl p) {
-        if (this.playerPieces.contains(p)) {
-            this.playerPieces.remove(p);      
-        } else {
+        if (!this.playerPieces.remove(p)) {
             LOGGER.debug(player.toString() + " player not contains " + p.getName());
-            throw new IllegalArgumentException();
         }
     }
 
@@ -50,7 +45,6 @@ public class PlayerImpl implements Player {
             this.playerPieces.add(p);
         } else {
             LOGGER.debug(player.toString() + " player can't has a " + p.getColour().toString() + " piece");
-            throw new IllegalArgumentException();
-        }      
-    }  
+        }
+    }
 }
