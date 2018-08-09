@@ -73,10 +73,7 @@ public final class MenuViewImpl implements MenuView {
 
         final JButton chess = factory.createButton(Optional.of(ac), Optional.of(CHESS));
         final JButton checkers = factory.createButton(Optional.of(ac), Optional.of(CHECKERS));
-        final JButton stats = factory.createButton(Optional.of(e -> {
-            new StatisticsView();
-            this.frame.dispose();
-            }), Optional.of(STATISTICS));
+        final JButton stats = factory.createButton(Optional.of(e -> new StatisticsView()), Optional.of(STATISTICS));
         final JButton exit = factory.createButton(Optional.of(e -> System.exit(0)), Optional.of(EXIT));
 
         this.frame.setSize((int) (this.screenSize.getWidth() * PERC_RESIZE_MENU),
