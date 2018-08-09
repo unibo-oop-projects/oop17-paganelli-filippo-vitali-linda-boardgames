@@ -5,13 +5,16 @@ import java.util.List;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
-import boardgames.utility.PieceUtils;
+import boardgames.utility.PieceUtilsImpl;
 
+/**
+ * This class implements the functions defined by PieceType for representing the Pawn's logic.
+ */
 public class Pawn implements PieceType {
 
     private boolean isFirstMove = true;
     private final Box initial;
-    private final PieceUtils pu = new PieceUtils();
+    private final PieceUtilsImpl pu = new PieceUtilsImpl();
     private static final  String NAME = "Pawn";
 
     public Pawn(final Box piecePosition) {

@@ -8,6 +8,9 @@ import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Colour;
 import boardgames.view.game.GameView;
 
+/**
+ * This interface defines the common model of play.
+ */
 public interface Game {
 
     /**
@@ -51,7 +54,7 @@ public interface Game {
      * Notify all observers in case of a piece eaten.
      */
     void notifyEat();
-    
+
     /**
      * Notify all observers in case of a piece promotion.
      */

@@ -1,5 +1,10 @@
 package boardgames.utility;
 
+/**
+ * This interface defines the functions useful for modeling a 2D point.
+ * @param <X> the x coordinate of the Pair
+ * @param <Y> the y coordinate of the Pair
+ */
 public interface Pair<X, Y> {
 
     /**

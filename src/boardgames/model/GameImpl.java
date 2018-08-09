@@ -11,9 +11,19 @@ import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Colour;
 import boardgames.view.game.GameView;
 
+/**
+ * This abstract class implements the common game model and defines 
+ * the abstract functions useful for specifying new game logics.
+ */
 public abstract class GameImpl implements Game {
 
+    /**
+     * Indicates the index of the upper row of the board.
+     */
     protected static final int UPPER_BOUND = 7;
+    /**
+     * Indicates the index of the lower row of the board.
+     */
     protected static final int LOWER_BOUND = 0;
     private final BoardImpl board;
     private Player whitePlayer;
@@ -146,13 +156,13 @@ public abstract class GameImpl implements Game {
      * @param player the Colour of the Player that has to do promotion
      * @param pieceUpgraded the name of the new Piece upgraded
      */
-    public abstract void promotion(final Colour player, final String pieceUpgraded);
+    public abstract void promotion(Colour player, String pieceUpgraded);
 
     /**
      * @param player the Color of the Player on which we are controlling the winnings.
      * @return true if the indicated player is the winner, otherwise false
      */
-    public abstract boolean checkWinner(final Colour player);
+    public abstract boolean checkWinner(Colour player);
 
     public List<PieceImpl> getLastPieceEated() {
         return this.lastPieceEated;

@@ -5,6 +5,9 @@ import java.util.Optional;
 
 import boardgames.model.piece.PieceImpl;
 
+/**
+ * This class defines the functions useful for modeling the common Board.
+ */
 public interface Board {
 
     /** 

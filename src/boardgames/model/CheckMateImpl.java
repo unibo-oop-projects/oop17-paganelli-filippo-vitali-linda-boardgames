@@ -13,6 +13,9 @@ import boardgames.utility.Colour;
 import boardgames.utility.PairImpl;
 import boardgames.view.game.GameView;
 
+/**
+ * This class implements the functions useful to check the status of the King.
+ */
 public class CheckMateImpl implements CheckMate {
 
     private final BoardImpl board;

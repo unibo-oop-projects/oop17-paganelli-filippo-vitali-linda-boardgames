@@ -5,6 +5,9 @@ import boardgames.model.piece.PieceImpl;
 import boardgames.utility.PairDecorator;
 import boardgames.utility.PairImpl;
 
+/**
+ * This class decorates a Pair via PairDecorator adding the concept of container of pieces.
+ */
 public class Box extends PairDecorator<Integer, Integer> {
 
     private Optional<PieceImpl> pieceInBox = Optional.empty();

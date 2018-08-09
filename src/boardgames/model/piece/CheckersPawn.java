@@ -4,11 +4,11 @@ import java.util.*;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
-import boardgames.utility.PieceUtils;
+import boardgames.utility.PieceUtilsImpl;
 
 public class CheckersPawn implements PieceType {
 
-    private final PieceUtils cp = new PieceUtils();
+    private final PieceUtilsImpl cp = new PieceUtilsImpl();
     private final String name = "Pawn";
     public final List<PieceImpl> eated;
     public final List<PieceImpl> eated1;

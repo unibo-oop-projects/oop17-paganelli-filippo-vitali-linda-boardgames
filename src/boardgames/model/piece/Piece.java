@@ -6,6 +6,9 @@ import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
 
+/**
+ * This interface defines the common model of the pieces.
+ */
 public interface Piece {
 
     /**
