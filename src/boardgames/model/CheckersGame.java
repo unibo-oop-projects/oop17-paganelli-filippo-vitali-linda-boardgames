@@ -3,6 +3,9 @@ package boardgames.model;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+
+import boardgames.model.board.Board;
+import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.model.board.CheckersBoard;
 import boardgames.model.piece.Dama;
@@ -49,7 +52,15 @@ public class CheckersGame extends GameImpl {
     }
 
     public boolean checkWinner(final Colour player) {
-      return false;
+        final CheckersBoard b = new CheckersBoard();
+        if (player.equals(Colour.White)) {
+            if (this.getPlayer(player).getPlayerPieces().isEmpty()) {
+                return true;
+                } else if (this.getPlayer(player).getPlayerPieces().isEmpty()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void promotion(final Colour player, final String pieceUpgraded) {
@@ -119,20 +130,36 @@ public class CheckersGame extends GameImpl {
 
     private boolean checkEatCheckersPawn(final Box newPosition, final PieceImpl pieceToMove) {
         CheckersPawn piece = (CheckersPawn) pieceToMove.getPieceType().get();
-        
-        if(piece.getPossibleEated().isEmpty()) {
+
+        if (piece.getPossibleEated().isEmpty()) {
             return false;
         } else {
-            piece.getPossibleEated().forEach(a ->{
+            piece.getPossibleEated().forEach(a -> {
                 this.eat(pieceToMove, a);
             });
             return true;
         }
+        
+//        if (piece.getPossibleEated().isEmpty()) {
+//            return false;
+//        } else if (!piece.getPossibleEated().isEmpty() && piece.getPossibleEatedLeft().isEmpty()) {
+//            piece.getPossibleEated().forEach(a -> {
+//                this.eat(pieceToMove, a);
+//            });
+//            return true;
+//        } else if (piece.getPossibleEatedLeft().isEmpty()) {
+//            return false;
+//        } else if(piece.getPossibleEated().isEmpty() && !piece.getPossibleEatedLeft().isEmpty()) {
+//            piece.getPossibleEatedLeft().forEach(b -> {
+//                this.eat(pieceToMove, b);
+//            });
+//            return true;
+//        }
+//        return false;
     }
 
     private boolean checkEatDama(final Box newPosition, final PieceImpl pieceToMove) {
         Dama piece = (Dama) pieceToMove.getPieceType().get();
-        
 
         if (piece.getPossibleEated().isEmpty()) {
             return false;
