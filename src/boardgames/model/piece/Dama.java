@@ -159,13 +159,13 @@ public class Dama implements PieceType {
 
         this.dm.checkRangeMoves(moves);
         this.dm.checkBoxMoves(colour, moves, b);
-        
-        if(eated2.isEmpty() && eated3.isEmpty()) {
+
+        if (eated2.isEmpty() && eated3.isEmpty()) {
             return moves;
         } else {
             return eatedMoves;
         }
-      
+
     }
 
     public List<PieceImpl> getPossibleEated() {
