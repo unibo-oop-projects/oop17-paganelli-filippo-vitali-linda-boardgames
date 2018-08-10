@@ -4,27 +4,39 @@ import java.util.List;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 
-public class PieceUtils {
+/**
+ * This interface defines the utility functions required by part types.
+ */
+public interface PieceUtils {
 
-    public static final int BOARD_SIZE = 7;
-
-    public boolean checkRange(final int x, final int y) {
-        return (((x >= 0) && (x <= BOARD_SIZE)) && ((y >= 0) && (y <= BOARD_SIZE)));
-    }
+    /**
+     * @param x the x coordinate of the box
+     * @param y the y coordinate of the box
+     * @return true if the coordinates indicated are valid, otherwise false.
+     */
+    boolean checkRange(int x, int y);
  
-    public void checkRangeMoves(final List<Box> moves) {
-        moves.removeIf(box -> (box.getX() < 0) || (box.getX() > BOARD_SIZE) || (box.getY() < 0) || (box.getY() > BOARD_SIZE));
-    }
+    /**
+     * Removes from moves all the box that aren't valid.
+     * @param moves the List of Box that has to be checked
+     */
+    void checkRangeMoves(List<Box> moves);
 
-    public boolean checkOpponent(final int x, final int y, final Colour c, final BoardImpl b) {
-       if (!b.getBox(x, y).get().isEmpty()) {
-           return b.getBox(x, y).get().getPiece().get().getColour() != c;
-       }
-       return true;
-    }
+    /**
+     * @param x
+     * @param y
+     * @param c
+     * @param b
+     * @return
+     */
+    boolean checkOpponent(int x, int y, Colour c, BoardImpl b);
 
     // elimina dalle mosse possibili i box contenenti pezzi dello stesso colore di chi sta muovendo
-    public void checkBoxMoves(final Colour colour, final List<Box> moves, final BoardImpl b) {
-        moves.removeIf(box -> (!box.isEmpty()) && (colour == box.getPiece().get().getColour()));
-    }
+    /**
+     * 
+     * @param colour
+     * @param moves
+     * @param b
+     */
+    void checkBoxMoves(Colour colour, List<Box> moves, BoardImpl b);
 }

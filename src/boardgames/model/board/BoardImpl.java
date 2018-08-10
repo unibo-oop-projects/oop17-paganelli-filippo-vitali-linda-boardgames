@@ -7,8 +7,11 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Colour;
-import boardgames.utility.PieceUtils;
+import boardgames.utility.PieceUtilsImpl;
 
+/**
+ * This class implements the functions useful for modeling the common Board.
+ */
 public class BoardImpl implements Board {
 
     private List<List<Box>> allPiecesOnBoard;
@@ -83,6 +86,6 @@ public class BoardImpl implements Board {
     }
 
     private boolean checkBox(final int x, final int y) {
-        return ((x >= 0) && (x <= PieceUtils.BOARD_SIZE)) && ((y >= 0) && (y <= PieceUtils.BOARD_SIZE));
+        return ((x >= 0) && (x <= PieceUtilsImpl.BOARD_SIZE)) && ((y >= 0) && (y <= PieceUtilsImpl.BOARD_SIZE));
     }
 }

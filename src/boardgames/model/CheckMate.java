@@ -6,6 +6,9 @@ import boardgames.model.piece.PieceImpl;
 import boardgames.utility.PairImpl;
 import boardgames.view.game.GameView;
 
+/**
+ * This interface defines the functions useful for checking the status of the king.
+ */
 public interface CheckMate {
 
     /**

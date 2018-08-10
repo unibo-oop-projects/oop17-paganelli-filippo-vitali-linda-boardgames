@@ -12,8 +12,11 @@ import boardgames.model.piece.Queen;
 import boardgames.model.piece.Rook;
 import boardgames.utility.Colour;
 import boardgames.utility.PairImpl;
-import boardgames.utility.PieceUtils;
+import boardgames.utility.PieceUtilsImpl;
 
+/**
+ * This class implements the functions useful for modeling the Chessboard.
+ */
 public class ChessBoard implements BoardType {
  
     private static final int PLAYER_PAWNS = 8;
@@ -61,9 +64,9 @@ public class ChessBoard implements BoardType {
         this.whitePieces = new LinkedList<>();
         this.blackPieces = new LinkedList<>();
         this.allPiecesOnBoard = new LinkedList<>();
-        for (int i = 0; i <= PieceUtils.BOARD_SIZE; i++) {
+        for (int i = 0; i <= PieceUtilsImpl.BOARD_SIZE; i++) {
             this.allPiecesOnBoard.add(new LinkedList<Box>());
-            for (int y = 0; y <= PieceUtils.BOARD_SIZE; y++) {
+            for (int y = 0; y <= PieceUtilsImpl.BOARD_SIZE; y++) {
                 this.allPiecesOnBoard.get(i).add(new Box(new PairImpl<>(i, y), Optional.empty()));
             }
         }

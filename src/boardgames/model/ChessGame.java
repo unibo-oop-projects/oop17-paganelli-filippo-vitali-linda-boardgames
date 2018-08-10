@@ -17,6 +17,9 @@ import boardgames.utility.AllChessPieces;
 import boardgames.utility.Colour;
 import boardgames.view.game.GameView;
 
+/**
+ * This class implements the abstract functions defined by GameImpl useful for establishing the logic of chess.
+ */
 public class ChessGame extends GameImpl {
 
     private final CheckMateImpl kingW;

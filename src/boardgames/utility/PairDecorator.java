@@ -1,5 +1,10 @@
 package boardgames.utility;
 
+/**
+ * This abstract class can be used to decorate the Pair.
+ * @param <X> the x coordinate of the Pair
+ * @param <Y> the y coordinate of the Pair
+ */
 public abstract class PairDecorator<X, Y> implements Pair<X, Y> {
 
     private final Pair<X, Y> decorated;

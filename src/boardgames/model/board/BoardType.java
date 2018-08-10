@@ -4,6 +4,9 @@ import java.util.List;
 
 import boardgames.model.piece.PieceImpl;
 
+/**
+ * This interface defines the functions useful to define new type of Board.
+ */
 public interface BoardType {
 
     /**

@@ -5,6 +5,9 @@ import java.util.Optional;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Colour;
 
+/**
+ * This class implements the functions useful to determine the winner of a time game.
+ */
 public class CheckTimedWinnerImpl implements CheckTimedWinner {
 
     private final GameImpl cg;

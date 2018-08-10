@@ -6,10 +6,10 @@ import java.util.List;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
-import boardgames.utility.PieceUtils;
+import boardgames.utility.PieceUtilsImpl;
 
 public class Dama implements PieceType {
-    private final PieceUtils dm = new PieceUtils();
+    private final PieceUtilsImpl dm = new PieceUtilsImpl();
     private final static String Name = "King";
     private final List<PieceImpl> eated2 = new LinkedList<>();
     private final List<PieceImpl> eated3 = new LinkedList<>();
@@ -159,13 +159,13 @@ public class Dama implements PieceType {
 
         this.dm.checkRangeMoves(moves);
         this.dm.checkBoxMoves(colour, moves, b);
-        
-        if(eated2.isEmpty() && eated3.isEmpty()) {
+
+        if (eated2.isEmpty() && eated3.isEmpty()) {
             return moves;
         } else {
             return eatedMoves;
         }
-      
+
     }
 
     public List<PieceImpl> getPossibleEated() {

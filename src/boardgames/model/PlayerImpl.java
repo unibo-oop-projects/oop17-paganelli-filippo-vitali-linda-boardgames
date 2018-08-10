@@ -7,6 +7,9 @@ import boardgames.model.board.BoardImpl;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Colour;
 
+/**
+ * This class implements the functions useful for modeling the player.
+ */
 public class PlayerImpl implements Player {
 
     private final List<PieceImpl> playerPieces;

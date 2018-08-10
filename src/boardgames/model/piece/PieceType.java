@@ -5,6 +5,9 @@ import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
 
+/**
+ * This interface define the functions useful to modeling new type of piece.
+ */
 public interface PieceType {
 
     /**

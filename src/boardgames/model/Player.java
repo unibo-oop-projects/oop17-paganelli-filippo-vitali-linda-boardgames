@@ -4,6 +4,9 @@ import java.util.List;
 import boardgames.model.piece.PieceImpl;
 import boardgames.utility.Colour;
 
+/**
+ * This interface defines the functions useful for modeling the player.
+ */
 public interface Player {
 
     /**

@@ -8,6 +8,9 @@ import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
 
+/**
+ * This class implements the common model for the pieces.
+ */
 public class PieceImpl implements Piece {
 
     private Optional<Box> piecePosition;
