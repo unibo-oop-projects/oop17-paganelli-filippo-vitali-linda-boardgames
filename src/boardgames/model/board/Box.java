@@ -5,16 +5,20 @@ import boardgames.model.piece.PieceImpl;
 import boardgames.utility.PairDecorator;
 import boardgames.utility.PairImpl;
 
+/**
+ * This class decorates a Pair via PairDecorator adding the concept of container of pieces.
+ */
 public class Box extends PairDecorator<Integer, Integer> {
 
     private Optional<PieceImpl> pieceInBox = Optional.empty();
+
     public Box(final PairImpl<Integer, Integer> coordinate, final Optional<PieceImpl> currentPiece) {
             super(coordinate);
-            this.pieceInBox = currentPiece;           
+            this.pieceInBox = currentPiece;
     }
-    
+
     @Override
-    public boolean equals(Object obj) {
+    public final boolean equals(final Object obj) {
         if (this == obj) {
             return true;
         }
@@ -24,7 +28,7 @@ public class Box extends PairDecorator<Integer, Integer> {
         if (getClass() != obj.getClass()) {
             return false;
         }
-        Box other = (Box) obj;
+        final Box other = (Box) obj;
         if (this.getX() == null) {
             if (other.getX() != null) {
                 return false;
@@ -42,6 +46,15 @@ public class Box extends PairDecorator<Integer, Integer> {
         return true;
     }
 
+    @Override
+    public final int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((this.getX() == null) ? 0 : this.getX().hashCode());
+        result = prime * result + ((this.getY() == null) ? 0 : this.getY().hashCode());
+        return result;
+    }
+
     /**
      * @return true if the Box is empty, otherwise false.
      */
@@ -50,7 +63,7 @@ public class Box extends PairDecorator<Integer, Integer> {
     }
 
     /**
-     * Puts currentPiece in this Box
+     * Puts currentPiece in this Box.
      * @param currentPiece the Piece that have to be putted in this Box
      */
     public void setPiece(final Optional<PieceImpl> currentPiece) {
@@ -71,7 +84,7 @@ public class Box extends PairDecorator<Integer, Integer> {
         return this.pieceInBox;
     }
 
-    public String toString() {
+    public final String toString() {
         if (this.isEmpty()) {
             return super.toString();
         } else {

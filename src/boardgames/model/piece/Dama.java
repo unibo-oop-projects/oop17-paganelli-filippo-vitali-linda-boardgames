@@ -6,10 +6,10 @@ import java.util.List;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
-import boardgames.utility.PieceUtils;
+import boardgames.utility.PieceUtilsImpl;
 
 public class Dama implements PieceType {
-    private final PieceUtils dm = new PieceUtils();
+    private final PieceUtilsImpl dm = new PieceUtilsImpl();
     private final static String Name = "King";
     private final List<PieceImpl> eated2 = new LinkedList<>();
     private final List<PieceImpl> eated3 = new LinkedList<>();

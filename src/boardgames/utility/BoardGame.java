@@ -2,8 +2,7 @@ package boardgames.utility;
 
 
 /**
- * enumeration that represent the games.
- *
+ * This enumeration defines the type all board games.
  */
 public enum BoardGame {
 

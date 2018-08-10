@@ -126,7 +126,7 @@ public interface GameController {
     /**
      * @return the Box where the last piece has been moved
      */
-    Box pieceMovedTo();
+    Optional<Box> pieceMovedTo();
 
     /**
      * @return true if it's a timed game

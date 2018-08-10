@@ -25,6 +25,8 @@ public final class GameStopwatch {
     private static StopWatch bStopwatch;
     private static StopWatch playTime;
     private static final Integer MAXMINUTES = 15;
+    private static final String MS = "mm:ss";
+    private static final String HMS = "HH:mm:ss";
     private static final Logger LOGGER = LogManager.getLogger(GameStopwatch.class.getName());
 
     /**
@@ -41,7 +43,7 @@ public final class GameStopwatch {
                 timerW.stop();
                 TimeGameViewImpl.timedVictoryPanel();
             }
-            TimeGameViewImpl.updateWhiteTimer(DurationFormatUtils.formatDuration(wStopwatch.getTime(), "mm:ss"));
+            TimeGameViewImpl.updateWhiteTimer(DurationFormatUtils.formatDuration(wStopwatch.getTime(), MS));
         });
 
         timerW.setInitialDelay(0);
@@ -62,7 +64,7 @@ public final class GameStopwatch {
                 timerB.stop();
                 TimeGameViewImpl.timedVictoryPanel();
             }
-            TimeGameViewImpl.updateBlackTimer(DurationFormatUtils.formatDuration(bStopwatch.getTime(), "mm:ss"));
+            TimeGameViewImpl.updateBlackTimer(DurationFormatUtils.formatDuration(bStopwatch.getTime(), MS));
         });
         timerB.setInitialDelay(0);
         timerB.start();
@@ -75,7 +77,7 @@ public final class GameStopwatch {
     public void playTimeStart() {
         playTime = StopWatch.createStarted();
         timerP = new Timer(1000, e -> TimeGameViewImpl
-                .updatePlayTime(DurationFormatUtils.formatDuration(playTime.getTime(), "HH:mm:ss")));
+                .updatePlayTime(DurationFormatUtils.formatDuration(playTime.getTime(), HMS)));
         timerP.setInitialDelay(0);
         timerP.start();
     }

@@ -1,6 +1,5 @@
 package boardgames.controller;
 
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -27,12 +26,11 @@ import boardgames.view.game.CheckersView;
 import boardgames.view.game.ChessView;
 import boardgames.view.game.GameView;
 
-
-
 /**
  * This class implement the controller responsible of the game that will be
  * launched.
- *
+ * it manages the game phases such as the initialization, the movement and the elimination of 
+ * the pieces based on what is communicated by view and model.
  */
 public final class GameControllerImpl implements GameController {
 
@@ -40,30 +38,28 @@ public final class GameControllerImpl implements GameController {
 
     private static final Logger LOGGER = LogManager.getLogger(GameControllerImpl.class.getName());
 
-
     private boolean timed;
     private boolean isFirstMove;
     private GameImpl model;
     private GameView gView;
     private Optional<PieceImpl> selectedPiece;
-    private Box pieceMoved;
+    private Optional<Box> pieceMovedIn;
     private Board modelBoard;
     private BoardView boardView;
     private Colour turn;
     private GameStopwatch timer;
     private CheckTimedWinner ctw;
-    private BoardGame gameType;
 
     private GameControllerImpl() {
         this.turn = Colour.White;
         this.selectedPiece = Optional.empty();
-//        this.pieceMoved = null;
+//        this.pieceMovedIn = null;
         this.isFirstMove = true;
 //        this.gameType = null;
     }
 
-    /** Get the unique ControllerImpl instance of the application.
-     * @return the unique instance of the controller
+    /** Get the unique GameControllerImpl instance of the application.
+     * @return the unique instance of this class
      * 
      */
     public static GameControllerImpl getController() {
@@ -72,7 +68,7 @@ public final class GameControllerImpl implements GameController {
 
     @Override
     public void setGameConfiguration(final BoardGame game, final boolean isTimed) {
-        gameType = game;
+        final BoardGame gameType = game;
         this.timed = isTimed;
 
         if (gameType.equals(BoardGame.CHESS)) {
@@ -156,7 +152,7 @@ public final class GameControllerImpl implements GameController {
                 this.changeTurn();
                 this.gView.drawMove(selectedPiece.get().getBox(), b);
                 this.model.updateMove(selectedPiece.get(), b);
-                this.pieceMoved = b.get(); //questo deve restare dopo aver tolto quella cosa di possiblemoves?
+                this.pieceMovedIn = b;
                 setPieceToMove(Optional.empty());
 
             }
@@ -170,15 +166,16 @@ public final class GameControllerImpl implements GameController {
 
     @Override
     public void changeTurn() {
-       LOGGER.debug("CAMBIO TURNO model.getLastPieceEated" + model.getLastPieceEated());
+//       LOGGER.debug("CAMBIO TURNO model.getLastPieceEated" + model.getLastPieceEated());
+        if(timed) {
         this.arrangeTimers();
+        }
         this.turn = turn.equals(Colour.Black) ? Colour.White : Colour.Black;
         LOGGER.trace("Is now " + turn + " turn");
     }
 
     @Override
     public void arrangeTimers() {
-        if (timed) {
             if (isFirstMove) {
                 timer.bStart();
                 LOGGER.debug("Black timer has started");
@@ -197,17 +194,17 @@ public final class GameControllerImpl implements GameController {
                     GameStopwatch.getBstopwatch().suspend();
                 }
             }
-        }
+
     }
 
     @Override
     public void doPiecePromotion(final String upgraded) {
-        model.promotion(pieceMoved.getPiece().get().getColour(), upgraded);
+        model.promotion(pieceMovedIn.get().getPiece().get().getColour(), upgraded);
     }
 
     @Override
-    public Box pieceMovedTo() {
-        return this.pieceMoved;
+    public Optional<Box> pieceMovedTo() {
+        return this.pieceMovedIn;
     }
 
     @Override

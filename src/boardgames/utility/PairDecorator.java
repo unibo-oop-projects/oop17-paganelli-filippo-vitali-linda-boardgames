@@ -1,12 +1,17 @@
 package boardgames.utility;
 
+/**
+ * This abstract class can be used to decorate the Pair.
+ * @param <X> the x coordinate of the Pair
+ * @param <Y> the y coordinate of the Pair
+ */
 public abstract class PairDecorator<X, Y> implements Pair<X, Y> {
 
-    protected final Pair<X, Y> decorated;
-    
+    private final Pair<X, Y> decorated;
+
     public PairDecorator(Pair<X, Y> pair) {
         this.decorated = pair;
-    }   
+    }
 
     public X getX() {
         return this.decorated.getX();
@@ -19,7 +24,7 @@ public abstract class PairDecorator<X, Y> implements Pair<X, Y> {
     public int hashCode() {
         return this.decorated.hashCode();
     }
-    
+
     public boolean equals(Object obj) {
         return this.decorated.equals(obj);
     }
