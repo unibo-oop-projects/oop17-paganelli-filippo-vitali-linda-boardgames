@@ -15,25 +15,28 @@ public class StatisticsView {
     private static final String NAME_TITLE = "Statistics";
     private static final Integer COLUMN = 1;
     private static final Integer ROW = 4;
-    
+    private static final Integer ROW_TABLE = 50;
+    private static final Integer SIZE = 850;
+    private static final Integer INI = 0;
+
     public StatisticsView() {
 
         final JFrame frame = new JFrame();
-        frame.setSize(850, 850);
+        frame.setSize(SIZE, SIZE);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setTitle(NAME_TITLE);
 
-        JPanel panel = new JPanel(new GridLayout(ROW, COLUMN));
+        final JPanel panel = new JPanel(new GridLayout(ROW, COLUMN));
 
-        Object[][] datas = {
-                { "White", new Integer(10), new Integer(10), new Integer(100), new Integer(5), new Integer(20) } };
-        Object[][] datas1 = {
-                { "Black", new Integer(10), new Integer(10), new Integer(100), new Integer(5), new Integer(20) } };
+        final Object[][] datas = {
+                { "White", Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI)} };
+        final Object[][] datas1 = {
+                { "Black", Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI) } };
 
-        Object[][] datad = {
-                { "White", new Integer(10), new Integer(10), new Integer(100), new Integer(5), new Integer(20) } };
-        Object[][] datad1 = {
-                { "Black", new Integer(10), new Integer(10), new Integer(100), new Integer(5), new Integer(20) } };
+        final Object[][] datad = {
+                { "White", Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI) } };
+        final Object[][] datad1 = {
+                { "Black", Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI) } };
 
         final String[] columnNames = { "Colour", "Win", "Lose", "Number of moves", "Match Time",
                 "Number of pieces eated" };
@@ -52,10 +55,10 @@ public class StatisticsView {
         scrollPaned.setBorder(new TitledBorder(GAME_PLAYER_D));
         final JScrollPane scrollPaned1 = new JScrollPane(tabled1);
 
-        tables.setRowHeight(50);
-        tables1.setRowHeight(50);
-        tabled.setRowHeight(50);
-        tabled1.setRowHeight(50);
+        tables.setRowHeight(ROW_TABLE);
+        tables1.setRowHeight(ROW_TABLE);
+        tabled.setRowHeight(ROW_TABLE);
+        tabled1.setRowHeight(ROW_TABLE);
 
         // tabled.setPreferredScrollableViewportSize(new Dimension(800,16));
 
@@ -66,6 +69,7 @@ public class StatisticsView {
         panel.add(scrollPaned1);
 
         frame.getContentPane().add(panel);
+        frame.setLocationRelativeTo(null);
         frame.setVisible(true);
 
     }
