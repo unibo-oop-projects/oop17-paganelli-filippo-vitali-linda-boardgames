@@ -195,10 +195,12 @@ public class ChessBoard implements BoardType {
         this.blackPieces.add(pb);
     }
 
+    @Override
     public final List<PieceImpl> getWhiteStartPieces() {
         return this.whitePieces;
     }
 
+    @Override
     public final List<PieceImpl> getBlackStartPieces() {
         return this.blackPieces;
     }

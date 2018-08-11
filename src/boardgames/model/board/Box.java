@@ -84,6 +84,7 @@ public class Box extends PairDecorator<Integer, Integer> {
         return this.pieceInBox;
     }
 
+    @Override
     public final String toString() {
         if (this.isEmpty()) {
             return super.toString();

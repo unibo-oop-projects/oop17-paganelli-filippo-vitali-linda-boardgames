@@ -25,8 +25,9 @@ public interface Game {
      * @param pieceToMove the Piece that player has to move
      * @param newPosition the Box where the Piece is moved
      * @return true if piece is moved, otherwise false
+     * @throws IllegalArgumentException
      */
-    boolean move(Colour player, PieceImpl pieceToMove, Optional<Box> newPosition);
+    boolean move(Colour player, PieceImpl pieceToMove, Optional<Box> newPosition) throws IllegalArgumentException;
 
     /**
      * Real move of the piece on the board. If newPosition isn't a valid 
