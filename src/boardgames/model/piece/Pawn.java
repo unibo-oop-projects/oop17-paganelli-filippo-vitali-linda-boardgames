@@ -17,10 +17,14 @@ public class Pawn implements PieceType {
     private final PieceUtilsImpl pu = new PieceUtilsImpl();
     private static final  String NAME = "Pawn";
 
+    /**
+     * @param piecePosition the box where the piece is initially located
+     */
     public Pawn(final Box piecePosition) {
         this.initial = piecePosition;
     }
 
+    @Override
     public final List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
         final int x = current.getX();
         final int y =  current.getY();
@@ -88,6 +92,7 @@ public class Pawn implements PieceType {
         return moves;
     }
 
+    @Override
     public final String getName() {
         return NAME;
     }

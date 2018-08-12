@@ -44,12 +44,12 @@ public abstract class GameImpl implements Game {
     }
 
     @Override
-    public BoardImpl getBoard() {
+    public final BoardImpl getBoard() {
         return this.board;
     }
 
     @Override
-    public boolean move(final Colour player, final PieceImpl pieceToMove, final Optional<Box> newPosition) throws IllegalArgumentException{
+    public final boolean move(final Colour player, final PieceImpl pieceToMove, final Optional<Box> newPosition) {
         this.lastPieceEated.clear();
         //controllo se il giocatore possiede il pezzo passato
         if (this.getPlayer(player).getPlayerPieces().contains(pieceToMove)) {
@@ -64,9 +64,11 @@ public abstract class GameImpl implements Game {
                     this.notifyEat();
                     //aggiorno il box precedente del pezzo spostato
                     pieceToMove.getBox().get().setPiece(Optional.empty());
+                    this.lastPieceMoved = Optional.of(pieceToMove);
                     return true;
                 } else {
                     pieceToMove.getBox().get().setPiece(Optional.empty());
+                    this.lastPieceMoved = Optional.of(pieceToMove);
                     return true;
                 }
             } else {
@@ -85,7 +87,7 @@ public abstract class GameImpl implements Game {
     public abstract boolean checkMove(Box newPosition, PieceImpl pieceToMove);
 
     @Override
-    public void updateMove(final PieceImpl pieceToMove, final Optional<Box> newPosition) {
+    public final void updateMove(final PieceImpl pieceToMove, final Optional<Box> newPosition) {
         if (!newPosition.isPresent()) {
             LOGGER.debug("empty optional passed as Box in the call to updateMove");
             throw new IllegalArgumentException();
@@ -115,7 +117,9 @@ public abstract class GameImpl implements Game {
     @Override
     public void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
         this.lastPieceEated.add(pieceEaten);
-        this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
+        this.lastPieceMoved = Optional.of(hungry);
+        this.getPlayer(pieceEaten.getColour()).removePiece(pieceEaten);
+        this.getPlayer(pieceEaten.getColour()).getPlayerPieces().forEach(a -> System.out.println(a));
         if (pieceEaten.getColour().equals(Colour.Black)) {
             this.board.removeBlackPiece(pieceEaten);
         } else {
@@ -129,22 +133,22 @@ public abstract class GameImpl implements Game {
     }
 
     @Override
-    public void notifyEat() {
+    public final void notifyEat() {
         this.observers.forEach(a -> a.sendPieceToGraveyard());
     }
 
     @Override
-    public void notifyPromotion() {
+    public final void notifyPromotion() {
         this.observers.forEach(a -> a.updatePromotionStatus());
     }
 
     @Override
-    public void notifyConsole(final String arg) {
+    public final void notifyConsole(final String arg) {
         this.observers.forEach(a -> a.updateConsole(arg));
     }
 
     @Override
-    public Player getPlayer(final Colour colourOfPlayer) {
+    public final Player getPlayer(final Colour colourOfPlayer) {
         if (colourOfPlayer.equals(Colour.Black)) {
             return this.blackPlayer;
         } else {
@@ -153,7 +157,7 @@ public abstract class GameImpl implements Game {
     }
 
     @Override
-    public void setPlayer(final Colour colourOfPlayer, final Player player) {
+    public final void setPlayer(final Colour colourOfPlayer, final Player player) {
         if (!player.getColour().equals(colourOfPlayer)) {
             LOGGER.debug("Can't set the " + player.getColour().toString() + " player as the " + colourOfPlayer.toString() + " player");
             throw new IllegalStateException();
@@ -178,22 +182,22 @@ public abstract class GameImpl implements Game {
     public abstract boolean checkWinner(Colour player);
 
     @Override
-    public List<PieceImpl> getLastPieceEated() {
+    public final List<PieceImpl> getLastPieceEated() {
         return this.lastPieceEated;
     }
 
     @Override
-    public Optional<PieceImpl> getLastPieceMoved() {
+    public final Optional<PieceImpl> getLastPieceMoved() {
         return this.lastPieceMoved;
     }
 
     @Override
-    public void setLastPieceEated(final PieceImpl lastPieceEated) {
+    public final void setLastPieceEated(final PieceImpl lastPieceEated) {
         this.lastPieceEated.add(lastPieceEated);
     }
 
     @Override
-    public void setLastPieceMoved(final Optional<PieceImpl> lastPieceMoved) {
+    public final void setLastPieceMoved(final Optional<PieceImpl> lastPieceMoved) {
         this.lastPieceMoved = lastPieceMoved;
     }
 }

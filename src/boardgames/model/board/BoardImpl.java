@@ -22,14 +22,17 @@ public class BoardImpl implements Board {
     private static final Logger LOGGER = LogManager.getLogger(BoardImpl.class.getName());
     private final PieceUtils pu = new PieceUtilsImpl();
 
+    @Override
     public final void setBoardType(final BoardType type) {
         this.type = Optional.of(type);
     }
 
+    @Override
     public final Optional<BoardType> getBoardType() {
         return this.type;
     }
 
+    @Override
     public final void reset() {
         try {
             this.allPiecesOnBoard = this.type.get().reset();
@@ -40,6 +43,7 @@ public class BoardImpl implements Board {
         }
     }
 
+    @Override
     public final Optional<Box> getBox(final int x, final int y) {
         if (!this.pu.checkRange(x, y)) {
             LOGGER.debug("Coordinates out of range when getting a box");
@@ -49,14 +53,17 @@ public class BoardImpl implements Board {
         }
     }
 
+    @Override
     public final List<List<Box>> getAllBoxes() {
         return this.allPiecesOnBoard;
     }
 
+    @Override
     public final List<PieceImpl> getWhitePieces() {
         return this.whitePieces;
    }
 
+    @Override
     public final void addWhitePiece(final PieceImpl pw) {
         if (!pw.getColour().equals(Colour.White)) {
             LOGGER.debug("White player can't has a " + pw.getColour().toString() + " piece");
@@ -66,14 +73,17 @@ public class BoardImpl implements Board {
         }
     }
 
+    @Override
     public final void removeWhitePiece(final PieceImpl pb) {
         this.whitePieces.remove(pb);
     }
 
+    @Override
     public final List<PieceImpl> getBlackPieces() {
         return this.blackPieces;
     }
 
+    @Override
     public final void addBlackPiece(final PieceImpl pb) {
         if (!pb.getColour().equals(Colour.Black)) {
             LOGGER.debug("Black player can't has a " + pb.getColour().toString() + " piece");
@@ -83,6 +93,7 @@ public class BoardImpl implements Board {
         }
     }
 
+    @Override
     public final void removeBlackPiece(final PieceImpl pb) {
         this.blackPieces.remove(pb);
     }

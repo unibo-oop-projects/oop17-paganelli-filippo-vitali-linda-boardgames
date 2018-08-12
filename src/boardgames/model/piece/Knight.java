@@ -15,6 +15,7 @@ public class Knight implements PieceType {
     private final PieceUtilsImpl pu = new PieceUtilsImpl();
     private static final String NAME = "Knight";
 
+    @Override
     public final List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
         final int x = current.getX();
         final int y = current.getY();
@@ -55,6 +56,7 @@ public class Knight implements PieceType {
         return moves;
     }
 
+    @Override
     public final String getName() {
         return NAME;
     }

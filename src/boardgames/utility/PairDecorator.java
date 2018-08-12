@@ -9,7 +9,10 @@ public abstract class PairDecorator<X, Y> implements Pair<X, Y> {
 
     private final Pair<X, Y> decorated;
 
-    public PairDecorator(Pair<X, Y> pair) {
+    /**
+     * @param pair
+     */
+    public PairDecorator(final Pair<X, Y> pair) {
         this.decorated = pair;
     }
 

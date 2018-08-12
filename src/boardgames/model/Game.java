@@ -27,13 +27,14 @@ public interface Game {
      * @return true if piece is moved, otherwise false
      * @throws IllegalArgumentException
      */
-    boolean move(Colour player, PieceImpl pieceToMove, Optional<Box> newPosition) throws IllegalArgumentException;
+    boolean move(Colour player, PieceImpl pieceToMove, Optional<Box> newPosition);
 
     /**
      * Real move of the piece on the board. If newPosition isn't a valid 
      * Box throws an IllegalArgumentException.
      * @param pieceToMove the piece that has to move
      * @param newPosition the Box where the Piece is moved
+     * @throws IllegalArgumentException
      */
     void updateMove(PieceImpl pieceToMove, Optional<Box> newPosition);
 
@@ -78,6 +79,7 @@ public interface Game {
      * throws an IllegalStateException. 
      * @param colourOfPlayer the Colour of the Player
      * @param player the player that was initialized
+     * @throws IllegalStateException
      */
     void setPlayer(Colour colourOfPlayer, Player player);
 
