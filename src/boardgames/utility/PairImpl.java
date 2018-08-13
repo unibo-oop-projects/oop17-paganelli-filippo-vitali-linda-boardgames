@@ -9,22 +9,29 @@ public class PairImpl<X, Y> implements Pair<X, Y> {
     private final X x;
     private final Y y;
 
-    public PairImpl(X x, Y y) {
+    /**
+     * Initializes the coordinates of the Pair.
+     * @param x the x coordinate of the Pair
+     * @param y the y coordinate of the Pair
+     */
+    public PairImpl(final X x, final Y y) {
         super();
         this.x = x;
         this.y = y;
     }
 
-    public X getX() {
+    @Override
+    public final X getX() {
         return x;
     }
 
-    public Y getY() {
+    @Override
+    public final Y getY() {
         return y;
     }
 
     @Override
-    public int hashCode() {
+    public final int hashCode() {
         final int prime = 31;
         int result = 1;
         result = prime * result + ((x == null) ? 0 : x.hashCode());
@@ -34,7 +41,7 @@ public class PairImpl<X, Y> implements Pair<X, Y> {
 
     @SuppressWarnings("rawtypes")
     @Override
-    public boolean equals(final Object obj) {
+    public final boolean equals(final Object obj) {
         if (this == obj) {
             return true;
         }
@@ -63,7 +70,7 @@ public class PairImpl<X, Y> implements Pair<X, Y> {
     }
 
     @Override
-    public String toString() {
+    public final String toString() {
         return "[x = " + x + ", y = " + y + "]";
     }
 }

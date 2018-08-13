@@ -87,10 +87,10 @@ public class CheckersGame extends GameImpl {
         }
     }
 
-    @Override
-    public void attach(final GameView gv) {
-        super.attach(gv);
-    }
+//    @Override
+//    public void attach(final GameView gv) {
+//        super.attach(gv);
+//    }
 
     @Override
     public boolean checkEat(final Box newPosition, final PieceImpl pieceToMove) {

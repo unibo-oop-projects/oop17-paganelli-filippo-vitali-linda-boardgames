@@ -119,7 +119,6 @@ public abstract class GameImpl implements Game {
         this.lastPieceEated.add(pieceEaten);
         this.lastPieceMoved = Optional.of(hungry);
         this.getPlayer(pieceEaten.getColour()).removePiece(pieceEaten);
-        this.getPlayer(pieceEaten.getColour()).getPlayerPieces().forEach(a -> System.out.println(a));
         if (pieceEaten.getColour().equals(Colour.Black)) {
             this.board.removeBlackPiece(pieceEaten);
         } else {

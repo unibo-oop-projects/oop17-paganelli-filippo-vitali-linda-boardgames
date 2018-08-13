@@ -23,20 +23,19 @@ public interface PieceUtils {
     void checkRangeMoves(List<Box> moves);
 
     /**
-     * @param x
-     * @param y
-     * @param c
-     * @param b
-     * @return
+     * @param x the x coordinate of the box
+     * @param y the y coordinate of the box
+     * @param c the colour of the piece that has to be moved
+     * @param b the board on which the piece is moving
+     * @return false if in the indicated box there is a piece of the same color, true otherwise
      */
     boolean checkOpponent(int x, int y, Colour c, BoardImpl b);
 
-    // elimina dalle mosse possibili i box contenenti pezzi dello stesso colore di chi sta muovendo
     /**
-     * 
-     * @param colour
-     * @param moves
-     * @param b
+     * Eliminates from the possible moves the boxes containing pieces of the same colour of who is moving.
+     * @param colour the Colour of the moving piece
+     * @param moves the List containing the possible moves of the piece
+     * @param b the board on which the piece is moving
      */
     void checkBoxMoves(Colour colour, List<Box> moves, BoardImpl b);
 }

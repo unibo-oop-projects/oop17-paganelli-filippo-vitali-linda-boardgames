@@ -163,7 +163,6 @@ public class ChessGame extends GameImpl {
                     from.setPiece(Optional.empty());
                     if (pieceToMove.getColour().equals(Colour.Black)) {
                         this.getPlayer(Colour.White).removePiece(temp);
-                        this.getPlayer(Colour.White).getPlayerPieces().forEach(a -> System.out.println(a));
                         this.getPlayer(Colour.White).getPlayerPieces().forEach(piece -> {
                             if (!piece.equals(temp)) {
                                 opponentsMoves.addAll(piece.possibleMoves(this.getBoard()));
