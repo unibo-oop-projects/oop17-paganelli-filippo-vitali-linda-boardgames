@@ -1,6 +1,7 @@
 package boardgames.model.piece;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Optional;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -18,38 +19,53 @@ public class PieceImpl implements Piece {
     private Optional<PieceType> type;
     private static final Logger LOGGER = LogManager.getLogger(PieceImpl.class.getName());
 
+    /**
+     * @param piecePosition the Box where the Piece is initially located
+     * @param pieceColour the colour of the Piece
+     */
     public PieceImpl(final Box piecePosition, final Colour pieceColour) {
         this.type = Optional.empty();
         this.piecePosition = Optional.of(piecePosition);
         this.pieceColour = Optional.of(pieceColour);
     }
 
-    public void setPieceType(final PieceType type) {
+    @Override
+    public final void setPieceType(final PieceType type) {
         this.type = Optional.of(type);
     }
 
-    public Optional<PieceType> getPieceType() {
+    @Override
+    public final Optional<PieceType> getPieceType() {
         return this.type;
     }
 
     @Override
-    public String toString() {
-        return piecePosition.get().toString() + ", Colour = " + pieceColour.get();
+    public final String toString() {
+        if (!piecePosition.isPresent()) {
+            LOGGER.debug("Box empty setted");
+            throw new NoSuchElementException();
+        } else {
+            return piecePosition.get().toString() + ", Colour = " + pieceColour.get();
+        }
     }
 
-    public Optional<Box> getBox() {
+    @Override
+    public final Optional<Box> getBox() {
             return this.piecePosition;
     }
 
-    public void setBox(final Optional<Box> piecePosition) {        
+    @Override
+    public final void setBox(final Optional<Box> piecePosition) {
         this.piecePosition = piecePosition;
     }
 
-    public Colour getColour() {
+    @Override
+    public final Colour getColour() {
         return this.pieceColour.get();
     }
 
-    public String getName() {
+    @Override
+    public final String getName() {
         if (!this.type.isPresent()) {
             LOGGER.debug("Piece type not setted");
             throw new IllegalStateException();
@@ -58,7 +74,8 @@ public class PieceImpl implements Piece {
         }
     }
 
-    public List<Box> possibleMoves(final BoardImpl b) {
+    @Override
+    public final List<Box> possibleMoves(final BoardImpl b) {
         if (!this.type.isPresent()) {
             LOGGER.debug("Piece type not setted");
             throw new IllegalStateException();

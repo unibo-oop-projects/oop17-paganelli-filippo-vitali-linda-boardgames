@@ -16,6 +16,10 @@ public class PlayerImpl implements Player {
     private final Colour player;
     private static final Logger LOGGER = LogManager.getLogger(PlayerImpl.class.getName());
 
+    /**
+     * @param player the Colour of the Player
+     * @param board the Board used in the game
+     */
     public PlayerImpl(final Colour player, final BoardImpl board) {
         this.player = player;
         if (player == Colour.Black) {
@@ -26,24 +30,24 @@ public class PlayerImpl implements Player {
     }
 
     @Override
-    public List<PieceImpl> getPlayerPieces() {
+    public final List<PieceImpl> getPlayerPieces() {
         return this.playerPieces;
     }
 
     @Override
-    public void removePiece(final PieceImpl p) {
+    public final void removePiece(final PieceImpl p) {
         if (!this.playerPieces.remove(p)) {
             LOGGER.debug(player.toString() + " player not contains " + p.getName());
         }
     }
 
     @Override
-    public Colour getColour() {
+    public final Colour getColour() {
         return this.player;
     }
 
     @Override
-    public void addPiece(final PieceImpl p) {
+    public final void addPiece(final PieceImpl p) {
         if (p.getColour().equals(player)) {
             this.playerPieces.add(p);
         } else {

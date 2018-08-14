@@ -29,8 +29,8 @@ public interface Board {
     /**
      * @param x integer indicating the x coordinate
      * @param y integer indicating the y coordinate
-     * @return an optional representing the Box having x and y coordinates if it's present
-     *  in the board, otherwise throws an IllegalArgumentException
+     * @return an optional representing the Box having x and y coordinates if it's present in the board
+     * @throws IllegalArgumentException if the indicated coordinates are out of the Board
      */
     Optional<Box> getBox(int x, int y);
 
@@ -45,7 +45,8 @@ public interface Board {
     List<PieceImpl> getWhitePieces();
 
     /**
-     * @param pw Piece to add to the white pieces, otherwise throws an IllegalArgumentException
+     * @param pw Piece to add to the white pieces
+     * @throws IllegalArgumentException if the Piece indicated has a different Colour from the Player
      */
     void addWhitePiece(PieceImpl pw);
 
@@ -60,7 +61,8 @@ public interface Board {
     List<PieceImpl> getBlackPieces();
 
     /**
-     * @param pb Piece to add to the black pieces, otherwise throws an IllegalArgumentException
+     * @param pb Piece to add to the black pieces
+     * @throws IllegalArgumentException if the Piece indicated has a different Colour from the Player
      */
     void addBlackPiece(PieceImpl pb);
 

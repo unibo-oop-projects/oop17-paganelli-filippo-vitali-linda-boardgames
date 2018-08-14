@@ -16,6 +16,7 @@ public class King implements PieceType {
     private final PieceUtilsImpl pu = new PieceUtilsImpl();
     private static final String NAME = "King";
 
+    @Override
     public final List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour myColour) {
         final List<Box> moves = this.calcMoves(b, current, myColour);
         final List<Box> allPossibleMoves = new LinkedList<>();
@@ -36,18 +37,17 @@ public class King implements PieceType {
             }
         });
         for (final Box kingMoves : moves) {
+            final PieceImpl pieceKing = current.getPiece().get();
             if (!kingMoves.isEmpty()) {
                 // simulo mangiata
                 final PieceImpl pieceEated = kingMoves.getPiece().get();
-                current.getPiece().get().setBox(Optional.of(kingMoves));
-                kingMoves.setPiece(Optional.of(current.getPiece().get()));
+                pieceKing.setBox(Optional.of(kingMoves));
+                kingMoves.setPiece(Optional.of(pieceKing));
                 current.setPiece(Optional.empty());
                 pieceEated.setBox(Optional.empty());
                 if (pieceEated.getColour().equals(Colour.Black)) {
-                    b.getBlackPieces().remove(pieceEated);
                     opponents = b.getBlackPieces();
                 } else {
-                    b.getWhitePieces().remove(pieceEated);
                     opponents = b.getWhitePieces();
                 }
                 allPossibleMoves.clear();
@@ -56,25 +56,22 @@ public class King implements PieceType {
                         final King king = (King) piece.getPieceType().get();
                         allPossibleMoves.addAll(king.calcMoves(b, piece.getBox().get(), piece.getColour()));
                     } else {
-                        allPossibleMoves.addAll(piece.possibleMoves(b));
+                        if (!piece.equals(pieceEated)) {
+                            allPossibleMoves.addAll(piece.possibleMoves(b));
+                        }
                     }
                 });
                 if (!allPossibleMoves.contains(kingMoves)) {
                     effective.add(kingMoves);
                 }
-                kingMoves.getPiece().get().setBox(Optional.of(current));
-                current.setPiece(Optional.of(kingMoves.getPiece().get()));
+                pieceKing.setBox(Optional.of(current));
+                current.setPiece(Optional.of(pieceKing));
                 kingMoves.setPiece(Optional.of(pieceEated));
                 pieceEated.setBox(Optional.of(kingMoves));
-                if (pieceEated.getColour().equals(Colour.Black)) {
-                    b.getBlackPieces().add(pieceEated);
-                } else {
-                    b.getWhitePieces().add(pieceEated);
-                }
             } else {
              // simulo mossa
-                current.getPiece().get().setBox(Optional.of(kingMoves));
-                kingMoves.setPiece(Optional.of(current.getPiece().get()));
+                pieceKing.setBox(Optional.of(kingMoves));
+                kingMoves.setPiece(Optional.of(pieceKing));
                 current.setPiece(Optional.empty());
                 if (myColour.equals(Colour.Black)) {
                     opponents = b.getWhitePieces();
@@ -87,14 +84,16 @@ public class King implements PieceType {
                         final King king = (King) piece.getPieceType().get();
                         allPossibleMoves.addAll(king.calcMoves(b, piece.getBox().get(), piece.getColour()));
                     } else {
-                        allPossibleMoves.addAll(piece.possibleMoves(b));
+                        if (piece.getBox().isPresent()) {
+                            allPossibleMoves.addAll(piece.possibleMoves(b));
+                        }
                     }
                 });
                 if (!allPossibleMoves.contains(kingMoves)) {
                     effective.add(kingMoves);
                 }
-                kingMoves.getPiece().get().setBox(Optional.of(current));
-                current.setPiece(Optional.of(kingMoves.getPiece().get()));
+                pieceKing.setBox(Optional.of(current));
+                current.setPiece(Optional.of(pieceKing));
                 kingMoves.setPiece(Optional.empty());
             }
         }
@@ -140,6 +139,7 @@ public class King implements PieceType {
         return moves;
     }
 
+    @Override
     public final String getName() {
         return NAME;
     }

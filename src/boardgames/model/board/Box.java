@@ -12,6 +12,11 @@ public class Box extends PairDecorator<Integer, Integer> {
 
     private Optional<PieceImpl> pieceInBox = Optional.empty();
 
+    /**
+     * Sets the coordinates and the piece of the box.
+     * @param coordinate the PairImpl indicating the coordinates
+     * @param currentPiece the Optional of PieceImpl indicating the Piece of the Box
+     */
     public Box(final PairImpl<Integer, Integer> coordinate, final Optional<PieceImpl> currentPiece) {
             super(coordinate);
             this.pieceInBox = currentPiece;
@@ -84,6 +89,7 @@ public class Box extends PairDecorator<Integer, Integer> {
         return this.pieceInBox;
     }
 
+    @Override
     public final String toString() {
         if (this.isEmpty()) {
             return super.toString();

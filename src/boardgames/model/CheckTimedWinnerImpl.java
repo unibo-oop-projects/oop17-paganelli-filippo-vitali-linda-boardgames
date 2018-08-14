@@ -12,10 +12,15 @@ public class CheckTimedWinnerImpl implements CheckTimedWinner {
 
     private final GameImpl cg;
 
+    /**
+     * Set the game to get the useful values to determine the winner of a time game.
+     * @param cg the GameImpl
+     */
     public CheckTimedWinnerImpl(final GameImpl cg) {
         this.cg = cg;
     }
 
+    @Override
     public final Optional<Colour> checkPieceNumber() {
         final List<PieceImpl> whitePieces = this.cg.getPlayer(Colour.White).getPlayerPieces();
         final List<PieceImpl> blackPieces = this.cg.getPlayer(Colour.Black).getPlayerPieces();

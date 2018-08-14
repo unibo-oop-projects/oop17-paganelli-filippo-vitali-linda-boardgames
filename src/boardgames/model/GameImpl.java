@@ -33,6 +33,9 @@ public abstract class GameImpl implements Game {
     private Optional<PieceImpl> lastPieceMoved;
     private static final Logger LOGGER = LogManager.getLogger(GameImpl.class.getName());
 
+    /**
+     * 
+     */
     public GameImpl() {
         this.lastPieceEated = new LinkedList<>();
         this.observers = new LinkedList<>();
@@ -40,11 +43,13 @@ public abstract class GameImpl implements Game {
         this.lastPieceMoved = Optional.empty();
     }
 
-    public BoardImpl getBoard() {
+    @Override
+    public final BoardImpl getBoard() {
         return this.board;
     }
 
-    public boolean move(final Colour player, final PieceImpl pieceToMove, final Optional<Box> newPosition) {
+    @Override
+    public final boolean move(final Colour player, final PieceImpl pieceToMove, final Optional<Box> newPosition) {
         this.lastPieceEated.clear();
         //controllo se il giocatore possiede il pezzo passato
         if (this.getPlayer(player).getPlayerPieces().contains(pieceToMove)) {
@@ -59,9 +64,11 @@ public abstract class GameImpl implements Game {
                     this.notifyEat();
                     //aggiorno il box precedente del pezzo spostato
                     pieceToMove.getBox().get().setPiece(Optional.empty());
+                    this.lastPieceMoved = Optional.of(pieceToMove);
                     return true;
                 } else {
                     pieceToMove.getBox().get().setPiece(Optional.empty());
+                    this.lastPieceMoved = Optional.of(pieceToMove);
                     return true;
                 }
             } else {
@@ -79,7 +86,8 @@ public abstract class GameImpl implements Game {
      */
     public abstract boolean checkMove(Box newPosition, PieceImpl pieceToMove);
 
-    public void updateMove(final PieceImpl pieceToMove, final Optional<Box> newPosition) {
+    @Override
+    public final void updateMove(final PieceImpl pieceToMove, final Optional<Box> newPosition) {
         if (!newPosition.isPresent()) {
             LOGGER.debug("empty optional passed as Box in the call to updateMove");
             throw new IllegalArgumentException();
@@ -106,9 +114,11 @@ public abstract class GameImpl implements Game {
      */
     public abstract boolean checkEat(Box newPosition, PieceImpl pieceToMove);
 
+    @Override
     public void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
         this.lastPieceEated.add(pieceEaten);
-        this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
+        this.lastPieceMoved = Optional.of(hungry);
+        this.getPlayer(pieceEaten.getColour()).removePiece(pieceEaten);
         if (pieceEaten.getColour().equals(Colour.Black)) {
             this.board.removeBlackPiece(pieceEaten);
         } else {
@@ -116,23 +126,28 @@ public abstract class GameImpl implements Game {
         }
     }
 
+    @Override
     public void attach(final GameView gv) {
         this.observers.add(gv);
     }
 
-    public void notifyEat() {
+    @Override
+    public final void notifyEat() {
         this.observers.forEach(a -> a.sendPieceToGraveyard());
     }
 
-    public void notifyPromotion() {
+    @Override
+    public final void notifyPromotion() {
         this.observers.forEach(a -> a.updatePromotionStatus());
     }
 
-    public void notifyConsole(final String arg) {
+    @Override
+    public final void notifyConsole(final String arg) {
         this.observers.forEach(a -> a.updateConsole(arg));
     }
 
-    public Player getPlayer(final Colour colourOfPlayer) {
+    @Override
+    public final Player getPlayer(final Colour colourOfPlayer) {
         if (colourOfPlayer.equals(Colour.Black)) {
             return this.blackPlayer;
         } else {
@@ -140,7 +155,8 @@ public abstract class GameImpl implements Game {
         }
     }
 
-    public void setPlayer(final Colour colourOfPlayer, final Player player) {
+    @Override
+    public final void setPlayer(final Colour colourOfPlayer, final Player player) {
         if (!player.getColour().equals(colourOfPlayer)) {
             LOGGER.debug("Can't set the " + player.getColour().toString() + " player as the " + colourOfPlayer.toString() + " player");
             throw new IllegalStateException();
@@ -164,19 +180,23 @@ public abstract class GameImpl implements Game {
      */
     public abstract boolean checkWinner(Colour player);
 
-    public List<PieceImpl> getLastPieceEated() {
+    @Override
+    public final List<PieceImpl> getLastPieceEated() {
         return this.lastPieceEated;
     }
 
-    public Optional<PieceImpl> getLastPieceMoved() {
+    @Override
+    public final Optional<PieceImpl> getLastPieceMoved() {
         return this.lastPieceMoved;
     }
 
-    public void setLastPieceEated(final PieceImpl lastPieceEated) {
+    @Override
+    public final void setLastPieceEated(final PieceImpl lastPieceEated) {
         this.lastPieceEated.add(lastPieceEated);
     }
 
-    public void setLastPieceMoved(final Optional<PieceImpl> lastPieceMoved) {
+    @Override
+    public final void setLastPieceMoved(final Optional<PieceImpl> lastPieceMoved) {
         this.lastPieceMoved = lastPieceMoved;
     }
 }
