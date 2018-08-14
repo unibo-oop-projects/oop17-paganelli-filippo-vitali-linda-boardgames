@@ -26,6 +26,9 @@ public class ChessGame extends GameImpl {
     private final CheckMateImpl kingB;
     private static final Logger LOGGER = LogManager.getLogger(ChessGame.class.getName());
 
+    /**
+     * Sets up chessboard, players and king's checkers useful for chess.
+     */
     public ChessGame() {
         super();
         final ChessBoard cb = new ChessBoard();
@@ -37,6 +40,7 @@ public class ChessGame extends GameImpl {
         this.kingB = new CheckMateImpl(this, cb.getBlackKing(), this.getPlayer(Colour.Black));
     }
 
+    @Override
     public final void checkPromotion(final PieceImpl pieceToMove, final Box newPosition) {
         // controllo se il pezzo passato è un pedone
         if (pieceToMove.getName().equals(AllChessPieces.Pawn.toString())) {
@@ -50,6 +54,7 @@ public class ChessGame extends GameImpl {
         }
     }
 
+    @Override
     public final boolean checkEat(final Box newPosition, final PieceImpl pieceToMove) {
     if ((!newPosition.isEmpty()) && (newPosition.getPiece().get().getColour() != pieceToMove.getColour())) {
         this.eat(pieceToMove, newPosition.getPiece().get());
@@ -59,6 +64,7 @@ public class ChessGame extends GameImpl {
         }
     }
 
+    @Override
     public final void promotion(final Colour player, final String pieceUpgraded) {
         try {
             switch (pieceUpgraded) {
@@ -81,6 +87,7 @@ public class ChessGame extends GameImpl {
     @Override
     public final boolean checkWinner(final Colour player) {
         try {
+
             if (player == Colour.White) {
                 return this.kingB.isCheckMate(this.getLastPieceMoved().get());
             } else {
@@ -123,14 +130,23 @@ public class ChessGame extends GameImpl {
                 if (newPosition.isEmpty()) {
                     // simulo mossa
                     newPosition.setPiece(Optional.of(pieceToMove));
+                    pieceToMove.setBox(Optional.of(newPosition));
                     from.setPiece(Optional.empty());
                     if (pieceToMove.getColour().equals(Colour.Black)) {
-                        this.getPlayer(Colour.White).getPlayerPieces().forEach(piece -> opponentsMoves.addAll(piece.possibleMoves(this.getBoard())));
+                        this.getPlayer(Colour.White).getPlayerPieces().forEach(piece -> {
+                            if (piece.getBox().isPresent()) {
+                                opponentsMoves.addAll(piece.possibleMoves(this.getBoard()));
+                            }
+                        });
                         if (!opponentsMoves.contains(this.kingB.getKing().getBox().get())) {
                             canMove = true;
                         }
                     } else {
-                        this.getPlayer(Colour.Black).getPlayerPieces().forEach(piece -> opponentsMoves.addAll(piece.possibleMoves(this.getBoard())));
+                        this.getPlayer(Colour.Black).getPlayerPieces().forEach(piece -> {
+                            if (piece.getBox().isPresent()) {
+                                opponentsMoves.addAll(piece.possibleMoves(this.getBoard()));
+                            }
+                        });
                         if (!opponentsMoves.contains(this.kingW.getKing().getBox().get())) {
                             canMove = true;
                         }
@@ -143,21 +159,30 @@ public class ChessGame extends GameImpl {
                     final PieceImpl temp = newPosition.getPiece().get();
                     temp.setBox(Optional.empty());
                     newPosition.setPiece(Optional.of(pieceToMove));
+                    pieceToMove.setBox(Optional.of(newPosition));
                     from.setPiece(Optional.empty());
                     if (pieceToMove.getColour().equals(Colour.Black)) {
-                        this.getPlayer(Colour.White).getPlayerPieces().remove(temp);
-                        this.getPlayer(Colour.White).getPlayerPieces().forEach(piece -> opponentsMoves.addAll(piece.possibleMoves(this.getBoard())));
+                        this.getPlayer(Colour.White).removePiece(temp);
+                        this.getPlayer(Colour.White).getPlayerPieces().forEach(piece -> {
+                            if (!piece.equals(temp)) {
+                                opponentsMoves.addAll(piece.possibleMoves(this.getBoard()));
+                            }
+                        });
                         if (!opponentsMoves.contains(this.kingB.getKing().getBox().get())) {
                             canMove = true;
                         }
-                        this.getPlayer(Colour.White).getPlayerPieces().add(temp);
+                        this.getPlayer(Colour.White).addPiece(temp);
                     } else {
-                        this.getPlayer(Colour.Black).getPlayerPieces().remove(temp);
-                        this.getPlayer(Colour.Black).getPlayerPieces().forEach(piece -> opponentsMoves.addAll(piece.possibleMoves(this.getBoard())));
+                        this.getPlayer(Colour.Black).removePiece(temp);
+                        this.getPlayer(Colour.Black).getPlayerPieces().forEach(piece -> {
+                            if (!piece.equals(temp)) {
+                                opponentsMoves.addAll(piece.possibleMoves(this.getBoard()));
+                            }
+                        });
                         if (!opponentsMoves.contains(this.kingW.getKing().getBox().get())) {
                             canMove = true;
                         }
-                        this.getPlayer(Colour.Black).getPlayerPieces().add(temp);
+                        this.getPlayer(Colour.Black).addPiece(temp);
                     }
                     temp.setBox(Optional.of(newPosition));
                     from.setPiece(Optional.of(pieceToMove));

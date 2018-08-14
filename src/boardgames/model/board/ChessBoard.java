@@ -60,6 +60,9 @@ public class ChessBoard implements BoardType {
     private PieceImpl whiteKing;
     private PieceImpl blackKing;
 
+    /**
+     * Initializes the structures useful for the board and the pieces that use it.
+     */
     public ChessBoard() {
         this.whitePieces = new LinkedList<>();
         this.blackPieces = new LinkedList<>();
@@ -72,6 +75,7 @@ public class ChessBoard implements BoardType {
         }
     }
 
+    @Override
     public final List<List<Box>> reset() {
        for (int i = 0; i < PLAYER_PAWNS; i++) {
            /*   Initialization of white player's pawns
@@ -195,10 +199,12 @@ public class ChessBoard implements BoardType {
         this.blackPieces.add(pb);
     }
 
+    @Override
     public final List<PieceImpl> getWhiteStartPieces() {
         return this.whitePieces;
     }
 
+    @Override
     public final List<PieceImpl> getBlackStartPieces() {
         return this.blackPieces;
     }

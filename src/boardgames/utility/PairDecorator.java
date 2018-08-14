@@ -9,26 +9,35 @@ public abstract class PairDecorator<X, Y> implements Pair<X, Y> {
 
     private final Pair<X, Y> decorated;
 
-    public PairDecorator(Pair<X, Y> pair) {
+    /**
+     * Initializes the Pair to decorate.
+     * @param pair the Pair that has to be decorated
+     */
+    public PairDecorator(final Pair<X, Y> pair) {
         this.decorated = pair;
     }
 
+    @Override
     public X getX() {
         return this.decorated.getX();
     }
 
+    @Override
     public Y getY() {
         return this.decorated.getY();
     }
 
+    @Override
     public int hashCode() {
         return this.decorated.hashCode();
     }
 
-    public boolean equals(Object obj) {
+    @Override
+    public boolean equals(final Object obj) {
         return this.decorated.equals(obj);
     }
 
+    @Override
     public String toString() {
         return this.decorated.toString();
     }
