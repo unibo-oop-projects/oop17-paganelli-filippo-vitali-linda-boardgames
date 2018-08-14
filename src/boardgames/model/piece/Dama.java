@@ -11,8 +11,8 @@ import boardgames.utility.PieceUtilsImpl;
 public class Dama implements PieceType {
     private final PieceUtilsImpl dm = new PieceUtilsImpl();
     private final static String Name = "King";
+    private final List<PieceImpl> eated1 = new LinkedList<>();
     private final List<PieceImpl> eated2 = new LinkedList<>();
-    private final List<PieceImpl> eated3 = new LinkedList<>();
 
     public List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
         final int x = current.getX();
@@ -20,7 +20,7 @@ public class Dama implements PieceType {
         final List<Box> moves = new LinkedList<>();
         final List<Box> eatedMoves = new LinkedList<>();
 
-        eated3.clear();
+        eated1.clear();
         eated2.clear();
         // N-E
         if (this.dm.checkRange(x + 1, y + 1) && b.getBox(x + 1, y + 1).get().isEmpty()) {
@@ -65,7 +65,7 @@ public class Dama implements PieceType {
                     && b.getBox(x - 1, y + 1).get().getPiece().get().getColour() != colour) {
                 if (this.dm.checkRange(x - 2, y + 2) && b.getBox(x - 2, y + 2).get().isEmpty()) {
                     eatedMoves.add(b.getBox(x - 2, y + 2).get());
-                    eated3.add(b.getBox(x - 1, y + 1).get().getPiece().get());
+                    eated1.add(b.getBox(x - 1, y + 1).get().getPiece().get());
                 }
                 if (this.dm.checkRange(x - 3, y + 3)) {
                     if (!b.getBox(x - 3, y + 3).get().isEmpty() && b.getBox(x - 2, y + 2).get().isEmpty()
@@ -73,7 +73,7 @@ public class Dama implements PieceType {
                         if (this.dm.checkRange(x - 4, y + 4) && b.getBox(x - 4, y + 4).get().isEmpty()) {
                             eatedMoves.remove(b.getBox(x - 2, y + 2).get());
                             eatedMoves.add(b.getBox(x - 4, y + 4).get());
-                            eated3.add(b.getBox(x - 3, y + 3).get().getPiece().get());
+                            eated1.add(b.getBox(x - 3, y + 3).get().getPiece().get());
                         }
                     }
                 }
@@ -83,7 +83,7 @@ public class Dama implements PieceType {
                         if (this.dm.checkRange(x - 6, y + 6) && b.getBox(x - 6, y + 6).get().isEmpty()) {
                             eatedMoves.remove(b.getBox(x - 5, y + 5).get());
                             eatedMoves.add(b.getBox(x - 6, y + 6).get());
-                            eated3.add(b.getBox(x - 5, y + 5).get().getPiece().get());
+                            eated1.add(b.getBox(x - 5, y + 5).get().getPiece().get());
                         }
                     }
                 }
@@ -99,7 +99,7 @@ public class Dama implements PieceType {
                     && b.getBox(x - 1, y - 1).get().getPiece().get().getColour() != colour) {
                 if (this.dm.checkRange(x - 2, y - 2) && b.getBox(x - 2, y - 2).get().isEmpty()) {
                     eatedMoves.add(b.getBox(x - 2, y - 2).get());
-                    eated3.add(b.getBox(x - 1, y - 1).get().getPiece().get());
+                    eated1.add(b.getBox(x - 1, y - 1).get().getPiece().get());
                 }
                 if (this.dm.checkRange(x - 3, y - 3)) {
                     if (!b.getBox(x - 3, y - 3).get().isEmpty() && b.getBox(x - 2, y - 2).get().isEmpty()
@@ -107,7 +107,7 @@ public class Dama implements PieceType {
                         if (this.dm.checkRange(x - 4, y - 4) && b.getBox(x - 4, y - 4).get().isEmpty()) {
                             eatedMoves.remove(b.getBox(x - 2, y - 2).get());
                             eatedMoves.add(b.getBox(x - 4, y - 4).get());
-                            eated3.add(b.getBox(x - 3, y - 3).get().getPiece().get());
+                            eated1.add(b.getBox(x - 3, y - 3).get().getPiece().get());
                         }
                     }
                 }
@@ -117,7 +117,7 @@ public class Dama implements PieceType {
                         if (this.dm.checkRange(x - 6, y - 6) && b.getBox(x - 6, y - 6).get().isEmpty()) {
                             eatedMoves.remove(b.getBox(x - 5, y - 5).get());
                             eatedMoves.add(b.getBox(x - 6, y - 6).get());
-                            eated3.add(b.getBox(x - 5, y - 5).get().getPiece().get());
+                            eated1.add(b.getBox(x - 5, y - 5).get().getPiece().get());
                         }
                     }
                 }
@@ -160,7 +160,7 @@ public class Dama implements PieceType {
         this.dm.checkRangeMoves(moves);
         this.dm.checkBoxMoves(colour, moves, b);
 
-        if (eated2.isEmpty() && eated3.isEmpty()) {
+        if (eated2.isEmpty() && eated1.isEmpty()) {
             return moves;
         } else {
             return eatedMoves;
@@ -173,7 +173,7 @@ public class Dama implements PieceType {
     }
 
     public List<PieceImpl> getPossibleEatedLeft() {
-        return eated3;
+        return eated1;
     }
 
     public String getName() {

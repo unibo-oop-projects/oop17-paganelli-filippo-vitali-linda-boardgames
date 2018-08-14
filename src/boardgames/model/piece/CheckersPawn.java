@@ -2,9 +2,6 @@ package boardgames.model.piece;
 
 import java.util.*;
 
-import boardgames.model.GameImpl;
-import boardgames.model.Player;
-import boardgames.model.PlayerImpl;
 import boardgames.model.board.BoardImpl;
 import boardgames.model.board.Box;
 import boardgames.utility.Colour;
@@ -13,11 +10,11 @@ import boardgames.utility.PieceUtilsImpl;
 public class CheckersPawn implements PieceType {
 
     private final PieceUtilsImpl cp = new PieceUtilsImpl();
-    private final String name = "Pawn";
-    public final List<PieceImpl> eated;
-    public final List<PieceImpl> eated1;
-    public final List<PieceImpl> eated2;
-    public final List<PieceImpl> eated3;
+    private static final String NAME = "Pawn";
+    private final List<PieceImpl> eated;
+    private final List<PieceImpl> eated1;
+    private final List<PieceImpl> eated2;
+    private final List<PieceImpl> eated3;
     private final Box start;
 
     public CheckersPawn(final Box position) {
@@ -42,20 +39,25 @@ public class CheckersPawn implements PieceType {
         final List<Box> eatedMovesBR = new LinkedList<>();
         final List<Box> AlleatedMovesB = new LinkedList<>();
 
-        if (colour == Colour.White) {
-            eated1.clear();
-            // eated1.clear();
+        if (colour == Colour.White) {            
             // white checkerspawn moves N-E
+            eated2.clear();
+            eated1.clear();
             if (this.cp.checkRange(x + 1, y + 1) && b.getBox(x + 1, y + 1).get().isEmpty()) {
                 moves.add(b.getBox(x + 1, y + 1).get());
             }
+
             // controllo se deve mangiare
             if (this.cp.checkRange(x + 1, y + 1) && !b.getBox(x + 1, y + 1).get().isEmpty()
                     && b.getBox(x + 1, y + 1).get().getPiece().get().getColour() != colour) {
                 if (this.cp.checkRange(x + 2, y + 2) && b.getBox(x + 2, y + 2).get().isEmpty()) {
+                    
+                    eated1.clear();
                     AlleatedMoves.add(b.getBox(x + 2, y + 2).get());
                     eatedMovesR.add(b.getBox(x + 2, y + 2).get());
+                    if (current.getPair().equals(b.getBox(x, y).get().getPair())) {
                     eated1.add(b.getBox(x + 1, y + 1).get().getPiece().get());
+                    }
                 }
 
                 if (this.cp.checkRange(x + 3, y + 3) && !b.getBox(x + 3, y + 3).get().isEmpty()
@@ -79,16 +81,19 @@ public class CheckersPawn implements PieceType {
                         AlleatedMoves.add(b.getBox(x + 6, y + 6).get());
                         eated1.add(b.getBox(x + 5, y + 5).get().getPiece().get());
                     }
+                    
                 }
             }
-            eated2.clear();
+
             // white checkerspawn moves N-O
             if (this.cp.checkRange(x - 1, y + 1) && b.getBox(x - 1, y + 1).get().isEmpty()) {
                 moves.add(b.getBox(x - 1, y + 1).get());
             }
+
             if (this.cp.checkRange(x - 1, y + 1) && !b.getBox(x - 1, y + 1).get().isEmpty()
                     && b.getBox(x - 1, y + 1).get().getPiece().get().getColour() != colour) {
                 if (this.cp.checkRange(x - 2, y + 2) && b.getBox(x - 2, y + 2).get().isEmpty()) {
+                    eated2.clear();
                     eatedMovesL.add(b.getBox(x - 2, y + 2).get());
                     AlleatedMoves.add(b.getBox(x - 2, y + 2).get());
                     eated2.add(b.getBox(x - 1, y + 1).get().getPiece().get());
@@ -113,78 +118,97 @@ public class CheckersPawn implements PieceType {
                         eated2.add(b.getBox(x - 5, y + 5).get().getPiece().get());
 
                     }
+                    
                 }
             }
-
+            System.out.println(eated1);
+            System.out.println(eated2);
         }
         if (colour == Colour.Black) {
-            eated3.clear();
-
+            eated1.clear();
+            eated2.clear();
             // black checerkspawn moves S-O
-            if (this.cp.checkRange(x - 1, y - 1) && b.getBox(x - 1, y - 1).get().isEmpty()) {
+            if (this.cp.checkRange(x - 1, y - 1) && b.getBox(x - 1, y - 1).get().isEmpty()) {       
                 movesB.add(b.getBox(x - 1, y - 1).get());
             }
             if (this.cp.checkRange(x - 1, y - 1) && !b.getBox(x - 1, y - 1).get().isEmpty()
                     && b.getBox(x - 1, y - 1).get().getPiece().get().getColour() != colour) {
                 if (this.cp.checkRange(x - 2, y - 2) && b.getBox(x - 2, y - 2).get().isEmpty()) {
-                    eatedMovesBR.add(b.getBox(x - 2, y - 2).get());
-                    eated3.add(b.getBox(x - 1, y - 1).get().getPiece().get());
+                    eated2.clear();
+                    AlleatedMovesB.add(b.getBox(x - 2, y - 2).get());
+                    eatedMovesBR.add(b.getBox(x - 2, y - 2).get());                 
+                    eated2.add(b.getBox(x - 1, y - 1).get().getPiece().get());
                 }
                 if (this.cp.checkRange(x - 3, y - 3) && !b.getBox(x - 3, y - 3).get().isEmpty()
                         && b.getBox(x - 2, y - 2).get().isEmpty()
                         && b.getBox(x - 3, y - 3).get().getPiece().get().getColour() != colour) {
                     if (this.cp.checkRange(x - 4, y - 4) && b.getBox(x - 4, y - 4).get().isEmpty()) {
+                        AlleatedMovesB.remove(b.getBox(x - 2, y - 2).get());
+                        AlleatedMovesB.add(b.getBox(x - 4, y - 4).get());
                         eatedMovesBR.remove(b.getBox(x - 2, y - 2).get());
                         eatedMovesBR.add(b.getBox(x - 4, y - 4).get());
-                        eated3.add(b.getBox(x - 3, y - 3).get().getPiece().get());
+                        eated2.add(b.getBox(x - 3, y - 3).get().getPiece().get());
                     }
                 }
                 if (this.cp.checkRange(x - 5, y - 5) && !b.getBox(x - 5, y - 5).get().isEmpty()
                         && b.getBox(x - 4, y - 4).get().isEmpty()
                         && b.getBox(x - 5, y - 5).get().getPiece().get().getColour() != colour) {
                     if (this.cp.checkRange(x - 6, y - 6) && b.getBox(x - 6, y - 6).get().isEmpty()) {
+                        AlleatedMovesB.remove(b.getBox(x - 4, y - 4).get());
+                        AlleatedMovesB.add(b.getBox(x - 6, y - 6).get());
                         eatedMovesBR.remove(b.getBox(x - 5, y - 5).get());
                         eatedMovesBR.add(b.getBox(x - 6, y - 6).get());
-                        eated3.add(b.getBox(x - 5, y - 5).get().getPiece().get());
+                        eated2.add(b.getBox(x - 5, y - 5).get().getPiece().get());
+                    }
+                    
+                }
+            }
+
+            // black checerkspawn moves S-E
+            if (this.cp.checkRange(x + 1, y - 1) && b.getBox(x + 1, y - 1).get().isEmpty()) {               
+                movesB.add(b.getBox(x + 1, y - 1).get());
+            }
+            if (this.cp.checkRange(x + 1, y - 1) && !b.getBox(x + 1, y - 1).get().isEmpty()
+                    && b.getBox(x + 1, y - 1).get().getPiece().get().getColour() != colour) {
+                if (this.cp.checkRange(x + 2, y - 2) && b.getBox(x + 2, y - 2).get().isEmpty()) {
+                    
+                    eated1.clear();
+                    AlleatedMovesB.add(b.getBox(x + 2, y - 2).get());
+                    eatedMovesBL.add(b.getBox(x + 2, y - 2).get());
+                    eated1.add(b.getBox(x + 1, y - 1).get().getPiece().get());
+                }
+                if (this.cp.checkRange(x + 3, y - 3) && !b.getBox(x + 3, y - 3).get().isEmpty()
+                        && b.getBox(x + 2, y - 2).get().isEmpty()
+                        && b.getBox(x + 3, y - 3).get().getPiece().get().getColour() != colour) {
+                    if (this.cp.checkRange(x + 4, y - 4) && b.getBox(x + 4, y - 4).get().isEmpty()) {
+                        AlleatedMovesB.remove(b.getBox(x + 2, y - 2).get());
+                        AlleatedMovesB.add(b.getBox(x + 4, y - 4).get());
+                        eatedMovesBL.remove(b.getBox(x + 2, y - 2).get());
+                        eatedMovesBL.add(b.getBox(x + 4, y - 4).get());
+                        eated1.add(b.getBox(x + 3, y - 3).get().getPiece().get());
                     }
                 }
             }
-        }
-        
-        eated.clear();
-        // black checerkspawn moves S-E
-        if (this.cp.checkRange(x + 1, y - 1) && b.getBox(x + 1, y - 1).get().isEmpty()) {
-            movesB.add(b.getBox(x + 1, y - 1).get());
-        }
-        if (this.cp.checkRange(x + 1, y - 1) && !b.getBox(x + 1, y - 1).get().isEmpty()
-                && b.getBox(x + 1, y - 1).get().getPiece().get().getColour() != colour) {
-            if (this.cp.checkRange(x + 2, y - 2) && b.getBox(x + 2, y - 2).get().isEmpty()) {
-                eatedMovesBL.add(b.getBox(x + 2, y - 2).get());
-                eated.add(b.getBox(x + 1, y - 1).get().getPiece().get());
-            }
-            if (this.cp.checkRange(x + 3, y - 3) && !b.getBox(x + 3, y - 3).get().isEmpty()
-                    && b.getBox(x + 2, y - 2).get().isEmpty()
-                    && b.getBox(x + 3, y - 3).get().getPiece().get().getColour() != colour) {
-                if (this.cp.checkRange(x + 4, y - 4) && b.getBox(x + 4, y - 4).get().isEmpty()) {
-                    eatedMovesBL.remove(b.getBox(x + 2, y - 2).get());
-                    eatedMovesBL.add(b.getBox(x + 4, y - 4).get());
-                    eated.add(b.getBox(x + 3, y - 3).get().getPiece().get());
+            if (this.cp.checkRange(x + 5, y - 5) && !b.getBox(x + 5, y - 5).get().isEmpty()
+                    && b.getBox(x + 4, y - 4).get().isEmpty()
+                    && b.getBox(x + 5, y - 5).get().getPiece().get().getColour() != colour) {
+                if (this.cp.checkRange(x + 6, y - 6) && b.getBox(x + 6, y - 6).get().isEmpty()) {
+                    AlleatedMovesB.remove(b.getBox(x + 4, y - 4).get());
+                    AlleatedMovesB.add(b.getBox(x + 6, y - 6).get());
+                    eatedMovesBL.remove(b.getBox(x + 5, y - 5).get());
+                    eatedMovesBL.add(b.getBox(x + 6, y - 6).get());
+                    eated1.add(b.getBox(x + 5, y - 5).get().getPiece().get());
                 }
+                
             }
-        }
-
-        if (this.cp.checkRange(x + 5, y - 5) && !b.getBox(x + 5, y - 5).get().isEmpty()
-                && b.getBox(x + 4, y - 4).get().isEmpty()
-                && b.getBox(x + 5, y - 5).get().getPiece().get().getColour() != colour) {
-            if (this.cp.checkRange(x + 6, y - 6) && b.getBox(x + 6, y - 6).get().isEmpty()) {
-                eatedMovesBL.remove(b.getBox(x + 5, y - 5).get());
-                eatedMovesBL.add(b.getBox(x + 6, y - 6).get());
-                eated.add(b.getBox(x + 5, y - 5).get().getPiece().get());
-            }
+            System.out.println(eated1);
+            System.out.println(eated2);
         }
 
         this.cp.checkRangeMoves(moves);
         this.cp.checkBoxMoves(colour, moves, b);
+        this.cp.checkRangeMoves(movesB);
+        this.cp.checkBoxMoves(colour, movesB, b);
 
         if (colour == Colour.White) {
             if (!eated1.isEmpty() && !eated2.isEmpty()) {
@@ -197,38 +221,48 @@ public class CheckersPawn implements PieceType {
                 return moves;
             }
         } else {
-            if (!eated.isEmpty() && !eated3.isEmpty()) {
+            if (!eated1.isEmpty() && !eated2.isEmpty()) {
                 return AlleatedMovesB;
-            } else if (!eated.isEmpty() && eated3.isEmpty()) {
+            } else if (!eated1.isEmpty() && eated2.isEmpty()) {
                 return eatedMovesBL;
-            } else if (eated.isEmpty() && !eated3.isEmpty()) {
+            } else if (eated1.isEmpty() && !eated2.isEmpty()) {
                 return eatedMovesBR;
             } else {
                 return movesB;
             }
         }
+
     }
-//crearne uno unico per player W e B
+
+    // crearne uno unico per player W e B
     public List<PieceImpl> getPossibleEated() {
-        
-        if (!eated1.isEmpty()) {
+
+        if (!eated1.isEmpty() && eated2.isEmpty()) {
+            return eated1;
+        } else if (eated1.isEmpty() && !eated2.isEmpty()) {
+            return eated2;
+        } else if (!eated1.isEmpty() && !eated2.isEmpty()) {
             return eated1;
         } else {
             return eated2;
         }
-        
+
     }
 
-    public List<PieceImpl> getPossibleEatedLeft() {
-
-        if (!eated.isEmpty()) {
-            return eated;
-        } else {
-            return eated3;
-        }
-    }
+//    public List<PieceImpl> getPossibleEatedLeft() {
+//
+//        if (!eated1.isEmpty() && eated3.isEmpty()) {
+//            return eated;
+//        } else if (eated.isEmpty() && !eated3.isEmpty()) {
+//            return eated3;
+//        } else if (!eated.isEmpty() && !eated3.isEmpty()) {
+//            return eated;
+//        } else {
+//            return eated3;
+//        }
+//    }
 
     public String getName() {
-        return this.name;
+        return CheckersPawn.NAME;
     }
 }

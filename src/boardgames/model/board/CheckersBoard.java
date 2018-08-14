@@ -18,17 +18,17 @@ import boardgames.utility.PieceUtilsImpl;
  */
 public class CheckersBoard implements BoardType {
 
-    private final static int CHECKERS_PAWN = 4;
-    private final static int FIRST_WHITE_ROW = 0;
-    private final static int SECOND_WHITE_ROW = 1;
-    private final static int THIRD_WHITE_ROW = 2;
-    private final static int FIRST_BLACK_ROW = 7;
-    private final static int SECOND_BLACK_ROW = 6;
-    private final static int THIRD_BLACK_ROW = 5;
+    private static final int CHECKERS_PAWN = 4;
+    private static final int FIRST_WHITE_ROW = 0;
+    private static final int SECOND_WHITE_ROW = 1;
+    private static final int THIRD_WHITE_ROW = 2;
+    private static final int FIRST_BLACK_ROW = 7;
+    private static final int SECOND_BLACK_ROW = 6;
+    private static final int THIRD_BLACK_ROW = 5;
 
     private final List<PieceImpl> whitePieces;
     private final List<PieceImpl> blackPieces;
-    private List<List<Box>> allPiecesOnBoard;
+    private final List<List<Box>> allPiecesOnBoard;
 
     public CheckersBoard() {
         this.whitePieces = new LinkedList<>();
@@ -38,7 +38,7 @@ public class CheckersBoard implements BoardType {
         for (int x = 0; x <= PieceUtilsImpl.BOARD_SIZE; x++) {
             this.allPiecesOnBoard.add(new LinkedList<Box>());
             for (int y = 0; y <= PieceUtilsImpl.BOARD_SIZE; y++) {
-                this.allPiecesOnBoard.get(x).add(new Box (new PairImpl<>(x, y), Optional.empty()));
+                this.allPiecesOnBoard.get(x).add(new Box(new PairImpl<>(x, y), Optional.empty()));
             }
         }
     }
@@ -72,7 +72,7 @@ public class CheckersBoard implements BoardType {
                 cp7.setPieceType(new CheckersPawn(allPiecesOnBoard.get(d).get(FIRST_BLACK_ROW)));
                 this.addBlackPiece(cp7);
                 allPiecesOnBoard.get(d).get(FIRST_BLACK_ROW).setPiece(Optional.of(cp7));
-                
+
                 final PieceImpl cp5 = new PieceImpl(allPiecesOnBoard.get(d).get(THIRD_BLACK_ROW), Colour.Black);
                 cp5.setPieceType(new CheckersPawn(allPiecesOnBoard.get(d).get(THIRD_BLACK_ROW)));
                 this.addBlackPiece(cp5);

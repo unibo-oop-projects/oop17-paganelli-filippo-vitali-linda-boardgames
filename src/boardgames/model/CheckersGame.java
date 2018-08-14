@@ -61,7 +61,7 @@ public class CheckersGame extends GameImpl {
             } else if (this.getPlayer(player).getPlayerPieces().isEmpty()) {
                 return true;
         }
-        return false;
+        return false;      
     }
 
     public void promotion(final Colour player, final String pieceUpgraded) {
@@ -73,6 +73,7 @@ public class CheckersGame extends GameImpl {
 
         this.getPlayer(player).getPlayerPieces().remove(this.getLastPieceMoved().get());
         this.getPlayer(player).getPlayerPieces().add(impl);
+        System.out.println(this.getPlayer(player).getPlayerPieces());
 
         if (player == Colour.White) {
             this.getBoard().removeWhitePiece(this.getLastPieceMoved().get());
@@ -102,6 +103,7 @@ public class CheckersGame extends GameImpl {
     }
 
     public void eat(final PieceImpl hungry, final PieceImpl pieceEaten) {
+        //this.getLastPieceEated().clear();
         this.getLastPieceEated().add(pieceEaten);
         this.getPlayer( pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
         if (( pieceEaten).getColour().equals(Colour.Black)) {
@@ -130,30 +132,30 @@ public class CheckersGame extends GameImpl {
 
     private boolean checkEatCheckersPawn(final Box newPosition, final PieceImpl pieceToMove) {
         final CheckersPawn piece = (CheckersPawn) pieceToMove.getPieceType().get();
-//        if (piece.getPossibleEated().isEmpty()) {
-//            return false;
-//        } else {
-//            piece.getPossibleEated().forEach(a -> {
-//                this.eat(pieceToMove, a);
-//            });
-//            return true;
-//        }     
         if (piece.getPossibleEated().isEmpty()) {
             return false;
-        } else if (!piece.getPossibleEated().isEmpty()) {
+        } else {
             piece.getPossibleEated().forEach(a -> {
                 this.eat(pieceToMove, a);
             });
             return true;
-        } else if (piece.getPossibleEatedLeft().isEmpty()) {
-            return false;
-        } else if(!piece.getPossibleEatedLeft().isEmpty()) {
-            piece.getPossibleEatedLeft().forEach(b -> {
-                this.eat(pieceToMove, b);
-            });
-            return true;
-        } 
-        return false;
+        }     
+//        if (piece.getPossibleEated().isEmpty()) {
+//            return false;
+//        } else if (!piece.getPossibleEated().isEmpty()) {
+//            piece.getPossibleEated().forEach(a -> {
+//                this.eat(pieceToMove, a);
+//            });
+//            return true;
+//        } else if (piece.getPossibleEatedLeft().isEmpty()) {
+//            return false;
+//        } else if(!piece.getPossibleEatedLeft().isEmpty()) {
+//            piece.getPossibleEatedLeft().forEach(b -> {
+//                this.eat(pieceToMove, b);
+//            });
+//            return true;
+//        } 
+//        return false;
     }
 
     private boolean checkEatDama(final Box newPosition, final PieceImpl pieceToMove) {
