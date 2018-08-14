@@ -58,7 +58,7 @@ public class ChessLogicTest {
             assertEquals(p.possibleMoves(b).size(), 2, "Assert Pawn have 2 moves");
             assertEquals(p.getName(), "Pawn", "Assert name is right");
         });
-        
+
         assertEquals(game.getBoard().getWhitePieces().get(8).getName(), "King", "Correct name is King");
         assertEquals(game.getBoard().getWhitePieces().get(8).possibleMoves(b), Collections.emptyList(), "King has no moves");
 
@@ -90,18 +90,18 @@ public class ChessLogicTest {
      */
     @Test
     public void chessPiecesAfterMovementPossibleMovesTest() {
-        assertTrue("Pawn can move", game.move(Colour.White, game.getBoard().getWhitePieces().get(0), b.getBox(0, 3)));
+        assertTrue("Pawn can move in 0,3", game.move(Colour.White, game.getBoard().getWhitePieces().get(0), b.getBox(0, 3)));
         game.updateMove(game.getBoard().getWhitePieces().get(0), b.getBox(0, 3));
         assertEquals(game.getBoard().getWhitePieces().get(0).possibleMoves(b).get(0).getPair(), new PairImpl<>(0, 4), "Pawn can move in 0,4 after move");
         assertFalse("Queen can't move", game.move(Colour.White, game.getBoard().getWhitePieces().get(9), b.getBox(3, 1)));
-        assertTrue("Pawn can move", game.move(Colour.White, game.getBoard().getWhitePieces().get(3), b.getBox(3, 3)));
+        assertTrue("Pawn can move in 3,3", game.move(Colour.White, game.getBoard().getWhitePieces().get(3), b.getBox(3, 3)));
         game.updateMove(game.getBoard().getWhitePieces().get(3), b.getBox(3, 3));
         assertEquals(game.getBoard().getWhitePieces().get(3).possibleMoves(b).get(0).getPair(), new PairImpl<>(3, 4), "Pawn can move in 3,4");
         assertTrue("Queen can move after Pawn move", game.move(Colour.White, game.getBoard().getWhitePieces().get(9), b.getBox(3, 1)));
         game.updateMove(game.getBoard().getWhitePieces().get(9), b.getBox(3, 1));
 
     }
-    
+
     /**
      * Test if piece promotion happens in right way.
      */
@@ -111,15 +111,15 @@ public class ChessLogicTest {
         final PieceImpl p = new PieceImpl(b, Colour.White);
         p.setPieceType(new Pawn(b));
         b.setPiece(Optional.of(p));
-        
+
         game.setLastPieceMoved(Optional.of(p));
         game.promotion(Colour.White, "Queen");
-        
-        assertTrue(p.getPieceType().get().getName().equals("Queen"));
-       
+
+        assertTrue("Now there is the queen", p.getPieceType().get().getName().equals("Queen"));
+
     }
-    
-    
+
+
     /**
      * Test if Check is correct.
      */
@@ -128,50 +128,45 @@ public class ChessLogicTest {
         b.reset();
         //simulo una partita per mettere il re bianco sotto scacco
         final CheckMate check = game.getWhiteKingCheckMateController();
-        
-        assertTrue("Pawn can move", game.move(Colour.White, game.getBoard().getWhitePieces().get(3), game.getBoard().getBox(3, 3)));
+
+        assertTrue("Pawn can move in 3,3", game.move(Colour.White, game.getBoard().getWhitePieces().get(3), game.getBoard().getBox(3, 3)));
         game.updateMove(game.getBoard().getWhitePieces().get(3), game.getBoard().getBox(3, 3));
-        
-        assertTrue("Pawn can move", game.move(Colour.Black, game.getBoard().getBlackPieces().get(4), game.getBoard().getBox(4, 4)));
+
+        assertTrue("Pawn can move in 4,4", game.move(Colour.Black, game.getBoard().getBlackPieces().get(4), game.getBoard().getBox(4, 4)));
         game.updateMove(game.getBoard().getBlackPieces().get(4), game.getBoard().getBox(4, 4));
-        
-        assertTrue("Pawn can move", game.move(Colour.White, game.getBoard().getWhitePieces().get(7), game.getBoard().getBox(7, 3)));
+
+        assertTrue("Pawn can move in 4,4", game.move(Colour.White, game.getBoard().getWhitePieces().get(7), game.getBoard().getBox(7, 3)));
         game.updateMove(game.getBoard().getWhitePieces().get(4), game.getBoard().getBox(4, 4));
-       
-        assertTrue("Pawn can move", game.move(Colour.Black, game.getBoard().getBlackPieces().get(13), game.getBoard().getBox(1, 3)));
+
+        assertTrue("Pawn can move in 1,3", game.move(Colour.Black, game.getBoard().getBlackPieces().get(13), game.getBoard().getBox(1, 3)));
         game.updateMove(game.getBoard().getBlackPieces().get(13), game.getBoard().getBox(1, 3));
-        
-        assertTrue(check.getMustMovements().isEmpty());
-        assertFalse(check.getHelper().isEmpty());
-        assertFalse(check.isCheckMate(game.getLastPieceMoved().get()));
+
+        assertTrue("Must be empty", check.getMustMovements().isEmpty());
+        assertFalse("Must be empty", check.getHelper().isEmpty());
+        assertFalse("It isn't check mate", check.isCheckMate(game.getLastPieceMoved().get()));
 
     }
-    
+
     /**
-     * Test if piece is correctly remove from board after it has been eaten
+     * Test if piece is correctly remove from board after it has been eaten.
      */
     @Test
     public void eatTest() {
         b.reset();
         final PieceImpl p = game.getBoard().getWhitePieces().get(3);
-     
+
         assertTrue("Pawn can move", game.move(Colour.White, p, game.getBoard().getBox(3, 3)));
         game.updateMove(p, game.getBoard().getBox(3, 3));
-       
+
         assertTrue("Pawn can move", game.move(Colour.Black, game.getBoard().getBlackPieces().get(4), game.getBoard().getBox(4, 4)));
         game.updateMove(game.getBoard().getBlackPieces().get(4), game.getBoard().getBox(4, 4));
-        
-        System.out.println(p);
-        System.out.println(p.possibleMoves(b));
-        
+
         assertTrue("Pawn eats", game.move(Colour.White, game.getBoard().getBox(3, 3).get().getPiece().get(), game.getBoard().getBox(4, 4)));
         game.updateMove(game.getBoard().getWhitePieces().get(3), game.getBoard().getBox(4, 4));
-        
-        assertFalse(game.getBoard().getBlackPieces().contains(game.getLastPieceEated().get(0)));
-      
-    }
-    
 
+        assertFalse("Pawn is no longer on board", game.getBoard().getBlackPieces().contains(game.getLastPieceEated().get(0)));
+
+    }
 
     /**
      * Testing exception.

@@ -5,7 +5,7 @@ import java.awt.Color;
 import boardgames.controller.GameControllerImpl;
 
 /**
- * This class is used for Checkers board's settings
+ * This class is used for Checkers board's settings.
  *
  */
 public class CheckersBoardView extends BoardViewImpl {

@@ -2,9 +2,11 @@ package boardgames.view.utility;
 
 import java.awt.BorderLayout;
 import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.Insets;
 import java.awt.LayoutManager;
+import java.awt.Toolkit;
 import java.awt.event.ActionListener;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
@@ -48,7 +50,8 @@ public final class MainFrameFactory implements GameFrameFactory {
 
     @Override
     public JPanel cratePanel(final Optional<String> title, final LayoutManager lm, final boolean visible) {
-        final JPanel panel = new JPanel(lm);
+        final JPanel panel = new JPanel();
+        panel.setLayout(lm);
         if (!title.equals(Optional.empty())) {
             panel.setBorder(new TitledBorder(title.get()));
         }
@@ -65,6 +68,7 @@ public final class MainFrameFactory implements GameFrameFactory {
         if (!al.equals(Optional.empty())) {
             jb.addActionListener(al.get());
         }
+        jb.setOpaque(true); // required by Mac systems
         return jb;
     }
 

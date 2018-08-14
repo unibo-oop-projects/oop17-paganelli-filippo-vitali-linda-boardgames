@@ -23,10 +23,9 @@ public class ChessView extends GameViewImpl {
     private static final Logger LOGGER = LogManager.getLogger(ChessView.class.getName());
 
     /**
-     * @param c
-     *            controller of entire game
-     * @param bv
-     *            chess board view
+     * @param c controller of entire game
+     * @param bv chess board view
+     * @param timed true if is a timed match
      */
     public ChessView(final GameControllerImpl c, final BoardView bv, final boolean timed) {
         super(c, bv, timed);
@@ -68,7 +67,6 @@ public class ChessView extends GameViewImpl {
 
     @Override
     public final void setMovement(final JButton b) {
-        // implementare try catch
         if (!getBoardView().getButtons().get(b).get().getPiece().equals(Optional.empty())
                 && !GameControllerImpl.getController().getPieceToMove().equals(Optional.empty())
                 && GameControllerImpl.getController()
