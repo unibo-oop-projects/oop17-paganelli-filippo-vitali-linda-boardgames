@@ -48,8 +48,6 @@ public abstract class GameViewImpl implements GameView {
     private static final double BOARD_SIZE = Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 0.6;
     private static final double PERC_RESIZE_GRAVEYARD_ICON = 0.4;
     private static final double PERC_RESIZE_ICON = 0.8;
-    private static final int TIME_PREF_SIZE = (int) (Toolkit.getDefaultToolkit().getScreenSize().getHeight()
-            * 0.13);
     private static final String TITLE = "BoardsGames";
     private static final String NEWLINE = "\n";
 
