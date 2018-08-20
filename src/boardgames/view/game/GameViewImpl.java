@@ -2,13 +2,13 @@ package boardgames.view.game;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Toolkit;
 import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.TimeUnit;
 
 import javax.swing.GroupLayout;
 import javax.swing.ImageIcon;
@@ -20,6 +20,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.ScrollPaneLayout;
 
+import org.apache.commons.lang3.time.DurationFormatUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -47,7 +48,6 @@ public abstract class GameViewImpl implements GameView {
     private static final double BOARD_SIZE = Toolkit.getDefaultToolkit().getScreenSize().getHeight() * 0.6;
     private static final double PERC_RESIZE_GRAVEYARD_ICON = 0.4;
     private static final double PERC_RESIZE_ICON = 0.8;
-
     private static final String TITLE = "BoardsGames";
     private static final String NEWLINE = "\n";
 
@@ -66,7 +66,9 @@ public abstract class GameViewImpl implements GameView {
     private final JPanel centralPanel;
     private final GroupLayout centralPanelLayout;
 
-
+    private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+    private static final double PERC_RESIZE_MAINFRAME_HEIGHT = 0.8;
+    private static final double PERC_RESIZE_MAINFRAME_WIDTH = 0.6;
 
     private final GameControllerImpl controller;
     private final BoardView boardView;
@@ -107,7 +109,7 @@ public abstract class GameViewImpl implements GameView {
     @Override
     public final void drawGraphics() {
         this.boardView.initBoardGrid(e -> setMovement((JButton) e.getSource()));
-        
+
         centralPanelLayout.setHorizontalGroup(centralPanelLayout.createSequentialGroup()
                 .addGroup(centralPanelLayout.createParallelGroup(GroupLayout.Alignment.LEADING)
                         .addComponent(graveyardWhite, 0, GRAVEYARD_PREF_SIZE, Short.MAX_VALUE)
@@ -136,8 +138,10 @@ public abstract class GameViewImpl implements GameView {
 
         this.myFrame.add(centralPanel, BorderLayout.CENTER);
         this.myFrame.pack();
-        this.myFrame.setLocationRelativeTo(null); /* Sets the frame at the center of desktop */
         this.myFrame.setVisible(true);
+        myFrame.setSize((int) (this.screenSize.getWidth() * PERC_RESIZE_MAINFRAME_WIDTH),
+                (int) (this.screenSize.getHeight() * PERC_RESIZE_MAINFRAME_HEIGHT));
+        this.myFrame.setLocationRelativeTo(null); /* Sets the frame at the center of desktop */
 
         this.boardView.arrangeInitPiecesIcon();
 
@@ -146,12 +150,6 @@ public abstract class GameViewImpl implements GameView {
 
     @Override
     public final void drawMove(final Optional<Box> from, final Optional<Box> to) {
-//        throws NoSuchElementException 
-//        if (from.equals(Optional.empty()) || to.equals(Optional.empty())) {
-//            LOGGER.debug("al metodo draw move passati box non esistenti");
-//            throw new NoSuchElementException();
-//        }
-
         console.append(controller.getPieceToMove().get().getName() + " moves from: " + from.get().getPair() + " to: " + to.get().getPair() + NEWLINE);
 
         boardView.getButtons().keySet().stream()
@@ -265,9 +263,7 @@ public abstract class GameViewImpl implements GameView {
         panel.add(popFactory.createButton(Optional.of(e -> System.exit(0)), Optional.of(EXIT_BUTTON)), gbc);
         if (!controller.isTimed()) {
             GameStopwatch.stopPlayTimer();
-            System.out.println(GameStopwatch.getPlayTime().getTime(TimeUnit.HOURS) + ":"
-                    + GameStopwatch.getPlayTime().getTime(TimeUnit.MINUTES) + ":"
-                    + GameStopwatch.getPlayTime().getTime(TimeUnit.SECONDS));
+            System.out.println(DurationFormatUtils.formatDuration(GameStopwatch.getPlayTime().getTime(), "HH:mm:ss"));
         } else {
             if (!GameStopwatch.getBstopwatch().isSuspended()) {
                 GameStopwatch.getBstopwatch().stop();

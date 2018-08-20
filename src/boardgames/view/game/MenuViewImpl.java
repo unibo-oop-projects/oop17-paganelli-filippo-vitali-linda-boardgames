@@ -48,7 +48,6 @@ public final class MenuViewImpl implements MenuView {
     private final JCheckBox checkBox;
 
     private final GameControllerImpl controller;
-    private BoardGame gameType;
 
     /**
      * Constructor that initialize and define all components.
@@ -65,8 +64,9 @@ public final class MenuViewImpl implements MenuView {
         this.checkBox = factory.createCheckBox(Optional.of(CHECKBOX_MESSAGE));
 
         final ActionListener ac = e -> {
+            final BoardGame gameType;
             final JButton jb = (JButton) e.getSource();
-            this.gameType = jb.getText().equals("Chess") ? BoardGame.CHESS : BoardGame.CHECKERS;
+            gameType = jb.getText().equals("Chess") ? BoardGame.CHESS : BoardGame.CHECKERS;
             this.controller.setGameConfiguration(gameType, this.playWithTime());
             this.frame.dispose();
         };

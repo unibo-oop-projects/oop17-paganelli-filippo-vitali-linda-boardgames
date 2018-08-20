@@ -72,10 +72,12 @@ public final class GameControllerImpl implements GameController {
         this.timed = isTimed;
 
         if (gameType.equals(BoardGame.CHESS)) {
+            LOGGER.trace("Chess game has been chosen");
             this.model = new ChessGame();
             this.boardView = new ChessBoardView(this);
             this.gView = new ChessView(this, this.boardView, isTimed);
         } else {
+            LOGGER.trace("Checkers game has been chosen");
             this.model = new CheckersGame();
             this.boardView = new CheckersBoardView(this);
             this.gView = new CheckersView(this, this.boardView, isTimed);
@@ -166,8 +168,7 @@ public final class GameControllerImpl implements GameController {
 
     @Override
     public void changeTurn() {
-//       LOGGER.debug("CAMBIO TURNO model.getLastPieceEated" + model.getLastPieceEated());
-        if(timed) {
+        if (timed) {
         this.arrangeTimers();
         }
         this.turn = turn.equals(Colour.Black) ? Colour.White : Colour.Black;

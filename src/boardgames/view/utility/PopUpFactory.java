@@ -29,15 +29,15 @@ public final class PopUpFactory implements GameFrameFactory {
 
     private final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
-    private static final double PERC_RESIZE_MENU = 0.170;
+    private static final double PERC_RESIZE_POPUP = 0.2;
 
 
     @Override
     public JFrame createFrame(final Optional<String> title) {
         final JFrame jf = new JFrame(title.get());
 
-        jf.setSize((int) (this.screenSize.getWidth() * PERC_RESIZE_MENU),
-                (int) (this.screenSize.getHeight() * PERC_RESIZE_MENU));
+        jf.setSize((int) (this.screenSize.getWidth() * PERC_RESIZE_POPUP),
+                (int) (this.screenSize.getHeight() * PERC_RESIZE_POPUP));
         jf.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
         jf.setLayout(new BorderLayout());
         return jf;
@@ -63,6 +63,7 @@ public final class PopUpFactory implements GameFrameFactory {
         if (!al.equals(Optional.empty())) {
             jb.addActionListener(al.get());
         }
+        jb.setOpaque(true); //required for mac systems
         return jb;
     }
 
