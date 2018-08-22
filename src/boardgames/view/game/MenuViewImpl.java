@@ -41,7 +41,6 @@ public final class MenuViewImpl implements MenuView {
     private static final String CHECKBOX_MESSAGE = "Play with time";
     private static final String CHESS = "Chess";
     private static final String CHECKERS = "Checkers";
-    private static final String STATISTICS = "Statistics";
     private static final String EXIT = "Exit";
 
     private final JFrame frame;
@@ -73,7 +72,6 @@ public final class MenuViewImpl implements MenuView {
 
         final JButton chess = factory.createButton(Optional.of(ac), Optional.of(CHESS));
         final JButton checkers = factory.createButton(Optional.of(ac), Optional.of(CHECKERS));
-        final JButton stats = factory.createButton(Optional.of(e -> new StatisticsView()), Optional.of(STATISTICS));
         final JButton exit = factory.createButton(Optional.of(e -> System.exit(0)), Optional.of(EXIT));
 
         this.frame.setSize((int) (this.screenSize.getWidth() * PERC_RESIZE_MENU),
@@ -100,8 +98,6 @@ public final class MenuViewImpl implements MenuView {
         panel.add(checkers, cnst);
         cnst.fill = GridBagConstraints.HORIZONTAL;
         cnst.gridx = 0;
-        cnst.gridy++;
-        panel.add(stats, cnst);
         cnst.gridy++;
         panel.add(exit, cnst);
 

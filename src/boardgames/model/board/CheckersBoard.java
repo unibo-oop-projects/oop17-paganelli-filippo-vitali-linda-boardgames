@@ -4,8 +4,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 
-import boardgames.model.piece.Dama;
-import boardgames.model.piece.Pawn;
 import boardgames.model.piece.PieceImpl;
 import boardgames.model.piece.CheckersPawn;
 import boardgames.utility.Colour;
@@ -18,17 +16,17 @@ import boardgames.utility.PieceUtilsImpl;
  */
 public class CheckersBoard implements BoardType {
 
-    private final static int CHECKERS_PAWN = 4;
-    private final static int FIRST_WHITE_ROW = 0;
-    private final static int SECOND_WHITE_ROW = 1;
-    private final static int THIRD_WHITE_ROW = 2;
-    private final static int FIRST_BLACK_ROW = 7;
-    private final static int SECOND_BLACK_ROW = 6;
-    private final static int THIRD_BLACK_ROW = 5;
+    private static final int CHECKERS_PAWN = 4;
+    private static final int FIRST_WHITE_ROW = 0;
+    private static final int SECOND_WHITE_ROW = 1;
+    private static final int THIRD_WHITE_ROW = 2;
+    private static final int FIRST_BLACK_ROW = 7;
+    private static final int SECOND_BLACK_ROW = 6;
+    private static final int THIRD_BLACK_ROW = 5;
 
     private final List<PieceImpl> whitePieces;
     private final List<PieceImpl> blackPieces;
-    private List<List<Box>> allPiecesOnBoard;
+    private final List<List<Box>> allPiecesOnBoard;
 
     public CheckersBoard() {
         this.whitePieces = new LinkedList<>();
