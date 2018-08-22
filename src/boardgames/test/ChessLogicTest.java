@@ -54,6 +54,7 @@ public class ChessLogicTest {
      */
     @Test
     public void chessPiecesInitialPossibleMovesTest() {
+     // CHECKSTYLE: MagicNumber OFF
         game.getBoard().getWhitePieces().stream().limit(7).forEach(p -> {
             assertEquals(p.possibleMoves(b).size(), 2, "Assert Pawn have 2 moves");
             assertEquals(p.getName(), "Pawn", "Assert name is right");
