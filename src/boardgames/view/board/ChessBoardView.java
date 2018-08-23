@@ -14,9 +14,10 @@ public class ChessBoardView extends BoardViewImpl {
 
     /**
      * @param ctr controller of the entire project
+     * @param dim board dimension
      */
-    public ChessBoardView(final GameControllerImpl ctr) {
-        super(ctr);
+    public ChessBoardView(final GameControllerImpl ctr, final Integer dim) {
+        super(ctr, dim);
     }
 
 

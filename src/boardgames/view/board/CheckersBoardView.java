@@ -12,9 +12,10 @@ public class CheckersBoardView extends BoardViewImpl {
 
     /**
      * @param ctr controller of entire application
+     * @param dim board dimension
      */
-    public CheckersBoardView(final GameControllerImpl ctr) {
-        super(ctr);
+    public CheckersBoardView(final GameControllerImpl ctr, final Integer dim) {
+        super(ctr, dim);
     }
 
     @Override

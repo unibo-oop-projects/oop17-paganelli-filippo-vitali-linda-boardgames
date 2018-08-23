@@ -58,7 +58,7 @@ public abstract class GameViewImpl implements GameView {
     private static final String STARTGAME_STATEMENT1 = "Welcome to BoardGames! A new match begins, ready?"
             + " White player moves first";
 
-      private final JFrame myFrame;
+    private final JFrame myFrame;
     private final JPanel graveyardBlack;
     private final JPanel graveyardWhite;
     private final JTextArea console;

@@ -35,13 +35,6 @@ public class CheckersGame extends GameImpl {
         this.setPlayer(Colour.Black, new PlayerImpl(Colour.Black, this.getBoard()));
     }
 
-    /*
-     * esegue la promozione del pezzo passato, che dovrà essere un pedone, schacchi
-     * : tramite view viene indicato il nuovo pezzo che prenderà il suo posto fra
-     * regina, torre, alfiere, cavallo >> viene visualizzato menù nella view con le
-     * opzioni (checkbox) dama: il pedone diventa automaticamente un damone
-     */
-
     public void checkPromotion(final PieceImpl pieceToMove, final Box newPosition) {
         if (pieceToMove.getName().equals(AllCheckersPieces.Pawn.toString())) {
             if (pieceToMove.getColour() == Colour.Black && newPosition.getY() == LOWER_BOUND) {
@@ -107,7 +100,7 @@ public class CheckersGame extends GameImpl {
         if (( pieceEaten).getColour().equals(Colour.Black)) {
             this.getBoard().removeBlackPiece( pieceEaten);
             this.getBoard().getBox( pieceEaten.getBox().get().getX(),  pieceEaten.getBox().get().getY()).get()
-            .setPiece(Optional.empty());;
+            .setPiece(Optional.empty());
         } else {
             this.getBoard().removeWhitePiece((PieceImpl) pieceEaten);
             this.getBoard().getBox(pieceEaten.getBox().get().getX(), pieceEaten.getBox().get().getY()).get()

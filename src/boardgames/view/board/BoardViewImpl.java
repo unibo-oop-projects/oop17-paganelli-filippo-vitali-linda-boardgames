@@ -28,7 +28,7 @@ public abstract class BoardViewImpl implements BoardView {
 
     private static final Integer RGB1 = 11435303;
     private static final Integer RGB2 = 13483421;
-    private static final int NUM_BUTTONS = 8;
+    private Integer numButtons;
     private static final double PERC_RESIZE_ICON = 0.8;
     private final JPanel gridPanel;
     private final GameFrameFactory factory;
@@ -40,10 +40,12 @@ public abstract class BoardViewImpl implements BoardView {
      * 
      * @param controller
      *            of entire application
+     *@param dim board dimension
      */
-    public BoardViewImpl(final GameControllerImpl controller) {
+    public BoardViewImpl(final GameControllerImpl controller, final Integer dim) {
+        this.numButtons = dim;
         this.factory = new MainFrameFactory();
-        this.gridPanel = factory.cratePanel(Optional.empty(), new GridLayout(NUM_BUTTONS, NUM_BUTTONS), true);
+        this.gridPanel = factory.cratePanel(Optional.empty(), new GridLayout(numButtons, numButtons), true);
         this.buttons = new HashMap<>();
         this.controller = controller;
 
@@ -61,8 +63,8 @@ public abstract class BoardViewImpl implements BoardView {
 
     @Override
     public final void initBoardGrid(final ActionListener al) {
-        IntStream.range(0, NUM_BUTTONS).boxed().sorted(Comparator.reverseOrder())
-                .forEach(i -> IntStream.range(0, NUM_BUTTONS).forEach(j -> {
+        IntStream.range(0, numButtons).boxed().sorted(Comparator.reverseOrder())
+                .forEach(i -> IntStream.range(0, numButtons).forEach(j -> {
                     final JButton jb = factory.createButton(Optional.of(al), Optional.empty());
                     this.setBoxesBackground(j, i, jb);
                     this.buttons.put(jb, this.controller.getGameBoard().getBox(j, i));

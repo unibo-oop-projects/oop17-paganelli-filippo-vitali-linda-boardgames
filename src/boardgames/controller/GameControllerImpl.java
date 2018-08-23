@@ -35,6 +35,7 @@ import boardgames.view.game.GameView;
 public final class GameControllerImpl implements GameController {
 
     private static final GameControllerImpl SINGLETON = new GameControllerImpl();
+    private static final Integer BOARD_DIMENSION = 8;
 
     private static final Logger LOGGER = LogManager.getLogger(GameControllerImpl.class.getName());
 
@@ -53,9 +54,8 @@ public final class GameControllerImpl implements GameController {
     private GameControllerImpl() {
         this.turn = Colour.White;
         this.selectedPiece = Optional.empty();
-//        this.pieceMovedIn = null;
         this.isFirstMove = true;
-//        this.gameType = null;
+
     }
 
     /** Get the unique GameControllerImpl instance of the application.
@@ -74,12 +74,12 @@ public final class GameControllerImpl implements GameController {
         if (gameType.equals(BoardGame.CHESS)) {
             LOGGER.trace("Chess game has been chosen");
             this.model = new ChessGame();
-            this.boardView = new ChessBoardView(this);
+            this.boardView = new ChessBoardView(this, BOARD_DIMENSION);
             this.gView = new ChessView(this, this.boardView, isTimed);
         } else {
             LOGGER.trace("Checkers game has been chosen");
             this.model = new CheckersGame();
-            this.boardView = new CheckersBoardView(this);
+            this.boardView = new CheckersBoardView(this, BOARD_DIMENSION);
             this.gView = new CheckersView(this, this.boardView, isTimed);
         }
 
