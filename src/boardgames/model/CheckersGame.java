@@ -8,7 +8,6 @@ import boardgames.model.board.CheckersBoard;
 import boardgames.model.piece.Dama;
 import boardgames.model.piece.CheckersPawn;
 import boardgames.model.piece.PieceImpl;
-import boardgames.model.piece.PieceType;
 import boardgames.utility.AllCheckersPieces;
 import boardgames.utility.Colour;
 
@@ -54,21 +53,11 @@ public class CheckersGame extends GameImpl {
 
     @Override
     public final void promotion(final Colour player, final String pieceUpgraded) {
-        final Box box = this.getLastPieceMoved().get().getBox().get();
-        final PieceImpl piece = new PieceImpl(box, player);
-        box.setPiece(Optional.of(piece));
-        piece.setPieceType(new Dama());
-        this.getPlayer(player).getPlayerPieces().remove(this.getLastPieceMoved().get());
-        this.getPlayer(player).getPlayerPieces().add(piece);
-
-        if (player == Colour.White) {
-            this.getBoard().removeWhitePiece(this.getLastPieceMoved().get());
-            this.getBoard().addWhitePiece(piece);
-        } else {
-                this.getBoard().removeBlackPiece(this.getLastPieceMoved().get());
-                this.getBoard().addBlackPiece(piece);
+        if (!pieceUpgraded.equals("Pawn")) {
+            throw new IllegalArgumentException();
         }
-        this.setLastPieceMoved(Optional.of(piece));
+        this.getLastPieceMoved().get().setPieceType(new Dama());
+        this.checkWinner(player);
     }
 
     @Override

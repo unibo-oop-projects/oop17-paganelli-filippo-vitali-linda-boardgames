@@ -4,6 +4,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 
+
 import boardgames.model.piece.PieceImpl;
 import boardgames.model.piece.CheckersPawn;
 import boardgames.utility.Colour;
@@ -78,7 +79,7 @@ public class CheckersBoard implements BoardType {
                 this.addBlackPiece(cp5);
                 allPiecesOnBoard.get(c).get(THIRD_BLACK_ROW).setPiece(Optional.of(cp5));
             }
-            
+
         return this.allPiecesOnBoard;
     }
 
