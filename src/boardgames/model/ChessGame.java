@@ -195,4 +195,13 @@ public class ChessGame extends GameImpl {
         }
         return canMove;
     }
+
+    @Override
+    public void pieceRemover(PieceImpl pieceEaten) {
+        if (pieceEaten.getColour().equals(Colour.Black)) {
+          this.getBoard().removeBlackPiece(pieceEaten);
+      } else {
+          this.getBoard().removeWhitePiece(pieceEaten);
+      }
+    }
 }

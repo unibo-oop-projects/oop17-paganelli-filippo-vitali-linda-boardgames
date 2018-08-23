@@ -115,17 +115,18 @@ public abstract class GameImpl implements Game {
     public abstract boolean checkEat(Box newPosition, PieceImpl pieceToMove);
 
     @Override
-    public void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
+    public final void eat(final PieceImpl hungry, final PieceImpl pieceEaten) { 
         this.lastPieceEated.add(pieceEaten);
         this.lastPieceMoved = Optional.of(hungry);
         this.getPlayer(pieceEaten.getColour()).removePiece(pieceEaten);
-        if (pieceEaten.getColour().equals(Colour.Black)) {
-            this.board.removeBlackPiece(pieceEaten);
-        } else {
-            this.board.removeWhitePiece(pieceEaten);
-        }
+        this.pieceRemover(pieceEaten);
     }
 
+    /**
+     * @param pieceEaten
+     */
+    public abstract void pieceRemover(final PieceImpl pieceEaten);
+    
     @Override
     public void attach(final GameView gv) {
         this.observers.add(gv);
