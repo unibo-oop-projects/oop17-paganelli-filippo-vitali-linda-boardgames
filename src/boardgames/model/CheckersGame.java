@@ -53,7 +53,7 @@ public class CheckersGame extends GameImpl {
 
     @Override
     public final void promotion(final Colour player, final String pieceUpgraded) {
-        if (!pieceUpgraded.equals("Pawn")) {
+        if (!pieceUpgraded.equals("King")) {
             throw new IllegalArgumentException();
         }
         this.getLastPieceMoved().get().setPieceType(new Dama());
