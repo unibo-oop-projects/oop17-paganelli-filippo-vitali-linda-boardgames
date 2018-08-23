@@ -123,10 +123,11 @@ public abstract class GameImpl implements Game {
     }
 
     /**
-     * @param pieceEaten
+     * 
+     * @param pieceEaten the piece that has to be removed
      */
-    public abstract void pieceRemover(final PieceImpl pieceEaten);
-    
+    public abstract void pieceRemover(PieceImpl pieceEaten);
+
     @Override
     public void attach(final GameView gv) {
         this.observers.add(gv);
@@ -199,5 +200,10 @@ public abstract class GameImpl implements Game {
     @Override
     public final void setLastPieceMoved(final Optional<PieceImpl> lastPieceMoved) {
         this.lastPieceMoved = lastPieceMoved;
+    }
+    
+    @Override
+    public final List<GameView> getObservers() {
+        return this.observers;
     }
 }

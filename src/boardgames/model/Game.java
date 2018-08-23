@@ -104,4 +104,9 @@ public interface Game {
      * @param lastPieceMoved the last Piece moved
      */
     void setLastPieceMoved(Optional<PieceImpl> lastPieceMoved);
+
+    /**
+     * @return a List containing the game's observers
+     */
+    List<GameView> getObservers();
 }
