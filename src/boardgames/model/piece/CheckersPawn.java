@@ -137,13 +137,13 @@ public class CheckersPawn implements PieceType {
     /**
      * @return
      */
-    public final List<PieceImpl> getPossibleEated(final Box newPosition, final Box current) {
-        //se la nuova X è minore significa che si è spostato a sinistra
-        if (newPosition.getX() < current.getX()) {
-            
-        } else if (newPosition.getX() > current.getX()) {
-            
-        }
+    public final List<PieceImpl> getPossibleEated() {
+//        //se la nuova X è minore significa che si è spostato a sinistra
+//        if (newPosition.getX() < current.getX()) {
+//            
+//        } else if (newPosition.getX() > current.getX()) {
+//            
+//        }
         return this.pieceEated;
     }
 
