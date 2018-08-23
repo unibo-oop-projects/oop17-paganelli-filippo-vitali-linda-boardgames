@@ -1,7 +1,6 @@
 package boardgames.view.game;
 
 import java.awt.GridLayout;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
@@ -28,15 +27,15 @@ public class StatisticsView {
 
         final JPanel panel = new JPanel(new GridLayout(ROW, COLUMN));
 
-        final Object[][] datas = {
-                { "White", Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI)} };
-        final Object[][] datas1 = {
-                { "Black", Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI) } };
+        final Object[][] datas = { { "White", Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI),
+                Integer.valueOf(INI), Integer.valueOf(INI) } };
+        final Object[][] datas1 = { { "Black", Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI),
+                Integer.valueOf(INI), Integer.valueOf(INI) } };
 
-        final Object[][] datad = {
-                { "White", Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI) } };
-        final Object[][] datad1 = {
-                { "Black", Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI) } };
+        final Object[][] datad = { { "White", Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI),
+                Integer.valueOf(INI), Integer.valueOf(INI) } };
+        final Object[][] datad1 = { { "Black", Integer.valueOf(INI), Integer.valueOf(INI), Integer.valueOf(INI),
+                Integer.valueOf(INI), Integer.valueOf(INI) } };
 
         final String[] columnNames = { "Colour", "Win", "Lose", "Number of moves", "Match Time",
                 "Number of pieces eated" };
