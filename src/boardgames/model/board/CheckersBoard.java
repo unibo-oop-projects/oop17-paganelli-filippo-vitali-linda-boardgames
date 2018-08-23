@@ -3,6 +3,7 @@ package boardgames.model.board;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
+
 import boardgames.model.piece.PieceImpl;
 import boardgames.model.piece.CheckersPawn;
 import boardgames.utility.Colour;

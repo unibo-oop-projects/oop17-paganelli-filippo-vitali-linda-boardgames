@@ -33,6 +33,8 @@ public class CheckersLogicTest {
      */
     @Test
     public void initialSize() {
+        assertEquals(game.getBoard().getBlackPieces().size(), 12, "Assert size is 12");
+        assertEquals(game.getBoard().getWhitePieces().size(), 12, "Assert size is 12");
     }
 
     /**
