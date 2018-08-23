@@ -1,5 +1,6 @@
 package boardgames.model;
 
+import java.util.List;
 import java.util.Optional;
 
 import boardgames.model.board.Box;
@@ -7,6 +8,7 @@ import boardgames.model.board.CheckersBoard;
 import boardgames.model.piece.Dama;
 import boardgames.model.piece.CheckersPawn;
 import boardgames.model.piece.PieceImpl;
+import boardgames.model.piece.PieceType;
 import boardgames.utility.AllCheckersPieces;
 import boardgames.utility.Colour;
 
@@ -62,22 +64,30 @@ public class CheckersGame extends GameImpl {
         if (player == Colour.White) {
             this.getBoard().removeWhitePiece(this.getLastPieceMoved().get());
             this.getBoard().addWhitePiece(piece);
-            this.setLastPieceMoved(Optional.of(piece));
         } else {
-            if (player == Colour.Black) {
                 this.getBoard().removeBlackPiece(this.getLastPieceMoved().get());
                 this.getBoard().addBlackPiece(piece);
-                this.setLastPieceMoved(Optional.of(piece));
-            }
         }
+        this.setLastPieceMoved(Optional.of(piece));
     }
 
     @Override
     public final boolean checkEat(final Box newPosition, final PieceImpl pieceToMove) {
+       final List<PieceImpl> list;
         if (pieceToMove.getName().equals(AllCheckersPieces.Pawn.toString())) {
-            return this.checkEatCheckersPawn(newPosition, pieceToMove);
+            final CheckersPawn piece = (CheckersPawn) pieceToMove.getPieceType().get();
+            list = piece.getPossibleEated();
         } else {
-            return this.checkEatDama(newPosition, pieceToMove);
+            final Dama piece = (Dama) pieceToMove.getPieceType().get();
+            list = piece.getPossibleEated();
+        }
+        if (list.isEmpty()) {
+            return false;
+        } else {
+            list.forEach(a -> {
+                this.eat(pieceToMove, a);
+            });
+            return true;
         }
     }
 
@@ -86,29 +96,6 @@ public class CheckersGame extends GameImpl {
         return pieceToMove.possibleMoves(this.getBoard()).contains(newPosition);
     }
 
-    public final boolean checkEatCheckersPawn(final Box newPosition, final PieceImpl pieceToMove) {
-        final CheckersPawn piece = (CheckersPawn) pieceToMove.getPieceType().get();
-        if (piece.getPossibleEated().isEmpty()) {
-            return false;
-        } else {
-            piece.getPossibleEated().forEach(a -> {
-                this.eat(pieceToMove, a);
-            });
-            return true;
-        }
-    }
-
-    public final boolean checkEatDama(final Box newPosition, final PieceImpl pieceToMove) {
-        final Dama piece = (Dama) pieceToMove.getPieceType().get();
-        if (piece.getPossibleEated().isEmpty()) {
-            return false;
-        } else {
-            piece.getPossibleEated().forEach(a -> {
-                this.eat(pieceToMove, a);
-            });
-            return true;
-        }
-    }
 
     @Override
     public final void pieceRemover(final PieceImpl pieceEaten) {
