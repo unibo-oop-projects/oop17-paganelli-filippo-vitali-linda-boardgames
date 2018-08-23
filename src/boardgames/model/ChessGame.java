@@ -87,7 +87,6 @@ public class ChessGame extends GameImpl {
     @Override
     public final boolean checkWinner(final Colour player) {
         try {
-
             if (player == Colour.White) {
                 return this.kingB.isCheckMate(this.getLastPieceMoved().get());
             } else {
@@ -133,20 +132,16 @@ public class ChessGame extends GameImpl {
                     pieceToMove.setBox(Optional.of(newPosition));
                     from.setPiece(Optional.empty());
                     if (pieceToMove.getColour().equals(Colour.Black)) {
-                        this.getPlayer(Colour.White).getPlayerPieces().forEach(piece -> {
-                            if (piece.getBox().isPresent()) {
-                                opponentsMoves.addAll(piece.possibleMoves(this.getBoard()));
-                            }
-                        });
+                        this.getPlayer(Colour.White).getPlayerPieces().stream()
+                        .filter(piece -> piece.getBox().isPresent())
+                        .peek(piece -> opponentsMoves.addAll(piece.possibleMoves(this.getBoard())));
                         if (!opponentsMoves.contains(this.kingB.getKing().getBox().get())) {
                             canMove = true;
                         }
                     } else {
-                        this.getPlayer(Colour.Black).getPlayerPieces().forEach(piece -> {
-                            if (piece.getBox().isPresent()) {
-                                opponentsMoves.addAll(piece.possibleMoves(this.getBoard()));
-                            }
-                        });
+                        this.getPlayer(Colour.Black).getPlayerPieces().stream()
+                        .filter(piece -> piece.getBox().isPresent())
+                        .peek(piece -> opponentsMoves.addAll(piece.possibleMoves(this.getBoard())));
                         if (!opponentsMoves.contains(this.kingW.getKing().getBox().get())) {
                             canMove = true;
                         }
@@ -163,22 +158,18 @@ public class ChessGame extends GameImpl {
                     from.setPiece(Optional.empty());
                     if (pieceToMove.getColour().equals(Colour.Black)) {
                         this.getPlayer(Colour.White).removePiece(temp);
-                        this.getPlayer(Colour.White).getPlayerPieces().forEach(piece -> {
-                            if (!piece.equals(temp)) {
-                                opponentsMoves.addAll(piece.possibleMoves(this.getBoard()));
-                            }
-                        });
+                        this.getPlayer(Colour.White).getPlayerPieces().stream()
+                        .filter(piece -> !piece.equals(temp))
+                        .peek(piece -> opponentsMoves.addAll(piece.possibleMoves(this.getBoard())));
                         if (!opponentsMoves.contains(this.kingB.getKing().getBox().get())) {
                             canMove = true;
                         }
                         this.getPlayer(Colour.White).addPiece(temp);
                     } else {
                         this.getPlayer(Colour.Black).removePiece(temp);
-                        this.getPlayer(Colour.Black).getPlayerPieces().forEach(piece -> {
-                            if (!piece.equals(temp)) {
-                                opponentsMoves.addAll(piece.possibleMoves(this.getBoard()));
-                            }
-                        });
+                        this.getPlayer(Colour.Black).getPlayerPieces().stream()
+                        .filter(piece -> !piece.equals(temp))
+                        .peek(piece -> opponentsMoves.addAll(piece.possibleMoves(this.getBoard())));
                         if (!opponentsMoves.contains(this.kingW.getKing().getBox().get())) {
                             canMove = true;
                         }

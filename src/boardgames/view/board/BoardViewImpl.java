@@ -81,16 +81,13 @@ public abstract class BoardViewImpl implements BoardView {
 
     @Override
     public final void arrangeInitPiecesIcon() {
-
         controller.getGamePieces()
                 .forEach(gamePiece -> this.buttons.keySet().stream()
                         .filter(bj -> this.buttons.get(bj).get().getPair().equals(gamePiece.getBox().get().getPair()))
                         .forEach(bj -> {
                             this.buttons.get(bj).get().setPiece(Optional.of(gamePiece));
-
                             bj.setIcon(this.resizeIcon(gamePiece.getColour().toString(), gamePiece.getName(),
                                     PERC_RESIZE_ICON));
-
                         }));
     }
 
@@ -110,6 +107,8 @@ public abstract class BoardViewImpl implements BoardView {
         } else {
             jb.setBackground(this.getSecondBoxColor());
         }
+        jb.setOpaque(true); //necessario for mac systems
+
     }
 
 
@@ -145,14 +144,14 @@ public abstract class BoardViewImpl implements BoardView {
     /**
      * @return darker color of the board's box
      */
-    public static Integer getRgb1() {
+    protected static Integer getRgb1() {
         return RGB1;
     }
 
     /**
      * @return lighter color of the board's box
      */
-    public static Integer getRgb2() {
+    protected static Integer getRgb2() {
         return RGB2;
     }
 

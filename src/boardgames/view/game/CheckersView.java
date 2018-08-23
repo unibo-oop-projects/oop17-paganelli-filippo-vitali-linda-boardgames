@@ -26,6 +26,7 @@ public class CheckersView extends GameViewImpl {
     /**
      * @param c controller of entire game
      * @param bv checkers board view
+     * @param timed true if is a timed match
      */
     public CheckersView(final GameControllerImpl c, final BoardView bv, final boolean timed) {
         super(c, bv, timed);
@@ -50,8 +51,6 @@ public class CheckersView extends GameViewImpl {
 
     @Override
     public final void setMovement(final JButton b) {
-        // implementare try catch
-
         if (!getBoardView().getButtons().get(b).get().getPiece().equals(Optional.empty())) {
             GameControllerImpl.getController().setPieceToMove(getBoardView().getButtons().get(b).get().getPiece());
             this.lightUpPossibleMoves(b);
@@ -61,20 +60,18 @@ public class CheckersView extends GameViewImpl {
         }
 
     }
-    
+
     @Override
     public final void setIconAfterMove(final JButton arrival, final JButton start) {
         arrival.setIcon(start.getIcon());
         start.setIcon(null);
-        
-        LOGGER.debug("elenco pezzi mangiati dama " + GameControllerImpl.getController().getEatedPiece());
+
+        LOGGER.debug("Eated pieces " + GameControllerImpl.getController().getEatedPiece());
+
         getBoardView().getButtons().keySet().forEach(b -> {
-            GameControllerImpl.getController().getEatedPiece().forEach(piece -> {
-                if (getBoardView().getButtons().get(b).equals(piece.getBox())) {
-                    b.setIcon(null);
-                    // stream
-                }
-            });
+            GameControllerImpl.getController().getEatedPiece().stream()
+            .filter(piece -> getBoardView().getButtons().get(b).equals(piece.getBox()))
+            .forEach(piece -> b.setIcon(null));
         });
 
     }
