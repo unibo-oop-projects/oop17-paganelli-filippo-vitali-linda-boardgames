@@ -91,7 +91,6 @@ public class CheckersGame extends GameImpl {
 
     @Override
     public final void eat(final PieceImpl hungry, final PieceImpl pieceEaten) {
-
         this.getLastPieceEated().add(pieceEaten);
         this.getPlayer(pieceEaten.getColour()).getPlayerPieces().remove(pieceEaten);
         if ((pieceEaten).getColour().equals(Colour.Black)) {
@@ -120,9 +119,6 @@ public class CheckersGame extends GameImpl {
         }
     }
 
-    /*
-     * 
-     */
     public final boolean checkEatCheckersPawn(final Box newPosition, final PieceImpl pieceToMove) {
         final CheckersPawn piece = (CheckersPawn) pieceToMove.getPieceType().get();
         if (piece.getPossibleEated().isEmpty()) {
@@ -135,9 +131,6 @@ public class CheckersGame extends GameImpl {
         }
     }
 
-    /*
-     * 
-     */
     public final boolean checkEatDama(final Box newPosition, final PieceImpl pieceToMove) {
         final Dama piece = (Dama) pieceToMove.getPieceType().get();
 
