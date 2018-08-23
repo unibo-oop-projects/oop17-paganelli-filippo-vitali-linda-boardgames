@@ -199,4 +199,8 @@ public abstract class GameImpl implements Game {
     public final void setLastPieceMoved(final Optional<PieceImpl> lastPieceMoved) {
         this.lastPieceMoved = lastPieceMoved;
     }
+    
+    public List<GameView> getOb(){
+        return this.observers;
+    }
 }

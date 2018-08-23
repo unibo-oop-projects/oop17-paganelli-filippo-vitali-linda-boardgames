@@ -15,6 +15,7 @@ import boardgames.utility.Colour;
  *
  */
 public class CheckersGame extends GameImpl {
+    
     /**
      * Constructor of the class.
      *
@@ -74,12 +75,6 @@ public class CheckersGame extends GameImpl {
         }
     }
 
-    // @Override
-    // public void attach(final GameView gv) {
-    // super.attach(gv);
-    // this.observers.forEach(a -> a.updateWinStatus());
-    // }
-
     @Override
     public final boolean checkEat(final Box newPosition, final PieceImpl pieceToMove) {
         if (pieceToMove.getName().equals(AllCheckersPieces.Pawn.toString())) {
@@ -133,7 +128,6 @@ public class CheckersGame extends GameImpl {
 
     public final boolean checkEatDama(final Box newPosition, final PieceImpl pieceToMove) {
         final Dama piece = (Dama) pieceToMove.getPieceType().get();
-
         if (piece.getPossibleEated().isEmpty()) {
             return false;
         } else {
