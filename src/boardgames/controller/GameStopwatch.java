@@ -24,7 +24,7 @@ public final class GameStopwatch {
     private static StopWatch wStopwatch;
     private static StopWatch bStopwatch;
     private static StopWatch playTime;
-    private static final Integer MAXMINUTES = 1;
+    private static final Integer MAXMINUTES = 15;
     private static final String MS = "mm:ss";
     private static final String HMS = "HH:mm:ss";
     private static final Logger LOGGER = LogManager.getLogger(GameStopwatch.class.getName());

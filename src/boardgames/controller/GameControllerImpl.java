@@ -70,7 +70,6 @@ public final class GameControllerImpl implements GameController {
     public void setGameConfiguration(final BoardGame game, final boolean isTimed) {
         final BoardGame gameType = game;
         this.timed = isTimed;
-
         if (gameType.equals(BoardGame.CHESS)) {
             LOGGER.trace("Chess game has been chosen");
             this.model = new ChessGame();

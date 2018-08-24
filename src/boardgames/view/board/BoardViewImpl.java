@@ -28,7 +28,7 @@ public abstract class BoardViewImpl implements BoardView {
 
     private static final Integer RGB1 = 11435303;
     private static final Integer RGB2 = 13483421;
-    private Integer numButtons;
+    private final Integer numButtons;
     private static final double PERC_RESIZE_ICON = 0.8;
     private final JPanel gridPanel;
     private final GameFrameFactory factory;
