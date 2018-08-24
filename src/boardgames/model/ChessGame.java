@@ -134,9 +134,6 @@ public class ChessGame extends GameImpl {
                                 opponentsMoves.addAll(piece.possibleMoves(this.getBoard()));
                             }
                         });
-//                        this.getPlayer(Colour.White).getPlayerPieces().stream()
-//                        .filter(piece -> piece.getBox().isPresent())
-//                        .peek(piece -> opponentsMoves.addAll(piece.possibleMoves(this.getBoard())));
                         if (!opponentsMoves.contains(this.kingB.getKing().getBox().get())) {
                             canMove = true;
                         }
@@ -146,9 +143,6 @@ public class ChessGame extends GameImpl {
                                 opponentsMoves.addAll(piece.possibleMoves(this.getBoard()));
                             }
                         });
-//                        this.getPlayer(Colour.Black).getPlayerPieces().stream()
-//                        .filter(piece -> piece.getBox().isPresent())
-//                        .peek(piece -> opponentsMoves.addAll(piece.possibleMoves(this.getBoard())));
                         if (!opponentsMoves.contains(this.kingW.getKing().getBox().get())) {
                             canMove = true;
                         }
@@ -170,9 +164,6 @@ public class ChessGame extends GameImpl {
                                 opponentsMoves.addAll(piece.possibleMoves(this.getBoard()));
                             }
                         });
-//                        this.getPlayer(Colour.White).getPlayerPieces().stream()
-//                        .filter(piece -> !piece.equals(temp))
-//                        .peek(piece -> opponentsMoves.addAll(piece.possibleMoves(this.getBoard())));
                         if (!opponentsMoves.contains(this.kingB.getKing().getBox().get())) {
                             canMove = true;
                         }
@@ -184,9 +175,6 @@ public class ChessGame extends GameImpl {
                                 opponentsMoves.addAll(piece.possibleMoves(this.getBoard()));
                             }
                         });
-//                        this.getPlayer(Colour.Black).getPlayerPieces().stream()
-//                        .filter(piece -> !piece.equals(temp))
-//                        .peek(piece -> opponentsMoves.addAll(piece.possibleMoves(this.getBoard())));
                         if (!opponentsMoves.contains(this.kingW.getKing().getBox().get())) {
                             canMove = true;
                         }

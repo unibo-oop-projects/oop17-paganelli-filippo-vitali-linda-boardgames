@@ -129,6 +129,9 @@ public abstract class GameImpl implements Game {
      */
     public abstract void pieceRemover(PieceImpl pieceEaten);
 
+    /* (non-Javadoc)
+     * @see boardgames.model.Game#attach(boardgames.view.game.GameView)
+     */
     @Override
     public void attach(final GameView gv) {
         this.observers.add(gv);

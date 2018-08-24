@@ -28,7 +28,6 @@ public class Dama implements PieceType {
         this.moves.clear();
         this.cu.getPaths().clear();
 
-        //this.cu.calcDamaEatMoves(b, current, colour);
         this.cu.calcWhiteEatMoves(b, current, colour);
         this.cu.calcBlackEatMoves(b, current, colour);
 

@@ -28,7 +28,6 @@ public class PlayerImpl implements Player {
             this.playerPieces = board.getWhitePieces();
         }
         System.out.println(this.playerPieces);
-        
     }
 
     @Override
