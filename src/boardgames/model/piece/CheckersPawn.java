@@ -1,6 +1,5 @@
 package boardgames.model.piece;
 
-import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import boardgames.model.board.BoardImpl;
@@ -18,15 +17,15 @@ public class CheckersPawn implements PieceType {
     private final List<Box> moves;
 
     /**
-     * @param position
+     * 
      */
-    public CheckersPawn(final Box position) {
+    public CheckersPawn() {
         this.cu = new CheckersUtilsImpl();
         this.moves = new LinkedList<>();
     }
 
     @Override
-    public List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
+    public final List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
         this.moves.clear();
         this.cu.getPaths().clear();
 
@@ -47,15 +46,11 @@ public class CheckersPawn implements PieceType {
     }
 
     /**
-     * @param newPosition
-     * @return
+      * @param newPosition the Box where the piece is moved
+     *  @return a List containing the piece eated doing the move indicated
      */
     public final List<PieceImpl> getPossibleEated(final Box newPosition) {
-        if (this.cu.getPaths().containsKey(newPosition)) {
-            return this.cu.getPaths().get(newPosition);
-        } else {
-            return Collections.emptyList();
-        }
+        return this.cu.getPossibleEated(newPosition);
     }
 
     @Override

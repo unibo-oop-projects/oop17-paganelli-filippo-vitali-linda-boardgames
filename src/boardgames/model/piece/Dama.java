@@ -1,6 +1,5 @@
 package boardgames.model.piece;
 
-import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import boardgames.model.board.BoardImpl;
@@ -29,8 +28,7 @@ public class Dama implements PieceType {
         this.moves.clear();
         this.cu.getPaths().clear();
 
-        this.cu.calcEatMoves(b, current, Colour.White);
-        this.cu.calcEatMoves(b, current, Colour.Black);
+        this.cu.calcDamaEatMoves(b, current, colour);
 
         this.cu.getPaths().forEach((destination, path) -> this.moves.add(destination));
         if (this.moves.isEmpty()) {
@@ -45,15 +43,11 @@ public class Dama implements PieceType {
     }
 
     /**
-     * @param newPosition
-     * @return
+     * @param newPosition the Box where the piece is moved
+     * @return a List containing the piece eated doing the move indicated
      */
     public final List<PieceImpl> getPossibleEated(final Box newPosition) {
-        if (this.cu.getPaths().containsKey(newPosition)) {
-            return this.cu.getPaths().get(newPosition);
-        } else {
-            return Collections.emptyList();
-        }
+        return this.cu.getPossibleEated(newPosition);
     }
 
     @Override
