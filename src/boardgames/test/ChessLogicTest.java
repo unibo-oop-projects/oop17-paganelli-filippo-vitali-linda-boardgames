@@ -143,7 +143,7 @@ public class ChessLogicTest {
         game.updateMove(game.getBoard().getBlackPieces().get(13), game.getBoard().getBox(1, 3));
 
         assertTrue("Must be empty", check.getMustMovements().isEmpty());
-        assertFalse("Must be empty", check.getHelper().isEmpty());
+        assertFalse("Mustn't be empty", check.getHelper().isEmpty());
         assertFalse("It isn't check mate", check.isCheckMate(game.getLastPieceMoved().get()));
 
     }

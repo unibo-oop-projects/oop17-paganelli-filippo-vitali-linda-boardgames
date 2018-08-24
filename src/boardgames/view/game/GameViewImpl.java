@@ -263,7 +263,7 @@ public abstract class GameViewImpl implements GameView {
         panel.add(popFactory.createButton(Optional.of(e -> System.exit(0)), Optional.of(EXIT_BUTTON)), gbc);
         if (!controller.isTimed()) {
             GameStopwatch.stopPlayTimer();
-            System.out.println(DurationFormatUtils.formatDuration(GameStopwatch.getPlayTime().getTime(), "HH:mm:ss"));
+            LOGGER.trace("Play time: " + DurationFormatUtils.formatDuration(GameStopwatch.getPlayTime().getTime(), "HH:mm:ss"));
         } else {
             if (!GameStopwatch.getBstopwatch().isSuspended()) {
                 GameStopwatch.getBstopwatch().stop();

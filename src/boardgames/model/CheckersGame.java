@@ -42,8 +42,7 @@ public class CheckersGame extends GameImpl {
 
     @Override
     public final boolean checkWinner(final Colour player) {
-        if (this.getPlayer(Colour.Black).getPlayerPieces().isEmpty()
-                || this.getPlayer(Colour.White).getPlayerPieces().isEmpty()) {
+        if (this.getPlayer(player.equals(Colour.Black) ? Colour.White : Colour.Black).getPlayerPieces().isEmpty()) {
             this.notifyVictory();
             return true;
         } else {
