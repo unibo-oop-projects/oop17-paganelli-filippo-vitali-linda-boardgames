@@ -65,10 +65,10 @@ public class CheckersGame extends GameImpl {
        final List<PieceImpl> list;
         if (pieceToMove.getName().equals(AllCheckersPieces.Pawn.toString())) {
             final CheckersPawn piece = (CheckersPawn) pieceToMove.getPieceType().get();
-            list = piece.getPossibleEated();
+            list = piece.getPossibleEated(newPosition);
         } else {
             final Dama piece = (Dama) pieceToMove.getPieceType().get();
-            list = piece.getPossibleEated();
+            list = piece.getPossibleEated(newPosition);
         }
         if (list.isEmpty()) {
             return false;

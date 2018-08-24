@@ -89,7 +89,7 @@ public class CheckersLogicTest {
     public void testPromotion() {
         final Box b = new Box(new PairImpl<>(7, 7), Optional.empty());
         final PieceImpl p = new PieceImpl(b, Colour.White);
-        p.setPieceType(new CheckersPawn(b));
+        p.setPieceType(new CheckersPawn());
         b.setPiece(Optional.of(p));
 
         game.setLastPieceMoved(Optional.of(p));
