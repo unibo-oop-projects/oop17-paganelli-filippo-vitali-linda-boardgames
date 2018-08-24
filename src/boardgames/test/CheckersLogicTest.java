@@ -93,7 +93,7 @@ public class CheckersLogicTest {
         b.setPiece(Optional.of(p));
 
         game.setLastPieceMoved(Optional.of(p));
-        game.promotion(Colour.White, "Pawn");
+        game.promotion(Colour.White, "King");
 
         assertTrue("Now there is Dama", p.getPieceType().get().getName().equals("King"));
 
