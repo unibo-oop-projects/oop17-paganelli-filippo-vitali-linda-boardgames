@@ -26,7 +26,7 @@ public class CheckersUtilsImpl implements CheckersUtils {
         this.possiblePath = new HashMap<Box, List<PieceImpl>>();
     }
 
-    public final void whiteMoves(final BoardImpl b, final Box current, final Colour colour, final List<Box> moves) {
+    public final void whiteMoves(final BoardImpl b, final Box current, final List<Box> moves) {
         final int x = current.getX();
         final int y = current.getY();
 
@@ -40,7 +40,7 @@ public class CheckersUtilsImpl implements CheckersUtils {
         }
     }
 
-    public final void blackMoves(final BoardImpl b, final Box current, final Colour colour, final List<Box> moves) {
+    public final void blackMoves(final BoardImpl b, final Box current, final List<Box> moves) {
         final int x = current.getX();
         final int y = current.getY();
 
@@ -54,163 +54,86 @@ public class CheckersUtilsImpl implements CheckersUtils {
         }
     }
 
-    public final void calcEatMoves(final BoardImpl b, final Box current, final Colour colour) {
+    public final void calcWhiteEatMoves(final BoardImpl b, final Box current, final Colour colour) {
         final int x = current.getX();
         final int y = current.getY();
 
-        if (colour == Colour.White) {
-            //nord-est
-            //se è presente un pezzo avversario e il box dopo è vuoto, aggiungo pezzo mangiato
-            if (this.cp.checkRange(x + 1, y + 1)) {
-                if ((!b.getBox(x + 1, y + 1).get().isEmpty())
-                        && (b.getBox(x + 1, y + 1).get().getPiece().get().getColour() != colour)) {
-                        if (this.cp.checkRange(x + 2, y + 2) && (b.getBox(x + 2, y + 2).get().isEmpty())) {
-                            final List<PieceImpl> eating = new LinkedList<>();
-                            if (this.possiblePath.containsKey(current)) {
-                                // se la chiave è contenuta ed è possibile mangiare ancora significa che esiste un cammino più lungo
-                                // quindi aggiungo anche i pezzi mangiati nel cammino precedente
-                                eating.addAll(this.possiblePath.get(current));
-                            }
-                            eating.add(b.getBox(x + 1, y + 1).get().getPiece().get());
-                            this.possiblePath.put(b.getBox(x + 2, y + 2).get(), eating);
-                            this.calcEatMoves(b, b.getBox(x + 2, y + 2).get(), colour);
-                        }
-                }
-            }
-            //nord-ovest
-            //se è presente un pezzo avversario e il box dopo è vuoto, aggiungo pezzo mangiato
-            if (this.cp.checkRange(x - 1, y + 1)) {
-                if ((!b.getBox(x - 1, y + 1).get().isEmpty())
-                        && (b.getBox(x - 1, y + 1).get().getPiece().get().getColour() != colour)) {
-                        if (this.cp.checkRange(x - 2, y + 2) && (b.getBox(x - 2, y + 2).get().isEmpty())) {
-                            final List<PieceImpl> eating = new LinkedList<>();
-                            if (this.possiblePath.containsKey(current)) {
-                                // se la chiave è contenuta ed è possibile mangiare ancora significa che esiste un cammino più lungo
-                                // quindi aggiungo anche i pezzi mangiati nel cammino precedente
-                                eating.addAll(this.possiblePath.get(current));
-                            }
-                            eating.add(b.getBox(x - 1, y + 1).get().getPiece().get());
-                            this.possiblePath.put(b.getBox(x - 2, y + 2).get(), eating);
-                            this.calcEatMoves(b, b.getBox(x - 2, y + 2).get(), colour);
-                        }
-                }
-            }
-        } else {
-            //sud-est
-            //se è presente un pezzo avversario e il box dopo è vuoto, aggiungo pezzo mangiato
-            if (this.cp.checkRange(x + 1, y - 1)) {
-                if ((!b.getBox(x + 1, y - 1).get().isEmpty()) 
-                        && (b.getBox(x + 1, y - 1).get().getPiece().get().getColour() != colour)) {
-                    if (this.cp.checkRange(x + 2, y - 2) && (b.getBox(x + 2, y - 2).get().isEmpty())) {
+        //nord-est
+        //se è presente un pezzo avversario e il box dopo è vuoto, aggiungo pezzo mangiato
+        if (this.cp.checkRange(x + 1, y + 1)) {
+            if ((!b.getBox(x + 1, y + 1).get().isEmpty())
+                    && (b.getBox(x + 1, y + 1).get().getPiece().get().getColour() != colour)) {
+                    if (this.cp.checkRange(x + 2, y + 2) && (b.getBox(x + 2, y + 2).get().isEmpty())) {
                         final List<PieceImpl> eating = new LinkedList<>();
                         if (this.possiblePath.containsKey(current)) {
                             // se la chiave è contenuta ed è possibile mangiare ancora significa che esiste un cammino più lungo
                             // quindi aggiungo anche i pezzi mangiati nel cammino precedente
                             eating.addAll(this.possiblePath.get(current));
                         }
-                        eating.add(b.getBox(x + 1, y - 1).get().getPiece().get());
-                        this.possiblePath.put(b.getBox(x + 2, y - 2).get(), eating);
-                        this.calcEatMoves(b, b.getBox(x + 2, y - 2).get(), colour);
+                        eating.add(b.getBox(x + 1, y + 1).get().getPiece().get());
+                        this.possiblePath.put(b.getBox(x + 2, y + 2).get(), eating);
+                        this.calcWhiteEatMoves(b, b.getBox(x + 2, y + 2).get(), colour);
                     }
-                }
             }
-            //sud-ovest
-            //se è presente un pezzo avversario e il box dopo è vuoto, aggiungo pezzo mangiato
-            if (this.cp.checkRange(x - 1, y - 1)) {
-                if ((!b.getBox(x - 1, y - 1).get().isEmpty())
-                        && (b.getBox(x - 1, y - 1).get().getPiece().get().getColour() != colour)) {
-                        if (this.cp.checkRange(x - 2, y - 2) && (b.getBox(x - 2, y - 2).get().isEmpty())) {
-                            final List<PieceImpl> eating = new LinkedList<>();
-                            if (this.possiblePath.containsKey(current)) {
-                                // se la chiave è contenuta ed è possibile mangiare ancora significa che esiste un cammino più lungo
-                                // quindi aggiungo anche i pezzi mangiati nel cammino precedente
-                                eating.addAll(this.possiblePath.get(current));
-                            }
-                            eating.add(b.getBox(x - 1, y - 1).get().getPiece().get());
-                            this.possiblePath.put(b.getBox(x - 2, y - 2).get(), eating);
-                            this.calcEatMoves(b, b.getBox(x - 2, y - 2).get(), colour);
+        }
+        //nord-ovest
+        //se è presente un pezzo avversario e il box dopo è vuoto, aggiungo pezzo mangiato
+        if (this.cp.checkRange(x - 1, y + 1) 
+                && (!b.getBox(x - 1, y + 1).get().isEmpty())
+                    && (b.getBox(x - 1, y + 1).get().getPiece().get().getColour() != colour)
+                    && this.cp.checkRange(x - 2, y + 2) && (b.getBox(x - 2, y + 2).get().isEmpty())) {
+                        final List<PieceImpl> eating = new LinkedList<>();
+                        if (this.possiblePath.containsKey(current)) {
+                            // se la chiave è contenuta ed è possibile mangiare ancora significa che esiste un cammino più lungo
+                            // quindi aggiungo anche i pezzi mangiati nel cammino precedente
+                            eating.addAll(this.possiblePath.get(current));
                         }
+                        eating.add(b.getBox(x - 1, y + 1).get().getPiece().get());
+                        this.possiblePath.put(b.getBox(x - 2, y + 2).get(), eating);
+                        this.calcWhiteEatMoves(b, b.getBox(x - 2, y + 2).get(), colour);
+                    }
+            }
+
+    public final void calcBlackEatMoves(final BoardImpl b, final Box current, final Colour colour) {
+        final int x = current.getX();
+        final int y = current.getY();
+
+        //sud-est
+        //se è presente un pezzo avversario e il box dopo è vuoto, aggiungo pezzo mangiato
+        if (this.cp.checkRange(x + 1, y - 1)) {
+            if ((!b.getBox(x + 1, y - 1).get().isEmpty()) 
+                    && (b.getBox(x + 1, y - 1).get().getPiece().get().getColour() != colour)) {
+                if (this.cp.checkRange(x + 2, y - 2) && (b.getBox(x + 2, y - 2).get().isEmpty())) {
+                    final List<PieceImpl> eating = new LinkedList<>();
+                    if (this.possiblePath.containsKey(current)) {
+                        // se la chiave è contenuta ed è possibile mangiare ancora significa che esiste un cammino più lungo
+                        // quindi aggiungo anche i pezzi mangiati nel cammino precedente
+                        eating.addAll(this.possiblePath.get(current));
+                    }
+                    eating.add(b.getBox(x + 1, y - 1).get().getPiece().get());
+                    this.possiblePath.put(b.getBox(x + 2, y - 2).get(), eating);
+                    this.calcBlackEatMoves(b, b.getBox(x + 2, y - 2).get(), colour);
                 }
             }
         }
-    }
-
-    public final void calcDamaEatMoves(final BoardImpl b, final Box current, final Colour colour) {
-        final int x = current.getX();
-        final int y = current.getY();
-
-            //nord-est
-            //se è presente un pezzo avversario e il box dopo è vuoto, aggiungo pezzo mangiato
-            if (this.cp.checkRange(x + 1, y + 1)) {
-                if ((!b.getBox(x + 1, y + 1).get().isEmpty())
-                        && (b.getBox(x + 1, y + 1).get().getPiece().get().getColour() != colour)) {
-                        if (this.cp.checkRange(x + 2, y + 2) && (b.getBox(x + 2, y + 2).get().isEmpty())) {
-                            final List<PieceImpl> eating = new LinkedList<>();
-                            if (this.possiblePath.containsKey(current)) {
-                                // se la chiave è contenuta ed è possibile mangiare ancora significa che esiste un cammino più lungo
-                                // quindi aggiungo anche i pezzi mangiati nel cammino precedente
-                                eating.addAll(this.possiblePath.get(current));
-                            }
-                            eating.add(b.getBox(x + 1, y + 1).get().getPiece().get());
-                            this.possiblePath.put(b.getBox(x + 2, y + 2).get(), eating);
-                            this.calcEatMoves(b, b.getBox(x + 2, y + 2).get(), colour);
-                        }
-                }
-            }
-            //nord-ovest
-            //se è presente un pezzo avversario e il box dopo è vuoto, aggiungo pezzo mangiato
-            if (this.cp.checkRange(x - 1, y + 1)) {
-                if ((!b.getBox(x - 1, y + 1).get().isEmpty())
-                        && (b.getBox(x - 1, y + 1).get().getPiece().get().getColour() != colour)) {
-                        if (this.cp.checkRange(x - 2, y + 2) && (b.getBox(x - 2, y + 2).get().isEmpty())) {
-                            final List<PieceImpl> eating = new LinkedList<>();
-                            if (this.possiblePath.containsKey(current)) {
-                                // se la chiave è contenuta ed è possibile mangiare ancora significa che esiste un cammino più lungo
-                                // quindi aggiungo anche i pezzi mangiati nel cammino precedente
-                                eating.addAll(this.possiblePath.get(current));
-                            }
-                            eating.add(b.getBox(x - 1, y + 1).get().getPiece().get());
-                            this.possiblePath.put(b.getBox(x - 2, y + 2).get(), eating);
-                            this.calcEatMoves(b, b.getBox(x - 2, y + 2).get(), colour);
-                        }
-                }
-            }
-            //sud-est
-            //se è presente un pezzo avversario e il box dopo è vuoto, aggiungo pezzo mangiato
-            if (this.cp.checkRange(x + 1, y - 1)) {
-                if ((!b.getBox(x + 1, y - 1).get().isEmpty()) 
-                        && (b.getBox(x + 1, y - 1).get().getPiece().get().getColour() != colour)) {
-                    if (this.cp.checkRange(x + 2, y - 2) && (b.getBox(x + 2, y - 2).get().isEmpty())) {
+        //sud-ovest
+        //se è presente un pezzo avversario e il box dopo è vuoto, aggiungo pezzo mangiato
+        if (this.cp.checkRange(x - 1, y - 1)) {
+            if ((!b.getBox(x - 1, y - 1).get().isEmpty())
+                    && (b.getBox(x - 1, y - 1).get().getPiece().get().getColour() != colour)) {
+                    if (this.cp.checkRange(x - 2, y - 2) && (b.getBox(x - 2, y - 2).get().isEmpty())) {
                         final List<PieceImpl> eating = new LinkedList<>();
                         if (this.possiblePath.containsKey(current)) {
-                            // se la chiave è contenuta ed è possibile mangiare ancora significa che esiste un cammino più lungo
-                            // quindi aggiungo anche i pezzi mangiati nel cammino precedente
+                        // se la chiave è contenuta ed è possibile mangiare ancora significa che esiste un cammino più lungo
+                        // quindi aggiungo anche i pezzi mangiati nel cammino precedente
                             eating.addAll(this.possiblePath.get(current));
                         }
-                        eating.add(b.getBox(x + 1, y - 1).get().getPiece().get());
-                        this.possiblePath.put(b.getBox(x + 2, y - 2).get(), eating);
-                        this.calcEatMoves(b, b.getBox(x + 2, y - 2).get(), colour);
+                        eating.add(b.getBox(x - 1, y - 1).get().getPiece().get());
+                        this.possiblePath.put(b.getBox(x - 2, y - 2).get(), eating);
+                        this.calcBlackEatMoves(b, b.getBox(x - 2, y - 2).get(), colour);
                     }
-                }
             }
-            //sud-ovest
-            //se è presente un pezzo avversario e il box dopo è vuoto, aggiungo pezzo mangiato
-            if (this.cp.checkRange(x - 1, y - 1)) {
-                if ((!b.getBox(x - 1, y - 1).get().isEmpty())
-                        && (b.getBox(x - 1, y - 1).get().getPiece().get().getColour() != colour)) {
-                        if (this.cp.checkRange(x - 2, y - 2) && (b.getBox(x - 2, y - 2).get().isEmpty())) {
-                            final List<PieceImpl> eating = new LinkedList<>();
-                            if (this.possiblePath.containsKey(current)) {
-                                // se la chiave è contenuta ed è possibile mangiare ancora significa che esiste un cammino più lungo
-                                // quindi aggiungo anche i pezzi mangiati nel cammino precedente
-                                eating.addAll(this.possiblePath.get(current));
-                            }
-                            eating.add(b.getBox(x - 1, y - 1).get().getPiece().get());
-                            this.possiblePath.put(b.getBox(x - 2, y - 2).get(), eating);
-                            this.calcEatMoves(b, b.getBox(x - 2, y - 2).get(), colour);
-                        }
-                }
-            }
+        }
     }
 
     public final Map<Box, List<PieceImpl>> getPaths() {

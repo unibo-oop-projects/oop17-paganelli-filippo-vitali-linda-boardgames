@@ -29,13 +29,18 @@ public class CheckersPawn implements PieceType {
         this.moves.clear();
         this.cu.getPaths().clear();
 
-        this.cu.calcEatMoves(b, current, colour);
+        if (colour == Colour.White) {
+            this.cu.calcWhiteEatMoves(b, current, colour);
+        } else {
+            this.cu.calcBlackEatMoves(b, current, colour);
+        }
+
         this.cu.getPaths().forEach((destination, path) -> this.moves.add(destination));
         if (this.moves.isEmpty()) {
             if (colour == Colour.White) {
-                this.cu.whiteMoves(b, current, colour, moves);
+                this.cu.whiteMoves(b, current, moves);
             } else {
-                this.cu.blackMoves(b, current, colour, moves);
+                this.cu.blackMoves(b, current, moves);
             }
         }
         System.out.println("possible moves: ");

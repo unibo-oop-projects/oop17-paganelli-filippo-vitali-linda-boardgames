@@ -28,12 +28,14 @@ public class Dama implements PieceType {
         this.moves.clear();
         this.cu.getPaths().clear();
 
-        this.cu.calcDamaEatMoves(b, current, colour);
+        //this.cu.calcDamaEatMoves(b, current, colour);
+        this.cu.calcWhiteEatMoves(b, current, colour);
+        this.cu.calcBlackEatMoves(b, current, colour);
 
         this.cu.getPaths().forEach((destination, path) -> this.moves.add(destination));
         if (this.moves.isEmpty()) {
-                this.cu.whiteMoves(b, current, colour, moves);
-                this.cu.blackMoves(b, current, colour, moves);
+                this.cu.whiteMoves(b, current, moves);
+                this.cu.blackMoves(b, current, moves);
         }
         System.out.println("possible moves: ");
         this.moves.forEach(a -> System.out.println(a.toString()));
