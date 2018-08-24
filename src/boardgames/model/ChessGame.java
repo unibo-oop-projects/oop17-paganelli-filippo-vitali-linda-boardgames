@@ -214,7 +214,7 @@ public class ChessGame extends GameImpl {
     }
 
     @Override
-    public void pieceRemover(final PieceImpl pieceEaten) {
+    public final void pieceRemover(final PieceImpl pieceEaten) {
         if (pieceEaten.getColour().equals(Colour.Black)) {
           this.getBoard().removeBlackPiece(pieceEaten);
       } else {
