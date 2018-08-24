@@ -43,10 +43,6 @@ public class CheckersPawn implements PieceType {
                 this.cu.blackMoves(b, current, moves);
             }
         }
-        System.out.println("possible moves: ");
-        this.moves.forEach(a -> System.out.println(a.toString()));
-        System.out.println("possible piece eating: ");
-        this.cu.getPaths().forEach((destination, path) -> System.out.println(destination.toString() + path.toString()));
         return this.moves;
     }
 
