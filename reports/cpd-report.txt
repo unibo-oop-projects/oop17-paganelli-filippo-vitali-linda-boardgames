@@ -1,0 +1,684 @@
+Found a 77 line (580 tokens) duplication in the following files: 
+Starting at line 25 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Bishop.java
+Starting at line 93 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+
+        for (int i = y + 1, x1 = x - 1; (i <= PieceUtilsImpl.BOARD_SIZE) && (x1 >= 0); i++, x1--) {
+               /*controllo se pezzo sopra è occupato*/
+               if (!b.getBox(x1, i).get().isEmpty()) {
+                    /*se il box è occupato da un pezzo avversario posso mangiarlo */
+                    if (b.getBox(x1, i).get().getPiece().get().getColour() != colour) {
+                        moves.add(b.getBox(x1, i).get());
+                        // non posso scavalcare i pezzi quindi si esce dal ciclo for
+                        i = PieceUtilsImpl.BOARD_SIZE;
+                    } else {
+                        i = PieceUtilsImpl.BOARD_SIZE;
+                    }
+                } else {
+                    /*il box è libero e quindi posso andarci sopra*/
+                    moves.add(b.getBox(x1, i).get());
+                }
+        }
+        /*movimento sud-ovest*/
+        for (int i = y - 1, x1 = x - 1; (i >= 0) && (x1 >= 0); i--, x1--) {
+                /*controllo se pezzo sopra è occupato*/
+                if (!b.getBox(x1, i).get().isEmpty()) {
+                    /*se il box è occupato da un pezzo avversario posso mangiarlo */
+                    if (b.getBox(x1, i).get().getPiece().get().getColour() != colour) {
+                        moves.add(b.getBox(x1, i).get());
+                    // non posso scavalcare i pezzi quindi si esce dal ciclo for
+                        i = 0;
+                    } else {
+                        i = 0;
+                    }
+                } else {
+                    /*il box è libero e quindi posso andarci sopra*/
+                    moves.add(b.getBox(x1, i).get());
+                }
+        }
+        /*movimento nord-est*/
+        for (int i = y + 1, x1 = x + 1; (i <= PieceUtilsImpl.BOARD_SIZE) && (x1 <= PieceUtilsImpl.BOARD_SIZE); i++, x1++) {
+                /*controllo se pezzo sopra è occupato*/
+                if (!b.getBox(x1, i).get().isEmpty()) {
+                    /*se il box è occupato da un pezzo avversario posso mangiarlo*/
+                    if (b.getBox(x1, i).get().getPiece().get().getColour() != colour) {
+                           moves.add(b.getBox(x1, i).get());
+                        // non posso scavalcare i pezzi quindi si esce dal ciclo for
+                        i = PieceUtilsImpl.BOARD_SIZE;
+                    } else {
+                        i = PieceUtilsImpl.BOARD_SIZE;
+                    }
+                } else {
+                    /*il box è libero e quindi posso andarci sopra*/
+                    moves.add(b.getBox(x1, i).get());
+                }
+        }
+        /*movimento sud-est*/
+        for (int i = y - 1, x1 = x + 1; (i >= 0) && (x1 <= PieceUtilsImpl.BOARD_SIZE); i--, x1++) {
+                /*controllo se pezzo sopra è occupato*/
+                if (!b.getBox(x1, i).get().isEmpty()) {
+                    /*se il box è occupato da un pezzo avversario posso mangiarlo*/
+                    if (b.getBox(x1, i).get().getPiece().get().getColour() != colour) {
+                        moves.add(b.getBox(x1, i).get());
+                        // non posso scavalcare i pezzi quindi si esce dal ciclo for
+                        i = 0;
+                    } else {
+                        i = 0;
+                    }
+                } else {
+                    /*il box è libero e quindi posso andarci sopra*/
+                    moves.add(b.getBox(x1, i).get());
+                }
+        }
+        this.pu.checkRangeMoves(moves);
+        this.pu.checkBoxMoves(colour, moves, b);
+        return moves;
+    }
+
+    @Override
+    public final String getName() {
+        return NAME;
+    }
+}
+=====================================================================
+Found a 74 line (526 tokens) duplication in the following files: 
+Starting at line 18 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+Starting at line 18 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Rook.java
+
+    @Override
+    public final List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
+        final int x = current.getX();
+        final int y = current.getY();
+        final List<Box> moves = new LinkedList<>();
+
+        /*movimento nord*/
+        for (int i = y + 1; i <= PieceUtilsImpl.BOARD_SIZE; i++) {
+                /*controllo se pezzo sopra è occupato*/
+                if (!b.getBox(x, i).get().isEmpty()) {
+                    /*se il box è occupato da un pezzo avversario posso mangiarlo*/
+                    if (b.getBox(x, i).get().getPiece().get().getColour() != colour) {
+                            moves.add(b.getBox(x, i).get());
+                            //non posso scavalcare i pezzi quindi esco dal ciclo for
+                            i = PieceUtilsImpl.BOARD_SIZE;
+                    } else {
+                        i = PieceUtilsImpl.BOARD_SIZE;
+                    }
+                } else {
+                        /*il box è libero e quindi posso andarci sopra*/
+                        moves.add(b.getBox(x, i).get());
+                }
+        }
+        /*movimento sud*/
+        for (int i = y - 1; i >= 0; i--) {
+                /*controllo se pezzo sopra è occupato*/
+                if (!b.getBox(x, i).get().isEmpty()) {
+                    /*se il box è occupato da un pezzo avversario posso mangiarlo*/
+                    if (b.getBox(x, i).get().getPiece().get().getColour() != colour) {
+                            moves.add(b.getBox(x, i).get());
+                            //non posso scavalcare i pezzi quindi esco dal ciclo for
+                            i = 0;
+                    } else {
+                        i = 0;
+                    }
+                } else {
+                    /*il box è libero e quindi posso andarci sopra*/
+                        moves.add(b.getBox(x, i).get());
+                }
+        }
+        /*movimento est*/
+        for (int i = x + 1; i <= PieceUtilsImpl.BOARD_SIZE; i++) {
+            /*controllo se pezzo sopra è occupato*/
+            if (!b.getBox(i, y).get().isEmpty()) {
+                    /*se il box è occupato da un pezzo avversario posso mangiarlo*/
+                    if (b.getBox(i, y).get().getPiece().get().getColour() != colour) {
+                            moves.add(b.getBox(i, y).get());
+                            //non posso scavalcare i pezzi quindi esco dal ciclo for
+                            i = PieceUtilsImpl.BOARD_SIZE;
+                    } else {
+                        i = PieceUtilsImpl.BOARD_SIZE;
+                    }
+                } else {
+                        /*il box è libero e quindi posso andarci sopra*/
+                        moves.add(b.getBox(i, y).get());
+                }
+        }
+        /*movimento ovest*/
+        for (int i = x - 1; i >= 0; i--) {
+                /*controllo se pezzo sopra è occupato*/
+                if (!b.getBox(i, y).get().isEmpty()) {
+                    /*se il box è occupato da un pezzo avversario posso mangiarlo*/
+                    if (b.getBox(i, y).get().getPiece().get().getColour() != colour) {
+                            moves.add(b.getBox(i, y).get());
+                            //non posso scavalcare i pezzi quindi esco dal ciclo for
+                            i = 0;
+                    } else {
+                        i = 0;
+                    }
+                } else {
+                        /*il box è libero e quindi posso andarci sopra*/
+                        moves.add(b.getBox(i, y).get());
+                }
+        } 
+=====================================================================
+Found a 24 line (134 tokens) duplication in the following files: 
+Starting at line 58 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/view/utility/MainFrameFactory.java
+Starting at line 55 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/view/utility/PopUpFactory.java
+
+    }
+
+    @Override
+    public JButton createButton(final Optional<ActionListener> al, final Optional<String> label) {
+        final JButton jb = new JButton();
+        if (!label.equals(Optional.empty())) {
+            jb.setText(label.get());
+        }
+        if (!al.equals(Optional.empty())) {
+            jb.addActionListener(al.get());
+        }
+        jb.setOpaque(true); // required by Mac systems
+        return jb;
+    }
+
+    @Override
+    public JLabel createJLabel(final Optional<String> s) {
+        return new JLabel(s.get());
+    }
+
+    @Override
+    public GridBagConstraints createGridBagConstraints() {
+        final GridBagConstraints cnst = new GridBagConstraints();
+        cnst.insets = new Insets(3, 3, 3, 3);
+=====================================================================
+Found a 18 line (118 tokens) duplication in the following files: 
+Starting at line 25 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Bishop.java
+Starting at line 59 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Bishop.java
+Starting at line 93 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+Starting at line 127 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+
+        for (int i = y + 1, x1 = x - 1; (i <= PieceUtilsImpl.BOARD_SIZE) && (x1 >= 0); i++, x1--) {
+               /*controllo se pezzo sopra è occupato*/
+               if (!b.getBox(x1, i).get().isEmpty()) {
+                    /*se il box è occupato da un pezzo avversario posso mangiarlo */
+                    if (b.getBox(x1, i).get().getPiece().get().getColour() != colour) {
+                        moves.add(b.getBox(x1, i).get());
+                        // non posso scavalcare i pezzi quindi si esce dal ciclo for
+                        i = PieceUtilsImpl.BOARD_SIZE;
+                    } else {
+                        i = PieceUtilsImpl.BOARD_SIZE;
+                    }
+                } else {
+                    /*il box è libero e quindi posso andarci sopra*/
+                    moves.add(b.getBox(x1, i).get());
+                }
+        }
+        /*movimento sud-ovest*/
+        for (int i = y - 1, x1 = x - 1; (i >= 0) && (x1 >= 0); i--, x1--) {
+=====================================================================
+Found a 16 line (102 tokens) duplication in the following files: 
+Starting at line 42 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Bishop.java
+Starting at line 76 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Bishop.java
+Starting at line 110 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+Starting at line 144 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+
+        for (int i = y - 1, x1 = x - 1; (i >= 0) && (x1 >= 0); i--, x1--) {
+                /*controllo se pezzo sopra è occupato*/
+                if (!b.getBox(x1, i).get().isEmpty()) {
+                    /*se il box è occupato da un pezzo avversario posso mangiarlo */
+                    if (b.getBox(x1, i).get().getPiece().get().getColour() != colour) {
+                        moves.add(b.getBox(x1, i).get());
+                    // non posso scavalcare i pezzi quindi si esce dal ciclo for
+                        i = 0;
+                    } else {
+                        i = 0;
+                    }
+                } else {
+                    /*il box è libero e quindi posso andarci sopra*/
+                    moves.add(b.getBox(x1, i).get());
+                }
+        }
+=====================================================================
+Found a 9 line (83 tokens) duplication in the following files: 
+Starting at line 51 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/King.java
+Starting at line 79 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/King.java
+
+                    opponents = b.getWhitePieces();
+                }
+                allPossibleMoves.clear();
+                opponents.forEach(piece -> {
+                    if (piece.getName().equals(AllChessPieces.King.toString())) {
+                        final King king = (King) piece.getPieceType().get();
+                        allPossibleMoves.addAll(king.calcMoves(b, piece.getBox().get(), piece.getColour()));
+                    } else {
+                        if (!piece.equals(pieceEated)) {
+=====================================================================
+Found a 10 line (76 tokens) duplication in the following files: 
+Starting at line 58 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/view/game/CheckersView.java
+Starting at line 87 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/view/game/ChessView.java
+
+                && !GameControllerImpl.getController().getPieceToMove().equals(Optional.empty())) {
+            GameControllerImpl.getController().movePieceTo(getBoardView().getButtons().get(b));
+        }
+
+    }
+
+    @Override
+    public final void setIconAfterMove(final JButton arrival, final JButton start) {
+        arrival.setIcon(start.getIcon());
+        start.setIcon(null);
+=====================================================================
+Found a 8 line (75 tokens) duplication in the following files: 
+Starting at line 25 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Bishop.java
+Starting at line 42 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Bishop.java
+Starting at line 93 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+Starting at line 110 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+
+        for (int i = y + 1, x1 = x - 1; (i <= PieceUtilsImpl.BOARD_SIZE) && (x1 >= 0); i++, x1--) {
+               /*controllo se pezzo sopra è occupato*/
+               if (!b.getBox(x1, i).get().isEmpty()) {
+                    /*se il box è occupato da un pezzo avversario posso mangiarlo */
+                    if (b.getBox(x1, i).get().getPiece().get().getColour() != colour) {
+                        moves.add(b.getBox(x1, i).get());
+                        // non posso scavalcare i pezzi quindi si esce dal ciclo for
+                        i = PieceUtilsImpl.BOARD_SIZE;
+=====================================================================
+Found a 8 line (75 tokens) duplication in the following files: 
+Starting at line 59 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Bishop.java
+Starting at line 76 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Bishop.java
+Starting at line 127 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+Starting at line 144 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+
+        for (int i = y + 1, x1 = x + 1; (i <= PieceUtilsImpl.BOARD_SIZE) && (x1 <= PieceUtilsImpl.BOARD_SIZE); i++, x1++) {
+                /*controllo se pezzo sopra è occupato*/
+                if (!b.getBox(x1, i).get().isEmpty()) {
+                    /*se il box è occupato da un pezzo avversario posso mangiarlo*/
+                    if (b.getBox(x1, i).get().getPiece().get().getColour() != colour) {
+                           moves.add(b.getBox(x1, i).get());
+                        // non posso scavalcare i pezzi quindi si esce dal ciclo for
+                        i = PieceUtilsImpl.BOARD_SIZE;
+=====================================================================
+Found a 5 line (73 tokens) duplication in the following files: 
+Starting at line 31 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/King.java
+Starting at line 54 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/King.java
+Starting at line 82 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/King.java
+
+        opponents.forEach(piece -> {
+            if (piece.getName().equals(AllChessPieces.King.toString())) {
+                final King king = (King) piece.getPieceType().get();
+                allPossibleMoves.addAll(king.calcMoves(b, piece.getBox().get(), piece.getColour()));
+            } else {
+=====================================================================
+Found a 4 line (73 tokens) duplication in the following files: 
+Starting at line 54 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/view/game/CheckersView.java
+Starting at line 83 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/view/game/ChessView.java
+
+        if (!getBoardView().getButtons().get(b).get().getPiece().equals(Optional.empty())) {
+            GameControllerImpl.getController().setPieceToMove(getBoardView().getButtons().get(b).get().getPiece());
+            this.lightUpPossibleMoves(b);
+        } else if (getBoardView().getButtons().get(b).get().getPiece().equals(Optional.empty())
+=====================================================================
+Found a 8 line (72 tokens) duplication in the following files: 
+Starting at line 25 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Bishop.java
+Starting at line 76 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Bishop.java
+Starting at line 93 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+Starting at line 144 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+
+        for (int i = y + 1, x1 = x - 1; (i <= PieceUtilsImpl.BOARD_SIZE) && (x1 >= 0); i++, x1--) {
+               /*controllo se pezzo sopra è occupato*/
+               if (!b.getBox(x1, i).get().isEmpty()) {
+                    /*se il box è occupato da un pezzo avversario posso mangiarlo */
+                    if (b.getBox(x1, i).get().getPiece().get().getColour() != colour) {
+                        moves.add(b.getBox(x1, i).get());
+                        // non posso scavalcare i pezzi quindi si esce dal ciclo for
+                        i = PieceUtilsImpl.BOARD_SIZE;
+=====================================================================
+Found a 8 line (72 tokens) duplication in the following files: 
+Starting at line 42 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Bishop.java
+Starting at line 59 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Bishop.java
+Starting at line 110 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+Starting at line 127 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+
+        for (int i = y - 1, x1 = x - 1; (i >= 0) && (x1 >= 0); i--, x1--) {
+                /*controllo se pezzo sopra è occupato*/
+                if (!b.getBox(x1, i).get().isEmpty()) {
+                    /*se il box è occupato da un pezzo avversario posso mangiarlo */
+                    if (b.getBox(x1, i).get().getPiece().get().getColour() != colour) {
+                        moves.add(b.getBox(x1, i).get());
+                    // non posso scavalcare i pezzi quindi si esce dal ciclo for
+                        i = 0;
+=====================================================================
+Found a 8 line (72 tokens) duplication in the following files: 
+Starting at line 25 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+Starting at line 42 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+Starting at line 25 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Rook.java
+Starting at line 42 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Rook.java
+
+        for (int i = y + 1; i <= PieceUtilsImpl.BOARD_SIZE; i++) {
+                /*controllo se pezzo sopra è occupato*/
+                if (!b.getBox(x, i).get().isEmpty()) {
+                    /*se il box è occupato da un pezzo avversario posso mangiarlo*/
+                    if (b.getBox(x, i).get().getPiece().get().getColour() != colour) {
+                            moves.add(b.getBox(x, i).get());
+                            //non posso scavalcare i pezzi quindi esco dal ciclo for
+                            i = PieceUtilsImpl.BOARD_SIZE;
+=====================================================================
+Found a 8 line (72 tokens) duplication in the following files: 
+Starting at line 59 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+Starting at line 76 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+Starting at line 59 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Rook.java
+Starting at line 76 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Rook.java
+
+        for (int i = x + 1; i <= PieceUtilsImpl.BOARD_SIZE; i++) {
+            /*controllo se pezzo sopra è occupato*/
+            if (!b.getBox(i, y).get().isEmpty()) {
+                    /*se il box è occupato da un pezzo avversario posso mangiarlo*/
+                    if (b.getBox(i, y).get().getPiece().get().getColour() != colour) {
+                            moves.add(b.getBox(i, y).get());
+                            //non posso scavalcare i pezzi quindi esco dal ciclo for
+                            i = PieceUtilsImpl.BOARD_SIZE;
+=====================================================================
+Found a 4 line (72 tokens) duplication in the following files: 
+Starting at line 136 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/test/ChessLogicTest.java
+Starting at line 162 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/test/ChessLogicTest.java
+
+        assertTrue("Pawn can move in 4,4", game.move(Colour.Black, game.getBoard().getBlackPieces().get(4), game.getBoard().getBox(4, 4)));
+        game.updateMove(game.getBoard().getBlackPieces().get(4), game.getBoard().getBox(4, 4));
+
+        assertTrue("Pawn can move in 4,4", game.move(Colour.White, game.getBoard().getWhitePieces().get(7), game.getBoard().getBox(7, 3)));
+=====================================================================
+Found a 8 line (66 tokens) duplication in the following files: 
+Starting at line 107 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/utility/CheckersUtilsImpl.java
+Starting at line 123 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/utility/CheckersUtilsImpl.java
+
+                    && (this.cp.checkRange(x + 2, y - 2) && (b.getBox(x + 2, y - 2).get().isEmpty()))) {
+                        final List<PieceImpl> eating = new LinkedList<>();
+                        if (this.possiblePath.containsKey(current)) {
+                            // se la chiave è contenuta ed è possibile mangiare ancora significa che esiste un cammino più lungo
+                            // quindi aggiungo anche i pezzi mangiati nel cammino precedente
+                            eating.addAll(this.possiblePath.get(current));
+                        }
+                        eating.add(b.getBox(x + 1, y - 1).get().getPiece().get());
+=====================================================================
+Found a 8 line (65 tokens) duplication in the following files: 
+Starting at line 70 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/utility/CheckersUtilsImpl.java
+Starting at line 85 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/utility/CheckersUtilsImpl.java
+
+                    && this.cp.checkRange(x + 2, y + 2) && (b.getBox(x + 2, y + 2).get().isEmpty())) {
+                        final List<PieceImpl> eating = new LinkedList<>();
+                        if (this.possiblePath.containsKey(current)) {
+                            // se la chiave è contenuta ed è possibile mangiare ancora significa che esiste un cammino più lungo
+                            // quindi aggiungo anche i pezzi mangiati nel cammino precedente
+                            eating.addAll(this.possiblePath.get(current));
+                        }
+                        eating.add(b.getBox(x + 1, y + 1).get().getPiece().get());
+=====================================================================
+Found a 11 line (64 tokens) duplication in the following files: 
+Starting at line 59 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/King.java
+Starting at line 87 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/King.java
+
+                        if (!piece.equals(pieceEated)) {
+                            allPossibleMoves.addAll(piece.possibleMoves(b));
+                        }
+                    }
+                });
+                if (!allPossibleMoves.contains(kingMoves)) {
+                    effective.add(kingMoves);
+                }
+                pieceKing.setBox(Optional.of(current));
+                current.setPiece(Optional.of(pieceKing));
+                kingMoves.setPiece(Optional.of(pieceEated));
+=====================================================================
+Found a 9 line (63 tokens) duplication in the following files: 
+Starting at line 22 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/CheckersPawn.java
+Starting at line 21 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Dama.java
+
+    public CheckersPawn() {
+        this.cu = new CheckersUtilsImpl();
+        this.moves = new LinkedList<>();
+    }
+
+    @Override
+    public final List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
+        this.moves.clear();
+        this.cu.getPaths().clear();
+=====================================================================
+Found a 8 line (62 tokens) duplication in the following files: 
+Starting at line 18 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Bishop.java
+Starting at line 18 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+Starting at line 18 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Rook.java
+
+    @Override
+    public final List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
+        final int x = current.getX();
+        final int y = current.getY();
+        final List<Box> moves = new LinkedList<>();
+
+        /*movimento nord-ovest*/
+        for (int i = y + 1, x1 = x - 1; (i <= PieceUtilsImpl.BOARD_SIZE) && (x1 >= 0); i++, x1--) {
+=====================================================================
+Found a 6 line (59 tokens) duplication in the following files: 
+Starting at line 77 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/CheckMateImpl.java
+Starting at line 99 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/CheckMateImpl.java
+
+                    current = this.king.getBox().get();
+                    current.setPiece(Optional.empty());
+                    this.king.setBox(Optional.of(c));
+                    c.setPiece(Optional.of(this.king));
+                    // ricalcolo le possibili mosse
+                    this.opponents.getPlayerPieces().forEach(piece -> {
+=====================================================================
+Found a 7 line (58 tokens) duplication in the following files: 
+Starting at line 18 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Knight.java
+Starting at line 27 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Pawn.java
+
+    @Override
+    public final List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
+        final int x = current.getX();
+        final int y = current.getY();
+        final List<Box> moves = new LinkedList<>();
+
+        if (this.pu.checkRange(x + 2, y - 1) 
+=====================================================================
+Found a 3 line (58 tokens) duplication in the following files: 
+Starting at line 50 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Pawn.java
+Starting at line 68 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/utility/CheckersUtilsImpl.java
+
+            if ((this.pu.checkRange(x + 1, y + 1))
+                   && (!b.getBox(x + 1, y + 1).get().isEmpty())
+                        && (b.getBox(x + 1, y + 1).get().getPiece().get().getColour() != colour)) {
+=====================================================================
+Found a 3 line (58 tokens) duplication in the following files: 
+Starting at line 58 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Pawn.java
+Starting at line 83 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/utility/CheckersUtilsImpl.java
+
+            if ((this.pu.checkRange(x - 1, y + 1))
+                && (!b.getBox(x - 1, y + 1).get().isEmpty())
+                    && (b.getBox(x - 1, y + 1).get().getPiece().get().getColour() != colour)) {
+=====================================================================
+Found a 3 line (58 tokens) duplication in the following files: 
+Starting at line 77 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Pawn.java
+Starting at line 105 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/utility/CheckersUtilsImpl.java
+
+            if ((this.pu.checkRange(x + 1, y - 1))
+                && (!b.getBox(x + 1, y - 1).get().isEmpty())
+                    && (b.getBox(x + 1, y - 1).get().getPiece().get().getColour() != colour)) {
+=====================================================================
+Found a 3 line (58 tokens) duplication in the following files: 
+Starting at line 85 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Pawn.java
+Starting at line 121 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/utility/CheckersUtilsImpl.java
+
+            if ((this.pu.checkRange(x - 1, y - 1))
+                && (!b.getBox(x - 1, y - 1).get().isEmpty())
+                    && (b.getBox(x - 1, y - 1).get().getPiece().get().getColour() != colour)) {
+=====================================================================
+Found a 5 line (57 tokens) duplication in the following files: 
+Starting at line 128 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/ChessGame.java
+Starting at line 157 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/ChessGame.java
+
+                    newPosition.setPiece(Optional.of(pieceToMove));
+                    pieceToMove.setBox(Optional.of(newPosition));
+                    from.setPiece(Optional.empty());
+                    if (pieceToMove.getColour().equals(Colour.Black)) {
+                        this.getPlayer(Colour.White).getPlayerPieces().forEach(piece -> {
+=====================================================================
+Found a 8 line (56 tokens) duplication in the following files: 
+Starting at line 70 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/utility/CheckersUtilsImpl.java
+Starting at line 107 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/utility/CheckersUtilsImpl.java
+
+                    && this.cp.checkRange(x + 2, y + 2) && (b.getBox(x + 2, y + 2).get().isEmpty())) {
+                        final List<PieceImpl> eating = new LinkedList<>();
+                        if (this.possiblePath.containsKey(current)) {
+                            // se la chiave è contenuta ed è possibile mangiare ancora significa che esiste un cammino più lungo
+                            // quindi aggiungo anche i pezzi mangiati nel cammino precedente
+                            eating.addAll(this.possiblePath.get(current));
+                        }
+                        eating.add(b.getBox(x + 1, y + 1).get().getPiece().get());
+=====================================================================
+Found a 8 line (56 tokens) duplication in the following files: 
+Starting at line 85 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/utility/CheckersUtilsImpl.java
+Starting at line 123 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/utility/CheckersUtilsImpl.java
+
+                    && this.cp.checkRange(x - 2, y + 2) && (b.getBox(x - 2, y + 2).get().isEmpty())) {
+                        final List<PieceImpl> eating = new LinkedList<>();
+                        if (this.possiblePath.containsKey(current)) {
+                            // se la chiave è contenuta ed è possibile mangiare ancora significa che esiste un cammino più lungo
+                            // quindi aggiungo anche i pezzi mangiati nel cammino precedente
+                            eating.addAll(this.possiblePath.get(current));
+                        }
+                        eating.add(b.getBox(x - 1, y + 1).get().getPiece().get());
+=====================================================================
+Found a 6 line (55 tokens) duplication in the following files: 
+Starting at line 110 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/King.java
+Starting at line 19 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Knight.java
+
+    public final List<Box> calcMoves(final BoardImpl b, final Box current, final Colour colour) {
+        final int x = current.getX();
+        final int y = current.getY();
+        final List<Box> moves = new LinkedList<>();
+
+        if (this.pu.checkRange(x + 1, y) && this.pu.checkOpponent(x + 1, y, colour, b)) {
+=====================================================================
+Found a 4 line (54 tokens) duplication in the following files: 
+Starting at line 26 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/CheckersGame.java
+Starting at line 35 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/ChessGame.java
+
+        this.getBoard().setBoardType(new CheckersBoard());
+        this.getBoard().reset();
+        this.setPlayer(Colour.White, new PlayerImpl(Colour.White, this.getBoard()));
+        this.setPlayer(Colour.Black, new PlayerImpl(Colour.Black, this.getBoard()));
+=====================================================================
+Found a 5 line (54 tokens) duplication in the following files: 
+Starting at line 18 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Bishop.java
+Starting at line 18 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Knight.java
+Starting at line 27 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Pawn.java
+Starting at line 18 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Queen.java
+Starting at line 18 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/piece/Rook.java
+
+    @Override
+    public final List<Box> possibleMoves(final BoardImpl b, final Box current, final Colour colour) {
+        final int x = current.getX();
+        final int y = current.getY();
+        final List<Box> moves = new LinkedList<>();
+=====================================================================
+Found a 10 line (53 tokens) duplication in the following files: 
+Starting at line 85 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/CheckersGame.java
+Starting at line 202 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/ChessGame.java
+
+    }
+
+
+    @Override
+    public final void pieceRemover(final PieceImpl pieceEaten) {
+        if (pieceEaten.getColour().equals(Colour.Black)) {
+          this.getBoard().removeBlackPiece(pieceEaten);
+        } else {
+          this.getBoard().removeWhitePiece(pieceEaten);
+        }
+=====================================================================
+Found a 8 line (52 tokens) duplication in the following files: 
+Starting at line 169 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/CheckMateImpl.java
+Starting at line 192 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/CheckMateImpl.java
+
+                    });
+                    // se la combinazione di mosse contiene il re significa che non può essere aiutato dalla
+                    // mossa effettuata dal pezzo amico
+                    if (!allPossibleMoves.contains(kingPos)) {
+                        this.helper.add(new PairImpl<>(piece, box));
+                        LOGGER.debug("Piece that can help king: " + piece.getName() + " in Box: " + box.toString());
+                        canHelp = true;
+                    }
+=====================================================================
+Found a 11 line (52 tokens) duplication in the following files: 
+Starting at line 82 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/test/CheckersLogicTest.java
+Starting at line 102 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/test/ChessLogicTest.java
+
+        game.updateMove(game.getBoard().getWhitePieces().get(9), b.getBox(1, 2));
+    }
+
+    /**
+     * Test if piece promotion happens in right way.
+     */
+    @Test
+    public void testPromotion() {
+        final Box b = new Box(new PairImpl<>(7, 7), Optional.empty());
+        final PieceImpl p = new PieceImpl(b, Colour.White);
+        p.setPieceType(new CheckersPawn());
+=====================================================================
+Found a 8 line (52 tokens) duplication in the following files: 
+Starting at line 70 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/utility/CheckersUtilsImpl.java
+Starting at line 123 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/utility/CheckersUtilsImpl.java
+
+                    && this.cp.checkRange(x + 2, y + 2) && (b.getBox(x + 2, y + 2).get().isEmpty())) {
+                        final List<PieceImpl> eating = new LinkedList<>();
+                        if (this.possiblePath.containsKey(current)) {
+                            // se la chiave è contenuta ed è possibile mangiare ancora significa che esiste un cammino più lungo
+                            // quindi aggiungo anche i pezzi mangiati nel cammino precedente
+                            eating.addAll(this.possiblePath.get(current));
+                        }
+                        eating.add(b.getBox(x + 1, y + 1).get().getPiece().get());
+=====================================================================
+Found a 8 line (52 tokens) duplication in the following files: 
+Starting at line 85 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/utility/CheckersUtilsImpl.java
+Starting at line 107 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/utility/CheckersUtilsImpl.java
+
+                    && this.cp.checkRange(x - 2, y + 2) && (b.getBox(x - 2, y + 2).get().isEmpty())) {
+                        final List<PieceImpl> eating = new LinkedList<>();
+                        if (this.possiblePath.containsKey(current)) {
+                            // se la chiave è contenuta ed è possibile mangiare ancora significa che esiste un cammino più lungo
+                            // quindi aggiungo anche i pezzi mangiati nel cammino precedente
+                            eating.addAll(this.possiblePath.get(current));
+                        }
+                        eating.add(b.getBox(x - 1, y + 1).get().getPiece().get());
+=====================================================================
+Found a 6 line (51 tokens) duplication in the following files: 
+Starting at line 132 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/ChessGame.java
+Starting at line 141 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/ChessGame.java
+
+                        this.getPlayer(Colour.White).getPlayerPieces().forEach(piece -> {
+                            if (piece.getBox().isPresent()) {
+                                opponentsMoves.addAll(piece.possibleMoves(this.getBoard()));
+                            }
+                        });
+                        if (!opponentsMoves.contains(this.kingB.getKing().getBox().get())) {
+=====================================================================
+Found a 7 line (50 tokens) duplication in the following files: 
+Starting at line 133 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/ChessGame.java
+Starting at line 163 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/ChessGame.java
+
+                            if (piece.getBox().isPresent()) {
+                                opponentsMoves.addAll(piece.possibleMoves(this.getBoard()));
+                            }
+                        });
+                        if (!opponentsMoves.contains(this.kingB.getKing().getBox().get())) {
+                            canMove = true;
+                        }
+=====================================================================
+Found a 7 line (50 tokens) duplication in the following files: 
+Starting at line 142 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/ChessGame.java
+Starting at line 174 of /home/danysk/git/oop17-paganelli-filippo-vitali-linda-boardgames/src/boardgames/model/ChessGame.java
+
+                            if (piece.getBox().isPresent()) {
+                                opponentsMoves.addAll(piece.possibleMoves(this.getBoard()));
+                            }
+                        });
+                        if (!opponentsMoves.contains(this.kingW.getKing().getBox().get())) {
+                            canMove = true;
+                        }
